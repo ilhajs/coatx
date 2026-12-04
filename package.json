@@ -57,6 +57,14 @@
       "types": "./dist/themes.stylex.d.ts",
       "import": "./dist/themes.stylex.js"
     },
+    "./alert": {
+      "types": "./dist/alert.d.ts",
+      "import": "./dist/alert.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.js"
+    },
     "./badge": {
       "types": "./dist/badge.d.ts",
       "import": "./dist/badge.js"
@@ -81,13 +89,25 @@
       "types": "./dist/input.d.ts",
       "import": "./dist/input.js"
     },
+    "./kbd": {
+      "types": "./dist/kbd.d.ts",
+      "import": "./dist/kbd.js"
+    },
     "./label": {
       "types": "./dist/label.d.ts",
       "import": "./dist/label.js"
     },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "import": "./dist/progress.js"
+    },
     "./radio": {
       "types": "./dist/radio.d.ts",
       "import": "./dist/radio.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "import": "./dist/scroll-area.js"
     },
     "./segmented-control": {
       "types": "./dist/segmented-control.d.ts",
@@ -101,6 +121,10 @@
       "types": "./dist/separator.d.ts",
       "import": "./dist/separator.js"
     },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "import": "./dist/skeleton.js"
+    },
     "./slider": {
       "types": "./dist/slider.d.ts",
       "import": "./dist/slider.js"
@@ -108,6 +132,10 @@
     "./switch": {
       "types": "./dist/switch.d.ts",
       "import": "./dist/switch.js"
+    },
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "import": "./dist/table.js"
     },
     "./tabs": {
       "types": "./dist/tabs.d.ts",

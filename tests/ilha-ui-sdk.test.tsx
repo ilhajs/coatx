@@ -1,9 +1,23 @@
 import { describe, expect, test } from "bun:test";
 
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
+import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from "@ilha/ui-sdk/progress";
 import { Radio, RadioGroup, RadioIndicator } from "@ilha/ui-sdk/radio";
+import {
+  ScrollArea,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@ilha/ui-sdk/scroll-area";
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -21,9 +35,23 @@ import { Toggle } from "@ilha/ui-sdk/toggle";
 import { renderToString } from "ilha";
 import { render } from "ilha/test";
 
+import { avatar, avatarFallback } from "../dist/avatar.js";
 import { button } from "../dist/button.js";
 import { checkbox, checkboxIndicator } from "../dist/checkbox.js";
+import {
+  progress,
+  progressIndicator,
+  progressLabel,
+  progressTrack,
+  progressValue,
+} from "../dist/progress.js";
 import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
+import {
+  scrollArea,
+  scrollAreaScrollbar,
+  scrollAreaThumb,
+  scrollAreaViewport,
+} from "../dist/scroll-area.js";
 import {
   segmentedControl,
   segmentedControlItem,
@@ -172,6 +200,34 @@ const StyledFormControls = () => (
   </div>
 );
 
+const StyledDisplayControls = () => (
+  <div {...theme("dark")}>
+    <Progress value={60} max={100} {...progress()}>
+      <ProgressLabel {...progressLabel()}>Uploading</ProgressLabel>
+      <ProgressValue {...progressValue()} />
+      <ProgressTrack {...progressTrack()}>
+        <ProgressIndicator {...progressIndicator()} />
+      </ProgressTrack>
+    </Progress>
+
+    <Avatar {...avatar({ size: "lg" })}>
+      <AvatarFallback {...avatarFallback()}>CX</AvatarFallback>
+    </Avatar>
+
+    <ScrollArea {...scrollArea()}>
+      <ScrollAreaViewport {...scrollAreaViewport()}>
+        <div>Scrollable item</div>
+      </ScrollAreaViewport>
+      <ScrollAreaScrollbar
+        orientation="vertical"
+        {...scrollAreaScrollbar({ orientation: "vertical" })}
+      >
+        <ScrollAreaThumb {...scrollAreaThumb()} />
+      </ScrollAreaScrollbar>
+    </ScrollArea>
+  </div>
+);
+
 describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
     const html = await renderToString(StyledAppearance);
@@ -242,6 +298,22 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     );
 
     expect(trigger?.getAttribute("class")).toBe(selectTrigger().class);
+
+    ui.unmount();
+  });
+
+  test("renders and hydrates progress, avatar, and scroll-area with coatx classes", async () => {
+    const html = await renderToString(StyledDisplayControls);
+    expect(html).toContain(progressTrack().class ?? "");
+    expect(html).toContain(avatar({ size: "lg" }).class ?? "");
+    expect(html).toContain(scrollAreaViewport().class ?? "");
+
+    const ui = render(StyledDisplayControls, { ssr: true });
+    await ui.settled();
+
+    const bar = ui.query<HTMLDivElement>('[role="progressbar"]');
+    expect(bar?.getAttribute("aria-valuenow")).toBe("60");
+    expect(bar?.getAttribute("class")).toBe(progress().class ?? "");
 
     ui.unmount();
   });

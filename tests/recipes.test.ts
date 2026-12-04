@@ -4,6 +4,8 @@ import path from "node:path";
 
 import * as stylex from "@stylexjs/stylex";
 
+import { alert, alertDescription, alertTitle } from "../dist/alert.js";
+import { avatar, avatarFallback, avatarImage } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
 import { button, buttonStyles } from "../dist/button.js";
 import {
@@ -27,8 +29,23 @@ import {
   fieldLabel,
 } from "../dist/field.js";
 import { input, inputAddon, inputGroup } from "../dist/input.js";
+import { kbd, kbdGroup } from "../dist/kbd.js";
 import { label } from "../dist/label.js";
+import {
+  progress,
+  progressIndicator,
+  progressLabel,
+  progressTrack,
+  progressValue,
+} from "../dist/progress.js";
 import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
+import {
+  scrollArea,
+  scrollAreaCorner,
+  scrollAreaScrollbar,
+  scrollAreaThumb,
+  scrollAreaViewport,
+} from "../dist/scroll-area.js";
 import {
   segmentedControl,
   segmentedControlIndicator,
@@ -44,6 +61,7 @@ import {
   selectValue,
 } from "../dist/select.js";
 import { separator } from "../dist/separator.js";
+import { skeleton } from "../dist/skeleton.js";
 import {
   slider,
   sliderRange,
@@ -51,6 +69,17 @@ import {
   sliderTrack,
 } from "../dist/slider.js";
 import { switchRoot, switchThumb } from "../dist/switch.js";
+import {
+  table,
+  tableBody,
+  tableCaption,
+  tableCell,
+  tableContainer,
+  tableFooter,
+  tableHead,
+  tableHeader,
+  tableRow,
+} from "../dist/table.js";
 import { tabs, tabsList, tabsPanel, tabsTab } from "../dist/tabs.js";
 import { textarea } from "../dist/textarea.js";
 import {
@@ -171,6 +200,39 @@ describe("coatx compiled CSS & recipes", () => {
       toggle({ disabled: true, size: "lg" }),
       toggleGroup(),
       toggleGroup({ orientation: "vertical" }),
+      alert(),
+      alert({ variant: "destructive" }),
+      alertTitle(),
+      alertDescription(),
+      avatar(),
+      avatar({ size: "sm" }),
+      avatar({ size: "lg" }),
+      avatarImage(),
+      avatarFallback(),
+      kbd(),
+      kbdGroup(),
+      progress(),
+      progressTrack(),
+      progressIndicator(),
+      progressLabel(),
+      progressValue(),
+      scrollArea(),
+      scrollAreaViewport(),
+      scrollAreaScrollbar(),
+      scrollAreaScrollbar({ orientation: "horizontal" }),
+      scrollAreaThumb(),
+      scrollAreaCorner(),
+      skeleton(),
+      tableContainer(),
+      table(),
+      tableHeader(),
+      tableBody(),
+      tableFooter(),
+      tableRow(),
+      tableRow({ selected: true }),
+      tableHead(),
+      tableCell(),
+      tableCaption(),
       theme("light"),
       theme("dark"),
     ];

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "bun:test";
 
+import { alert } from "../dist/alert.js";
+import { avatar } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
 import { button } from "../dist/button.js";
 import { checkbox } from "../dist/checkbox.js";
 import { radio } from "../dist/radio.js";
+import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
   segmentedControl,
   segmentedControlItem,
@@ -18,9 +21,12 @@ import { toggle } from "../dist/toggle.js";
 const TypeAnchors = () => {
   const ok = [
     button({ size: "sm", variant: "outline" }),
+    alert({ variant: "destructive" }),
+    avatar({ size: "lg" }),
     badge({ variant: "secondary" }),
     checkbox({ checked: true, indeterminate: false }),
     radio({ checked: true }),
+    scrollAreaScrollbar({ orientation: "horizontal" }),
     segmentedControl({ orientation: "horizontal" }),
     segmentedControlItem({ checked: true, size: "sm" }),
     selectTrigger({ size: "sm" }),
@@ -51,6 +57,15 @@ const TypeAnchors = () => {
 
   // @ts-expect-error -- invalid toggle size
   toggle({ size: "xs" });
+
+  // @ts-expect-error -- invalid alert variant
+  alert({ variant: "info" });
+
+  // @ts-expect-error -- invalid avatar size
+  avatar({ size: "xl" });
+
+  // @ts-expect-error -- invalid scrollbar orientation
+  scrollAreaScrollbar({ orientation: "both" });
 
   // @ts-expect-error -- invalid theme mode
   theme("midnight");

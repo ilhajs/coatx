@@ -1,0 +1,73 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii } from "./tokens.stylex.js";
+
+export interface ProgressPartOptions {
+  class?: string;
+  style?: string;
+}
+
+const TRACK_BG = `color-mix(in oklab, ${colors.primary} 20%, transparent)`;
+
+export const progressStyles = stylex.create({
+  indicator: {
+    backgroundColor: colors.primary,
+    borderRadius: radii.full,
+    height: "100%",
+    transitionDuration: "200ms",
+    transitionProperty: "transform, width",
+    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    width: "100%",
+  },
+  label: {
+    color: colors.foreground,
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    fontWeight: 500,
+    lineHeight: 1.25,
+  },
+  root: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.5rem",
+    width: "100%",
+  },
+  track: {
+    backgroundColor: TRACK_BG,
+    borderRadius: radii.full,
+    height: "0.5rem",
+    overflow: "hidden",
+    position: "relative",
+    width: "100%",
+  },
+  value: {
+    color: colors.mutedForeground,
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    fontVariantNumeric: "tabular-nums",
+    lineHeight: 1.25,
+  },
+});
+
+/** Root progress wrapper (for label + value + track). */
+export const progress = (options: ProgressPartOptions = {}): CoatxAttrs =>
+  toAttrs([progressStyles.root], options);
+
+/** Progress bar rail track. */
+export const progressTrack = (options: ProgressPartOptions = {}): CoatxAttrs =>
+  toAttrs([progressStyles.track], options);
+
+/** Filled progress indicator inside `progressTrack()`. */
+export const progressIndicator = (
+  options: ProgressPartOptions = {}
+): CoatxAttrs => toAttrs([progressStyles.indicator], options);
+
+/** Progress bar label slot. */
+export const progressLabel = (options: ProgressPartOptions = {}): CoatxAttrs =>
+  toAttrs([progressStyles.label], options);
+
+/** Progress bar formatted value slot. */
+export const progressValue = (options: ProgressPartOptions = {}): CoatxAttrs =>
+  toAttrs([progressStyles.value], options);
