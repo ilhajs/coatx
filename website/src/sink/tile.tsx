@@ -1,11 +1,11 @@
 // Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/tile.tsx (Apache-2.0). React -> Ilha; styled with coatx + StyleX.
 import { Toggle } from "@ilha/ui-sdk/toggle";
 import * as stylex from "@stylexjs/stylex";
+import { alert, alertDescription } from "coatx/alert";
+import { colors as coatxColors, radii } from "coatx/tokens.stylex";
 import { ErrorBoundary } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
-import { alert, alertDescription } from "../dist/alert.js";
-import { colors as coatxColors, radii } from "../dist/tokens.stylex.js";
 import { fonts } from "./tokens.stylex.ts";
 import type { TaggedTile as TileData } from "./types";
 

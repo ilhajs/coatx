@@ -125,22 +125,24 @@ export const squarePrimaryButton = () =>
 - `coatx/dialog` (covers `AlertDialog`), `coatx/sheet` (covers `Drawer`), `coatx/popover`, `coatx/tooltip`, `coatx/hover-card`, `coatx/toast`
 - `coatx/menu` (covers DropdownMenu, ContextMenu, Menubar), `coatx/accordion` (covers `Collapsible`), `coatx/command` (covers Combobox / Autocomplete), `coatx/pagination`, `coatx/breadcrumb`
 
-## Sink demo
+## Documentation & Sink
 
-Live demo: [ilhajs.github.io/coatx](https://ilhajs.github.io/coatx/)
+- Live docs: [ilhajs.github.io/coatx](https://ilhajs.github.io/coatx/) (built with [Blume](https://useblume.dev) + `@ilha/astro`)
+- Interactive sink: [ilhajs.github.io/coatx/sink](https://ilhajs.github.io/coatx/sink)
 
-`sink/` hosts the Apache-2.0 port of `ui-sdk.dev/sink` over `@ilha/ui-sdk` (excluded from npm `files`, see [sink/LICENSE](./sink/LICENSE) and [sink/NOTICE.md](./sink/NOTICE.md)):
+`website/` hosts the Blume documentation site (with live `@ilha/astro` component previews) and the Apache-2.0 port of `ui-sdk.dev/sink` under `website/src/sink/` (excluded from npm `files`, see [website/src/sink/LICENSE](./website/src/sink/LICENSE) and [website/src/sink/NOTICE.md](./website/src/sink/NOTICE.md)):
 
-- `bun run sink` — serve locally with rebuild-on-save (`http://localhost:8151/`)
-- `bun run sink:build` — one-shot bundle
+- `bun run docs:dev` — run Blume dev server locally
+- `bun run docs:validate` — validate docs links and MDX syntax
+- `bun run docs:build` — build `coatx` + static docs & sink into `website/dist`
 
 ## Development
 
 - `bun run build` — compile StyleX recipes, `dist/styles.css`, and `.d.ts`
-- `bun run test` — build + unit, dual-mode StyleX, and type-anchor tests
+- `bun run test` — build + unit, dual-mode StyleX, type-anchor, and `@ilha/ui-sdk` tests
 - `bun run typecheck` — `tsc --noEmit`
 - `bun run check` / `bun run fix` — Ultracite (`oxlint` + `oxfmt`)
 
 ## License
 
-[MIT](./LICENSE) for the published `coatx` library (`src/` and `dist/`). See [NOTICE.md](./NOTICE.md) for shadcn/ui & Basecoat MIT notices. The unpublished demo in `sink/` carries its own Apache-2.0 [LICENSE](./sink/LICENSE) and [NOTICE.md](./sink/NOTICE.md).
+[MIT](./LICENSE) for the published `coatx` library (`src/` and `dist/`). See [NOTICE.md](./NOTICE.md) for shadcn/ui & Basecoat MIT notices. The unpublished sink demo in `website/src/sink/` carries its own Apache-2.0 [LICENSE](./website/src/sink/LICENSE) and [NOTICE.md](./website/src/sink/NOTICE.md).

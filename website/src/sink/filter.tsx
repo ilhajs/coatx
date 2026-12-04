@@ -4,19 +4,15 @@ import {
   SegmentedControlItem,
 } from "@ilha/ui-sdk/segmented-control";
 import * as stylex from "@stylexjs/stylex";
-import { atom } from "ilha";
-
-import { button } from "../dist/button.js";
+import { button } from "coatx/button";
 import {
   segmentedControl,
   segmentedControlItem,
-} from "../dist/segmented-control.js";
-import { theme } from "../dist/themes.stylex.js";
-import {
-  colors as coatxColors,
-  radii,
-  shadows,
-} from "../dist/tokens.stylex.js";
+} from "coatx/segmented-control";
+import { theme } from "coatx/themes.stylex";
+import { colors as coatxColors, radii, shadows } from "coatx/tokens.stylex";
+import { atom } from "ilha";
+
 import { XIcon } from "./icons";
 import { fonts, motion } from "./tokens.stylex.ts";
 

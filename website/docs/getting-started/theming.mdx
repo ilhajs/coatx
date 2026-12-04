@@ -1,0 +1,52 @@
+---
+title: Theming
+description: Scoped light and dark themes plus runtime oklch brand accent overrides.
+---
+
+Every `coatx` component reads semantic `oklch` tokens from `coatx/tokens.stylex`. Hover states, focus rings, and subtle fills derive from those variables via `color-mix(in oklab, ...)`, so overriding `primary` and `ring` updates interactive states automatically.
+
+<Demo name="theming" />
+
+## Scoped light & dark themes
+
+Call `theme(mode, overrides?)` and spread the returned `{ class, style }` onto any container. You can even nest a dark card inside a light page (or vice versa):
+
+```tsx
+import { theme } from "coatx/themes";
+
+export function BrandPanel() {
+  return (
+    <section
+      {...theme("dark", {
+        primary: "oklch(0.62 0.21 255)",
+        primaryForeground: "oklch(0.985 0 0)",
+        ring: "oklch(0.62 0.21 255)",
+      })}
+    >
+      {/* Every coatx recipe inside inherits this scoped theme */}
+    </section>
+  );
+}
+```
+
+## Token overrides helper
+
+If you only want the inline CSS custom-property string without switching light/dark mode, call `tokenOverrides(overrides)`:
+
+```ts
+import { tokenOverrides } from "coatx/themes";
+
+const style = tokenOverrides({
+  primary: "oklch(0.55 0.22 258)",
+  ring: "oklch(0.62 0.2 258)",
+});
+```
+
+## Available token groups
+
+| Export | Tokens |
+| --- | --- |
+| `colors` | `background`, `foreground`, `card`, `cardForeground`, `popover`, `popoverForeground`, `primary`, `primaryForeground`, `secondary`, `secondaryForeground`, `muted`, `mutedForeground`, `accent`, `accentForeground`, `destructive`, `destructiveForeground`, `border`, `input`, `inputBackground`, `ring` |
+| `radii` | `xs`, `sm`, `md`, `lg`, `xl`, `full` |
+| `fonts` | `sans`, `mono` |
+| `shadows` | `xs`, `sm`, `md`, `lg` |

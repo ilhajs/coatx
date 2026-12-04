@@ -11,18 +11,14 @@ import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
 import { Toggle, ToggleGroup } from "@ilha/ui-sdk/toggle";
 import { Toolbar, ToolbarSeparator } from "@ilha/ui-sdk/toolbar";
 import * as stylex from "@stylexjs/stylex";
+import { progressIndicator, progressTrack } from "coatx/progress";
+import { separator } from "coatx/separator";
+import { sliderRange, sliderThumb, sliderTrack } from "coatx/slider";
+import { switchRoot, switchThumb } from "coatx/switch";
+import { toggle, toggleGroup } from "coatx/toggle";
+import { colors as coatxColors, radii, shadows } from "coatx/tokens.stylex";
 import { atom } from "ilha";
 
-import { progressIndicator, progressTrack } from "../../dist/progress.js";
-import { separator } from "../../dist/separator.js";
-import { sliderRange, sliderThumb, sliderTrack } from "../../dist/slider.js";
-import { switchRoot, switchThumb } from "../../dist/switch.js";
-import { toggle, toggleGroup } from "../../dist/toggle.js";
-import {
-  colors as coatxColors,
-  radii,
-  shadows,
-} from "../../dist/tokens.stylex.js";
 import {
   BluetoothIcon,
   SpeakerHighIcon,

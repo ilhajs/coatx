@@ -1,0 +1,47 @@
+---
+title: Sheet
+description: Edge-anchored drawer panel supporting top, right, bottom, and left sides.
+---
+
+<Demo name="sheet" />
+
+## Usage
+
+```tsx
+import {
+  sheetBackdrop,
+  sheetContent,
+  sheetHeader,
+  sheetTitle,
+} from "coatx/sheet";
+
+export const SideDrawer = () => (
+  <>
+    <div {...sheetBackdrop()} />
+    <div role="dialog" {...sheetContent({ side: "right" })}>
+      <div {...sheetHeader()}>
+        <h2 {...sheetTitle()}>Inspector</h2>
+      </div>
+    </div>
+  </>
+);
+```
+
+## Exports (`coatx/sheet`)
+
+| Export                       | Description                |
+| ---------------------------- | -------------------------- |
+| `sheetBackdrop(options?)`    | Dimmed backdrop            |
+| `sheetContent(options?)`     | Edge-anchored drawer panel |
+| `sheetHeader(options?)`      | Header stack               |
+| `sheetFooter(options?)`      | Bottom-pinned footer       |
+| `sheetTitle(options?)`       | Heading slot               |
+| `sheetDescription(options?)` | Description copy slot      |
+| `sheetClose(options?)`       | Dismiss button             |
+| `sheetStyles`                | Compiled StyleX style map  |
+
+## Options
+
+| Option | Type   | Default |
+| ------ | ------ | ------- | -------- | ----------------- | --------- |
+| `side` | `"top" | "right" | "bottom" | "left" (content)` | `"right"` |

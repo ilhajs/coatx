@@ -2,9 +2,9 @@ node_modules/
 dist/
 dist-pages/
 *.tgz
-sink/index.html
-sink/coatx.css
-sink/debug-bundle.js
-sink/fonts/
-sink/stylex.css
+website/.astro/
+website/.blume/
+website/dist/
+website/node_modules/
+website/public/sink-fonts/
 .DS_Store

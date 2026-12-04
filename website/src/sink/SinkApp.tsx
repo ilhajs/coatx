@@ -1,25 +1,24 @@
-// Sink entry: interactive showcase for coatx (shadcn/ui ported to StyleX) + @ilha/ui-sdk.
+// Interactive sink island mounted on Blume's /sink page via @ilha/astro.
 import { OverlayHost } from "@ilha/ui-sdk/overlays";
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@ilha/ui-sdk/segmented-control";
 import * as stylex from "@stylexjs/stylex";
-import { atom, mount, watch } from "ilha";
-
-import { badge } from "../dist/badge.js";
-import { button } from "../dist/button.js";
+import { badge } from "coatx/badge";
+import { button } from "coatx/button";
 import {
   segmentedControl,
   segmentedControlItem,
-} from "../dist/segmented-control.js";
-import { theme } from "../dist/themes.stylex.js";
-import type { ColorTokenOverrides, ThemeMode } from "../dist/themes.stylex.js";
-import { colors as coatxColors, radii } from "../dist/tokens.stylex.js";
+} from "coatx/segmented-control";
+import { theme } from "coatx/themes";
+import type { ColorTokenOverrides, ThemeMode } from "coatx/themes";
+import { colors as coatxColors, radii } from "coatx/tokens.stylex";
+import { atom, watch } from "ilha";
+
 import { SinkPage } from "./sink-page.tsx";
 import { colors as sinkColors, fonts, motion } from "./tokens.stylex.ts";
 
-// Keep sink tokens in the bundle graph so Bun loads them through the StyleX plugin.
 void [sinkColors, fonts, motion];
 
 interface AccentPreset {
@@ -31,11 +30,7 @@ interface AccentPreset {
 }
 
 const ACCENTS: AccentPreset[] = [
-  {
-    id: "neutral",
-    label: "Neutral",
-    swatch: "oklch(0.205 0 0)",
-  },
+  { id: "neutral", label: "Neutral", swatch: "oklch(0.205 0 0)" },
   {
     id: "blue",
     label: "Blue",
@@ -117,21 +112,21 @@ const styles = stylex.create({
   shell: {
     backgroundColor: coatxColors.background,
     color: coatxColors.foreground,
-    minHeight: "100vh",
+    minHeight: "calc(100vh - 64px)",
     transitionDuration: "180ms",
     transitionProperty: "background-color, color",
   },
-  header: {
+  bar: {
     backdropFilter: "blur(10px)",
-    backgroundColor: `color-mix(in oklab, ${coatxColors.background} 86%, transparent)`,
+    backgroundColor: `color-mix(in oklab, ${coatxColors.background} 88%, transparent)`,
     borderBottomColor: coatxColors.border,
     borderBottomStyle: "solid",
     borderBottomWidth: 1,
     position: "sticky",
-    top: 0,
-    zIndex: 20,
+    top: 56,
+    zIndex: 15,
   },
-  headerInner: {
+  barInner: {
     alignItems: "center",
     boxSizing: "border-box",
     display: "flex",
@@ -139,66 +134,29 @@ const styles = stylex.create({
     gap: 12,
     marginInline: "auto",
     maxWidth: 1480,
-    minHeight: 60,
+    minHeight: 54,
     paddingBlock: 8,
     paddingInline: {
       default: 28,
       "@media (max-width: 640px)": 16,
     },
   },
-  brand: {
+  titleGroup: {
     alignItems: "center",
     display: "flex",
-    flexShrink: 0,
-    gap: 10,
+    gap: 8,
   },
-  brandLink: {
+  titleText: {
     color: coatxColors.foreground,
-    fontFamily: fonts.sans,
-    fontSize: 16,
-    fontWeight: 600,
-    letterSpacing: "-0.02em",
-    textDecoration: "none",
-  },
-  brandSep: {
-    color: coatxColors.mutedForeground,
-    fontSize: 16,
-    opacity: 0.45,
-  },
-  brandPill: {
-    alignItems: "center",
-    color: coatxColors.foreground,
-    display: "inline-flex",
-    fontFamily: fonts.sans,
-    fontSize: 15,
-    fontWeight: 700,
-    gap: 6,
-    letterSpacing: "-0.02em",
-    textDecoration: "none",
-  },
-  nav: {
-    alignItems: "center",
-    display: {
-      default: "flex",
-      "@media (max-width: 860px)": "none",
-    },
-    gap: 20,
-    marginLeft: 20,
-  },
-  navLink: {
-    color: {
-      default: coatxColors.mutedForeground,
-      ":hover": coatxColors.foreground,
-    },
     fontFamily: fonts.sans,
     fontSize: 14,
-    textDecoration: "none",
-    transitionDuration: "120ms",
-    transitionProperty: "color",
+    fontWeight: 600,
+    letterSpacing: "-0.01em",
   },
-  navLinkCurrent: {
-    color: coatxColors.foreground,
-    fontWeight: 500,
+  links: {
+    alignItems: "center",
+    display: "flex",
+    gap: 8,
   },
   actions: {
     alignItems: "center",
@@ -236,9 +194,6 @@ const styles = stylex.create({
     borderColor: coatxColors.foreground,
     transform: "scale(1.12)",
   },
-  ctaLink: {
-    textDecoration: "none",
-  },
   footerInner: {
     boxSizing: "border-box",
     color: coatxColors.mutedForeground,
@@ -246,10 +201,7 @@ const styles = stylex.create({
     fontSize: 13,
     marginInline: "auto",
     maxWidth: 1480,
-    paddingBottom: {
-      default: 40,
-      "@media (max-width: 640px)": 32,
-    },
+    paddingBottom: 40,
     paddingInline: {
       default: 28,
       "@media (max-width: 640px)": 16,
@@ -350,7 +302,7 @@ function ThemeControls() {
         })}
       </div>
       <SegmentedControl
-        aria-label="Theme mode"
+        aria-label="Sink theme mode"
         value={currentMode}
         onValueChange={(next) => {
           if (next === "light" || next === "dark") {
@@ -376,23 +328,11 @@ function ThemeControls() {
           Dark
         </SegmentedControlItem>
       </SegmentedControl>
-      <a
-        {...button({
-          class: stylex.attrs(styles.ctaLink).class,
-          size: "sm",
-          variant: "default",
-        })}
-        href="https://github.com/ilhajs/coatx"
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub
-      </a>
     </div>
   );
 }
 
-function App() {
+export function SinkApp() {
   const initial = resolveShellTheme("light", "neutral");
 
   return (
@@ -404,55 +344,23 @@ function App() {
       class={initial.className}
       style={initial.style || undefined}
     >
-      <header {...stylex.attrs(styles.header)}>
-        <div {...stylex.attrs(styles.headerInner)}>
-          <div {...stylex.attrs(styles.brand)}>
-            <a
-              {...stylex.attrs(styles.brandLink)}
-              href="https://ilha.build"
-              target="_blank"
-              rel="noreferrer"
-            >
-              ilha
-            </a>
-            <span {...stylex.attrs(styles.brandSep)} aria-hidden="true">
-              /
-            </span>
-            <a {...stylex.attrs(styles.brandPill)} href="./">
-              coatx <span {...badge({ variant: "outline" })}>StyleX</span>
-            </a>
+      <div {...stylex.attrs(styles.bar)}>
+        <div {...stylex.attrs(styles.barInner)}>
+          <div {...stylex.attrs(styles.titleGroup)}>
+            <span {...stylex.attrs(styles.titleText)}>Interactive Sink</span>
+            <span {...badge({ variant: "secondary" })}>151 tiles</span>
           </div>
-          <nav {...stylex.attrs(styles.nav)} aria-label="Links">
-            <a
-              {...stylex.attrs(styles.navLink, styles.navLinkCurrent)}
-              href="./"
-              aria-current="page"
-            >
+          <div {...stylex.attrs(styles.links)}>
+            <a href="./" {...button({ size: "xs", variant: "outline" })}>
               All tiles
             </a>
-            <a {...stylex.attrs(styles.navLink)} href="?only=coatx">
-              CoatX showcase
+            <a href="?only=coatx" {...button({ size: "xs", variant: "ghost" })}>
+              CoatX only
             </a>
-            <a
-              {...stylex.attrs(styles.navLink)}
-              href="https://ui-sdk.dev/sink"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Upstream
-            </a>
-            <a
-              {...stylex.attrs(styles.navLink)}
-              href="https://ilha.build"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ilha
-            </a>
-          </nav>
+          </div>
           <ThemeControls />
         </div>
-      </header>
+      </div>
       <SinkPage />
       <OverlayHost />
       <footer>
@@ -467,16 +375,7 @@ function App() {
             >
               coatx
             </a>{" "}
-            (shadcn/ui →{" "}
-            <a
-              {...stylex.attrs(styles.footerLink)}
-              href="https://stylexjs.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              StyleX
-            </a>
-            ) over{" "}
+            over{" "}
             <a
               {...stylex.attrs(styles.footerLink)}
               href="https://github.com/ilhajs/ilha/tree/main/packages/ui-sdk"
@@ -510,5 +409,3 @@ function App() {
     </div>
   );
 }
-
-mount(document.querySelector("#app")!, App);

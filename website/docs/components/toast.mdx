@@ -1,0 +1,39 @@
+---
+title: Toast
+description: Fixed toast notification region, toast variants, inline action, and dismiss button.
+---
+
+<Demo name="toast" />
+
+## Usage
+
+```tsx
+import { toast, toastDescription, toastTitle } from "coatx/toast";
+
+export const SavedToast = () => (
+  <div {...toast({ variant: "success" })}>
+    <div>
+      <p {...toastTitle()}>Saved</p>
+      <p {...toastDescription()}>Your tokens are up to date.</p>
+    </div>
+  </div>
+);
+```
+
+## Exports (`coatx/toast`)
+
+| Export                       | Description                    |
+| ---------------------------- | ------------------------------ |
+| `toastRegion(options?)`      | Viewport toast stack container |
+| `toast(options?)`            | Notification card recipe       |
+| `toastTitle(options?)`       | Heading slot                   |
+| `toastDescription(options?)` | Body copy slot                 |
+| `toastAction(options?)`      | Inline action button           |
+| `toastClose(options?)`       | Dismiss button                 |
+| `toastStyles`                | Compiled StyleX style map      |
+
+## Options
+
+| Option    | Type       | Default       |
+| --------- | ---------- | ------------- | ---------- | ----------- |
+| `variant` | `"default" | "destructive" | "success"` | `"default"` |

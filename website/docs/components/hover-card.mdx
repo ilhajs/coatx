@@ -1,0 +1,23 @@
+---
+title: Hover Card
+description: Floating rich preview surface for hovered links and mentions.
+---
+
+<Demo name="hover-card" />
+
+## Usage
+
+```tsx
+import { hoverCardContent } from "coatx/hover-card";
+
+export const ProfilePreview = () => (
+  <div {...hoverCardContent()}>Preview card content</div>
+);
+```
+
+## Exports (`coatx/hover-card`)
+
+| Export                       | Description               |
+| ---------------------------- | ------------------------- |
+| `hoverCardContent(options?)` | Hover card panel recipe   |
+| `hoverCardStyles`            | Compiled StyleX style map |

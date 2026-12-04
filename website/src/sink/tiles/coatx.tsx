@@ -66,18 +66,16 @@ import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ilha/ui-sdk/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import * as stylex from "@stylexjs/stylex";
-import { atom } from "ilha";
-
 import {
   accordion,
   accordionContent,
   accordionHeader,
   accordionItem,
   accordionTrigger,
-} from "../../dist/accordion.js";
-import { alert, alertDescription, alertTitle } from "../../dist/alert.js";
-import { avatar, avatarFallback } from "../../dist/avatar.js";
-import { badge } from "../../dist/badge.js";
+} from "coatx/accordion";
+import { alert, alertDescription, alertTitle } from "coatx/alert";
+import { avatar, avatarFallback } from "coatx/avatar";
+import { badge } from "coatx/badge";
 import {
   breadcrumb,
   breadcrumbItem,
@@ -85,9 +83,9 @@ import {
   breadcrumbList,
   breadcrumbPage,
   breadcrumbSeparator,
-} from "../../dist/breadcrumb.js";
-import { button } from "../../dist/button.js";
-import { checkbox, checkboxIndicator } from "../../dist/checkbox.js";
+} from "coatx/breadcrumb";
+import { button } from "coatx/button";
+import { checkbox, checkboxIndicator } from "coatx/checkbox";
 import {
   command,
   commandEmpty,
@@ -97,7 +95,7 @@ import {
   commandInputWrapper,
   commandItem,
   commandList,
-} from "../../dist/command.js";
+} from "coatx/command";
 import {
   dialogBackdrop,
   dialogClose,
@@ -106,42 +104,33 @@ import {
   dialogFooter,
   dialogHeader,
   dialogTitle,
-} from "../../dist/dialog.js";
-import { field, fieldLabel } from "../../dist/field.js";
-import { input } from "../../dist/input.js";
-import { kbd, kbdGroup } from "../../dist/kbd.js";
-import {
-  menuContent,
-  menuItem,
-  menuSeparator,
-  menuShortcut,
-} from "../../dist/menu.js";
+} from "coatx/dialog";
+import { field, fieldLabel } from "coatx/field";
+import { input } from "coatx/input";
+import { kbd, kbdGroup } from "coatx/kbd";
+import { menuContent, menuItem, menuSeparator, menuShortcut } from "coatx/menu";
 import {
   pagination,
   paginationContent,
   paginationItem,
   paginationLink,
-} from "../../dist/pagination.js";
+} from "coatx/pagination";
 import {
   popoverContent,
   popoverDescription,
   popoverTitle,
-} from "../../dist/popover.js";
-import {
-  progress,
-  progressIndicator,
-  progressTrack,
-} from "../../dist/progress.js";
-import { radio, radioGroup, radioIndicator } from "../../dist/radio.js";
+} from "coatx/popover";
+import { progress, progressIndicator, progressTrack } from "coatx/progress";
+import { radio, radioGroup, radioIndicator } from "coatx/radio";
 import {
   selectContent,
   selectItem,
   selectTrigger,
   selectValue,
-} from "../../dist/select.js";
-import { separator } from "../../dist/separator.js";
-import { skeleton } from "../../dist/skeleton.js";
-import { switchRoot, switchThumb } from "../../dist/switch.js";
+} from "coatx/select";
+import { separator } from "coatx/separator";
+import { skeleton } from "coatx/skeleton";
+import { switchRoot, switchThumb } from "coatx/switch";
 import {
   table,
   tableBody,
@@ -150,11 +139,13 @@ import {
   tableHead,
   tableHeader,
   tableRow,
-} from "../../dist/table.js";
-import { tabs, tabsList, tabsPanel, tabsTab } from "../../dist/tabs.js";
-import { toast, toastDescription, toastTitle } from "../../dist/toast.js";
-import { colors } from "../../dist/tokens.stylex.js";
-import { tooltipContent } from "../../dist/tooltip.js";
+} from "coatx/table";
+import { tabs, tabsList, tabsPanel, tabsTab } from "coatx/tabs";
+import { toast, toastDescription, toastTitle } from "coatx/toast";
+import { colors } from "coatx/tokens.stylex";
+import { tooltipContent } from "coatx/tooltip";
+import { atom } from "ilha";
+
 import type { Tile } from "../types";
 
 const layout = stylex.create({

@@ -1,0 +1,63 @@
+---
+title: Installation
+description: Use coatx with zero bundler plugin or compose compiled StyleX maps directly.
+---
+
+Install `coatx` from npm:
+
+```bash
+bun add coatx
+```
+
+`@stylexjs/stylex` is the only runtime dependency. `coatx` has zero dependency on React, Ilha, or `@ilha/ui-sdk`.
+
+## Option 1: Zero-compiler setup
+
+Import the pre-compiled stylesheet once at your app entry, apply a scoped theme, and spread recipe attributes onto any element:
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+import { theme } from "coatx/themes";
+
+export function Actions() {
+  return (
+    <div {...theme("dark")}>
+      <button type="button" {...button({ variant: "default" })}>
+        Save
+      </button>
+      <button type="button" {...button({ variant: "outline" })}>
+        Cancel
+      </button>
+    </div>
+  );
+}
+```
+
+No Babel plugin, no Vite plugin, and no PostCSS configuration are required.
+
+## Option 2: StyleX-compiled composition
+
+Apps that already compile StyleX with `@stylexjs/babel-plugin` can import `coatx/tokens.stylex` and any module's `*Styles` map directly. `coatx` compiles its `defineVars` groups with canonical package paths so your `stylex.createTheme(colors, ...)` produces identical `--x...` CSS custom properties:
+
+```ts
+import * as stylex from "@stylexjs/stylex";
+import { buttonStyles } from "coatx/button";
+import { colors } from "coatx/tokens.stylex";
+
+export const brandTheme = stylex.createTheme(colors, {
+  primary: "oklch(0.62 0.21 255)",
+  ring: "oklch(0.62 0.21 255)",
+});
+
+const custom = stylex.create({
+  square: { borderRadius: 0 },
+});
+
+export const squareButton = () =>
+  stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
+```
+
+## Subpath exports
+
+Import from individual subpaths (`coatx/button`, `coatx/dialog`, `coatx/themes`, `coatx/tokens.stylex`) or from the root barrel (`coatx`). All published files under `dist/` are strictly MIT licensed.

@@ -8,8 +8,9 @@ export default defineConfig({
     ...(core.ignorePatterns ?? []),
     "dist/**",
     "dist-pages/**",
-    // Third-party Apache-2.0 port of vercel-labs/ui sink demo (not published).
+    // Documentation site & Apache-2.0 sink demo (not published in coatx tarball).
     "sink/**",
+    "website/**",
   ],
   overrides: [
     {
