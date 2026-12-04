@@ -1,0 +1,187 @@
+import { describe, expect, test } from "bun:test";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+import * as stylex from "@stylexjs/stylex";
+
+import { badge } from "../dist/badge.js";
+import { button, buttonStyles } from "../dist/button.js";
+import {
+  card,
+  cardAction,
+  cardContent,
+  cardDescription,
+  cardFooter,
+  cardHeader,
+  cardTitle,
+} from "../dist/card.js";
+import {
+  field,
+  fieldDescription,
+  fieldError,
+  fieldLabel,
+} from "../dist/field.js";
+import { input, inputAddon, inputGroup } from "../dist/input.js";
+import { label } from "../dist/label.js";
+import {
+  segmentedControl,
+  segmentedControlIndicator,
+  segmentedControlItem,
+} from "../dist/segmented-control.js";
+import { separator } from "../dist/separator.js";
+import { tabs, tabsList, tabsPanel, tabsTab } from "../dist/tabs.js";
+import { textarea } from "../dist/textarea.js";
+import {
+  darkTheme,
+  lightTheme,
+  theme,
+  tokenOverrides,
+} from "../dist/themes.stylex.js";
+import { colors } from "../dist/tokens.stylex.js";
+
+const DIST_CSS_PATH = path.join(
+  import.meta.dirname,
+  "..",
+  "dist",
+  "styles.css"
+);
+
+const extractClasses = (classList: string | undefined): string[] =>
+  (classList ?? "").split(/\s+/u).filter(Boolean);
+
+describe("coatx compiled CSS & recipes", () => {
+  test("every recipe emits atomic classes present in dist/styles.css", async () => {
+    const css = await readFile(DIST_CSS_PATH, "utf-8");
+
+    const samples = [
+      button(),
+      button({ size: "xs", variant: "default" }),
+      button({ size: "sm", variant: "destructive" }),
+      button({ size: "lg", variant: "outline" }),
+      button({ size: "icon", variant: "secondary" }),
+      button({ size: "iconSm", variant: "ghost" }),
+      button({ size: "iconLg", variant: "link" }),
+      button({ disabled: true, invalid: true }),
+      input(),
+      input({ size: "sm" }),
+      input({ disabled: true, invalid: true, size: "lg" }),
+      inputGroup(),
+      inputAddon(),
+      textarea(),
+      textarea({ disabled: true, invalid: true }),
+      label(),
+      label({ disabled: true, invalid: true }),
+      field(),
+      fieldLabel(),
+      fieldDescription(),
+      fieldError(),
+      segmentedControl(),
+      segmentedControl({
+        disabled: true,
+        fullWidth: true,
+        orientation: "vertical",
+      }),
+      segmentedControlItem(),
+      segmentedControlItem({ checked: true, size: "sm" }),
+      segmentedControlItem({ disabled: true }),
+      segmentedControlIndicator(),
+      tabs(),
+      tabs({ orientation: "vertical" }),
+      tabsList(),
+      tabsList({ variant: "line" }),
+      tabsTab({ selected: true }),
+      tabsTab({ disabled: true, selected: true, variant: "line" }),
+      tabsPanel(),
+      card(),
+      cardHeader(),
+      cardTitle(),
+      cardDescription(),
+      cardAction(),
+      cardContent(),
+      cardFooter(),
+      badge(),
+      badge({ variant: "secondary" }),
+      badge({ variant: "destructive" }),
+      badge({ variant: "outline" }),
+      separator(),
+      separator({ orientation: "vertical" }),
+      theme("light"),
+      theme("dark"),
+    ];
+
+    for (const attrs of samples) {
+      const classes = extractClasses(attrs.class);
+      expect(classes.length).toBeGreaterThan(0);
+
+      for (const cls of classes) {
+        expect(css).toContain(`.${cls}`);
+      }
+    }
+  });
+
+  test("dist/styles.css contains no global element or universal resets", async () => {
+    const css = await readFile(DIST_CSS_PATH, "utf-8");
+
+    expect(css).not.toMatch(
+      /(?:^|[}\n])\s*(?:\*|html|body|button|input)\s*\{/u
+    );
+  });
+
+  test("themes emit distinct scoped classes and runtime token overrides match StyleX var names", () => {
+    const light = theme("light");
+    const dark = theme("dark");
+    expect(light.class).toBeTruthy();
+    expect(dark.class).toBeTruthy();
+    expect(light.class).not.toBe(dark.class);
+
+    const directDark = stylex.attrs(darkTheme);
+    const directLight = stylex.attrs(lightTheme);
+    expect(dark.class).toBe(directDark.class);
+    expect(light.class).toBe(directLight.class);
+
+    const primaryVar = /^var\((?<name>--[^,)]+)/u.exec(String(colors.primary))
+      ?.groups?.name;
+
+    const ringVar = /^var\((?<name>--[^,)]+)/u.exec(String(colors.ring))?.groups
+      ?.name;
+
+    expect(primaryVar).toBeTruthy();
+    expect(ringVar).toBeTruthy();
+
+    const scoped = theme("dark", {
+      primary: "oklch(0.62 0.21 255)",
+      ring: "oklch(0.62 0.21 255)",
+    });
+
+    expect(scoped.class).toBe(dark.class);
+    expect(scoped.style).toContain(`${primaryVar}:oklch(0.62 0.21 255)`);
+    expect(scoped.style).toContain(`${ringVar}:oklch(0.62 0.21 255)`);
+    expect(tokenOverrides({})).toBeUndefined();
+  });
+
+  test("merges extra class and inline style without dropping recipe classes", () => {
+    const attrs = button({
+      class: "my-btn",
+      style: "margin-top:4px",
+      variant: "outline",
+    });
+
+    expect(attrs.class).toContain("my-btn");
+    expect(attrs.style).toBe("margin-top:4px");
+
+    const defaultBtn = button({ variant: "default" });
+    const destructiveBtn = button({ variant: "destructive" });
+    expect(defaultBtn.class).not.toBe(destructiveBtn.class);
+
+    // StyleX atomic composition overrides single properties cleanly.
+    const composed = stylex.attrs(
+      buttonStyles.base,
+      buttonStyles.variantDefault,
+      buttonStyles.variantDestructive
+    );
+
+    expect(composed.class).toBe(
+      stylex.attrs(buttonStyles.base, buttonStyles.variantDestructive).class
+    );
+  });
+});

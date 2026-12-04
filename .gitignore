@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-pages/
+*.tgz
+sink/index.html
+sink/debug-bundle.js
+sink/fonts/
+sink/stylex.css
+.DS_Store

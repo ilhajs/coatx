@@ -1,0 +1,128 @@
+# coatx
+
+Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/) — inspired by [Basecoat](https://github.com/hunvreus/basecoat) and shadcn/ui's Tailwind v4 `oklch` design tokens.
+
+- **Dual-mode build** — works **with zero StyleX bundler plugin** (import `coatx/styles.css` + spread recipe attributes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`).
+- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes return standard HTML `{ class, style }` via `stylex.attrs(...)`.
+- **No global CSS reset** — scoped semantic `oklch` tokens and atomic classes only, so `coatx` coexists with existing stylesheets (e.g. daisyUI).
+
+## Install
+
+```sh
+bun add coatx
+```
+
+## Usage (zero compiler required)
+
+Import the pre-compiled stylesheet once, apply a scoped theme, and spread recipe attributes onto native HTML elements or `@ilha/ui-sdk` parts:
+
+```tsx
+import "coatx/styles.css";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@ilha/ui-sdk/segmented-control";
+import { button } from "coatx/button";
+import { card, cardContent, cardHeader, cardTitle } from "coatx/card";
+import {
+  segmentedControl,
+  segmentedControlItem,
+} from "coatx/segmented-control";
+import { theme } from "coatx/themes";
+
+export function AppearanceCard() {
+  return (
+    <section
+      {...theme("dark", {
+        primary: "oklch(0.62 0.21 255)",
+        ring: "oklch(0.62 0.21 255)",
+      })}
+    >
+      <div {...card()}>
+        <div {...cardHeader()}>
+          <h2 {...cardTitle()}>Appearance</h2>
+        </div>
+        <div {...cardContent()}>
+          <SegmentedControl {...segmentedControl()} defaultValue="system">
+            <SegmentedControlItem
+              value="system"
+              class={(state) =>
+                segmentedControlItem({ checked: state.checked }).class
+              }
+            >
+              System
+            </SegmentedControlItem>
+            <SegmentedControlItem
+              value="light"
+              class={(state) =>
+                segmentedControlItem({ checked: state.checked }).class
+              }
+            >
+              Light
+            </SegmentedControlItem>
+            <SegmentedControlItem
+              value="dark"
+              class={(state) =>
+                segmentedControlItem({ checked: state.checked }).class
+              }
+            >
+              Dark
+            </SegmentedControlItem>
+          </SegmentedControl>
+          <button type="button" {...button({ variant: "outline", size: "sm" })}>
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+## Usage (StyleX-compiled apps)
+
+Import compiled style maps and `tokens.stylex` directly:
+
+```ts
+import * as stylex from "@stylexjs/stylex";
+import { buttonStyles } from "coatx/button";
+import { colors } from "coatx/tokens.stylex";
+
+export const brandTheme = stylex.createTheme(colors, {
+  primary: "oklch(0.62 0.21 255)",
+  ring: "oklch(0.62 0.21 255)",
+});
+
+const custom = stylex.create({
+  square: { borderRadius: 0 },
+});
+
+export const squarePrimaryButton = () =>
+  stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
+```
+
+## Phase 2A exports
+
+- `coatx/styles.css` — pre-compiled atomic CSS (~11 kB uncompressed)
+- `coatx/tokens.stylex` (`coatx/tokens`) — `colors`, `radii`, `fonts`, `shadows`
+- `coatx/themes.stylex` (`coatx/themes`) — `lightTheme`, `darkTheme`, `theme(mode, overrides?)`, `tokenOverrides(overrides)`
+- `coatx/button`, `coatx/input`, `coatx/textarea`, `coatx/label`, `coatx/field`
+- `coatx/segmented-control`, `coatx/tabs`, `coatx/card`, `coatx/badge`, `coatx/separator`
+
+## Sink demo
+
+`sink/` hosts the Apache-2.0 port of `ui-sdk.dev/sink` over `@ilha/ui-sdk` (excluded from npm `files`, see [sink/LICENSE](./sink/LICENSE) and [sink/NOTICE.md](./sink/NOTICE.md)):
+
+- `bun run sink` — serve locally with rebuild-on-save (`http://localhost:8151/`)
+- `bun run sink:build` — one-shot bundle
+
+## Development
+
+- `bun run build` — compile StyleX recipes, `dist/styles.css`, and `.d.ts`
+- `bun run test` — build + unit, dual-mode StyleX, and type-anchor tests
+- `bun run typecheck` — `tsc --noEmit`
+- `bun run check` / `bun run fix` — Ultracite (`oxlint` + `oxfmt`)
+
+## License
+
+[MIT](./LICENSE) for the published `coatx` library (`src/` and `dist/`). See [NOTICE.md](./NOTICE.md) for shadcn/ui & Basecoat MIT notices. The unpublished demo in `sink/` carries its own Apache-2.0 [LICENSE](./sink/LICENSE) and [NOTICE.md](./sink/NOTICE.md).

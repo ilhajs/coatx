@@ -1,0 +1,240 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type ButtonVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "secondary"
+  | "ghost"
+  | "link";
+
+export type ButtonSize =
+  | "default"
+  | "xs"
+  | "sm"
+  | "lg"
+  | "icon"
+  | "iconSm"
+  | "iconLg";
+
+export interface ButtonRecipeOptions {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  invalid?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+
+export const buttonStyles = stylex.create({
+  base: {
+    alignItems: "center",
+    appearance: "none",
+    borderColor: "transparent",
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    boxSizing: "border-box",
+    cursor: {
+      default: "pointer",
+      ":disabled": "not-allowed",
+    },
+    display: "inline-flex",
+    flexShrink: 0,
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    fontWeight: 500,
+    gap: "0.5rem",
+    justifyContent: "center",
+    lineHeight: 1.25,
+    opacity: {
+      default: 1,
+      ":disabled": 0.5,
+    },
+    outlineStyle: "none",
+    pointerEvents: {
+      default: "auto",
+      ":disabled": "none",
+    },
+    textDecoration: "none",
+    transitionDuration: "150ms",
+    transitionProperty:
+      "background-color, border-color, color, box-shadow, opacity",
+    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    userSelect: "none",
+    whiteSpace: "nowrap",
+  },
+  disabled: {
+    cursor: "not-allowed",
+    opacity: 0.5,
+    pointerEvents: "none",
+  },
+  invalid: {
+    borderColor: colors.destructive,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": INVALID_RING,
+    },
+  },
+  sizeDefault: {
+    height: "2.25rem",
+    paddingBlock: "0.5rem",
+    paddingInline: "1rem",
+  },
+  sizeIcon: {
+    height: "2.25rem",
+    paddingBlock: 0,
+    paddingInline: 0,
+    width: "2.25rem",
+  },
+  sizeIconLg: {
+    height: "2.5rem",
+    paddingBlock: 0,
+    paddingInline: 0,
+    width: "2.5rem",
+  },
+  sizeIconSm: {
+    height: "2rem",
+    paddingBlock: 0,
+    paddingInline: 0,
+    width: "2rem",
+  },
+  sizeLg: {
+    borderRadius: radii.md,
+    height: "2.5rem",
+    paddingBlock: "0.5rem",
+    paddingInline: "1.5rem",
+  },
+  sizeSm: {
+    borderRadius: radii.md,
+    gap: "0.375rem",
+    height: "2rem",
+    paddingBlock: "0.25rem",
+    paddingInline: "0.75rem",
+  },
+  sizeXs: {
+    borderRadius: radii.sm,
+    fontSize: "0.75rem",
+    gap: "0.25rem",
+    height: "1.5rem",
+    paddingBlock: "0.125rem",
+    paddingInline: "0.5rem",
+  },
+  variantDefault: {
+    backgroundColor: {
+      default: colors.primary,
+      ":hover": `color-mix(in oklab, ${colors.primary} 90%, transparent)`,
+    },
+    color: colors.primaryForeground,
+  },
+  variantDestructive: {
+    backgroundColor: {
+      default: colors.destructive,
+      ":hover": `color-mix(in oklab, ${colors.destructive} 90%, transparent)`,
+    },
+    boxShadow: {
+      default: "none",
+      ":focus-visible": INVALID_RING,
+    },
+    color: colors.destructiveForeground,
+  },
+  variantGhost: {
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    color: {
+      default: colors.foreground,
+      ":hover": colors.accentForeground,
+    },
+  },
+  variantLink: {
+    backgroundColor: "transparent",
+    color: colors.primary,
+    height: "auto",
+    paddingBlock: 0,
+    paddingInline: 0,
+    textDecoration: {
+      default: "none",
+      ":hover": "underline",
+    },
+    textUnderlineOffset: "4px",
+  },
+  variantOutline: {
+    backgroundColor: {
+      default: colors.background,
+      ":hover": colors.accent,
+    },
+    borderColor: colors.border,
+    boxShadow: {
+      default: shadows.xs,
+      ":focus-visible": FOCUS_RING,
+    },
+    color: {
+      default: colors.foreground,
+      ":hover": colors.accentForeground,
+    },
+  },
+  variantSecondary: {
+    backgroundColor: {
+      default: colors.secondary,
+      ":hover": `color-mix(in oklab, ${colors.secondary} 80%, transparent)`,
+    },
+    color: colors.secondaryForeground,
+  },
+});
+
+const variantMap = {
+  default: buttonStyles.variantDefault,
+  destructive: buttonStyles.variantDestructive,
+  ghost: buttonStyles.variantGhost,
+  link: buttonStyles.variantLink,
+  outline: buttonStyles.variantOutline,
+  secondary: buttonStyles.variantSecondary,
+} as const;
+
+const sizeMap = {
+  default: buttonStyles.sizeDefault,
+  icon: buttonStyles.sizeIcon,
+  iconLg: buttonStyles.sizeIconLg,
+  iconSm: buttonStyles.sizeIconSm,
+  lg: buttonStyles.sizeLg,
+  sm: buttonStyles.sizeSm,
+  xs: buttonStyles.sizeXs,
+} as const;
+
+/**
+ * shadcn/ui button recipe returning `{ class, style }` attributes.
+ */
+export const button = (options: ButtonRecipeOptions = {}): CoatxAttrs => {
+  const {
+    class: extraClass,
+    disabled = false,
+    invalid = false,
+    size = "default",
+    style: extraStyle,
+    variant = "default",
+  } = options;
+
+  return toAttrs(
+    [
+      buttonStyles.base,
+      variantMap[variant],
+      variant === "link" ? null : sizeMap[size],
+      disabled && buttonStyles.disabled,
+      invalid && buttonStyles.invalid,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};
