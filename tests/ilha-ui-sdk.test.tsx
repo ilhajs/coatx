@@ -1,9 +1,25 @@
 import { describe, expect, test } from "bun:test";
 
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@ilha/ui-sdk/accordion";
 import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@ilha/ui-sdk/command";
 import {
   Dialog,
   DialogBackdrop,
@@ -13,6 +29,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ilha/ui-sdk/dialog";
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@ilha/ui-sdk/menu";
+import {
+  Pagination,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+} from "@ilha/ui-sdk/pagination";
 import {
   Popover,
   PopoverContent,
@@ -52,9 +81,26 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import { renderToString } from "ilha";
 import { render } from "ilha/test";
 
+import {
+  accordion,
+  accordionContent,
+  accordionHeader,
+  accordionItem,
+  accordionTrigger,
+} from "../dist/accordion.js";
 import { avatar, avatarFallback } from "../dist/avatar.js";
 import { button } from "../dist/button.js";
 import { checkbox, checkboxIndicator } from "../dist/checkbox.js";
+import {
+  command,
+  commandEmpty,
+  commandGroup,
+  commandGroupHeading,
+  commandInput,
+  commandInputWrapper,
+  commandItem,
+  commandList,
+} from "../dist/command.js";
 import {
   dialogBackdrop,
   dialogClose,
@@ -64,6 +110,13 @@ import {
   dialogHeader,
   dialogTitle,
 } from "../dist/dialog.js";
+import { menuContent, menuItem, menuSeparator } from "../dist/menu.js";
+import {
+  pagination,
+  paginationContent,
+  paginationItem,
+  paginationLink,
+} from "../dist/pagination.js";
 import {
   popoverContent,
   popoverDescription,
@@ -299,6 +352,101 @@ const StyledOverlays = () => (
   </div>
 );
 
+const StyledNavigation = () => (
+  <div {...theme("dark")}>
+    <Accordion defaultValue={["faq-1"]} {...accordion()}>
+      <AccordionItem value="faq-1" {...accordionItem()}>
+        <AccordionHeader {...accordionHeader()}>
+          <AccordionTrigger
+            class={(state) => accordionTrigger({ open: state.open }).class}
+          >
+            What is coatx?
+          </AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel {...accordionContent()}>
+          shadcn/ui ported to StyleX.
+        </AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="faq-2" {...accordionItem()}>
+        <AccordionHeader {...accordionHeader()}>
+          <AccordionTrigger
+            class={(state) => accordionTrigger({ open: state.open }).class}
+          >
+            Zero compiler?
+          </AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel {...accordionContent()}>
+          Yes, via coatx/styles.css.
+        </AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+
+    <Menu defaultOpen={true}>
+      <MenuTrigger {...button({ variant: "outline" })}>Actions</MenuTrigger>
+      <MenuContent {...menuContent()}>
+        <MenuItem
+          class={(state) => menuItem({ highlighted: state.highlighted }).class}
+        >
+          Duplicate
+        </MenuItem>
+        <MenuSeparator {...menuSeparator()} />
+        <MenuItem
+          class={(state) =>
+            menuItem({ destructive: true, highlighted: state.highlighted })
+              .class
+          }
+        >
+          Delete
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+
+    <Command {...command()}>
+      <div {...commandInputWrapper()}>
+        <CommandInput aria-label="Search commands" {...commandInput()} />
+      </div>
+      <CommandList {...commandList()}>
+        <CommandGroup {...commandGroup()}>
+          <CommandGroupLabel {...commandGroupHeading()}>
+            Actions
+          </CommandGroupLabel>
+          <CommandItem
+            value="theme"
+            class={(state) =>
+              commandItem({ highlighted: state.highlighted }).class
+            }
+          >
+            Toggle theme
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+      <CommandEmpty {...commandEmpty()}>No results.</CommandEmpty>
+    </Command>
+
+    <Pagination
+      aria-label="Pages"
+      pageCount={3}
+      defaultPage={1}
+      {...pagination()}
+    >
+      <PaginationList {...paginationContent()}>
+        <PaginationItem {...paginationItem()}>
+          <PaginationLink
+            page={1}
+            class={(state) => paginationLink({ active: state.current }).class}
+          />
+        </PaginationItem>
+        <PaginationItem {...paginationItem()}>
+          <PaginationLink
+            page={2}
+            class={(state) => paginationLink({ active: state.current }).class}
+          />
+        </PaginationItem>
+      </PaginationList>
+    </Pagination>
+  </div>
+);
+
 describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
     const html = await renderToString(StyledAppearance);
@@ -404,6 +552,33 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     const dialogEl = ui.query<HTMLDivElement>('[role="dialog"]');
     expect(dialogEl?.getAttribute("class")).toBe(
       dialogContent({ size: "sm" }).class ?? ""
+    );
+
+    ui.unmount();
+  });
+
+  test("renders and hydrates accordion, menu, command, and pagination with coatx classes", async () => {
+    const html = await renderToString(StyledNavigation);
+    expect(html).toContain(accordion().class ?? "");
+    expect(html).toContain(menuContent().class ?? "");
+    expect(html).toContain(command().class ?? "");
+    expect(html).toContain(pagination().class ?? "");
+
+    const ui = render(StyledNavigation, { ssr: true });
+    await ui.settled();
+
+    const pageLinks = ui.queryAll<HTMLButtonElement>("nav button");
+    expect(pageLinks[0]?.getAttribute("class")).toBe(
+      paginationLink({ active: true }).class ?? ""
+    );
+    expect(pageLinks[1]?.getAttribute("class")).toBe(
+      paginationLink({ active: false }).class ?? ""
+    );
+
+    pageLinks[1]?.click();
+    await ui.settled();
+    expect(pageLinks[1]?.getAttribute("class")).toBe(
+      paginationLink({ active: true }).class ?? ""
     );
 
     ui.unmount();

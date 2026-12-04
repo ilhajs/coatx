@@ -4,9 +4,25 @@ import path from "node:path";
 
 import * as stylex from "@stylexjs/stylex";
 
+import {
+  accordion,
+  accordionContent,
+  accordionHeader,
+  accordionItem,
+  accordionTrigger,
+} from "../dist/accordion.js";
 import { alert, alertDescription, alertTitle } from "../dist/alert.js";
 import { avatar, avatarFallback, avatarImage } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
+import {
+  breadcrumb,
+  breadcrumbEllipsis,
+  breadcrumbItem,
+  breadcrumbLink,
+  breadcrumbList,
+  breadcrumbPage,
+  breadcrumbSeparator,
+} from "../dist/breadcrumb.js";
 import { button, buttonStyles } from "../dist/button.js";
 import {
   card,
@@ -22,6 +38,18 @@ import {
   checkboxGroup,
   checkboxIndicator,
 } from "../dist/checkbox.js";
+import {
+  command,
+  commandEmpty,
+  commandGroup,
+  commandGroupHeading,
+  commandInput,
+  commandInputWrapper,
+  commandItem,
+  commandList,
+  commandSeparator,
+  commandShortcut,
+} from "../dist/command.js";
 import {
   dialogBackdrop,
   dialogClose,
@@ -41,6 +69,25 @@ import { hoverCardContent } from "../dist/hover-card.js";
 import { input, inputAddon, inputGroup } from "../dist/input.js";
 import { kbd, kbdGroup } from "../dist/kbd.js";
 import { label } from "../dist/label.js";
+import {
+  menubar,
+  menubarTrigger,
+  menuCheckboxItem,
+  menuContent,
+  menuItem,
+  menuLabel,
+  menuRadioItem,
+  menuSeparator,
+  menuShortcut,
+  menuSubTrigger,
+} from "../dist/menu.js";
+import {
+  pagination,
+  paginationContent,
+  paginationEllipsis,
+  paginationItem,
+  paginationLink,
+} from "../dist/pagination.js";
 import {
   popoverArrow,
   popoverContent,
@@ -302,6 +349,54 @@ describe("coatx compiled CSS & recipes", () => {
       toastDescription(),
       toastAction(),
       toastClose(),
+      menuContent(),
+      menuItem(),
+      menuItem({ destructive: true, highlighted: true, inset: true }),
+      menuItem({ disabled: true, highlighted: true }),
+      menuCheckboxItem(),
+      menuCheckboxItem({ disabled: true, highlighted: true }),
+      menuRadioItem({ highlighted: true }),
+      menuLabel(),
+      menuLabel({ inset: true }),
+      menuSeparator(),
+      menuShortcut(),
+      menuSubTrigger(),
+      menuSubTrigger({ disabled: true, inset: true, open: true }),
+      menubar(),
+      menubarTrigger(),
+      menubarTrigger({ active: true }),
+      accordion(),
+      accordionItem(),
+      accordionHeader(),
+      accordionTrigger(),
+      accordionTrigger({ disabled: true, open: true }),
+      accordionContent(),
+      accordionContent({ open: false }),
+      command(),
+      commandInputWrapper(),
+      commandInput(),
+      commandList(),
+      commandEmpty(),
+      commandGroup(),
+      commandGroupHeading(),
+      commandItem(),
+      commandItem({ disabled: true, highlighted: true, selected: true }),
+      commandSeparator(),
+      commandShortcut(),
+      pagination(),
+      paginationContent(),
+      paginationItem(),
+      paginationLink(),
+      paginationLink({ active: true, size: "default" }),
+      paginationLink({ disabled: true }),
+      paginationEllipsis(),
+      breadcrumb(),
+      breadcrumbList(),
+      breadcrumbItem(),
+      breadcrumbLink(),
+      breadcrumbPage(),
+      breadcrumbSeparator(),
+      breadcrumbEllipsis(),
       theme("light"),
       theme("dark"),
     ];

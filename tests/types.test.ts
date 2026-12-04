@@ -6,6 +6,7 @@ import { badge } from "../dist/badge.js";
 import { button } from "../dist/button.js";
 import { checkbox } from "../dist/checkbox.js";
 import { dialogContent } from "../dist/dialog.js";
+import { paginationLink } from "../dist/pagination.js";
 import { radio } from "../dist/radio.js";
 import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
@@ -29,6 +30,7 @@ const TypeAnchors = () => {
     badge({ variant: "secondary" }),
     checkbox({ checked: true, indeterminate: false }),
     dialogContent({ size: "lg" }),
+    paginationLink({ active: true, size: "default" }),
     radio({ checked: true }),
     scrollAreaScrollbar({ orientation: "horizontal" }),
     segmentedControl({ orientation: "horizontal" }),
@@ -81,6 +83,9 @@ const TypeAnchors = () => {
 
   // @ts-expect-error -- invalid toast variant
   toast({ variant: "warning" });
+
+  // @ts-expect-error -- invalid pagination link size
+  paginationLink({ size: "lg" });
 
   // @ts-expect-error -- invalid theme mode
   theme("midnight");

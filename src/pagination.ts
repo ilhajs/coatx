@@ -1,0 +1,148 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type PaginationLinkSize = "default" | "icon";
+
+export interface PaginationPartOptions {
+  class?: string;
+  style?: string;
+}
+
+export interface PaginationLinkOptions {
+  active?: boolean;
+  size?: PaginationLinkSize;
+  disabled?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+
+export const paginationStyles = stylex.create({
+  content: {
+    alignItems: "center",
+    display: "flex",
+    flexDirection: "row",
+    gap: "0.25rem",
+    listStyleType: "none",
+    marginBlock: 0,
+    marginInline: 0,
+    paddingBlock: 0,
+    paddingInline: 0,
+  },
+  disabled: {
+    cursor: "not-allowed",
+    opacity: 0.5,
+    pointerEvents: "none",
+  },
+  ellipsis: {
+    alignItems: "center",
+    color: colors.mutedForeground,
+    display: "inline-flex",
+    height: "2.25rem",
+    justifyContent: "center",
+    width: "2.25rem",
+  },
+  item: {
+    display: "inline-flex",
+  },
+  link: {
+    alignItems: "center",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    borderColor: "transparent",
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    boxSizing: "border-box",
+    color: {
+      default: colors.foreground,
+      ":hover": colors.accentForeground,
+    },
+    cursor: "pointer",
+    display: "inline-flex",
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    fontWeight: 500,
+    gap: "0.25rem",
+    height: "2.25rem",
+    justifyContent: "center",
+    lineHeight: 1,
+    outlineStyle: "none",
+    paddingInline: "0.625rem",
+    textDecoration: "none",
+    transitionDuration: "150ms",
+    transitionProperty: "background-color, border-color, color, box-shadow",
+    userSelect: "none",
+    whiteSpace: "nowrap",
+  },
+  linkActive: {
+    backgroundColor: colors.background,
+    borderColor: colors.input,
+    boxShadow: {
+      default: shadows.xs,
+      ":focus-visible": FOCUS_RING,
+    },
+  },
+  linkIcon: {
+    paddingInline: 0,
+    width: "2.25rem",
+  },
+  root: {
+    display: "flex",
+    justifyContent: "center",
+    marginInline: "auto",
+    width: "100%",
+  },
+});
+
+/** Root `<nav>` pagination landmark. */
+export const pagination = (options: PaginationPartOptions = {}): CoatxAttrs =>
+  toAttrs([paginationStyles.root], options);
+
+/** Horizontal `<ul>` row of pagination entries. */
+export const paginationContent = (
+  options: PaginationPartOptions = {}
+): CoatxAttrs => toAttrs([paginationStyles.content], options);
+
+/** Individual `<li>` pagination slot. */
+export const paginationItem = (
+  options: PaginationPartOptions = {}
+): CoatxAttrs => toAttrs([paginationStyles.item], options);
+
+/** Page number or Previous/Next link button. */
+export const paginationLink = (
+  options: PaginationLinkOptions = {}
+): CoatxAttrs => {
+  const {
+    active = false,
+    class: extraClass,
+    disabled = false,
+    size = "icon",
+    style: extraStyle,
+  } = options;
+
+  return toAttrs(
+    [
+      paginationStyles.link,
+      size === "icon" && paginationStyles.linkIcon,
+      active && paginationStyles.linkActive,
+      disabled && paginationStyles.disabled,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};
+
+/** Ellipsis gap indicator inside `paginationContent()`. */
+export const paginationEllipsis = (
+  options: PaginationPartOptions = {}
+): CoatxAttrs => toAttrs([paginationStyles.ellipsis], options);

@@ -2,17 +2,23 @@ export type { CoatxAttrs, StyleArg } from "./attrs.js";
 
 export { toAttrs } from "./attrs.js";
 
+export * from "./accordion.js";
+
 export * from "./alert.js";
 
 export * from "./avatar.js";
 
 export * from "./badge.js";
 
+export * from "./breadcrumb.js";
+
 export * from "./button.js";
 
 export * from "./card.js";
 
 export * from "./checkbox.js";
+
+export * from "./command.js";
 
 export * from "./dialog.js";
 
@@ -25,6 +31,10 @@ export * from "./input.js";
 export * from "./kbd.js";
 
 export * from "./label.js";
+
+export * from "./menu.js";
+
+export * from "./pagination.js";
 
 export * from "./popover.js";
 

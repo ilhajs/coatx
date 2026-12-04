@@ -101,13 +101,29 @@ export const squarePrimaryButton = () =>
   stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
 ```
 
-## Phase 2A exports
+## Component & token catalog
 
-- `coatx/styles.css` — pre-compiled atomic CSS (~11 kB uncompressed)
+### Foundation
+
+- `coatx/styles.css` — pre-compiled atomic CSS (no global resets)
 - `coatx/tokens.stylex` (`coatx/tokens`) — `colors`, `radii`, `fonts`, `shadows`
 - `coatx/themes.stylex` (`coatx/themes`) — `lightTheme`, `darkTheme`, `theme(mode, overrides?)`, `tokenOverrides(overrides)`
+
+### Core & forms
+
 - `coatx/button`, `coatx/input`, `coatx/textarea`, `coatx/label`, `coatx/field`
-- `coatx/segmented-control`, `coatx/tabs`, `coatx/card`, `coatx/badge`, `coatx/separator`
+- `coatx/checkbox`, `coatx/switch`, `coatx/radio`, `coatx/select`, `coatx/slider`, `coatx/toggle`
+- `coatx/segmented-control`, `coatx/tabs`
+
+### Layout, display & feedback
+
+- `coatx/card`, `coatx/badge`, `coatx/separator`
+- `coatx/alert`, `coatx/avatar`, `coatx/kbd`, `coatx/progress`, `coatx/scroll-area`, `coatx/skeleton`, `coatx/table`
+
+### Overlays, menus & navigation
+
+- `coatx/dialog` (covers `AlertDialog`), `coatx/sheet` (covers `Drawer`), `coatx/popover`, `coatx/tooltip`, `coatx/hover-card`, `coatx/toast`
+- `coatx/menu` (covers DropdownMenu, ContextMenu, Menubar), `coatx/accordion` (covers `Collapsible`), `coatx/command` (covers Combobox / Autocomplete), `coatx/pagination`, `coatx/breadcrumb`
 
 ## Sink demo
 
