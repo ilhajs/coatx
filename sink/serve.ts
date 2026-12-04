@@ -32,6 +32,7 @@ for (const dir of [srcDir, sinkDir]) {
       filename !== null &&
       (filename.endsWith("~") ||
         filename === "index.html" ||
+        filename === "coatx.css" ||
         filename === "stylex.css" ||
         filename.startsWith(`fonts${sep}`))
     ) {

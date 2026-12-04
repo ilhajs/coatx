@@ -1,11 +1,14 @@
-import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, extname, join, resolve } from "node:path";
 
-import { createStylexBunPlugin } from "@stylexjs/unplugin/bun";
+import { transformAsync } from "@babel/core";
+import stylexBabelPlugin from "@stylexjs/babel-plugin";
+import type { BunPlugin } from "bun";
 
 const sinkDir = import.meta.dirname;
+const rootDir = resolve(sinkDir, "..");
+const distCssPath = join(rootDir, "dist", "styles.css");
 const require = createRequire(import.meta.url);
 const geistFontsDir = join(
   dirname(require.resolve("geist/package.json")),
@@ -55,14 +58,11 @@ const documentCss = `
         --font-geist-mono: "Geist Mono";
         --font-geist-serif-regular: "Geist Serif Regular";
         --font-geist-pixel-square: "Geist Pixel Square";
-        --canvas: oklch(0.968 0.008 85);
       }
       html,
       body {
         margin: 0;
         padding: 0;
-        background: var(--canvas);
-        color: oklch(0.22 0.015 60);
         font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
@@ -71,10 +71,98 @@ const documentCss = `
       }
 `;
 
-/** Bundle the sink app with StyleX and write a static site into `outDir` (default `sink/`). */
+const loaders: Record<string, "js" | "jsx" | "ts" | "tsx"> = {
+  ".js": "js",
+  ".jsx": "jsx",
+  ".mjs": "js",
+  ".ts": "ts",
+  ".tsx": "tsx",
+};
+
+interface StylexMetadata {
+  stylex?: unknown[];
+}
+
+/**
+ * Deterministic Bun plugin over `@stylexjs/babel-plugin`.
+ * Collects rules per file in memory and emits CSS once after bundling finishes,
+ * avoiding concurrent `writeFile` races in `@stylexjs/unplugin/bun`.
+ */
+const createSinkStylexPlugin = (
+  rulesByFile: Map<string, unknown[]>
+): BunPlugin => ({
+  name: "coatx-sink-stylex",
+  setup(build) {
+    build.onLoad({ filter: /\/sink\/.*\.[jt]sx?$/u }, async (args) => {
+      const source = await Bun.file(args.path).text();
+
+      if (!source.includes("@stylexjs/stylex")) {
+        return undefined;
+      }
+
+      const isTsx = args.path.endsWith(".tsx");
+
+      const transformed = await transformAsync(source, {
+        babelrc: false,
+        configFile: false,
+        filename: args.path,
+        plugins: [
+          ["@babel/plugin-syntax-typescript", { isTSX: isTsx }],
+          [
+            stylexBabelPlugin,
+            {
+              dev: false,
+              genConditionalClasses: true,
+              runtimeInjection: false,
+              treeshakeCompensation: true,
+              unstable_moduleResolution: {
+                rootDir,
+                type: "commonJS",
+              },
+            },
+          ],
+        ],
+      });
+
+      const meta = transformed?.metadata as StylexMetadata | undefined;
+
+      if (Array.isArray(meta?.stylex) && meta.stylex.length > 0) {
+        rulesByFile.set(args.path, meta.stylex);
+      }
+
+      return {
+        contents: transformed?.code ?? source,
+        loader: loaders[extname(args.path)] ?? "ts",
+      };
+    });
+  },
+});
+
+const ensureCoatxBuilt = async (): Promise<void> => {
+  try {
+    await access(distCssPath);
+  } catch {
+    const proc = Bun.spawnSync(["bun", "scripts/build.ts"], {
+      cwd: rootDir,
+      stderr: "inherit",
+      stdout: "inherit",
+    });
+
+    if (proc.exitCode !== 0) {
+      throw new Error(`coatx build failed with exit code ${proc.exitCode}`);
+    }
+  }
+};
+
+/** Bundle the sink app with coatx + StyleX and write a static site into `outDir` (default `sink/`). */
 export const buildSink = async (outDir: string = sinkDir): Promise<void> => {
+  await ensureCoatxBuilt();
   await mkdir(outDir, { recursive: true });
   const stylexCssPath = join(outDir, "stylex.css");
+  const coatxCssOutPath = join(outDir, "coatx.css");
+  await copyFile(distCssPath, coatxCssOutPath);
+
+  const rulesByFile = new Map<string, unknown[]>();
 
   const result = await Bun.build({
     entrypoints: [join(sinkDir, "main.tsx")],
@@ -82,14 +170,7 @@ export const buildSink = async (outDir: string = sinkDir): Promise<void> => {
     minify: true,
     sourcemap: "none",
     target: "browser",
-    plugins: [
-      createStylexBunPlugin({
-        dev: false,
-        runtimeInjection: false,
-        useCSSLayers: false,
-        bunDevCssOutput: stylexCssPath,
-      }),
-    ],
+    plugins: [createSinkStylexPlugin(rulesByFile)],
   });
 
   if (!result.success) {
@@ -100,6 +181,17 @@ export const buildSink = async (outDir: string = sinkDir): Promise<void> => {
     throw new Error("example bundle failed");
   }
 
+  const allRules = [...rulesByFile.keys()]
+    .sort()
+    .flatMap((file) => rulesByFile.get(file) ?? []);
+
+  const stylexCss =
+    allRules.length > 0
+      ? stylexBabelPlugin.processStylexRules(allRules, { useLayers: false })
+      : "";
+
+  await writeFile(stylexCssPath, stylexCss, "utf8");
+
   const bundle = await result.outputs[0].text();
 
   const tileCssFiles = (await readdir(join(sinkDir, "tiles")))
@@ -107,6 +199,7 @@ export const buildSink = async (outDir: string = sinkDir): Promise<void> => {
     .sort();
 
   const links = [
+    `    <link rel="stylesheet" href="./coatx.css" />`,
     `    <link rel="stylesheet" href="./bento.css" />`,
     ...tileCssFiles.map(
       (file) => `    <link rel="stylesheet" href="./tiles/${file}" />`
@@ -119,10 +212,10 @@ export const buildSink = async (outDir: string = sinkDir): Promise<void> => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sink · @ilha/ui-sdk</title>
+    <title>Sink · coatx + @ilha/ui-sdk</title>
     <meta
       name="description"
-      content="A hundred small interfaces built on @ilha/ui-sdk, tagged with the components and behaviors each one uses."
+      content="Interactive component sink built with coatx (shadcn/ui ported to StyleX) and @ilha/ui-sdk."
     />
     <style>${documentCss}    </style>
 ${links}

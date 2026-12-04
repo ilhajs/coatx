@@ -200,11 +200,11 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "check": "ultracite check",
-    "cleanup": "rimraf dist dist-pages sink/index.html sink/stylex.css sink/fonts node_modules",
+    "cleanup": "rimraf dist dist-pages sink/index.html sink/coatx.css sink/stylex.css sink/fonts node_modules",
     "fix": "ultracite fix",
-    "sink": "bun sink/serve.ts",
-    "sink:build": "bun sink/build.ts",
-    "pages:build": "bun sink/build.ts --out dist-pages",
+    "sink": "bun run build && bun sink/serve.ts",
+    "sink:build": "bun run build && bun sink/build.ts",
+    "pages:build": "bun run build && bun sink/build.ts --out dist-pages",
     "test": "bun run build && bun test",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

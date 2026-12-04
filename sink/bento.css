@@ -1,4 +1,4 @@
-/* Scoped to the page, since it shares the docs' document and stylesheets. */
+/* Scoped to the page, synced with the root coatx theme mode & accent. */
 
 .sink {
   --paper: oklch(0.968 0.008 85);
@@ -8,7 +8,7 @@
   --ink-2: oklch(0.45 0.018 62);
   --ink-3: oklch(0.62 0.016 70);
   --rule: oklch(0.89 0.012 80);
-  --signal: oklch(0.64 0.19 38);
+  --signal: var(--sink-accent, oklch(0.64 0.19 38));
 
   --serif: var(--font-geist-serif-regular), "Times New Roman", Georgia, serif;
   --sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -18,7 +18,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --gap: 14px;
-  --radius: 22px;
+  --radius: 20px;
   --cell: 288px;
 
   color: var(--ink);
@@ -26,10 +26,31 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* The tiles are drawn for a light page, so the header and footer around them go light too. */
-:root:has(.sink) {
-  color-scheme: light;
-  --canvas: oklch(0.968 0.008 85);
+[data-mode="dark"] .sink {
+  color-scheme: dark;
+  --paper: oklch(0.145 0 0);
+  --paper-2: oklch(0.18 0 0);
+  --raised: oklch(0.205 0 0);
+  --ink: oklch(0.985 0 0);
+  --ink-2: oklch(0.75 0 0);
+  --ink-3: oklch(0.58 0 0);
+  --rule: oklch(1 0 0 / 12%);
+}
+
+[data-mode="dark"] .sink .tile[data-tone="white"],
+[data-mode="dark"] .sink .tile[data-tone="paper"] {
+  --tile-bg: oklch(0.205 0 0);
+  --tile-surface: oklch(0.245 0 0);
+  --tile-surface-2: oklch(0.275 0 0);
+  --tile-ink: oklch(0.985 0 0);
+  --tile-ink-2: oklch(0.76 0 0);
+  --tile-ink-3: oklch(0.58 0 0);
+  --tile-rule: oklch(1 0 0 / 12%);
+  --tile-shadow: 0 10px 30px -12px oklch(0 0 0 / 0.55);
+}
+
+[data-mode="dark"] .sink .tile[data-tone="paper"] {
+  --tile-bg: oklch(0.175 0 0);
 }
 
 /* Zero specificity, so each tile's own rules still win, as they did on a page of their own. */

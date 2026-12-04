@@ -1,82 +1,82 @@
+// Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/tile.tsx (Apache-2.0). React -> Ilha; styled with coatx + StyleX.
 import { Toggle } from "@ilha/ui-sdk/toggle";
-// Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/tile.tsx (Apache-2.0). React -> Ilha; styled with StyleX.
 import * as stylex from "@stylexjs/stylex";
 import { ErrorBoundary } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
-import { colors, fonts } from "./tokens.stylex.ts";
+import { alert, alertDescription } from "../dist/alert.js";
+import { colors as coatxColors, radii } from "../dist/tokens.stylex.js";
+import { fonts } from "./tokens.stylex.ts";
 import type { TaggedTile as TileData } from "./types";
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${coatxColors.ring} 50%, transparent)`;
 
 const styles = stylex.create({
   copy: {
-    paddingTop: 0,
-    paddingInline: 20,
     paddingBottom: 18,
+    paddingInline: 20,
+    paddingTop: 0,
   },
   title: {
-    margin: 0,
+    color: "var(--tile-ink-2)",
     fontSize: 15,
     lineHeight: 1.35,
-    color: "var(--tile-ink-2)",
+    marginBlock: 0,
     textWrap: "pretty",
   },
   titleStrong: {
-    fontWeight: 600,
     color: "var(--tile-ink)",
+    fontWeight: 600,
   },
   uses: {
     display: "flex",
     gap: 4,
-    marginTop: 7,
-    marginInline: -4,
     marginBottom: 0,
-    paddingBlock: 3,
-    paddingInline: 4,
-    overflowX: "auto",
-    scrollbarWidth: "none",
+    marginInline: -4,
+    marginTop: 7,
     maskImage:
       "linear-gradient(to right, black calc(100% - 28px), transparent)",
+    overflowX: "auto",
+    paddingBlock: 3,
+    paddingInline: 4,
+    scrollbarWidth: "none",
   },
   use: {
-    flex: "none",
-    display: "inline-flex",
     alignItems: "center",
-    height: 22,
-    paddingInline: 8,
-    borderWidth: 1,
-    borderStyle: "solid",
+    appearance: "none",
+    backgroundColor: "transparent",
     borderColor: {
       default: "color-mix(in oklab, var(--tile-ink) 16%, transparent)",
       ":hover": "color-mix(in oklab, var(--tile-ink) 40%, transparent)",
     },
-    backgroundColor: "transparent",
-    fontFamily: fonts.mono,
-    fontSize: 11,
-    fontWeight: 500,
-    lineHeight: 1,
+    borderRadius: radii.sm,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
     color: {
       default: "var(--tile-ink-2)",
       ":hover": "var(--tile-ink)",
     },
     cursor: "pointer",
-    transitionProperty: "background-color, border-color, color",
+    display: "inline-flex",
+    flexShrink: 0,
+    fontFamily: fonts.mono,
+    fontSize: 11,
+    fontWeight: 500,
+    height: 22,
+    lineHeight: 1,
+    outlineStyle: "none",
+    paddingInline: 8,
     transitionDuration: "120ms",
-    outline: {
-      default: null,
-      ":focus-visible": `2px solid ${colors.signal}`,
-    },
-    outlineOffset: 2,
+    transitionProperty: "background-color, border-color, color, box-shadow",
   },
   usePressed: {
     backgroundColor: "var(--tile-ink)",
     borderColor: "var(--tile-ink)",
     color: "var(--tile-bg)",
-  },
-  error: {
-    margin: 0,
-    fontFamily: fonts.mono,
-    fontSize: 12,
-    color: "oklch(0.55 0.2 25)",
   },
 });
 
@@ -84,9 +84,11 @@ function Boundary(props: { id: string; children: JSX.Element }) {
   return (
     <ErrorBoundary
       fallback={({ error }) => (
-        <p {...stylex.props(styles.error)} role="alert">
-          {props.id} failed: {(error as Error).message}
-        </p>
+        <div {...alert({ variant: "destructive" })} role="alert">
+          <p {...alertDescription()}>
+            {props.id} failed: {(error as Error).message}
+          </p>
+        </div>
       )}
     >
       {props.children}
@@ -126,9 +128,9 @@ export function Tile(props: Props) {
       hidden={props.hidden}
     >
       <Stage id={tile.id} Demo={tile.Demo} />
-      <footer {...stylex.props(styles.copy)}>
-        <p {...stylex.props(styles.title)}>
-          <strong {...stylex.props(styles.titleStrong)}>{tile.title}</strong>{" "}
+      <footer {...stylex.attrs(styles.copy)}>
+        <p {...stylex.attrs(styles.title)}>
+          <strong {...stylex.attrs(styles.titleStrong)}>{tile.title}</strong>{" "}
           {tile.blurb}
         </p>
         <div
@@ -143,8 +145,12 @@ export function Tile(props: Props) {
             return (
               <Toggle
                 key={name}
-                class="tile-use"
-                {...stylex.props(styles.use, pressed && styles.usePressed)}
+                class={[
+                  "tile-use",
+                  stylex.attrs(styles.use, pressed && styles.usePressed).class,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 pressed={pressed}
                 onPressedChange={(next) => props.onToggle(name, next)}
               >

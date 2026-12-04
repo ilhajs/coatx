@@ -1,3 +1,4 @@
+// Ported from vercel-labs/ui apps/docs/app/sink/tiles/reference.tsx (Apache-2.0). React -> Ilha; styled with coatx + StyleX.
 import { Meter, MeterIndicator, MeterTrack } from "@ilha/ui-sdk/meter";
 import {
   Slider,
@@ -9,10 +10,19 @@ import {
 import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
 import { Toggle, ToggleGroup } from "@ilha/ui-sdk/toggle";
 import { Toolbar, ToolbarSeparator } from "@ilha/ui-sdk/toolbar";
-// Ported from vercel-labs/ui apps/docs/app/sink/tiles/reference.tsx (Apache-2.0). React -> Ilha; styled with StyleX.
 import * as stylex from "@stylexjs/stylex";
 import { atom } from "ilha";
 
+import { progressIndicator, progressTrack } from "../../dist/progress.js";
+import { separator } from "../../dist/separator.js";
+import { sliderRange, sliderThumb, sliderTrack } from "../../dist/slider.js";
+import { switchRoot, switchThumb } from "../../dist/switch.js";
+import { toggle, toggleGroup } from "../../dist/toggle.js";
+import {
+  colors as coatxColors,
+  radii,
+  shadows,
+} from "../../dist/tokens.stylex.js";
 import {
   BluetoothIcon,
   SpeakerHighIcon,
@@ -25,40 +35,46 @@ import {
   TextUnderlineIcon,
   WifiHighIcon,
 } from "../icons";
-import { fonts, motion } from "../tokens.stylex.ts";
+import { fonts } from "../tokens.stylex.ts";
 import type { Tile } from "../types";
 
 const styles = stylex.create({
   radios: {
-    width: "100%",
+    backgroundColor: coatxColors.muted,
+    borderColor: coatxColors.border,
+    borderRadius: radii.xl,
+    borderStyle: "solid",
+    borderWidth: 1,
     maxWidth: 260,
-    padding: 4,
-    borderRadius: 16,
-    backgroundColor: "var(--tile-surface-2)",
+    paddingBlock: 4,
+    paddingInline: 4,
+    width: "100%",
   },
   radio: {
-    display: "flex",
     alignItems: "center",
+    borderRadius: radii.lg,
+    cursor: "pointer",
+    display: "flex",
     gap: 12,
-    padding: 12,
-    borderRadius: 12,
+    paddingBlock: 10,
+    paddingInline: 12,
   },
   radioDivider: {
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: "var(--tile-rule)",
+    borderTopColor: coatxColors.border,
     borderTopLeftRadius: 0,
     borderTopRightRadius: 0,
+    borderTopStyle: "solid",
+    borderTopWidth: 1,
   },
   radioIcon: {
-    display: "grid",
-    placeItems: "center",
-    flex: "none",
-    width: 30,
-    height: 30,
-    borderRadius: 9,
     backgroundColor: "oklch(0.6 0.16 250)",
+    borderRadius: radii.md,
     color: "white",
+    display: "grid",
+    flexShrink: 0,
+    height: 30,
+    placeItems: "center",
+    width: 30,
   },
   radioIconAlt: {
     backgroundColor: "oklch(0.55 0.17 265)",
@@ -66,213 +82,113 @@ const styles = stylex.create({
   radioText: {
     display: "flex",
     flexDirection: "column",
-    gap: 2,
-    flex: 1,
-    minWidth: 0,
-    lineHeight: 1.3,
+    flexGrow: 1,
     fontWeight: 500,
+    gap: 2,
+    lineHeight: 1.3,
+    minWidth: 0,
   },
   radioDetail: {
+    color: coatxColors.mutedForeground,
     fontSize: 12,
     fontWeight: 400,
-    color: "var(--tile-ink-3)",
-  },
-  switchRoot: {
-    position: "relative",
-    flex: "none",
-    width: 42,
-    height: 26,
-    padding: 3,
-    borderWidth: 0,
-    borderRadius: 999,
-    backgroundColor: "color-mix(in oklab, var(--tile-ink) 18%, transparent)",
-    cursor: "pointer",
-    transitionProperty: "background-color",
-    transitionDuration: "160ms",
-    transitionTimingFunction: motion.easeOut,
-    outline: {
-      default: null,
-      ":focus-visible": "2px solid var(--tile-accent)",
-    },
-    outlineOffset: 2,
-  },
-  switchRootChecked: {
-    backgroundColor: "oklch(0.68 0.17 150)",
-  },
-  switchThumb: {
-    display: "block",
-    width: 20,
-    height: 20,
-    borderRadius: "50%",
-    backgroundColor: "white",
-    boxShadow: "0 1px 3px oklch(0 0 0 / 0.25)",
-    transform: "translateX(0)",
-    transitionProperty: "transform",
-    transitionDuration: "200ms",
-    transitionTimingFunction: motion.easeOut,
-  },
-  switchThumbChecked: {
-    transform: "translateX(16px)",
   },
 
   storage: {
-    width: "100%",
     maxWidth: 240,
+    width: "100%",
   },
   storageLead: {
-    margin: 0,
-    fontSize: 15,
     color: "var(--tile-ink-2)",
+    fontSize: 15,
+    marginBlock: 0,
   },
   storageNumber: {
-    margin: 0,
     fontFamily: fonts.serif,
-    fontWeight: 400,
     fontSize: 64,
-    lineHeight: 1,
+    fontWeight: 400,
     letterSpacing: "-0.02em",
+    lineHeight: 1,
+    marginBlock: 0,
     whiteSpace: "nowrap",
   },
   storageUnit: {
-    fontSize: 28,
     color: "var(--tile-ink-2)",
+    fontSize: 28,
   },
   meter: {
     marginTop: 16,
   },
-  meterTrack: {
-    height: 10,
-    overflow: "hidden",
-    borderRadius: 999,
-    backgroundColor: "color-mix(in oklab, var(--tile-ink) 12%, transparent)",
-  },
-  meterFill: {
-    height: "100%",
-    borderRadius: 999,
-    backgroundColor: "var(--tile-accent)",
-  },
   storageOf: {
-    marginTop: 8,
-    marginBottom: 0,
-    fontSize: 13,
     color: "var(--tile-ink-3)",
+    fontSize: 13,
+    marginBottom: 0,
+    marginTop: 8,
   },
 
   volume: {
-    width: "100%",
     maxWidth: 240,
     textAlign: "center",
+    width: "100%",
   },
-  slider: {
-    display: "flex",
+  sliderRow: {
     alignItems: "center",
-    gap: 12,
     color: "var(--tile-ink-3)",
+    display: "flex",
+    gap: 12,
   },
   sliderControl: {
-    flex: 1,
-    paddingBlock: 10,
     cursor: "pointer",
-  },
-  sliderTrack: {
-    position: "relative",
-    height: 6,
-    borderRadius: 999,
-    backgroundColor: "var(--tile-surface-2)",
-  },
-  sliderFill: {
-    height: "100%",
-    borderRadius: 999,
-    backgroundColor: "var(--tile-ink)",
-  },
-  sliderThumb: {
-    width: 20,
-    height: 20,
-    borderRadius: "50%",
-    backgroundColor: "var(--tile-ink)",
-    boxShadow: "0 0 0 4px var(--tile-bg)",
-    transform: "scale(1)",
-    transitionProperty: "transform",
-    transitionDuration: "120ms",
-    transitionTimingFunction: motion.easeOut,
-    outline: {
-      default: null,
-      ":focus-visible": "2px solid var(--tile-accent)",
-    },
-    outlineOffset: 4,
+    flexGrow: 1,
+    paddingBlock: 10,
   },
   sliderThumbDragging: {
-    transform: "scale(1.15)",
+    transform: "scale(1.18)",
   },
   volumeValue: {
-    marginTop: 14,
-    marginBottom: 0,
     fontFamily: fonts.serif,
-    fontWeight: 400,
     fontSize: 44,
-    lineHeight: 1,
     fontVariantNumeric: "tabular-nums",
+    fontWeight: 400,
+    lineHeight: 1,
+    marginBottom: 0,
+    marginTop: 14,
   },
 
   format: {
+    alignItems: "center",
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
     gap: 18,
     width: "100%",
   },
   toolbar: {
-    display: "flex",
     alignItems: "center",
+    backgroundColor: coatxColors.card,
+    borderColor: coatxColors.border,
+    borderRadius: radii.lg,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: shadows.sm,
+    display: "inline-flex",
     gap: 4,
-    padding: 4,
-    borderRadius: 12,
-    backgroundColor: "var(--tile-surface)",
-    boxShadow: "var(--tile-shadow)",
+    paddingBlock: 4,
+    paddingInline: 4,
   },
-  group: {
-    display: "flex",
-    gap: 2,
-  },
-  tool: {
-    display: "grid",
-    placeItems: "center",
-    width: 32,
-    height: 32,
-    borderWidth: 0,
-    borderRadius: 8,
-    backgroundColor: {
-      default: "transparent",
-      ":hover": "color-mix(in oklab, var(--tile-ink) 6%, transparent)",
-    },
-    color: "var(--tile-ink-2)",
-    cursor: "pointer",
-    outline: {
-      default: null,
-      ":focus-visible": "2px solid var(--tile-accent)",
-    },
-    outlineOffset: 1,
-  },
-  toolPressed: {
-    backgroundColor: "var(--tile-ink)",
-    color: "var(--tile-surface)",
-  },
-  sep: {
-    width: 1,
+  toolbarSep: {
     height: 20,
-    marginInline: 4,
-    backgroundColor: "var(--tile-rule)",
+    marginInline: 2,
   },
   sample: {
-    width: "100%",
-    maxWidth: 260,
-    margin: 0,
     fontFamily: fonts.serif,
-    fontWeight: 400,
-    fontStyle: "normal",
-    textDecoration: "none",
     fontSize: 26,
+    fontStyle: "normal",
+    fontWeight: 400,
     lineHeight: 1.15,
+    marginBlock: 0,
+    maxWidth: 260,
+    textDecoration: "none",
+    width: "100%",
   },
   sampleBold: { fontWeight: 600 },
   sampleItalic: { fontStyle: "italic" },
@@ -292,41 +208,32 @@ function Radios() {
       on: false,
     },
   ];
+
   return (
-    <div {...stylex.props(styles.radios)}>
+    <div {...stylex.attrs(styles.radios)}>
       {rows.map(({ label, detail, icon: Icon, on }, index) => (
         <label
           key={label}
-          {...stylex.props(styles.radio, index > 0 && styles.radioDivider)}
+          {...stylex.attrs(styles.radio, index > 0 && styles.radioDivider)}
         >
           <span
-            {...stylex.props(
+            {...stylex.attrs(
               styles.radioIcon,
               index > 0 && styles.radioIconAlt
             )}
           >
             <Icon weight="fill" size={16} />
           </span>
-          <span {...stylex.props(styles.radioText)}>
+          <span {...stylex.attrs(styles.radioText)}>
             <span>{label}</span>
-            <span {...stylex.props(styles.radioDetail)}>{detail}</span>
+            <span {...stylex.attrs(styles.radioDetail)}>{detail}</span>
           </span>
           <Switch
             defaultChecked={on}
-            className={(state) =>
-              stylex.props(
-                styles.switchRoot,
-                state.checked && styles.switchRootChecked
-              ).className
-            }
+            class={(state) => switchRoot({ checked: state.checked }).class}
           >
             <SwitchThumb
-              className={(state) =>
-                stylex.props(
-                  styles.switchThumb,
-                  state.checked && styles.switchThumbChecked
-                ).className
-              }
+              class={(state) => switchThumb({ checked: state.checked }).class}
             />
           </Switch>
         </label>
@@ -337,52 +244,54 @@ function Radios() {
 
 function Storage() {
   return (
-    <div {...stylex.props(styles.storage)}>
-      <p {...stylex.props(styles.storageLead)}>Using</p>
-      <p {...stylex.props(styles.storageNumber)}>
-        14.2<span {...stylex.props(styles.storageUnit)}> GB</span>
+    <div {...stylex.attrs(styles.storage)}>
+      <p {...stylex.attrs(styles.storageLead)}>Using</p>
+      <p {...stylex.attrs(styles.storageNumber)}>
+        14.2<span {...stylex.attrs(styles.storageUnit)}> GB</span>
       </p>
       <Meter
         value={71}
         aria-label="Storage used"
-        {...stylex.props(styles.meter)}
+        {...stylex.attrs(styles.meter)}
       >
-        <MeterTrack {...stylex.props(styles.meterTrack)}>
-          <MeterIndicator {...stylex.props(styles.meterFill)} />
+        <MeterTrack {...progressTrack()}>
+          <MeterIndicator {...progressIndicator()} />
         </MeterTrack>
       </Meter>
-      <p {...stylex.props(styles.storageOf)}>of 20 GB on your plan</p>
+      <p {...stylex.attrs(styles.storageOf)}>of 20 GB on your plan</p>
     </div>
   );
 }
 
 function Volume() {
   const volume = atom(64);
+
   return (
-    <div {...stylex.props(styles.volume)}>
+    <div {...stylex.attrs(styles.volume)}>
       <Slider
         value={volume()}
         onValueChange={(value) => volume.set(value as number)}
-        {...stylex.props(styles.slider)}
+        {...stylex.attrs(styles.sliderRow)}
       >
         <SpeakerLowIcon weight="fill" size={16} aria-hidden />
-        <SliderControl {...stylex.props(styles.sliderControl)}>
-          <SliderTrack {...stylex.props(styles.sliderTrack)}>
-            <SliderIndicator {...stylex.props(styles.sliderFill)} />
+        <SliderControl {...stylex.attrs(styles.sliderControl)}>
+          <SliderTrack {...sliderTrack()}>
+            <SliderIndicator {...sliderRange()} />
             <SliderThumb
               aria-label="Volume"
-              className={(state) =>
-                stylex.props(
-                  styles.sliderThumb,
-                  state.dragging && styles.sliderThumbDragging
-                ).className
+              class={(state) =>
+                sliderThumb({
+                  class: state.dragging
+                    ? stylex.attrs(styles.sliderThumbDragging).class
+                    : undefined,
+                }).class
               }
             />
           </SliderTrack>
         </SliderControl>
         <SpeakerHighIcon weight="fill" size={16} aria-hidden />
       </Slider>
-      <p {...stylex.props(styles.volumeValue)}>{volume()}%</p>
+      <p {...stylex.attrs(styles.volumeValue)}>{volume()}%</p>
     </div>
   );
 }
@@ -394,22 +303,22 @@ function Formatting() {
   const isItalic = marks().includes("italic");
   const isUnderline = marks().includes("underline");
   const alignment = align()[0] ?? "left";
+
   return (
-    <div {...stylex.props(styles.format)}>
-      <Toolbar aria-label="Formatting" {...stylex.props(styles.toolbar)}>
+    <div {...stylex.attrs(styles.format)}>
+      <Toolbar aria-label="Formatting" {...stylex.attrs(styles.toolbar)}>
         <ToggleGroup
           multiple
           aria-label="Text style"
           value={marks()}
           onValueChange={(value) => marks.set(value)}
-          {...stylex.props(styles.group)}
+          {...toggleGroup()}
         >
           <Toggle
             value="bold"
             aria-label="Bold"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextBIcon weight="bold" size={16} />
@@ -417,9 +326,8 @@ function Formatting() {
           <Toggle
             value="italic"
             aria-label="Italic"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextItalicIcon weight="bold" size={16} />
@@ -427,28 +335,31 @@ function Formatting() {
           <Toggle
             value="underline"
             aria-label="Underline"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextUnderlineIcon weight="bold" size={16} />
           </Toggle>
         </ToggleGroup>
-        <ToolbarSeparator {...stylex.props(styles.sep)} />
+        <ToolbarSeparator
+          {...separator({
+            class: stylex.attrs(styles.toolbarSep).class,
+            orientation: "vertical",
+          })}
+        />
         <ToggleGroup
           aria-label="Alignment"
           value={align()}
           deselectable={false}
           onValueChange={(value) => align.set(value)}
-          {...stylex.props(styles.group)}
+          {...toggleGroup()}
         >
           <Toggle
             value="left"
             aria-label="Align left"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextAlignLeftIcon weight="bold" size={16} />
@@ -456,9 +367,8 @@ function Formatting() {
           <Toggle
             value="center"
             aria-label="Align center"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextAlignCenterIcon weight="bold" size={16} />
@@ -466,9 +376,8 @@ function Formatting() {
           <Toggle
             value="right"
             aria-label="Align right"
-            className={(state) =>
-              stylex.props(styles.tool, state.pressed && styles.toolPressed)
-                .className
+            class={(state) =>
+              toggle({ pressed: state.pressed, size: "sm" }).class
             }
           >
             <TextAlignRightIcon weight="bold" size={16} />
@@ -476,7 +385,7 @@ function Formatting() {
         </ToggleGroup>
       </Toolbar>
       <p
-        {...stylex.props(
+        {...stylex.attrs(
           styles.sample,
           isBold && styles.sampleBold,
           isItalic && styles.sampleItalic,
@@ -496,13 +405,13 @@ export const tiles: Tile[] = [
   {
     id: "reference-switches",
     title: "Stay connected.",
-    blurb: "Switches that slide and submit.",
+    blurb: "CoatX switches that slide and submit.",
     Demo: Radios,
   },
   {
     id: "reference-storage",
     title: "Know your quota.",
-    blurb: "A meter, not a progress bar.",
+    blurb: "A meter styled with coatx progress tracks.",
     tone: "butter",
     Demo: Storage,
   },
@@ -516,7 +425,7 @@ export const tiles: Tile[] = [
   {
     id: "reference-format",
     title: "One tab stop.",
-    blurb: "Two toggle groups inside a toolbar.",
+    blurb: "Two coatx toggle groups inside a toolbar.",
     tone: "paper",
     Demo: Formatting,
   },

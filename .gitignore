@@ -3,6 +3,7 @@ dist/
 dist-pages/
 *.tgz
 sink/index.html
+sink/coatx.css
 sink/debug-bundle.js
 sink/fonts/
 sink/stylex.css

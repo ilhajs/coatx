@@ -1,5 +1,6 @@
 // Ported from vercel-labs/ui apps/docs/app/sink/bento/registry.ts (Apache-2.0).
 // React -> Ilha; behavior unchanged.
+import { tiles as coatx } from "./tiles/coatx";
 import { tiles as collections } from "./tiles/collections";
 import { tiles as drag } from "./tiles/drag";
 import { tiles as forms } from "./tiles/forms";
@@ -25,6 +26,7 @@ export const kindOf = (name: string) =>
       : "helper";
 
 export const groups: Record<string, Tile[]> = {
+  coatx,
   reference,
   forms: [...forms, ...pickers],
   overlays: [...overlays, ...layers],
@@ -71,6 +73,12 @@ const ordered = (names: string[]) =>
 
 // The most striking tiles open the page, above the fold, in this order.
 const featured = [
+  "coatx-buttons",
+  "coatx-forms",
+  "coatx-overlays",
+  "coatx-display",
+  "coatx-tabs",
+  "coatx-navigation",
   "forms-alerts",
   "overlays-region",
   "collections-book-contents",

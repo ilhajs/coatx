@@ -1,151 +1,106 @@
+// Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/filter.tsx (Apache-2.0). React -> Ilha; styled with coatx + StyleX.
 import {
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@ilha/ui-sdk/segmented-control";
-// Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/filter.tsx (Apache-2.0). React -> Ilha; styled with StyleX.
 import * as stylex from "@stylexjs/stylex";
 import { atom } from "ilha";
 
+import { button } from "../dist/button.js";
+import {
+  segmentedControl,
+  segmentedControlItem,
+} from "../dist/segmented-control.js";
+import { theme } from "../dist/themes.stylex.js";
+import {
+  colors as coatxColors,
+  radii,
+  shadows,
+} from "../dist/tokens.stylex.js";
 import { XIcon } from "./icons";
-import { colors, fonts, motion } from "./tokens.stylex.ts";
+import { fonts, motion } from "./tokens.stylex.ts";
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${coatxColors.ring} 50%, transparent)`;
 
 const styles = stylex.create({
   bar: {
-    position: "fixed",
-    bottom: 20,
-    left: "50%",
-    zIndex: 20,
-    display: "flex",
     alignItems: "center",
+    backgroundColor: coatxColors.popover,
+    borderColor: coatxColors.border,
+    borderRadius: radii.xl,
+    borderStyle: "solid",
+    borderWidth: 1,
+    bottom: 20,
+    boxShadow: shadows.lg,
+    color: coatxColors.popoverForeground,
+    display: "flex",
     gap: 10,
+    left: "50%",
     maxWidth: "calc(100vw - 32px)",
-    paddingTop: 6,
-    paddingRight: 6,
+    opacity: 0,
     paddingBottom: 6,
     paddingLeft: 14,
-    backgroundColor: colors.ink,
-    color: colors.paper,
-    boxShadow:
-      "0 0 0 1px color-mix(in oklab, oklch(0.968 0.008 85) 14%, transparent), 0 12px 32px -12px oklch(0.2 0.02 60 / 0.5)",
+    paddingRight: 8,
+    paddingTop: 6,
+    position: "fixed",
     transform: "translate(-50%, calc(100% + 28px))",
-    opacity: 0,
-    transitionProperty: "transform, opacity",
     transitionDuration: "320ms, 200ms",
+    transitionProperty: "transform, opacity",
     transitionTimingFunction: motion.easeOut,
+    zIndex: 30,
   },
   barOpen: {
-    transform: "translate(-50%, 0)",
     opacity: 1,
+    transform: "translate(-50%, 0)",
   },
   count: {
-    flex: "none",
-    margin: 0,
+    color: coatxColors.mutedForeground,
+    flexShrink: 0,
     fontFamily: fonts.mono,
     fontSize: 12,
     fontWeight: 500,
     lineHeight: 1,
-    color: "color-mix(in oklab, oklch(0.968 0.008 85) 70%, transparent)",
+    marginBlock: 0,
     whiteSpace: "nowrap",
   },
   names: {
     display: "flex",
     gap: 4,
+    listStyleType: "none",
+    marginBlock: 0,
+    marginInline: 0,
     minWidth: 0,
-    margin: 0,
-    padding: 0,
     overflowX: "auto",
+    paddingBlock: 0,
+    paddingInline: 0,
     scrollbarWidth: "none",
-    listStyle: "none",
   },
   name: {
-    display: "inline-flex",
     alignItems: "center",
-    gap: 6,
-    height: 28,
-    paddingInline: 8,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: {
-      default: "color-mix(in oklab, oklch(0.968 0.008 85) 22%, transparent)",
-      ":hover": "color-mix(in oklab, oklch(0.968 0.008 85) 55%, transparent)",
+    appearance: "none",
+    backgroundColor: {
+      default: coatxColors.secondary,
+      ":hover": coatxColors.accent,
     },
-    backgroundColor: "transparent",
-    color: colors.paper,
+    borderColor: coatxColors.border,
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    color: coatxColors.secondaryForeground,
+    cursor: "pointer",
+    display: "inline-flex",
     fontFamily: fonts.mono,
     fontSize: 12,
-    lineHeight: 1,
-    whiteSpace: "nowrap",
-    cursor: "pointer",
-    outline: {
-      default: null,
-      ":focus-visible": `2px solid ${colors.signal}`,
-    },
-    outlineOffset: 2,
-  },
-  mode: {
-    position: "relative",
-    isolation: "isolate",
-    flex: "none",
-    display: "inline-flex",
-    padding: 2,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "color-mix(in oklab, oklch(0.968 0.008 85) 22%, transparent)",
-  },
-  modeIndicator: {
-    position: "absolute",
-    zIndex: -1,
-    top: "var(--segmented-control-indicator-top)",
-    left: "var(--segmented-control-indicator-left)",
-    width: "var(--segmented-control-indicator-width)",
-    height: "var(--segmented-control-indicator-height)",
-    backgroundColor: colors.paper,
-    transitionProperty: "left, width",
-    transitionDuration: "200ms",
-    transitionTimingFunction: motion.easeOut,
-  },
-  modeBtn: {
-    height: 22,
-    paddingInline: 8,
-    borderWidth: 0,
-    backgroundColor: "transparent",
-    color: colors.paper,
-    fontFamily: fonts.sans,
-    fontSize: 12,
-    fontWeight: 500,
-    lineHeight: 1,
-    cursor: "pointer",
-    outline: {
-      default: null,
-      ":focus-visible": `2px solid ${colors.signal}`,
-    },
-    outlineOffset: 2,
-  },
-  modeBtnChecked: {
-    color: colors.ink,
-  },
-  clear: {
-    flex: "none",
+    gap: 6,
     height: 28,
-    paddingInline: 12,
-    borderWidth: 0,
-    backgroundColor: {
-      default: colors.paper,
-      ":hover": colors.raised,
-    },
-    color: colors.ink,
-    fontFamily: fonts.sans,
-    fontSize: 13,
-    fontWeight: 500,
     lineHeight: 1,
+    outlineStyle: "none",
+    paddingInline: 8,
     whiteSpace: "nowrap",
-    cursor: "pointer",
-    outline: {
-      default: null,
-      ":focus-visible": `2px solid ${colors.signal}`,
-    },
-    outlineOffset: 2,
   },
 });
 
@@ -170,23 +125,25 @@ export function Filter(props: Props) {
   }
 
   const open = selected.length > 0;
+  const barTheme = theme("dark");
+  const barAttrs = stylex.attrs(styles.bar, open && styles.barOpen);
 
   return (
     <section
-      {...stylex.props(styles.bar, open && styles.barOpen)}
+      class={[barTheme.class, barAttrs.class].filter(Boolean).join(" ")}
       aria-label="Filters"
       data-open={open ? "" : undefined}
       inert={!open}
     >
-      <p {...stylex.props(styles.count)} aria-live="polite">
+      <p {...stylex.attrs(styles.count)} aria-live="polite">
         {open ? `${shown} ${shown === 1 ? "tile" : "tiles"}` : ""}
       </p>
-      <ul {...stylex.props(styles.names)}>
+      <ul {...stylex.attrs(styles.names)}>
         {names().map((name) => (
           <li key={name}>
             <button
               type="button"
-              {...stylex.props(styles.name)}
+              {...stylex.attrs(styles.name)}
               aria-label={`Remove ${name}`}
               onclick={() =>
                 onSelectedChange(selected.filter((other) => other !== name))
@@ -200,34 +157,23 @@ export function Filter(props: Props) {
       </ul>
       {selected.length > 1 && (
         <SegmentedControl
-          class="filter-mode"
-          {...stylex.props(styles.mode)}
           aria-label="Match"
           value={mode}
           onValueChange={(value) => value && onModeChange(value)}
+          {...segmentedControl()}
         >
-          <SegmentedControlIndicator
-            class="filter-mode-indicator"
-            {...stylex.props(styles.modeIndicator)}
-          />
           <SegmentedControlItem
             value="any"
-            className={(state) =>
-              stylex.props(
-                styles.modeBtn,
-                state.checked && styles.modeBtnChecked
-              ).className
+            class={(state) =>
+              segmentedControlItem({ checked: state.checked, size: "sm" }).class
             }
           >
             Any
           </SegmentedControlItem>
           <SegmentedControlItem
             value="all"
-            className={(state) =>
-              stylex.props(
-                styles.modeBtn,
-                state.checked && styles.modeBtnChecked
-              ).className
+            class={(state) =>
+              segmentedControlItem({ checked: state.checked, size: "sm" }).class
             }
           >
             All
@@ -236,7 +182,7 @@ export function Filter(props: Props) {
       )}
       <button
         type="button"
-        {...stylex.props(styles.clear)}
+        {...button({ size: "xs", variant: "secondary" })}
         onclick={() => onSelectedChange([])}
       >
         Clear filters
