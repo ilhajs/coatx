@@ -1,0 +1,185 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type SheetSide = "top" | "right" | "bottom" | "left";
+
+export interface SheetContentOptions {
+  side?: SheetSide;
+  class?: string;
+  style?: string;
+}
+
+export interface SheetPartOptions {
+  class?: string;
+  style?: string;
+}
+
+const fadeIn = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+});
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+
+export const sheetStyles = stylex.create({
+  backdrop: {
+    animationDuration: "180ms",
+    animationName: fadeIn,
+    backgroundColor: "oklch(0 0 0 / 0.5)",
+    inset: 0,
+    position: "fixed",
+    zIndex: 50,
+  },
+  close: {
+    alignItems: "center",
+    appearance: "none",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    borderColor: "transparent",
+    borderRadius: radii.xs,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.accentForeground,
+    },
+    cursor: "pointer",
+    display: "inline-flex",
+    height: "1.75rem",
+    justifyContent: "center",
+    outlineStyle: "none",
+    paddingBlock: 0,
+    paddingInline: 0,
+    position: "absolute",
+    right: "1rem",
+    top: "1rem",
+    width: "1.75rem",
+  },
+  content: {
+    backgroundColor: colors.background,
+    borderColor: colors.border,
+    borderStyle: "solid",
+    borderWidth: 0,
+    boxShadow: shadows.lg,
+    boxSizing: "border-box",
+    color: colors.foreground,
+    display: "flex",
+    flexDirection: "column",
+    fontFamily: fonts.sans,
+    gap: "1rem",
+    outlineStyle: "none",
+    overflowY: "auto",
+    paddingBlock: "1.5rem",
+    paddingInline: "1.5rem",
+    position: "fixed",
+    zIndex: 50,
+  },
+  description: {
+    color: colors.mutedForeground,
+    fontSize: "0.875rem",
+    lineHeight: 1.5,
+    marginBlock: 0,
+  },
+  footer: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.5rem",
+    marginTop: "auto",
+  },
+  header: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.375rem",
+  },
+  sideBottom: {
+    borderTopLeftRadius: radii.lg,
+    borderTopRightRadius: radii.lg,
+    borderTopWidth: 1,
+    bottom: 0,
+    left: 0,
+    maxHeight: "85vh",
+    right: 0,
+  },
+  sideLeft: {
+    borderRightWidth: 1,
+    bottom: 0,
+    left: 0,
+    maxWidth: "24rem",
+    top: 0,
+    width: "75%",
+  },
+  sideRight: {
+    borderLeftWidth: 1,
+    bottom: 0,
+    maxWidth: "24rem",
+    right: 0,
+    top: 0,
+    width: "75%",
+  },
+  sideTop: {
+    borderBottomLeftRadius: radii.lg,
+    borderBottomRightRadius: radii.lg,
+    borderBottomWidth: 1,
+    left: 0,
+    maxHeight: "85vh",
+    right: 0,
+    top: 0,
+  },
+  title: {
+    color: colors.foreground,
+    fontSize: "1rem",
+    fontWeight: 600,
+    lineHeight: 1.25,
+    marginBlock: 0,
+  },
+});
+
+const sideMap = {
+  bottom: sheetStyles.sideBottom,
+  left: sheetStyles.sideLeft,
+  right: sheetStyles.sideRight,
+  top: sheetStyles.sideTop,
+} as const;
+
+/** Dimmed backdrop behind a sheet or drawer. */
+export const sheetBackdrop = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.backdrop], options);
+
+/** Edge-anchored sheet / drawer surface (`top` | `right` | `bottom` | `left`). */
+export const sheetContent = (options: SheetContentOptions = {}): CoatxAttrs => {
+  const { class: extraClass, side = "right", style: extraStyle } = options;
+
+  return toAttrs([sheetStyles.content, sideMap[side]], {
+    class: extraClass,
+    style: extraStyle,
+  });
+};
+
+/** Sheet header stack. */
+export const sheetHeader = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.header], options);
+
+/** Sheet footer action area pushed to the bottom. */
+export const sheetFooter = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.footer], options);
+
+/** Sheet heading slot. */
+export const sheetTitle = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.title], options);
+
+/** Sheet description slot. */
+export const sheetDescription = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.description], options);
+
+/** Top-right dismiss button inside `sheetContent()`. */
+export const sheetClose = (options: SheetPartOptions = {}): CoatxAttrs =>
+  toAttrs([sheetStyles.close], options);

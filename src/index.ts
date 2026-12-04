@@ -14,13 +14,19 @@ export * from "./card.js";
 
 export * from "./checkbox.js";
 
+export * from "./dialog.js";
+
 export * from "./field.js";
+
+export * from "./hover-card.js";
 
 export * from "./input.js";
 
 export * from "./kbd.js";
 
 export * from "./label.js";
+
+export * from "./popover.js";
 
 export * from "./progress.js";
 
@@ -33,6 +39,8 @@ export * from "./segmented-control.js";
 export * from "./select.js";
 
 export * from "./separator.js";
+
+export * from "./sheet.js";
 
 export * from "./skeleton.js";
 
@@ -48,6 +56,10 @@ export * from "./textarea.js";
 
 export * from "./themes.stylex.js";
 
+export * from "./toast.js";
+
 export * from "./toggle.js";
 
 export * from "./tokens.stylex.js";
+
+export * from "./tooltip.js";

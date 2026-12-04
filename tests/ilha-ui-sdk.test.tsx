@@ -5,6 +5,22 @@ import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
 import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ilha/ui-sdk/dialog";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@ilha/ui-sdk/popover";
+import {
   Progress,
   ProgressIndicator,
   ProgressLabel,
@@ -32,12 +48,27 @@ import {
 } from "@ilha/ui-sdk/select";
 import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
 import { Toggle } from "@ilha/ui-sdk/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import { renderToString } from "ilha";
 import { render } from "ilha/test";
 
 import { avatar, avatarFallback } from "../dist/avatar.js";
 import { button } from "../dist/button.js";
 import { checkbox, checkboxIndicator } from "../dist/checkbox.js";
+import {
+  dialogBackdrop,
+  dialogClose,
+  dialogContent,
+  dialogDescription,
+  dialogFooter,
+  dialogHeader,
+  dialogTitle,
+} from "../dist/dialog.js";
+import {
+  popoverContent,
+  popoverDescription,
+  popoverTitle,
+} from "../dist/popover.js";
 import {
   progress,
   progressIndicator,
@@ -65,6 +96,7 @@ import {
 import { switchRoot, switchThumb } from "../dist/switch.js";
 import { theme } from "../dist/themes.stylex.js";
 import { toggle } from "../dist/toggle.js";
+import { tooltipContent } from "../dist/tooltip.js";
 
 if (typeof document === "undefined") {
   GlobalRegistrator.register();
@@ -228,6 +260,45 @@ const StyledDisplayControls = () => (
   </div>
 );
 
+const StyledOverlays = () => (
+  <div {...theme("light")}>
+    <Dialog defaultOpen={false}>
+      <DialogTrigger {...button({ variant: "outline" })}>
+        Open Dialog
+      </DialogTrigger>
+      <DialogBackdrop {...dialogBackdrop()} />
+      <DialogContent {...dialogContent({ size: "sm" })}>
+        <div {...dialogHeader()}>
+          <DialogTitle {...dialogTitle()}>Confirm action</DialogTitle>
+          <DialogDescription {...dialogDescription()}>
+            This action cannot be undone.
+          </DialogDescription>
+        </div>
+        <div {...dialogFooter()}>
+          <DialogClose {...dialogClose()}>×</DialogClose>
+        </div>
+      </DialogContent>
+    </Dialog>
+
+    <Popover defaultOpen={true}>
+      <PopoverTrigger {...button({ size: "sm", variant: "ghost" })}>
+        Details
+      </PopoverTrigger>
+      <PopoverContent {...popoverContent()}>
+        <PopoverTitle {...popoverTitle()}>Popover heading</PopoverTitle>
+        <PopoverDescription {...popoverDescription()}>
+          Popover body copy.
+        </PopoverDescription>
+      </PopoverContent>
+    </Popover>
+
+    <Tooltip defaultOpen={true}>
+      <TooltipTrigger {...button({ size: "sm" })}>Hover me</TooltipTrigger>
+      <TooltipContent {...tooltipContent()}>Helpful tip</TooltipContent>
+    </Tooltip>
+  </div>
+);
+
 describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
     const html = await renderToString(StyledAppearance);
@@ -314,6 +385,26 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     const bar = ui.query<HTMLDivElement>('[role="progressbar"]');
     expect(bar?.getAttribute("aria-valuenow")).toBe("60");
     expect(bar?.getAttribute("class")).toBe(progress().class ?? "");
+
+    ui.unmount();
+  });
+
+  test("renders and hydrates dialog, popover, and tooltip with coatx overlay classes", async () => {
+    const html = await renderToString(StyledOverlays);
+    expect(html).toContain(popoverContent().class ?? "");
+    expect(html).toContain(tooltipContent().class ?? "");
+
+    const ui = render(StyledOverlays, { ssr: true });
+    await ui.settled();
+
+    const openBtn = ui.query<HTMLButtonElement>("button");
+    openBtn?.click();
+    await ui.settled();
+
+    const dialogEl = ui.query<HTMLDivElement>('[role="dialog"]');
+    expect(dialogEl?.getAttribute("class")).toBe(
+      dialogContent({ size: "sm" }).class ?? ""
+    );
 
     ui.unmount();
   });

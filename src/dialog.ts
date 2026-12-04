@@ -1,0 +1,196 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type DialogSize = "sm" | "default" | "lg" | "xl";
+
+export interface DialogContentOptions {
+  size?: DialogSize;
+  class?: string;
+  style?: string;
+}
+
+export interface DialogPartOptions {
+  class?: string;
+  style?: string;
+}
+
+const fadeIn = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+});
+
+const popIn = stylex.keyframes({
+  from: {
+    opacity: 0,
+    transform: "translate(-50%, -48%) scale(0.96)",
+  },
+  to: {
+    opacity: 1,
+    transform: "translate(-50%, -50%) scale(1)",
+  },
+});
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+
+export const dialogStyles = stylex.create({
+  backdrop: {
+    animationDuration: "150ms",
+    animationName: fadeIn,
+    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+    backgroundColor: "oklch(0 0 0 / 0.5)",
+    inset: 0,
+    position: "fixed",
+    zIndex: 50,
+  },
+  close: {
+    alignItems: "center",
+    appearance: "none",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    borderColor: "transparent",
+    borderRadius: radii.xs,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.accentForeground,
+    },
+    cursor: "pointer",
+    display: "inline-flex",
+    height: "1.75rem",
+    justifyContent: "center",
+    opacity: {
+      default: 0.75,
+      ":hover": 1,
+    },
+    outlineStyle: "none",
+    paddingBlock: 0,
+    paddingInline: 0,
+    position: "absolute",
+    right: "1rem",
+    top: "1rem",
+    transitionDuration: "150ms",
+    transitionProperty: "background-color, color, opacity, box-shadow",
+    width: "1.75rem",
+  },
+  content: {
+    animationDuration: "160ms",
+    animationName: popIn,
+    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+    backgroundColor: colors.background,
+    borderColor: colors.border,
+    borderRadius: radii.lg,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: shadows.lg,
+    boxSizing: "border-box",
+    color: colors.foreground,
+    display: "grid",
+    fontFamily: fonts.sans,
+    gap: "1rem",
+    left: "50%",
+    maxHeight: "calc(100vh - 2rem)",
+    maxWidth: "calc(100% - 2rem)",
+    outlineStyle: "none",
+    overflowY: "auto",
+    paddingBlock: "1.5rem",
+    paddingInline: "1.5rem",
+    position: "fixed",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "100%",
+    zIndex: 50,
+  },
+  description: {
+    color: colors.mutedForeground,
+    fontSize: "0.875rem",
+    lineHeight: 1.5,
+    marginBlock: 0,
+  },
+  footer: {
+    alignItems: "center",
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "0.5rem",
+    justifyContent: "flex-end",
+  },
+  header: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "0.375rem",
+    textAlign: "left",
+  },
+  sizeDefault: {
+    maxWidth: "32rem",
+  },
+  sizeLg: {
+    maxWidth: "40rem",
+  },
+  sizeSm: {
+    maxWidth: "24rem",
+  },
+  sizeXl: {
+    maxWidth: "48rem",
+  },
+  title: {
+    color: colors.foreground,
+    fontSize: "1.125rem",
+    fontWeight: 600,
+    letterSpacing: "-0.015em",
+    lineHeight: 1.25,
+    marginBlock: 0,
+  },
+});
+
+const sizeMap = {
+  default: dialogStyles.sizeDefault,
+  lg: dialogStyles.sizeLg,
+  sm: dialogStyles.sizeSm,
+  xl: dialogStyles.sizeXl,
+} as const;
+
+/** Dimmed full-screen modal backdrop (Dialog & AlertDialog). */
+export const dialogBackdrop = (options: DialogPartOptions = {}): CoatxAttrs =>
+  toAttrs([dialogStyles.backdrop], options);
+
+/** Centered modal dialog panel (Dialog & AlertDialog). */
+export const dialogContent = (
+  options: DialogContentOptions = {}
+): CoatxAttrs => {
+  const { class: extraClass, size = "default", style: extraStyle } = options;
+
+  return toAttrs([dialogStyles.content, sizeMap[size]], {
+    class: extraClass,
+    style: extraStyle,
+  });
+};
+
+/** Dialog header stack (title + description). */
+export const dialogHeader = (options: DialogPartOptions = {}): CoatxAttrs =>
+  toAttrs([dialogStyles.header], options);
+
+/** Dialog footer action row. */
+export const dialogFooter = (options: DialogPartOptions = {}): CoatxAttrs =>
+  toAttrs([dialogStyles.footer], options);
+
+/** Dialog heading slot. */
+export const dialogTitle = (options: DialogPartOptions = {}): CoatxAttrs =>
+  toAttrs([dialogStyles.title], options);
+
+/** Dialog body description slot. */
+export const dialogDescription = (
+  options: DialogPartOptions = {}
+): CoatxAttrs => toAttrs([dialogStyles.description], options);
+
+/** Top-right dismiss icon button inside `dialogContent()`. */
+export const dialogClose = (options: DialogPartOptions = {}): CoatxAttrs =>
+  toAttrs([dialogStyles.close], options);

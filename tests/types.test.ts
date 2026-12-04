@@ -5,6 +5,7 @@ import { avatar } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
 import { button } from "../dist/button.js";
 import { checkbox } from "../dist/checkbox.js";
+import { dialogContent } from "../dist/dialog.js";
 import { radio } from "../dist/radio.js";
 import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
@@ -13,9 +14,11 @@ import {
 } from "../dist/segmented-control.js";
 import { selectTrigger } from "../dist/select.js";
 import { separator } from "../dist/separator.js";
+import { sheetContent } from "../dist/sheet.js";
 import { slider } from "../dist/slider.js";
 import { switchRoot } from "../dist/switch.js";
 import { theme } from "../dist/themes.stylex.js";
+import { toast } from "../dist/toast.js";
 import { toggle } from "../dist/toggle.js";
 
 const TypeAnchors = () => {
@@ -25,14 +28,17 @@ const TypeAnchors = () => {
     avatar({ size: "lg" }),
     badge({ variant: "secondary" }),
     checkbox({ checked: true, indeterminate: false }),
+    dialogContent({ size: "lg" }),
     radio({ checked: true }),
     scrollAreaScrollbar({ orientation: "horizontal" }),
     segmentedControl({ orientation: "horizontal" }),
     segmentedControlItem({ checked: true, size: "sm" }),
     selectTrigger({ size: "sm" }),
     separator({ orientation: "vertical" }),
+    sheetContent({ side: "left" }),
     slider({ orientation: "vertical" }),
     switchRoot({ checked: true, size: "sm" }),
+    toast({ variant: "success" }),
     toggle({ pressed: true, size: "lg", variant: "outline" }),
     theme("dark", { primary: "oklch(0.6 0.2 250)" }),
   ];
@@ -66,6 +72,15 @@ const TypeAnchors = () => {
 
   // @ts-expect-error -- invalid scrollbar orientation
   scrollAreaScrollbar({ orientation: "both" });
+
+  // @ts-expect-error -- invalid dialog size
+  dialogContent({ size: "full" });
+
+  // @ts-expect-error -- invalid sheet side
+  sheetContent({ side: "center" });
+
+  // @ts-expect-error -- invalid toast variant
+  toast({ variant: "warning" });
 
   // @ts-expect-error -- invalid theme mode
   theme("midnight");

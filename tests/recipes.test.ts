@@ -23,14 +23,30 @@ import {
   checkboxIndicator,
 } from "../dist/checkbox.js";
 import {
+  dialogBackdrop,
+  dialogClose,
+  dialogContent,
+  dialogDescription,
+  dialogFooter,
+  dialogHeader,
+  dialogTitle,
+} from "../dist/dialog.js";
+import {
   field,
   fieldDescription,
   fieldError,
   fieldLabel,
 } from "../dist/field.js";
+import { hoverCardContent } from "../dist/hover-card.js";
 import { input, inputAddon, inputGroup } from "../dist/input.js";
 import { kbd, kbdGroup } from "../dist/kbd.js";
 import { label } from "../dist/label.js";
+import {
+  popoverArrow,
+  popoverContent,
+  popoverDescription,
+  popoverTitle,
+} from "../dist/popover.js";
 import {
   progress,
   progressIndicator,
@@ -61,6 +77,15 @@ import {
   selectValue,
 } from "../dist/select.js";
 import { separator } from "../dist/separator.js";
+import {
+  sheetBackdrop,
+  sheetClose,
+  sheetContent,
+  sheetDescription,
+  sheetFooter,
+  sheetHeader,
+  sheetTitle,
+} from "../dist/sheet.js";
 import { skeleton } from "../dist/skeleton.js";
 import {
   slider,
@@ -88,8 +113,17 @@ import {
   theme,
   tokenOverrides,
 } from "../dist/themes.stylex.js";
+import {
+  toast,
+  toastAction,
+  toastClose,
+  toastDescription,
+  toastRegion,
+  toastTitle,
+} from "../dist/toast.js";
 import { toggle, toggleGroup } from "../dist/toggle.js";
 import { colors } from "../dist/tokens.stylex.js";
+import { tooltipArrow, tooltipContent } from "../dist/tooltip.js";
 
 const DIST_CSS_PATH = path.join(
   import.meta.dirname,
@@ -233,6 +267,41 @@ describe("coatx compiled CSS & recipes", () => {
       tableHead(),
       tableCell(),
       tableCaption(),
+      dialogBackdrop(),
+      dialogContent(),
+      dialogContent({ size: "sm" }),
+      dialogContent({ size: "lg" }),
+      dialogContent({ size: "xl" }),
+      dialogHeader(),
+      dialogFooter(),
+      dialogTitle(),
+      dialogDescription(),
+      dialogClose(),
+      sheetBackdrop(),
+      sheetContent(),
+      sheetContent({ side: "top" }),
+      sheetContent({ side: "bottom" }),
+      sheetContent({ side: "left" }),
+      sheetHeader(),
+      sheetFooter(),
+      sheetTitle(),
+      sheetDescription(),
+      sheetClose(),
+      popoverContent(),
+      popoverArrow(),
+      popoverTitle(),
+      popoverDescription(),
+      tooltipContent(),
+      tooltipArrow(),
+      hoverCardContent(),
+      toastRegion(),
+      toast(),
+      toast({ variant: "destructive" }),
+      toast({ variant: "success" }),
+      toastTitle(),
+      toastDescription(),
+      toastAction(),
+      toastClose(),
       theme("light"),
       theme("dark"),
     ];
