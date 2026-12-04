@@ -111,6 +111,8 @@ export const squarePrimaryButton = () =>
 
 ## Sink demo
 
+Live demo: [ilhajs.github.io/coatx](https://ilhajs.github.io/coatx/)
+
 `sink/` hosts the Apache-2.0 port of `ui-sdk.dev/sink` over `@ilha/ui-sdk` (excluded from npm `files`, see [sink/LICENSE](./sink/LICENSE) and [sink/NOTICE.md](./sink/NOTICE.md)):
 
 - `bun run sink` — serve locally with rebuild-on-save (`http://localhost:8151/`)
