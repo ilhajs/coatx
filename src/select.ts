@@ -1,0 +1,245 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type SelectSize = "default" | "sm";
+
+export interface SelectTriggerOptions {
+  size?: SelectSize;
+  invalid?: boolean;
+  disabled?: boolean;
+  class?: string;
+  style?: string;
+}
+
+export interface SelectItemOptions {
+  highlighted?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+  class?: string;
+  style?: string;
+}
+
+export interface SelectValueOptions {
+  placeholder?: boolean;
+  class?: string;
+  style?: string;
+}
+
+export interface SelectPartOptions {
+  class?: string;
+  style?: string;
+}
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+
+export const selectStyles = stylex.create({
+  content: {
+    backgroundColor: colors.popover,
+    borderColor: colors.border,
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: shadows.md,
+    boxSizing: "border-box",
+    color: colors.popoverForeground,
+    fontFamily: fonts.sans,
+    maxHeight: "20rem",
+    minWidth: "8rem",
+    overflowX: "hidden",
+    overflowY: "auto",
+    paddingBlock: "0.25rem",
+    paddingInline: "0.25rem",
+    zIndex: 50,
+  },
+  disabled: {
+    cursor: "not-allowed",
+    opacity: 0.5,
+    pointerEvents: "none",
+  },
+  group: {
+    display: "flex",
+    flexDirection: "column",
+  },
+  invalid: {
+    borderColor: colors.destructive,
+    boxShadow: {
+      default: shadows.xs,
+      ":focus-visible": INVALID_RING,
+    },
+  },
+  item: {
+    alignItems: "center",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    borderRadius: radii.sm,
+    boxSizing: "border-box",
+    color: {
+      default: colors.popoverForeground,
+      ":hover": colors.accentForeground,
+    },
+    cursor: "default",
+    display: "flex",
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    gap: "0.5rem",
+    lineHeight: 1.4,
+    outlineStyle: "none",
+    paddingBlock: "0.375rem",
+    paddingLeft: "0.5rem",
+    paddingRight: "2rem",
+    position: "relative",
+    userSelect: "none",
+    width: "100%",
+  },
+  itemHighlighted: {
+    backgroundColor: colors.accent,
+    color: colors.accentForeground,
+  },
+  itemSelected: {
+    fontWeight: 500,
+  },
+  label: {
+    color: colors.mutedForeground,
+    fontFamily: fonts.sans,
+    fontSize: "0.75rem",
+    fontWeight: 500,
+    paddingBlock: "0.375rem",
+    paddingInline: "0.5rem",
+  },
+  placeholder: {
+    color: colors.mutedForeground,
+  },
+  separator: {
+    backgroundColor: colors.border,
+    height: 1,
+    marginBlock: "0.25rem",
+    marginInline: "-0.25rem",
+  },
+  trigger: {
+    alignItems: "center",
+    appearance: "none",
+    backgroundColor: colors.inputBackground,
+    borderColor: {
+      default: colors.input,
+      ":focus-visible": colors.ring,
+    },
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: shadows.xs,
+      ":focus-visible": FOCUS_RING,
+    },
+    boxSizing: "border-box",
+    color: colors.foreground,
+    cursor: {
+      default: "pointer",
+      ":disabled": "not-allowed",
+    },
+    display: "inline-flex",
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    gap: "0.5rem",
+    height: "2.25rem",
+    justifyContent: "space-between",
+    lineHeight: 1.25,
+    opacity: {
+      default: 1,
+      ":disabled": 0.5,
+    },
+    outlineStyle: "none",
+    paddingBlock: "0.5rem",
+    paddingInline: "0.75rem",
+    transitionDuration: "150ms",
+    transitionProperty: "border-color, box-shadow, color",
+    whiteSpace: "nowrap",
+    width: "fit-content",
+  },
+  triggerSm: {
+    fontSize: "0.8125rem",
+    height: "2rem",
+    paddingBlock: "0.25rem",
+    paddingInline: "0.625rem",
+  },
+  value: {
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+});
+
+/** Select trigger button recipe. */
+export const selectTrigger = (
+  options: SelectTriggerOptions = {}
+): CoatxAttrs => {
+  const {
+    class: extraClass,
+    disabled = false,
+    invalid = false,
+    size = "default",
+    style: extraStyle,
+  } = options;
+
+  return toAttrs(
+    [
+      selectStyles.trigger,
+      size === "sm" && selectStyles.triggerSm,
+      disabled && selectStyles.disabled,
+      invalid && selectStyles.invalid,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};
+
+/** Select popup listbox panel recipe. */
+export const selectContent = (options: SelectPartOptions = {}): CoatxAttrs =>
+  toAttrs([selectStyles.content], options);
+
+/** Individual select option recipe. */
+export const selectItem = (options: SelectItemOptions = {}): CoatxAttrs => {
+  const {
+    class: extraClass,
+    disabled = false,
+    highlighted = false,
+    selected = false,
+    style: extraStyle,
+  } = options;
+
+  return toAttrs(
+    [
+      selectStyles.item,
+      highlighted && selectStyles.itemHighlighted,
+      selected && selectStyles.itemSelected,
+      disabled && selectStyles.disabled,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};
+
+/** Select option group wrapper. */
+export const selectGroup = (options: SelectPartOptions = {}): CoatxAttrs =>
+  toAttrs([selectStyles.group], options);
+
+/** Select group heading label. */
+export const selectLabel = (options: SelectPartOptions = {}): CoatxAttrs =>
+  toAttrs([selectStyles.label], options);
+
+/** Select divider line. */
+export const selectSeparator = (options: SelectPartOptions = {}): CoatxAttrs =>
+  toAttrs([selectStyles.separator], options);
+
+/** Selected value / placeholder text slot inside `selectTrigger()`. */
+export const selectValue = (options: SelectValueOptions = {}): CoatxAttrs => {
+  const { class: extraClass, placeholder = false, style: extraStyle } = options;
+
+  return toAttrs(
+    [selectStyles.value, placeholder && selectStyles.placeholder],
+    { class: extraClass, style: extraStyle }
+  );
+};

@@ -69,6 +69,10 @@
       "types": "./dist/card.d.ts",
       "import": "./dist/card.js"
     },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js"
+    },
     "./field": {
       "types": "./dist/field.d.ts",
       "import": "./dist/field.js"
@@ -81,13 +85,29 @@
       "types": "./dist/label.d.ts",
       "import": "./dist/label.js"
     },
+    "./radio": {
+      "types": "./dist/radio.d.ts",
+      "import": "./dist/radio.js"
+    },
     "./segmented-control": {
       "types": "./dist/segmented-control.d.ts",
       "import": "./dist/segmented-control.js"
     },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
     "./separator": {
       "types": "./dist/separator.d.ts",
       "import": "./dist/separator.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js"
     },
     "./tabs": {
       "types": "./dist/tabs.d.ts",
@@ -96,6 +116,10 @@
     "./textarea": {
       "types": "./dist/textarea.d.ts",
       "import": "./dist/textarea.js"
+    },
+    "./toggle": {
+      "types": "./dist/toggle.d.ts",
+      "import": "./dist/toggle.js"
     }
   },
   "publishConfig": {

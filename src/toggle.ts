@@ -1,0 +1,164 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { toAttrs } from "./attrs.js";
+import type { CoatxAttrs } from "./attrs.js";
+import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+
+export type ToggleVariant = "default" | "outline";
+
+export type ToggleSize = "default" | "sm" | "lg";
+
+export interface ToggleRecipeOptions {
+  variant?: ToggleVariant;
+  size?: ToggleSize;
+  pressed?: boolean;
+  disabled?: boolean;
+  class?: string;
+  style?: string;
+}
+
+export interface ToggleGroupOptions {
+  orientation?: "horizontal" | "vertical";
+  class?: string;
+  style?: string;
+}
+
+const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+
+export const toggleStyles = stylex.create({
+  base: {
+    alignItems: "center",
+    appearance: "none",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.muted,
+    },
+    borderColor: "transparent",
+    borderRadius: radii.md,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: {
+      default: "none",
+      ":focus-visible": FOCUS_RING,
+    },
+    boxSizing: "border-box",
+    color: {
+      default: colors.foreground,
+      ":hover": colors.mutedForeground,
+    },
+    cursor: {
+      default: "pointer",
+      ":disabled": "not-allowed",
+    },
+    display: "inline-flex",
+    fontFamily: fonts.sans,
+    fontSize: "0.875rem",
+    fontWeight: 500,
+    gap: "0.5rem",
+    justifyContent: "center",
+    lineHeight: 1.25,
+    opacity: {
+      default: 1,
+      ":disabled": 0.5,
+    },
+    outlineStyle: "none",
+    transitionDuration: "150ms",
+    transitionProperty: "background-color, border-color, color, box-shadow",
+    userSelect: "none",
+    whiteSpace: "nowrap",
+  },
+  disabled: {
+    cursor: "not-allowed",
+    opacity: 0.5,
+    pointerEvents: "none",
+  },
+  group: {
+    alignItems: "center",
+    display: "inline-flex",
+    gap: "0.25rem",
+  },
+  groupVertical: {
+    alignItems: "stretch",
+    flexDirection: "column",
+  },
+  pressed: {
+    backgroundColor: colors.accent,
+    color: colors.accentForeground,
+  },
+  sizeDefault: {
+    height: "2.25rem",
+    minWidth: "2.25rem",
+    paddingInline: "0.5rem",
+  },
+  sizeLg: {
+    height: "2.5rem",
+    minWidth: "2.5rem",
+    paddingInline: "0.625rem",
+  },
+  sizeSm: {
+    height: "2rem",
+    minWidth: "2rem",
+    paddingInline: "0.375rem",
+  },
+  variantOutline: {
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    borderColor: colors.input,
+    boxShadow: {
+      default: shadows.xs,
+      ":focus-visible": FOCUS_RING,
+    },
+    color: {
+      default: colors.foreground,
+      ":hover": colors.accentForeground,
+    },
+  },
+});
+
+const sizeMap = {
+  default: toggleStyles.sizeDefault,
+  lg: toggleStyles.sizeLg,
+  sm: toggleStyles.sizeSm,
+} as const;
+
+/** shadcn/ui two-state toggle button recipe. */
+export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
+  const {
+    class: extraClass,
+    disabled = false,
+    pressed = false,
+    size = "default",
+    style: extraStyle,
+    variant = "default",
+  } = options;
+
+  return toAttrs(
+    [
+      toggleStyles.base,
+      variant === "outline" && toggleStyles.variantOutline,
+      sizeMap[size],
+      pressed && toggleStyles.pressed,
+      disabled && toggleStyles.disabled,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};
+
+/** Container for a group of toggles. */
+export const toggleGroup = (options: ToggleGroupOptions = {}): CoatxAttrs => {
+  const {
+    class: extraClass,
+    orientation = "horizontal",
+    style: extraStyle,
+  } = options;
+
+  return toAttrs(
+    [
+      toggleStyles.group,
+      orientation === "vertical" && toggleStyles.groupVertical,
+    ],
+    { class: extraClass, style: extraStyle }
+  );
+};

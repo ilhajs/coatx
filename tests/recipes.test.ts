@@ -16,6 +16,11 @@ import {
   cardTitle,
 } from "../dist/card.js";
 import {
+  checkbox,
+  checkboxGroup,
+  checkboxIndicator,
+} from "../dist/checkbox.js";
+import {
   field,
   fieldDescription,
   fieldError,
@@ -23,12 +28,29 @@ import {
 } from "../dist/field.js";
 import { input, inputAddon, inputGroup } from "../dist/input.js";
 import { label } from "../dist/label.js";
+import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
 import {
   segmentedControl,
   segmentedControlIndicator,
   segmentedControlItem,
 } from "../dist/segmented-control.js";
+import {
+  selectContent,
+  selectGroup,
+  selectItem,
+  selectLabel,
+  selectSeparator,
+  selectTrigger,
+  selectValue,
+} from "../dist/select.js";
 import { separator } from "../dist/separator.js";
+import {
+  slider,
+  sliderRange,
+  sliderThumb,
+  sliderTrack,
+} from "../dist/slider.js";
+import { switchRoot, switchThumb } from "../dist/switch.js";
 import { tabs, tabsList, tabsPanel, tabsTab } from "../dist/tabs.js";
 import { textarea } from "../dist/textarea.js";
 import {
@@ -37,6 +59,7 @@ import {
   theme,
   tokenOverrides,
 } from "../dist/themes.stylex.js";
+import { toggle, toggleGroup } from "../dist/toggle.js";
 import { colors } from "../dist/tokens.stylex.js";
 
 const DIST_CSS_PATH = path.join(
@@ -105,6 +128,49 @@ describe("coatx compiled CSS & recipes", () => {
       badge({ variant: "outline" }),
       separator(),
       separator({ orientation: "vertical" }),
+      checkbox(),
+      checkbox({ checked: true }),
+      checkbox({ disabled: true, indeterminate: true, invalid: true }),
+      checkboxIndicator(),
+      checkboxIndicator({ checked: false }),
+      checkboxGroup(),
+      checkboxGroup({ orientation: "horizontal" }),
+      switchRoot(),
+      switchRoot({ checked: true, size: "sm" }),
+      switchRoot({ disabled: true }),
+      switchThumb(),
+      switchThumb({ checked: true }),
+      switchThumb({ checked: true, size: "sm" }),
+      radioGroup(),
+      radioGroup({ orientation: "horizontal" }),
+      radio(),
+      radio({ checked: true }),
+      radio({ disabled: true, invalid: true }),
+      radioIndicator(),
+      radioIndicator({ checked: false }),
+      selectTrigger(),
+      selectTrigger({ disabled: true, invalid: true, size: "sm" }),
+      selectContent(),
+      selectItem(),
+      selectItem({ disabled: true, highlighted: true, selected: true }),
+      selectGroup(),
+      selectLabel(),
+      selectSeparator(),
+      selectValue(),
+      selectValue({ placeholder: true }),
+      slider(),
+      slider({ disabled: true, orientation: "vertical" }),
+      sliderTrack(),
+      sliderTrack({ orientation: "vertical" }),
+      sliderRange(),
+      sliderRange({ orientation: "vertical" }),
+      sliderThumb(),
+      sliderThumb({ disabled: true }),
+      toggle(),
+      toggle({ pressed: true, size: "sm", variant: "outline" }),
+      toggle({ disabled: true, size: "lg" }),
+      toggleGroup(),
+      toggleGroup({ orientation: "vertical" }),
       theme("light"),
       theme("dark"),
     ];
