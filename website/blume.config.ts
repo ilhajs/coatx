@@ -158,15 +158,16 @@ export default defineConfig({
     sidebar: [
       {
         items: [
-          {
-            items: [
-              "/",
-              "/getting-started/installation",
-              "/getting-started/theming",
-              "/getting-started/ilha-ui-sdk",
-            ],
-            label: "Getting Started",
-          },
+          "/",
+          "/getting-started/installation",
+          "/getting-started/theming",
+          "/getting-started/ilha-ui-sdk",
+        ],
+        label: "Getting Started",
+      },
+      {
+        items: [
+          "/components",
           {
             items: [
               "/components/button",
@@ -222,13 +223,13 @@ export default defineConfig({
             label: "Menus & Navigation",
           },
         ],
-        label: "Docs",
-        root: "/",
+        label: "Components",
+        root: "/components",
       },
     ],
     tabs: [
       { href: "/", label: "Docs", path: "/" },
-      { href: "/components/button", label: "Components", path: "/components" },
+      { href: "/components", label: "Components", path: "/components" },
       { href: "/sink", label: "Sink", path: "/sink" },
     ],
   },
