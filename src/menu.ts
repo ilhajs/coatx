@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface MenuPartOptions {
   class?: string;
@@ -48,19 +48,27 @@ export interface MenubarTriggerOptions {
 
 const DESTRUCTIVE_HOVER = `color-mix(in oklab, ${colors.destructive} 12%, transparent)`;
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const menuStyles = stylex.create({
   checkableItem: {
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
     color: {
       default: colors.popoverForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "default",
     display: "flex",
@@ -73,7 +81,9 @@ export const menuStyles = stylex.create({
     paddingLeft: "2rem",
     paddingRight: "0.5rem",
     position: "relative",
+    touchAction: "manipulation",
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
   },
   content: {
@@ -87,11 +97,30 @@ export const menuStyles = stylex.create({
     color: colors.popoverForeground,
     fontFamily: fonts.sans,
     minWidth: "10rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     outlineStyle: "none",
     overflowX: "hidden",
     overflowY: "auto",
+    overscrollBehavior: "contain",
     paddingBlock: "0.25rem",
     paddingInline: "0.25rem",
+    transform: {
+      default: "scale(1)",
+      "@starting-style": {
+        default: "scale(0.96)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
+    transformOrigin: "var(--transform-origin, top left)",
+    transitionDuration: "150ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     zIndex: 50,
   },
   disabled: {
@@ -106,13 +135,19 @@ export const menuStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
     color: {
       default: colors.popoverForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "default",
     display: "flex",
@@ -124,17 +159,25 @@ export const menuStyles = stylex.create({
     paddingBlock: "0.375rem",
     paddingInline: "0.5rem",
     position: "relative",
+    touchAction: "manipulation",
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
   },
   itemDestructive: {
     backgroundColor: {
       default: "transparent",
-      ":hover": DESTRUCTIVE_HOVER,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: DESTRUCTIVE_HOVER,
+      },
     },
     color: {
       default: colors.destructive,
-      ":hover": colors.destructive,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.destructive,
+      },
     },
   },
   itemDestructiveHighlighted: {
@@ -173,7 +216,10 @@ export const menuStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.sm,
@@ -185,7 +231,10 @@ export const menuStyles = stylex.create({
     },
     color: {
       default: colors.foreground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "default",
     display: "inline-flex",
@@ -196,7 +245,9 @@ export const menuStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.25rem",
     paddingInline: "0.625rem",
+    touchAction: "manipulation",
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
   },
   menubarTriggerActive: {
     backgroundColor: colors.accent,

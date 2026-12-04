@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SelectSize = "default" | "sm";
 
@@ -35,6 +35,8 @@ export interface SelectPartOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const selectStyles = stylex.create({
   content: {
@@ -49,10 +51,29 @@ export const selectStyles = stylex.create({
     fontFamily: fonts.sans,
     maxHeight: "20rem",
     minWidth: "8rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     overflowX: "hidden",
     overflowY: "auto",
+    overscrollBehavior: "contain",
     paddingBlock: "0.25rem",
     paddingInline: "0.25rem",
+    transform: {
+      default: "scale(1)",
+      "@starting-style": {
+        default: "scale(0.96)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
+    transformOrigin: "var(--transform-origin, top center)",
+    transitionDuration: "160ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     zIndex: 50,
   },
   disabled: {
@@ -75,13 +96,19 @@ export const selectStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
     color: {
       default: colors.popoverForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "default",
     display: "flex",
@@ -94,7 +121,9 @@ export const selectStyles = stylex.create({
     paddingLeft: "0.5rem",
     paddingRight: "2rem",
     position: "relative",
+    touchAction: "manipulation",
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
   },
   itemHighlighted: {
@@ -156,8 +185,19 @@ export const selectStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.5rem",
     paddingInline: "0.75rem",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.98)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
     transitionDuration: "150ms",
-    transitionProperty: "border-color, box-shadow, color",
+    transitionProperty: "transform, border-color, box-shadow, color",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
     width: "fit-content",
   },

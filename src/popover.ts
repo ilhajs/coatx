@@ -2,23 +2,14 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface PopoverPartOptions {
   class?: string;
   style?: string;
 }
 
-const popIn = stylex.keyframes({
-  from: {
-    opacity: 0,
-    transform: "scale(0.96)",
-  },
-  to: {
-    opacity: 1,
-    transform: "scale(1)",
-  },
-});
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const popoverStyles = stylex.create({
   arrow: {
@@ -31,9 +22,6 @@ export const popoverStyles = stylex.create({
     width: "0.5rem",
   },
   content: {
-    animationDuration: "140ms",
-    animationName: popIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
     backgroundColor: colors.popover,
     borderColor: colors.border,
     borderRadius: radii.md,
@@ -44,9 +32,27 @@ export const popoverStyles = stylex.create({
     color: colors.popoverForeground,
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     outlineStyle: "none",
     paddingBlock: "1rem",
     paddingInline: "1rem",
+    transform: {
+      default: "scale(1)",
+      "@starting-style": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
+    transformOrigin: "var(--transform-origin, top center)",
+    transitionDuration: "160ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     width: "18rem",
     zIndex: 50,
   },
@@ -65,7 +71,7 @@ export const popoverStyles = stylex.create({
   },
 });
 
-/** Floating popover panel recipe. */
+/** Floating popover panel recipe (origin-aware via `--transform-origin`). */
 export const popoverContent = (options: PopoverPartOptions = {}): CoatxAttrs =>
   toAttrs([popoverStyles.content], options);
 

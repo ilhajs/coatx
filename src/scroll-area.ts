@@ -67,6 +67,7 @@ export const scrollAreaStyles = stylex.create({
     height: "100%",
     outlineStyle: "none",
     overflow: "auto",
+    overscrollBehavior: "contain",
     width: "100%",
   },
 });

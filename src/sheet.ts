@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
@@ -23,11 +23,14 @@ const fadeIn = stylex.keyframes({
 });
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const sheetStyles = stylex.create({
   backdrop: {
-    animationDuration: "180ms",
+    animationDuration: "200ms",
     animationName: fadeIn,
+    animationTimingFunction: motion.easeOut,
     backgroundColor: "oklch(0 0 0 / 0.5)",
     inset: 0,
     position: "fixed",
@@ -38,7 +41,10 @@ export const sheetStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.xs,
@@ -50,7 +56,10 @@ export const sheetStyles = stylex.create({
     },
     color: {
       default: colors.mutedForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "pointer",
     display: "inline-flex",
@@ -62,6 +71,19 @@ export const sheetStyles = stylex.create({
     position: "absolute",
     right: "1rem",
     top: "1rem",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty: "transform, background-color, color, box-shadow",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "1.75rem",
   },
   content: {
@@ -76,11 +98,25 @@ export const sheetStyles = stylex.create({
     flexDirection: "column",
     fontFamily: fonts.sans,
     gap: "1rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     outlineStyle: "none",
     overflowY: "auto",
+    overscrollBehavior: "contain",
     paddingBlock: "1.5rem",
     paddingInline: "1.5rem",
     position: "fixed",
+    transitionDuration: {
+      default: "320ms",
+      [REDUCED_MOTION]: "160ms",
+    },
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeDrawer,
     zIndex: 50,
   },
   description: {
@@ -106,23 +142,47 @@ export const sheetStyles = stylex.create({
     borderTopWidth: 1,
     bottom: 0,
     left: 0,
-    maxHeight: "85vh",
+    maxHeight: "85dvh",
+    paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
     right: 0,
+    transform: {
+      default: "translateY(0)",
+      "@starting-style": {
+        default: "translateY(100%)",
+        [REDUCED_MOTION]: "translateY(0)",
+      },
+    },
   },
   sideLeft: {
     borderRightWidth: 1,
     bottom: 0,
     left: 0,
     maxWidth: "24rem",
+    paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
     top: 0,
+    transform: {
+      default: "translateX(0)",
+      "@starting-style": {
+        default: "translateX(-100%)",
+        [REDUCED_MOTION]: "translateX(0)",
+      },
+    },
     width: "75%",
   },
   sideRight: {
     borderLeftWidth: 1,
     bottom: 0,
     maxWidth: "24rem",
+    paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
     right: 0,
     top: 0,
+    transform: {
+      default: "translateX(0)",
+      "@starting-style": {
+        default: "translateX(100%)",
+        [REDUCED_MOTION]: "translateX(0)",
+      },
+    },
     width: "75%",
   },
   sideTop: {
@@ -130,9 +190,17 @@ export const sheetStyles = stylex.create({
     borderBottomRightRadius: radii.lg,
     borderBottomWidth: 1,
     left: 0,
-    maxHeight: "85vh",
+    maxHeight: "85dvh",
+    paddingTop: "calc(1.5rem + env(safe-area-inset-top, 0px))",
     right: 0,
     top: 0,
+    transform: {
+      default: "translateY(0)",
+      "@starting-style": {
+        default: "translateY(-100%)",
+        [REDUCED_MOTION]: "translateY(0)",
+      },
+    },
   },
   title: {
     color: colors.foreground,

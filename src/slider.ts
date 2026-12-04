@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, radii, shadows } from "./tokens.stylex.js";
+import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SliderOrientation = "horizontal" | "vertical";
 
@@ -26,6 +26,8 @@ export interface SliderThumbOptions {
 }
 
 const FOCUS_RING = `0 0 0 4px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const sliderStyles = stylex.create({
   disabled: {
@@ -67,7 +69,10 @@ export const sliderStyles = stylex.create({
     boxShadow: {
       default: shadows.sm,
       ":focus-visible": FOCUS_RING,
-      ":hover": FOCUS_RING,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: FOCUS_RING,
+      },
     },
     boxSizing: "border-box",
     cursor: {
@@ -79,8 +84,17 @@ export const sliderStyles = stylex.create({
     flexShrink: 0,
     height: "1rem",
     outlineStyle: "none",
+    transform: {
+      default: "scale(1)",
+      ":active": {
+        default: "scale(1.12)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
     transitionDuration: "150ms",
-    transitionProperty: "box-shadow, border-color",
+    transitionProperty: "transform, box-shadow, border-color",
+    transitionTimingFunction: motion.easeOut,
+    WebkitTapHighlightColor: "transparent",
     width: "1rem",
   },
   track: {

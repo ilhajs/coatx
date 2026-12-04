@@ -2,23 +2,14 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface TooltipPartOptions {
   class?: string;
   style?: string;
 }
 
-const fadeIn = stylex.keyframes({
-  from: {
-    opacity: 0,
-    transform: "scale(0.95)",
-  },
-  to: {
-    opacity: 1,
-    transform: "scale(1)",
-  },
-});
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const tooltipStyles = stylex.create({
   arrow: {
@@ -28,9 +19,6 @@ export const tooltipStyles = stylex.create({
     width: "0.4375rem",
   },
   content: {
-    animationDuration: "120ms",
-    animationName: fadeIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
     backgroundColor: colors.primary,
     borderRadius: radii.md,
     boxShadow: shadows.sm,
@@ -40,15 +28,33 @@ export const tooltipStyles = stylex.create({
     fontSize: "0.75rem",
     lineHeight: 1.35,
     maxWidth: "20rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     paddingBlock: "0.375rem",
     paddingInline: "0.75rem",
     textWrap: "balance",
+    transform: {
+      default: "scale(1)",
+      "@starting-style": {
+        default: "scale(0.96)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
+    transformOrigin: "var(--transform-origin, bottom center)",
+    transitionDuration: "125ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     width: "fit-content",
     zIndex: 50,
   },
 });
 
-/** Floating tooltip bubble recipe. */
+/** Floating tooltip bubble recipe (origin-aware, 125ms ease-out). */
 export const tooltipContent = (options: TooltipPartOptions = {}): CoatxAttrs =>
   toAttrs([tooltipStyles.content], options);
 

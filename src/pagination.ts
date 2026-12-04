@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type PaginationLinkSize = "default" | "icon";
 
@@ -20,6 +20,8 @@ export interface PaginationLinkOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const paginationStyles = stylex.create({
   content: {
@@ -53,7 +55,10 @@ export const paginationStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -66,7 +71,10 @@ export const paginationStyles = stylex.create({
     boxSizing: "border-box",
     color: {
       default: colors.foreground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "pointer",
     display: "inline-flex",
@@ -80,9 +88,20 @@ export const paginationStyles = stylex.create({
     outlineStyle: "none",
     paddingInline: "0.625rem",
     textDecoration: "none",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.97)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
     transitionDuration: "150ms",
-    transitionProperty: "background-color, border-color, color, box-shadow",
+    transitionProperty:
+      "transform, background-color, border-color, color, box-shadow",
+    transitionTimingFunction: motion.easeOut,
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
   },
   linkActive: {

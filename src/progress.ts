@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export interface ProgressPartOptions {
   class?: string;
@@ -10,15 +10,19 @@ export interface ProgressPartOptions {
 }
 
 const TRACK_BG = `color-mix(in oklab, ${colors.primary} 20%, transparent)`;
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const progressStyles = stylex.create({
   indicator: {
     backgroundColor: colors.primary,
     borderRadius: radii.full,
     height: "100%",
-    transitionDuration: "200ms",
-    transitionProperty: "transform, width",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionDuration: {
+      default: "220ms",
+      [REDUCED_MOTION]: "0ms",
+    },
+    transitionProperty: "transform",
+    transitionTimingFunction: motion.easeOut,
     width: "100%",
   },
   label: {

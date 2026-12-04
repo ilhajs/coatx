@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type DialogSize = "sm" | "default" | "lg" | "xl";
 
@@ -34,12 +34,14 @@ const popIn = stylex.keyframes({
 });
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const dialogStyles = stylex.create({
   backdrop: {
-    animationDuration: "150ms",
+    animationDuration: "180ms",
     animationName: fadeIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+    animationTimingFunction: motion.easeOut,
     backgroundColor: "oklch(0 0 0 / 0.5)",
     inset: 0,
     position: "fixed",
@@ -50,7 +52,10 @@ export const dialogStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.xs,
@@ -62,7 +67,10 @@ export const dialogStyles = stylex.create({
     },
     color: {
       default: colors.mutedForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "pointer",
     display: "inline-flex",
@@ -70,7 +78,10 @@ export const dialogStyles = stylex.create({
     justifyContent: "center",
     opacity: {
       default: 0.75,
-      ":hover": 1,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: 1,
+      },
     },
     outlineStyle: "none",
     paddingBlock: 0,
@@ -78,14 +89,32 @@ export const dialogStyles = stylex.create({
     position: "absolute",
     right: "1rem",
     top: "1rem",
-    transitionDuration: "150ms",
-    transitionProperty: "background-color, color, opacity, box-shadow",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty:
+      "transform, background-color, color, opacity, box-shadow",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "1.75rem",
   },
   content: {
-    animationDuration: "160ms",
-    animationName: popIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+    animationDuration: {
+      default: "200ms",
+      [REDUCED_MOTION]: "150ms",
+    },
+    animationName: {
+      default: popIn,
+      [REDUCED_MOTION]: fadeIn,
+    },
+    animationTimingFunction: motion.easeOut,
     backgroundColor: colors.background,
     borderColor: colors.border,
     borderRadius: radii.lg,
@@ -98,15 +127,17 @@ export const dialogStyles = stylex.create({
     fontFamily: fonts.sans,
     gap: "1rem",
     left: "50%",
-    maxHeight: "calc(100vh - 2rem)",
+    maxHeight: "calc(100dvh - 2rem)",
     maxWidth: "calc(100% - 2rem)",
     outlineStyle: "none",
     overflowY: "auto",
+    overscrollBehavior: "contain",
     paddingBlock: "1.5rem",
     paddingInline: "1.5rem",
     position: "fixed",
     top: "50%",
     transform: "translate(-50%, -50%)",
+    transformOrigin: "center",
     width: "100%",
     zIndex: 50,
   },

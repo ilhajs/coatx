@@ -419,6 +419,19 @@ describe("coatx compiled CSS & recipes", () => {
     );
   });
 
+  test("dist/styles.css enforces motion, reduced-motion, and mobile-native UX rules", async () => {
+    const css = await readFile(DIST_CSS_PATH, "utf-8");
+
+    expect(css).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(css).toContain("@media (pointer: coarse)");
+    expect(css).toContain("@starting-style");
+    expect(css).toContain("touch-action:manipulation");
+    expect(css).toContain("overscroll-behavior:contain");
+    expect(css).toContain("var(--transform-origin");
+    expect(css).not.toMatch(/scale\(0\)/u);
+  });
+
   test("themes emit distinct scoped classes and runtime token overrides match StyleX var names", () => {
     const light = theme("light");
     const dark = theme("dark");

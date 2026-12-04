@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, radii, shadows } from "./tokens.stylex.js";
+import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface RadioGroupOptions {
   orientation?: "horizontal" | "vertical";
@@ -26,6 +26,7 @@ export interface RadioIndicatorOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const radioStyles = stylex.create({
   base: {
@@ -60,9 +61,19 @@ export const radioStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
-    transitionDuration: "150ms",
-    transitionProperty: "border-color, box-shadow, color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty: "transform, border-color, box-shadow, color",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "1rem",
   },
   checked: {
@@ -88,15 +99,23 @@ export const radioStyles = stylex.create({
     borderRadius: radii.full,
     display: "block",
     height: "0.5rem",
+    opacity: 1,
     pointerEvents: "none",
     transform: "scale(1)",
-    transitionDuration: "120ms",
-    transitionProperty: "transform, opacity",
+    transitionDuration: "140ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     width: "0.5rem",
   },
   indicatorHidden: {
     opacity: 0,
-    transform: "scale(0)",
+    transform: {
+      default: "scale(0.65)",
+      [REDUCED_MOTION]: "scale(1)",
+    },
   },
   invalid: {
     borderColor: colors.destructive,

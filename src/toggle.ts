@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToggleVariant = "default" | "outline";
 
@@ -24,6 +24,8 @@ export interface ToggleGroupOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const toggleStyles = stylex.create({
   base: {
@@ -31,7 +33,10 @@ export const toggleStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.muted,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.muted,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -44,7 +49,10 @@ export const toggleStyles = stylex.create({
     boxSizing: "border-box",
     color: {
       default: colors.foreground,
-      ":hover": colors.mutedForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.mutedForeground,
+      },
     },
     cursor: {
       default: "pointer",
@@ -62,9 +70,20 @@ export const toggleStyles = stylex.create({
       ":disabled": 0.5,
     },
     outlineStyle: "none",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.97)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
     transitionDuration: "150ms",
-    transitionProperty: "background-color, border-color, color, box-shadow",
+    transitionProperty:
+      "transform, background-color, border-color, color, box-shadow",
+    transitionTimingFunction: motion.easeOut,
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
   },
   disabled: {
@@ -103,7 +122,10 @@ export const toggleStyles = stylex.create({
   variantOutline: {
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: colors.input,
     boxShadow: {
@@ -112,7 +134,10 @@ export const toggleStyles = stylex.create({
     },
     color: {
       default: colors.foreground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
   },
 });

@@ -17,6 +17,9 @@ export interface CommandItemOptions {
   style?: string;
 }
 
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const COARSE_POINTER = "@media (pointer: coarse)";
+
 export const commandStyles = stylex.create({
   disabled: {
     cursor: "not-allowed",
@@ -53,11 +56,15 @@ export const commandStyles = stylex.create({
     display: "flex",
     flexGrow: 1,
     fontFamily: fonts.sans,
-    fontSize: "0.875rem",
+    fontSize: {
+      default: "0.875rem",
+      [COARSE_POINTER]: "1rem",
+    },
     height: "2.5rem",
     outlineStyle: "none",
     paddingBlock: "0.625rem",
     paddingInline: 0,
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
     "::placeholder": {
       color: colors.mutedForeground,
@@ -78,13 +85,19 @@ export const commandStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
     color: {
       default: colors.popoverForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "default",
     display: "flex",
@@ -96,7 +109,9 @@ export const commandStyles = stylex.create({
     paddingBlock: "0.375rem",
     paddingInline: "0.5rem",
     position: "relative",
+    touchAction: "manipulation",
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
   },
   itemHighlighted: {
     backgroundColor: colors.accent,
@@ -109,6 +124,7 @@ export const commandStyles = stylex.create({
     maxHeight: "18.75rem",
     overflowX: "hidden",
     overflowY: "auto",
+    overscrollBehavior: "contain",
   },
   root: {
     backgroundColor: colors.popover,

@@ -50,3 +50,10 @@ export const shadows = stylex.defineVars({
   sm: "0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1)",
   xs: "0 1px 2px 0 oklch(0 0 0 / 0.05)",
 });
+
+/** Strong custom motion curves for responsive UI feedback, on-screen movement, and drawers. */
+export const motion = stylex.defineVars({
+  easeDrawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+  easeInOut: "cubic-bezier(0.77, 0, 0.175, 1)",
+  easeOut: "cubic-bezier(0.23, 1, 0.32, 1)",
+});

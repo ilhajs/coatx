@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type InputSize = "default" | "sm" | "lg";
 
@@ -16,6 +16,7 @@ export interface InputRecipeOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const COARSE_POINTER = "@media (pointer: coarse)";
 
 export const inputStyles = stylex.create({
   addon: {
@@ -50,7 +51,10 @@ export const inputStyles = stylex.create({
     },
     display: "flex",
     fontFamily: fonts.sans,
-    fontSize: "0.875rem",
+    fontSize: {
+      default: "0.875rem",
+      [COARSE_POINTER]: "1rem",
+    },
     lineHeight: 1.5,
     minWidth: 0,
     opacity: {
@@ -60,7 +64,8 @@ export const inputStyles = stylex.create({
     outlineStyle: "none",
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeOut,
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
     "::placeholder": {
       color: colors.mutedForeground,
@@ -107,7 +112,10 @@ export const inputStyles = stylex.create({
     paddingInline: "0.875rem",
   },
   sizeSm: {
-    fontSize: "0.8125rem",
+    fontSize: {
+      default: "0.8125rem",
+      [COARSE_POINTER]: "1rem",
+    },
     height: "2rem",
     paddingBlock: "0.25rem",
     paddingInline: "0.625rem",

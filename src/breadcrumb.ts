@@ -9,6 +9,8 @@ export interface BreadcrumbPartOptions {
   style?: string;
 }
 
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+
 export const breadcrumbStyles = stylex.create({
   ellipsis: {
     alignItems: "center",
@@ -26,11 +28,16 @@ export const breadcrumbStyles = stylex.create({
   link: {
     color: {
       default: colors.mutedForeground,
-      ":hover": colors.foreground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.foreground,
+      },
     },
     textDecoration: "none",
+    touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "color",
+    WebkitTapHighlightColor: "transparent",
   },
   list: {
     alignItems: "center",

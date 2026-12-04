@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ButtonVariant =
   | "default"
@@ -32,6 +32,8 @@ export interface ButtonRecipeOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const buttonStyles = stylex.create({
   base: {
@@ -68,11 +70,20 @@ export const buttonStyles = stylex.create({
       ":disabled": "none",
     },
     textDecoration: "none",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.97)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
     transitionDuration: "150ms",
     transitionProperty:
-      "background-color, border-color, color, box-shadow, opacity",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+      "transform, background-color, border-color, color, box-shadow, opacity",
+    transitionTimingFunction: motion.easeOut,
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
   },
   disabled: {
@@ -134,14 +145,20 @@ export const buttonStyles = stylex.create({
   variantDefault: {
     backgroundColor: {
       default: colors.primary,
-      ":hover": `color-mix(in oklab, ${colors.primary} 90%, transparent)`,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: `color-mix(in oklab, ${colors.primary} 90%, transparent)`,
+      },
     },
     color: colors.primaryForeground,
   },
   variantDestructive: {
     backgroundColor: {
       default: colors.destructive,
-      ":hover": `color-mix(in oklab, ${colors.destructive} 90%, transparent)`,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: `color-mix(in oklab, ${colors.destructive} 90%, transparent)`,
+      },
     },
     boxShadow: {
       default: "none",
@@ -152,11 +169,17 @@ export const buttonStyles = stylex.create({
   variantGhost: {
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     color: {
       default: colors.foreground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
   },
   variantLink: {
@@ -167,14 +190,21 @@ export const buttonStyles = stylex.create({
     paddingInline: 0,
     textDecoration: {
       default: "none",
-      ":hover": "underline",
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: "underline",
+      },
     },
     textUnderlineOffset: "4px",
+    transform: "none",
   },
   variantOutline: {
     backgroundColor: {
       default: colors.background,
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: colors.border,
     boxShadow: {
@@ -183,13 +213,19 @@ export const buttonStyles = stylex.create({
     },
     color: {
       default: colors.foreground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
   },
   variantSecondary: {
     backgroundColor: {
       default: colors.secondary,
-      ":hover": `color-mix(in oklab, ${colors.secondary} 80%, transparent)`,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: `color-mix(in oklab, ${colors.secondary} 80%, transparent)`,
+      },
     },
     color: colors.secondaryForeground,
   },

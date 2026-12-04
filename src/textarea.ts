@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface TextareaRecipeOptions {
   invalid?: boolean;
@@ -13,6 +13,7 @@ export interface TextareaRecipeOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const COARSE_POINTER = "@media (pointer: coarse)";
 
 export const textareaStyles = stylex.create({
   base: {
@@ -37,7 +38,10 @@ export const textareaStyles = stylex.create({
     },
     display: "flex",
     fontFamily: fonts.sans,
-    fontSize: "0.875rem",
+    fontSize: {
+      default: "0.875rem",
+      [COARSE_POINTER]: "1rem",
+    },
     lineHeight: 1.5,
     minHeight: "4rem",
     opacity: {
@@ -50,7 +54,8 @@ export const textareaStyles = stylex.create({
     resize: "vertical",
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeOut,
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
     "::placeholder": {
       color: colors.mutedForeground,

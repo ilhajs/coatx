@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type TabsOrientation = "horizontal" | "vertical";
 
@@ -34,6 +34,7 @@ export interface TabsPanelOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
 export const tabsStyles = stylex.create({
   disabled: {
@@ -99,7 +100,10 @@ export const tabsStyles = stylex.create({
     boxSizing: "border-box",
     color: {
       default: colors.mutedForeground,
-      ":hover": colors.foreground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.foreground,
+      },
     },
     cursor: {
       default: "pointer",
@@ -120,10 +124,12 @@ export const tabsStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.25rem",
     paddingInline: "0.625rem",
+    touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "background-color, border-color, color, box-shadow",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeOut,
     userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
   },
   tabLine: {

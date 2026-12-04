@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export interface AccordionPartOptions {
   class?: string;
@@ -23,6 +23,7 @@ export interface AccordionContentOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
 export const accordionStyles = stylex.create({
   content: {
@@ -88,10 +89,17 @@ export const accordionStyles = stylex.create({
     textAlign: "left",
     textDecoration: {
       default: "none",
-      ":hover": "underline",
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: "underline",
+      },
     },
+    touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "color, box-shadow",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "100%",
   },
   triggerOpen: {

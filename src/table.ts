@@ -16,6 +16,7 @@ export interface TableRowOptions {
 }
 
 const MUTED_HALF = `color-mix(in oklab, ${colors.muted} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
 export const tableStyles = stylex.create({
   body: {
@@ -63,7 +64,10 @@ export const tableStyles = stylex.create({
   row: {
     backgroundColor: {
       default: "transparent",
-      ":hover": MUTED_HALF,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: MUTED_HALF,
+      },
     },
     borderBottomColor: colors.border,
     borderBottomStyle: "solid",

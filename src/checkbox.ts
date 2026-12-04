@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, radii, shadows } from "./tokens.stylex.js";
+import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface CheckboxRecipeOptions {
   checked?: boolean;
@@ -27,6 +27,7 @@ export interface CheckboxGroupOptions {
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const checkboxStyles = stylex.create({
   base: {
@@ -61,9 +62,20 @@ export const checkboxStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
-    transitionDuration: "150ms",
-    transitionProperty: "background-color, border-color, box-shadow, color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty:
+      "transform, background-color, border-color, box-shadow, color",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "1rem",
   },
   checked: {

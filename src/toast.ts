@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToastVariant = "default" | "destructive" | "success";
 
@@ -17,18 +17,9 @@ export interface ToastPartOptions {
   style?: string;
 }
 
-const slideIn = stylex.keyframes({
-  from: {
-    opacity: 0,
-    transform: "translateY(0.5rem)",
-  },
-  to: {
-    opacity: 1,
-    transform: "translateY(0)",
-  },
-});
-
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const toastStyles = stylex.create({
   action: {
@@ -36,7 +27,10 @@ export const toastStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.secondary,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.secondary,
+      },
     },
     borderColor: colors.border,
     borderRadius: radii.sm,
@@ -57,14 +51,22 @@ export const toastStyles = stylex.create({
     justifyContent: "center",
     outlineStyle: "none",
     paddingInline: "0.625rem",
-    transitionDuration: "150ms",
-    transitionProperty: "background-color, color, box-shadow",
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.97)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty: "transform, background-color, color, box-shadow",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
   },
   base: {
     alignItems: "center",
-    animationDuration: "180ms",
-    animationName: slideIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
     backgroundColor: colors.popover,
     borderColor: colors.border,
     borderRadius: radii.lg,
@@ -78,10 +80,30 @@ export const toastStyles = stylex.create({
     gap: "0.75rem",
     justifyContent: "space-between",
     maxWidth: "24rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     paddingBlock: "0.875rem",
     paddingInline: "1rem",
     pointerEvents: "auto",
     position: "relative",
+    transform: {
+      default: "translateY(0)",
+      "@starting-style": {
+        default: "translateY(100%)",
+        [REDUCED_MOTION]: "translateY(0)",
+      },
+    },
+    transitionDuration: {
+      default: "400ms",
+      [REDUCED_MOTION]: "180ms",
+    },
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: "ease",
     width: "100%",
   },
   close: {
@@ -89,7 +111,10 @@ export const toastStyles = stylex.create({
     appearance: "none",
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accent,
+      },
     },
     borderColor: "transparent",
     borderRadius: radii.xs,
@@ -97,7 +122,10 @@ export const toastStyles = stylex.create({
     borderWidth: 1,
     color: {
       default: colors.mutedForeground,
-      ":hover": colors.accentForeground,
+      ":hover": {
+        default: null,
+        [FINE_HOVER]: colors.accentForeground,
+      },
     },
     cursor: "pointer",
     display: "inline-flex",
@@ -107,6 +135,19 @@ export const toastStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
+    touchAction: "manipulation",
+    transform: {
+      default: "none",
+      ":active": {
+        default: "scale(0.95)",
+        [REDUCED_MOTION]: "none",
+      },
+    },
+    transitionDuration: "140ms",
+    transitionProperty: "transform, background-color, color",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "1.5rem",
   },
   description: {
@@ -116,7 +157,7 @@ export const toastStyles = stylex.create({
     marginBlock: 0,
   },
   region: {
-    bottom: "1rem",
+    bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
@@ -124,7 +165,7 @@ export const toastStyles = stylex.create({
     maxWidth: "calc(100vw - 2rem)",
     pointerEvents: "none",
     position: "fixed",
-    right: "1rem",
+    right: "calc(1rem + env(safe-area-inset-right, 0px))",
     width: "24rem",
     zIndex: 100,
   },
@@ -150,11 +191,11 @@ const variantMap = {
   success: toastStyles.variantSuccess,
 } as const;
 
-/** Fixed viewport region that stacks toast notifications. */
+/** Fixed viewport region that stacks toast notifications (safe-area aware). */
 export const toastRegion = (options: ToastPartOptions = {}): CoatxAttrs =>
   toAttrs([toastStyles.region], options);
 
-/** Individual toast notification card recipe. */
+/** Individual toast notification card recipe (interruptible CSS transition). */
 export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
   const { class: extraClass, style: extraStyle, variant = "default" } = options;
 

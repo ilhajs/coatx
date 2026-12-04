@@ -2,29 +2,17 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface HoverCardOptions {
   class?: string;
   style?: string;
 }
 
-const fadeIn = stylex.keyframes({
-  from: {
-    opacity: 0,
-    transform: "scale(0.96)",
-  },
-  to: {
-    opacity: 1,
-    transform: "scale(1)",
-  },
-});
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const hoverCardStyles = stylex.create({
   content: {
-    animationDuration: "140ms",
-    animationName: fadeIn,
-    animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
     backgroundColor: colors.popover,
     borderColor: colors.border,
     borderRadius: radii.md,
@@ -35,14 +23,32 @@ export const hoverCardStyles = stylex.create({
     color: colors.popoverForeground,
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    opacity: {
+      default: 1,
+      "@starting-style": 0,
+    },
     outlineStyle: "none",
     paddingBlock: "1rem",
     paddingInline: "1rem",
+    transform: {
+      default: "scale(1)",
+      "@starting-style": {
+        default: "scale(0.96)",
+        [REDUCED_MOTION]: "scale(1)",
+      },
+    },
+    transformOrigin: "var(--transform-origin, top center)",
+    transitionDuration: "160ms",
+    transitionProperty: {
+      default: "transform, opacity",
+      [REDUCED_MOTION]: "opacity",
+    },
+    transitionTimingFunction: motion.easeOut,
     width: "16rem",
     zIndex: 50,
   },
 });
 
-/** Floating hover-card preview panel recipe. */
+/** Floating hover-card preview panel recipe (origin-aware). */
 export const hoverCardContent = (options: HoverCardOptions = {}): CoatxAttrs =>
   toAttrs([hoverCardStyles.content], options);

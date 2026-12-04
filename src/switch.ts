@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs } from "./attrs.js";
-import { colors, radii, shadows } from "./tokens.stylex.js";
+import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SwitchSize = "default" | "sm";
 
@@ -22,6 +22,7 @@ export interface SwitchThumbOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 export const switchStyles = stylex.create({
   checked: {
@@ -59,9 +60,12 @@ export const switchStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
-    transitionDuration: "150ms",
+    touchAction: "manipulation",
+    transitionDuration: "160ms",
     transitionProperty: "background-color, border-color, box-shadow",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeOut,
+    userSelect: "none",
+    WebkitTapHighlightColor: "transparent",
     width: "2rem",
   },
   rootSm: {
@@ -76,9 +80,12 @@ export const switchStyles = stylex.create({
     height: "0.875rem",
     pointerEvents: "none",
     transform: "translateX(0)",
-    transitionDuration: "150ms",
+    transitionDuration: {
+      default: "180ms",
+      [REDUCED_MOTION]: "0ms",
+    },
     transitionProperty: "transform, background-color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeInOut,
     width: "0.875rem",
   },
   thumbChecked: {
