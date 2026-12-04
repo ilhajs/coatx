@@ -1,6 +1,21 @@
-export type { CoatxAttrs, StyleArg } from "./attrs.js";
+export type {
+  CoatxAttrs,
+  CoatxExtraOptions,
+  CoatxStyleObject,
+  CoatxStyleValue,
+  StyleArg,
+} from "./attrs.js";
 
 export { toAttrs } from "./attrs.js";
+
+export type {
+  ClassPropName,
+  CoatxConfig,
+  ConfigureCoatxOptions,
+  StyleFormat,
+} from "./config.js";
+
+export { configureCoatx, getCoatxConfig, resetCoatxConfig } from "./config.js";
 
 export * from "./accordion.js";
 

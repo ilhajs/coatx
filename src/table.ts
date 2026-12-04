@@ -1,18 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
-export interface TablePartOptions {
-  class?: string;
-  style?: string;
-}
+export type TablePartOptions = CoatxExtraOptions;
 
-export interface TableRowOptions {
+export interface TableRowOptions extends CoatxExtraOptions {
   selected?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const MUTED_HALF = `color-mix(in oklab, ${colors.muted} 50%, transparent)`;
@@ -110,12 +105,9 @@ export const tableFooter = (options: TablePartOptions = {}): CoatxAttrs =>
 
 /** `<tr>` recipe with optional selected highlight. */
 export const tableRow = (options: TableRowOptions = {}): CoatxAttrs => {
-  const { class: extraClass, selected = false, style: extraStyle } = options;
+  const { selected = false } = options;
 
-  return toAttrs([tableStyles.row, selected && tableStyles.rowSelected], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([tableStyles.row, selected && tableStyles.rowSelected], {});
 };
 
 /** `<th>` column header cell recipe. */

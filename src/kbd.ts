@@ -1,13 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
-export interface KbdOptions {
-  class?: string;
-  style?: string;
-}
+export type KbdOptions = CoatxExtraOptions;
 
 export const kbdStyles = stylex.create({
   base: {

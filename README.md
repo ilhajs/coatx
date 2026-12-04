@@ -3,7 +3,7 @@
 Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/) — inspired by [Basecoat](https://github.com/hunvreus/basecoat) and shadcn/ui's Tailwind v4 `oklch` design tokens.
 
 - **Dual-mode build** — works **with zero StyleX bundler plugin** (import `coatx/styles.css` + spread recipe attributes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`).
-- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes return standard HTML `{ class, style }` via `stylex.attrs(...)`.
+- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes emit `{ class, style }` by default, or `{ className, style: { ... } }` for React via `configureCoatx({ classProp: "className" })`.
 - **No global CSS reset** — scoped semantic `oklch` tokens and atomic classes only, so `coatx` coexists with existing stylesheets (e.g. daisyUI).
 
 ## Install

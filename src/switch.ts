@@ -1,24 +1,20 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SwitchSize = "default" | "sm";
 
-export interface SwitchRecipeOptions {
+export interface SwitchRecipeOptions extends CoatxExtraOptions {
   checked?: boolean;
   disabled?: boolean;
   size?: SwitchSize;
-  class?: string;
-  style?: string;
 }
 
-export interface SwitchThumbOptions {
+export interface SwitchThumbOptions extends CoatxExtraOptions {
   checked?: boolean;
   size?: SwitchSize;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -102,13 +98,7 @@ export const switchStyles = stylex.create({
 
 /** shadcn/ui switch track recipe. */
 export const switchRoot = (options: SwitchRecipeOptions = {}): CoatxAttrs => {
-  const {
-    checked = false,
-    class: extraClass,
-    disabled = false,
-    size = "default",
-    style: extraStyle,
-  } = options;
+  const { checked = false, disabled = false, size = "default" } = options;
 
   return toAttrs(
     [
@@ -117,18 +107,13 @@ export const switchRoot = (options: SwitchRecipeOptions = {}): CoatxAttrs => {
       checked && switchStyles.checked,
       disabled && switchStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Sliding thumb inside a switch track. */
 export const switchThumb = (options: SwitchThumbOptions = {}): CoatxAttrs => {
-  const {
-    checked = false,
-    class: extraClass,
-    size = "default",
-    style: extraStyle,
-  } = options;
+  const { checked = false, size = "default" } = options;
 
   const checkedTransform =
     size === "sm" ? switchStyles.thumbSmChecked : switchStyles.thumbChecked;
@@ -139,6 +124,6 @@ export const switchThumb = (options: SwitchThumbOptions = {}): CoatxAttrs => {
       size === "sm" && switchStyles.thumbSm,
       checked && checkedTransform,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

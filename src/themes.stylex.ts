@@ -1,5 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
 
+import { formatAttrs } from "./attrs.js";
+import type {
+  CoatxAttrs,
+  CoatxExtraOptions,
+  CoatxStyleValue,
+} from "./attrs.js";
 import { colors } from "./tokens.stylex.js";
 
 /** Explicit light theme — resets tokens even when nested inside a dark scope. */
@@ -60,10 +66,7 @@ export type ColorTokenOverrides = Partial<Record<ColorTokenName, string>>;
 
 export type ThemeMode = "light" | "dark";
 
-export interface ThemeAttrs {
-  class?: string;
-  style?: string;
-}
+export type ThemeAttrs = CoatxAttrs;
 
 const CSS_VAR_PATTERN = /^var\((?<name>--[^,)]+)/u;
 
@@ -74,13 +77,13 @@ const extractVarName = (token: string): string | undefined =>
   CSS_VAR_PATTERN.exec(token)?.groups?.name;
 
 /**
- * Turn color token overrides into an inline CSS custom-property string scoped to
- * the element you spread it on. Works with zero StyleX bundler plugin.
+ * Turn color token overrides into a CSS custom-property map (`{ "--x...": value }`).
  */
-export const tokenOverrides = (
+export const tokenOverrideVars = (
   overrides: ColorTokenOverrides
-): string | undefined => {
-  const declarations: string[] = [];
+): Record<string, string> | undefined => {
+  const vars: Record<string, string> = {};
+  let hasAny = false;
 
   for (const [key, tokenValue] of Object.entries(colors)) {
     if (key === "__varGroupHash__" || !isNonEmptyString(tokenValue)) {
@@ -97,36 +100,61 @@ export const tokenOverrides = (
     const cssVar = extractVarName(tokenValue);
 
     if (cssVar) {
-      declarations.push(`${cssVar}:${override}`);
+      vars[cssVar] = override;
+      hasAny = true;
     }
   }
 
-  return declarations.length > 0 ? declarations.join(";") : undefined;
+  return hasAny ? vars : undefined;
 };
 
 /**
- * Scoped theme attributes (`{ class, style }`) for a light or dark subtree,
- * with optional runtime color overrides (e.g. brand accent `primary` + `ring`).
+ * Turn color token overrides into an inline CSS custom-property string scoped to
+ * the element you spread it on. Works with zero StyleX bundler plugin.
+ */
+export const tokenOverrides = (
+  overrides: ColorTokenOverrides
+): string | undefined => {
+  const vars = tokenOverrideVars(overrides);
+
+  if (!vars) {
+    return undefined;
+  }
+
+  return Object.entries(vars)
+    .map(([cssVar, value]) => `${cssVar}:${value}`)
+    .join(";");
+};
+
+const isString = (value: CoatxStyleValue | undefined): value is string =>
+  typeof value === "string";
+
+/**
+ * Scoped theme attributes for a light or dark subtree, with optional runtime
+ * color overrides (e.g. brand accent `primary` + `ring`). Honors `configureCoatx()`
+ * (`class` or `className`, `string` or `object` style).
  */
 export const theme = (
   mode: ThemeMode = "light",
-  overrides?: ColorTokenOverrides
+  overrides?: ColorTokenOverrides,
+  extra?: CoatxExtraOptions
 ): ThemeAttrs => {
-  const base = stylex.attrs(mode === "dark" ? darkTheme : lightTheme);
+  const overrideVars = overrides ? tokenOverrideVars(overrides) : undefined;
   const inline = overrides ? tokenOverrides(overrides) : undefined;
+  const extraStyle = extra?.style;
 
-  const style =
-    base.style && inline ? `${base.style};${inline}` : (base.style ?? inline);
+  let style = extraStyle ?? inline;
 
-  const out: ThemeAttrs = {};
-
-  if (base.class) {
-    out.class = base.class;
+  if (inline && isString(extraStyle)) {
+    style = `${inline};${extraStyle}`;
+  } else if (overrideVars && extraStyle && !isString(extraStyle)) {
+    style = { ...overrideVars, ...extraStyle };
   }
 
-  if (style) {
-    out.style = style;
-  }
+  const base = stylex.attrs(mode === "dark" ? darkTheme : lightTheme);
 
-  return out;
+  return formatAttrs(base.class, base.style, {
+    ...extra,
+    style,
+  });
 };

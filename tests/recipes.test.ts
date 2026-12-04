@@ -51,6 +51,11 @@ import {
   commandShortcut,
 } from "../dist/command.js";
 import {
+  configureCoatx,
+  getCoatxConfig,
+  resetCoatxConfig,
+} from "../dist/config.js";
+import {
   dialogBackdrop,
   dialogClose,
   dialogContent,
@@ -488,5 +493,68 @@ describe("coatx compiled CSS & recipes", () => {
     expect(composed.class).toBe(
       stylex.attrs(buttonStyles.base, buttonStyles.variantDestructive).class
     );
+  });
+
+  test("supports global and per-call class vs className and styleFormat configuration", () => {
+    expect(getCoatxConfig()).toEqual({
+      classProp: "class",
+      styleFormat: "string",
+    });
+
+    // Per-call React override leaves global config untouched.
+    const perCall = button({
+      className: "react-btn",
+      classProp: "className",
+      style: { marginTop: 8 },
+      variant: "outline",
+    });
+
+    expect(perCall.class).toBeUndefined();
+    expect(perCall.className).toContain("react-btn");
+    expect(perCall.style).toEqual({ marginTop: 8 });
+    expect(getCoatxConfig().classProp).toBe("class");
+
+    // Global React mode emits className + object styles across recipes and theme().
+    try {
+      configureCoatx({ classProp: "className" });
+      expect(getCoatxConfig()).toEqual({
+        classProp: "className",
+        styleFormat: "object",
+      });
+
+      const reactBtn = button({
+        className: "cta",
+        style: "margin-top:4px;opacity:0.9",
+        variant: "default",
+      });
+
+      expect(reactBtn.class).toBeUndefined();
+      expect(reactBtn.className).toContain("cta");
+      expect(reactBtn.style).toEqual({ marginTop: "4px", opacity: "0.9" });
+
+      const primaryVar =
+        /^var\((?<name>--[^,)]+)/u.exec(String(colors.primary))?.groups?.name ??
+        "";
+
+      const reactTheme = theme("dark", { primary: "oklch(0.62 0.21 255)" });
+      expect(reactTheme.class).toBeUndefined();
+      expect(reactTheme.className).toBe(stylex.attrs(darkTheme).class);
+      expect(reactTheme.style).toEqual({
+        [primaryVar]: "oklch(0.62 0.21 255)",
+      });
+
+      // Explicit styleFormat override with className.
+      configureCoatx({ classProp: "className", styleFormat: "string" });
+      const strBtn = button({ style: { marginTop: "4px" } });
+      expect(strBtn.className).toBeTruthy();
+      expect(strBtn.style).toBe("margin-top:4px");
+    } finally {
+      resetCoatxConfig();
+    }
+
+    expect(getCoatxConfig()).toEqual({
+      classProp: "class",
+      styleFormat: "string",
+    });
   });
 });

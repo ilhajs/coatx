@@ -1,37 +1,28 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SelectSize = "default" | "sm";
 
-export interface SelectTriggerOptions {
+export interface SelectTriggerOptions extends CoatxExtraOptions {
   size?: SelectSize;
   invalid?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface SelectItemOptions {
+export interface SelectItemOptions extends CoatxExtraOptions {
   highlighted?: boolean;
   selected?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface SelectValueOptions {
+export interface SelectValueOptions extends CoatxExtraOptions {
   placeholder?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface SelectPartOptions {
-  class?: string;
-  style?: string;
-}
+export type SelectPartOptions = CoatxExtraOptions;
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
@@ -218,13 +209,7 @@ export const selectStyles = stylex.create({
 export const selectTrigger = (
   options: SelectTriggerOptions = {}
 ): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    invalid = false,
-    size = "default",
-    style: extraStyle,
-  } = options;
+  const { disabled = false, invalid = false, size = "default" } = options;
 
   return toAttrs(
     [
@@ -233,7 +218,7 @@ export const selectTrigger = (
       disabled && selectStyles.disabled,
       invalid && selectStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -243,13 +228,7 @@ export const selectContent = (options: SelectPartOptions = {}): CoatxAttrs =>
 
 /** Individual select option recipe. */
 export const selectItem = (options: SelectItemOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    highlighted = false,
-    selected = false,
-    style: extraStyle,
-  } = options;
+  const { disabled = false, highlighted = false, selected = false } = options;
 
   return toAttrs(
     [
@@ -258,7 +237,7 @@ export const selectItem = (options: SelectItemOptions = {}): CoatxAttrs => {
       selected && selectStyles.itemSelected,
       disabled && selectStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -276,10 +255,10 @@ export const selectSeparator = (options: SelectPartOptions = {}): CoatxAttrs =>
 
 /** Selected value / placeholder text slot inside `selectTrigger()`. */
 export const selectValue = (options: SelectValueOptions = {}): CoatxAttrs => {
-  const { class: extraClass, placeholder = false, style: extraStyle } = options;
+  const { placeholder = false } = options;
 
   return toAttrs(
     [selectStyles.value, placeholder && selectStyles.placeholder],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

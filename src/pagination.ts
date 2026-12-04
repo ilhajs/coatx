@@ -1,22 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type PaginationLinkSize = "default" | "icon";
 
-export interface PaginationPartOptions {
-  class?: string;
-  style?: string;
-}
+export type PaginationPartOptions = CoatxExtraOptions;
 
-export interface PaginationLinkOptions {
+export interface PaginationLinkOptions extends CoatxExtraOptions {
   active?: boolean;
   size?: PaginationLinkSize;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -142,13 +137,7 @@ export const paginationItem = (
 export const paginationLink = (
   options: PaginationLinkOptions = {}
 ): CoatxAttrs => {
-  const {
-    active = false,
-    class: extraClass,
-    disabled = false,
-    size = "icon",
-    style: extraStyle,
-  } = options;
+  const { active = false, disabled = false, size = "icon" } = options;
 
   return toAttrs(
     [
@@ -157,7 +146,7 @@ export const paginationLink = (
       active && paginationStyles.linkActive,
       disabled && paginationStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 

@@ -1,27 +1,21 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
-export interface RadioGroupOptions {
+export interface RadioGroupOptions extends CoatxExtraOptions {
   orientation?: "horizontal" | "vertical";
-  class?: string;
-  style?: string;
 }
 
-export interface RadioRecipeOptions {
+export interface RadioRecipeOptions extends CoatxExtraOptions {
   checked?: boolean;
   disabled?: boolean;
   invalid?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface RadioIndicatorOptions {
+export interface RadioIndicatorOptions extends CoatxExtraOptions {
   checked?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -128,30 +122,20 @@ export const radioStyles = stylex.create({
 
 /** Container for a radio group. */
 export const radioGroup = (options: RadioGroupOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "vertical",
-    style: extraStyle,
-  } = options;
+  const { orientation = "vertical" } = options;
 
   return toAttrs(
     [
       radioStyles.group,
       orientation === "horizontal" && radioStyles.groupHorizontal,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** shadcn/ui circular radio button recipe. */
 export const radio = (options: RadioRecipeOptions = {}): CoatxAttrs => {
-  const {
-    checked = false,
-    class: extraClass,
-    disabled = false,
-    invalid = false,
-    style: extraStyle,
-  } = options;
+  const { checked = false, disabled = false, invalid = false } = options;
 
   return toAttrs(
     [
@@ -160,7 +144,7 @@ export const radio = (options: RadioRecipeOptions = {}): CoatxAttrs => {
       disabled && radioStyles.disabled,
       invalid && radioStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -168,10 +152,10 @@ export const radio = (options: RadioRecipeOptions = {}): CoatxAttrs => {
 export const radioIndicator = (
   options: RadioIndicatorOptions = {}
 ): CoatxAttrs => {
-  const { checked = true, class: extraClass, style: extraStyle } = options;
+  const { checked = true } = options;
 
   return toAttrs(
     [radioStyles.indicator, !checked && radioStyles.indicatorHidden],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

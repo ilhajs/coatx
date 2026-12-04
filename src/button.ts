@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ButtonVariant =
@@ -21,13 +21,11 @@ export type ButtonSize =
   | "iconSm"
   | "iconLg";
 
-export interface ButtonRecipeOptions {
+export interface ButtonRecipeOptions extends CoatxExtraOptions {
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
   invalid?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -255,11 +253,9 @@ const sizeMap = {
  */
 export const button = (options: ButtonRecipeOptions = {}): CoatxAttrs => {
   const {
-    class: extraClass,
     disabled = false,
     invalid = false,
     size = "default",
-    style: extraStyle,
     variant = "default",
   } = options;
 
@@ -271,6 +267,6 @@ export const button = (options: ButtonRecipeOptions = {}): CoatxAttrs => {
       disabled && buttonStyles.disabled,
       invalid && buttonStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

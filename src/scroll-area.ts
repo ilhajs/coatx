@@ -1,20 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, radii } from "./tokens.stylex.js";
 
 export type ScrollbarOrientation = "vertical" | "horizontal";
 
-export interface ScrollAreaPartOptions {
-  class?: string;
-  style?: string;
-}
+export type ScrollAreaPartOptions = CoatxExtraOptions;
 
-export interface ScrollAreaScrollbarOptions {
+export interface ScrollAreaScrollbarOptions extends CoatxExtraOptions {
   orientation?: ScrollbarOrientation;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -85,11 +80,7 @@ export const scrollAreaViewport = (
 export const scrollAreaScrollbar = (
   options: ScrollAreaScrollbarOptions = {}
 ): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "vertical",
-    style: extraStyle,
-  } = options;
+  const { orientation = "vertical" } = options;
 
   return toAttrs(
     [
@@ -98,7 +89,7 @@ export const scrollAreaScrollbar = (
         ? scrollAreaStyles.scrollbarHorizontal
         : scrollAreaStyles.scrollbarVertical,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 

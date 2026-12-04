@@ -1,13 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
-export interface PopoverPartOptions {
-  class?: string;
-  style?: string;
-}
+export type PopoverPartOptions = CoatxExtraOptions;
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 

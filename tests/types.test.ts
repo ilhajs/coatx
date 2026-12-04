@@ -5,6 +5,7 @@ import { avatar } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
 import { button } from "../dist/button.js";
 import { checkbox } from "../dist/checkbox.js";
+import { configureCoatx } from "../dist/config.js";
 import { dialogContent } from "../dist/dialog.js";
 import { paginationLink } from "../dist/pagination.js";
 import { radio } from "../dist/radio.js";
@@ -95,6 +96,15 @@ const TypeAnchors = () => {
 
   // @ts-expect-error -- invalid separator orientation
   separator({ orientation: "diagonal" });
+
+  // @ts-expect-error -- invalid classProp
+  configureCoatx({ classProp: "cls" });
+
+  // @ts-expect-error -- invalid styleFormat
+  configureCoatx({ styleFormat: "css" });
+
+  // @ts-expect-error -- invalid per-call classProp
+  button({ classProp: "cls" });
 
   return ok;
 };

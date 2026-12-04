@@ -1,21 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type AlertVariant = "default" | "destructive";
 
-export interface AlertRecipeOptions {
+export interface AlertRecipeOptions extends CoatxExtraOptions {
   variant?: AlertVariant;
-  class?: string;
-  style?: string;
 }
 
-export interface AlertPartOptions {
-  class?: string;
-  style?: string;
-}
+export type AlertPartOptions = CoatxExtraOptions;
 
 export const alertStyles = stylex.create({
   base: {
@@ -62,14 +57,14 @@ export const alertStyles = stylex.create({
 
 /** shadcn/ui callout alert box recipe. */
 export const alert = (options: AlertRecipeOptions = {}): CoatxAttrs => {
-  const { class: extraClass, style: extraStyle, variant = "default" } = options;
+  const { variant = "default" } = options;
 
   return toAttrs(
     [
       alertStyles.base,
       variant === "destructive" && alertStyles.variantDestructive,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 

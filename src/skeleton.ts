@@ -1,13 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, radii } from "./tokens.stylex.js";
 
-export interface SkeletonOptions {
-  class?: string;
-  style?: string;
-}
+export type SkeletonOptions = CoatxExtraOptions;
 
 const pulse = stylex.keyframes({
   "0%": { opacity: 1 },

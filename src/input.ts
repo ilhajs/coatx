@@ -1,17 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type InputSize = "default" | "sm" | "lg";
 
-export interface InputRecipeOptions {
+export interface InputRecipeOptions extends CoatxExtraOptions {
   size?: InputSize;
   invalid?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -130,13 +128,7 @@ const sizeMap = {
 
 /** shadcn/ui text input recipe returning `{ class, style }`. */
 export const input = (options: InputRecipeOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    invalid = false,
-    size = "default",
-    style: extraStyle,
-  } = options;
+  const { disabled = false, invalid = false, size = "default" } = options;
 
   return toAttrs(
     [
@@ -145,18 +137,14 @@ export const input = (options: InputRecipeOptions = {}): CoatxAttrs => {
       disabled && inputStyles.disabled,
       invalid && inputStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Input group wrapper for inputs paired with leading/trailing addons or clear buttons. */
-export const inputGroup = (extra?: {
-  class?: string;
-  style?: string;
-}): CoatxAttrs => toAttrs([inputStyles.group], extra);
+export const inputGroup = (extra?: CoatxExtraOptions): CoatxAttrs =>
+  toAttrs([inputStyles.group], extra);
 
 /** Leading or trailing addon inside an `inputGroup()`. */
-export const inputAddon = (extra?: {
-  class?: string;
-  style?: string;
-}): CoatxAttrs => toAttrs([inputStyles.addon], extra);
+export const inputAddon = (extra?: CoatxExtraOptions): CoatxAttrs =>
+  toAttrs([inputStyles.addon], extra);

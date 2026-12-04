@@ -1,21 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type AvatarSize = "sm" | "default" | "lg";
 
-export interface AvatarRecipeOptions {
+export interface AvatarRecipeOptions extends CoatxExtraOptions {
   size?: AvatarSize;
-  class?: string;
-  style?: string;
 }
 
-export interface AvatarPartOptions {
-  class?: string;
-  style?: string;
-}
+export type AvatarPartOptions = CoatxExtraOptions;
 
 export const avatarStyles = stylex.create({
   fallback: {
@@ -73,12 +68,9 @@ const sizeMap = {
 
 /** shadcn/ui circular avatar frame recipe. */
 export const avatar = (options: AvatarRecipeOptions = {}): CoatxAttrs => {
-  const { class: extraClass, size = "default", style: extraStyle } = options;
+  const { size = "default" } = options;
 
-  return toAttrs([avatarStyles.root, sizeMap[size]], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([avatarStyles.root, sizeMap[size]], {});
 };
 
 /** Avatar `<img>` element recipe. */

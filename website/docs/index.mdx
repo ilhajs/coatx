@@ -11,7 +11,7 @@ description: Framework-neutral shadcn/ui styling ported to StyleX — pre-compil
 
 - **Dual-mode distribution** — works with **zero StyleX bundler plugin** (`import "coatx/styles.css"` + recipes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`).
 - **Zero global CSS reset** — scoped semantic `oklch` variables and atomic utility classes only, so `coatx` coexists safely alongside existing stylesheets like daisyUI or Tailwind.
-- **Framework-neutral HTML output** — uses standard `class` (not React's `className`), pairing naturally with `@ilha/ui-sdk`, Astro, vanilla HTML, or any JSX runtime.
+- **Framework-neutral HTML & React output** — emits standard `class` + string `style` by default (Ilha, Astro, Solid, Vue, HTML), or `{ className, style: { ... } }` for React via `configureCoatx({ classProp: "className" })` or per-call `classProp`.
 - **Compact atomic bundle** — all 34 component modules share deduplicated StyleX rules totaling **24.9 kB** uncompressed CSS.
 
 ## Explore

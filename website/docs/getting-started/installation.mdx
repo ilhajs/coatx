@@ -58,6 +58,45 @@ export const squareButton = () =>
   stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
 ```
 
+## Framework output (`class` vs `className`)
+
+By default, every recipe and `theme()` emits `{ class, style: "..." }` for HTML, Ilha, Astro, Solid, Svelte, and Vue.
+
+For **React** (or Preact), call `configureCoatx` once at app startup to emit `{ className, style: { ... } }`:
+
+```tsx
+import "coatx/styles.css";
+import { configureCoatx } from "coatx/config";
+import { button } from "coatx/button";
+import { theme } from "coatx/themes";
+
+configureCoatx({ classProp: "className" });
+
+export function ReactActions() {
+  return (
+    <div {...theme("dark", { primary: "oklch(0.62 0.21 255)" })}>
+      <button
+        type="button"
+        {...button({
+          className: "my-btn",
+          style: { marginTop: 8 },
+          variant: "outline",
+        })}
+      >
+        Save
+      </button>
+    </div>
+  );
+}
+```
+
+In mixed-framework apps (for example, Astro with both Ilha and React islands), you can also override `classProp` or `styleFormat` per call without changing the global config:
+
+```ts
+button({ classProp: "className", variant: "outline" });
+theme("dark", { primary: "oklch(0.62 0.21 255)" }, { classProp: "className" });
+```
+
 ## Subpath exports
 
 Import from individual subpaths (`coatx/button`, `coatx/dialog`, `coatx/themes`, `coatx/tokens.stylex`) or from the root barrel (`coatx`). All published files under `dist/` are strictly MIT licensed.

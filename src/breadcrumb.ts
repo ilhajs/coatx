@@ -1,13 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
-export interface BreadcrumbPartOptions {
-  class?: string;
-  style?: string;
-}
+export type BreadcrumbPartOptions = CoatxExtraOptions;
 
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 

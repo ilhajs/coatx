@@ -1,21 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
-export interface SheetContentOptions {
+export interface SheetContentOptions extends CoatxExtraOptions {
   side?: SheetSide;
-  class?: string;
-  style?: string;
 }
 
-export interface SheetPartOptions {
-  class?: string;
-  style?: string;
-}
+export type SheetPartOptions = CoatxExtraOptions;
 
 const fadeIn = stylex.keyframes({
   from: { opacity: 0 },
@@ -224,12 +219,9 @@ export const sheetBackdrop = (options: SheetPartOptions = {}): CoatxAttrs =>
 
 /** Edge-anchored sheet / drawer surface (`top` | `right` | `bottom` | `left`). */
 export const sheetContent = (options: SheetContentOptions = {}): CoatxAttrs => {
-  const { class: extraClass, side = "right", style: extraStyle } = options;
+  const { side = "right" } = options;
 
-  return toAttrs([sheetStyles.content, sideMap[side]], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([sheetStyles.content, sideMap[side]], {});
 };
 
 /** Sheet header stack. */

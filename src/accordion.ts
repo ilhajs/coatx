@@ -1,25 +1,18 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
-export interface AccordionPartOptions {
-  class?: string;
-  style?: string;
-}
+export type AccordionPartOptions = CoatxExtraOptions;
 
-export interface AccordionTriggerOptions {
+export interface AccordionTriggerOptions extends CoatxExtraOptions {
   open?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface AccordionContentOptions {
+export interface AccordionContentOptions extends CoatxExtraOptions {
   open?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -124,12 +117,7 @@ export const accordionHeader = (
 export const accordionTrigger = (
   options: AccordionTriggerOptions = {}
 ): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    open = false,
-    style: extraStyle,
-  } = options;
+  const { disabled = false, open = false } = options;
 
   return toAttrs(
     [
@@ -137,7 +125,7 @@ export const accordionTrigger = (
       open && accordionStyles.triggerOpen,
       disabled && accordionStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -145,10 +133,10 @@ export const accordionTrigger = (
 export const accordionContent = (
   options: AccordionContentOptions = {}
 ): CoatxAttrs => {
-  const { class: extraClass, open = true, style: extraStyle } = options;
+  const { open = true } = options;
 
   return toAttrs(
     [accordionStyles.content, !open && accordionStyles.contentClosed],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

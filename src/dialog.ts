@@ -1,21 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type DialogSize = "sm" | "default" | "lg" | "xl";
 
-export interface DialogContentOptions {
+export interface DialogContentOptions extends CoatxExtraOptions {
   size?: DialogSize;
-  class?: string;
-  style?: string;
 }
 
-export interface DialogPartOptions {
-  class?: string;
-  style?: string;
-}
+export type DialogPartOptions = CoatxExtraOptions;
 
 const fadeIn = stylex.keyframes({
   from: { opacity: 0 },
@@ -197,12 +192,9 @@ export const dialogBackdrop = (options: DialogPartOptions = {}): CoatxAttrs =>
 export const dialogContent = (
   options: DialogContentOptions = {}
 ): CoatxAttrs => {
-  const { class: extraClass, size = "default", style: extraStyle } = options;
+  const { size = "default" } = options;
 
-  return toAttrs([dialogStyles.content, sizeMap[size]], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([dialogStyles.content, sizeMap[size]], {});
 };
 
 /** Dialog header stack (title + description). */

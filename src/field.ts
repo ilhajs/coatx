@@ -1,15 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { label } from "./label.js";
 import type { LabelRecipeOptions } from "./label.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
-export interface FieldPartOptions {
-  class?: string;
-  style?: string;
-}
+export type FieldPartOptions = CoatxExtraOptions;
 
 export const fieldStyles = stylex.create({
   description: {

@@ -1,15 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
 
-export interface BadgeRecipeOptions {
+export interface BadgeRecipeOptions extends CoatxExtraOptions {
   variant?: BadgeVariant;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -71,10 +69,7 @@ const variantMap = {
 
 /** shadcn/ui badge pill recipe returning `{ class, style }`. */
 export const badge = (options: BadgeRecipeOptions = {}): CoatxAttrs => {
-  const { class: extraClass, style: extraStyle, variant = "default" } = options;
+  const { variant = "default" } = options;
 
-  return toAttrs([badgeStyles.base, variantMap[variant]], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([badgeStyles.base, variantMap[variant]], {});
 };

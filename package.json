@@ -41,6 +41,10 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js"
+    },
     "./tokens.stylex": {
       "types": "./dist/tokens.stylex.d.ts",
       "import": "./dist/tokens.stylex.js"

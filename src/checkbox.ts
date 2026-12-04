@@ -1,28 +1,22 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
-export interface CheckboxRecipeOptions {
+export interface CheckboxRecipeOptions extends CoatxExtraOptions {
   checked?: boolean;
   indeterminate?: boolean;
   disabled?: boolean;
   invalid?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface CheckboxIndicatorOptions {
+export interface CheckboxIndicatorOptions extends CoatxExtraOptions {
   checked?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface CheckboxGroupOptions {
+export interface CheckboxGroupOptions extends CoatxExtraOptions {
   orientation?: "horizontal" | "vertical";
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -123,11 +117,9 @@ export const checkboxStyles = stylex.create({
 export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
   const {
     checked = false,
-    class: extraClass,
     disabled = false,
     indeterminate = false,
     invalid = false,
-    style: extraStyle,
   } = options;
 
   return toAttrs(
@@ -137,7 +129,7 @@ export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
       disabled && checkboxStyles.disabled,
       invalid && checkboxStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -145,11 +137,11 @@ export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
 export const checkboxIndicator = (
   options: CheckboxIndicatorOptions = {}
 ): CoatxAttrs => {
-  const { checked = true, class: extraClass, style: extraStyle } = options;
+  const { checked = true } = options;
 
   return toAttrs(
     [checkboxStyles.indicator, !checked && checkboxStyles.indicatorHidden],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -157,17 +149,13 @@ export const checkboxIndicator = (
 export const checkboxGroup = (
   options: CheckboxGroupOptions = {}
 ): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "vertical",
-    style: extraStyle,
-  } = options;
+  const { orientation = "vertical" } = options;
 
   return toAttrs(
     [
       checkboxStyles.group,
       orientation === "horizontal" && checkboxStyles.groupHorizontal,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

@@ -1,37 +1,28 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type TabsOrientation = "horizontal" | "vertical";
 
 export type TabsListVariant = "default" | "line";
 
-export interface TabsOptions {
+export interface TabsOptions extends CoatxExtraOptions {
   orientation?: TabsOrientation;
-  class?: string;
-  style?: string;
 }
 
-export interface TabsListOptions {
+export interface TabsListOptions extends CoatxExtraOptions {
   variant?: TabsListVariant;
-  class?: string;
-  style?: string;
 }
 
-export interface TabsTabOptions {
+export interface TabsTabOptions extends CoatxExtraOptions {
   selected?: boolean;
   disabled?: boolean;
   variant?: TabsListVariant;
-  class?: string;
-  style?: string;
 }
 
-export interface TabsPanelOptions {
-  class?: string;
-  style?: string;
-}
+export type TabsPanelOptions = CoatxExtraOptions;
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
@@ -161,37 +152,27 @@ export const tabsStyles = stylex.create({
 
 /** Root tabs layout container. */
 export const tabs = (options: TabsOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "horizontal",
-    style: extraStyle,
-  } = options;
+  const { orientation = "horizontal" } = options;
 
   return toAttrs(
     [tabsStyles.root, orientation === "vertical" && tabsStyles.rootVertical],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Tablist track (`default` pill tray or `line` underline bar). */
 export const tabsList = (options: TabsListOptions = {}): CoatxAttrs => {
-  const { class: extraClass, style: extraStyle, variant = "default" } = options;
+  const { variant = "default" } = options;
 
   return toAttrs(
     [variant === "line" ? tabsStyles.listLine : tabsStyles.listDefault],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Tab trigger button; pass `selected: state.selected` from `@ilha/ui-sdk`. */
 export const tabsTab = (options: TabsTabOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    selected = false,
-    style: extraStyle,
-    variant = "default",
-  } = options;
+  const { disabled = false, selected = false, variant = "default" } = options;
 
   const selectedStyle =
     variant === "line" ? tabsStyles.tabLineSelected : tabsStyles.tabSelected;
@@ -203,7 +184,7 @@ export const tabsTab = (options: TabsTabOptions = {}): CoatxAttrs => {
       selected && selectedStyle,
       disabled && tabsStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 

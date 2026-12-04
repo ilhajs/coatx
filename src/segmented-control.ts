@@ -1,27 +1,23 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SegmentedOrientation = "horizontal" | "vertical";
 
 export type SegmentedSize = "default" | "sm";
 
-export interface SegmentedControlOptions {
+export interface SegmentedControlOptions extends CoatxExtraOptions {
   orientation?: SegmentedOrientation;
   disabled?: boolean;
   fullWidth?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface SegmentedControlItemOptions {
+export interface SegmentedControlItemOptions extends CoatxExtraOptions {
   checked?: boolean;
   disabled?: boolean;
   size?: SegmentedSize;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -152,11 +148,9 @@ export const segmentedControl = (
   options: SegmentedControlOptions = {}
 ): CoatxAttrs => {
   const {
-    class: extraClass,
     disabled = false,
     fullWidth = false,
     orientation = "horizontal",
-    style: extraStyle,
   } = options;
 
   return toAttrs(
@@ -166,7 +160,7 @@ export const segmentedControl = (
       fullWidth && segmentedControlStyles.fullWidth,
       disabled && segmentedControlStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -174,13 +168,7 @@ export const segmentedControl = (
 export const segmentedControlItem = (
   options: SegmentedControlItemOptions = {}
 ): CoatxAttrs => {
-  const {
-    checked = false,
-    class: extraClass,
-    disabled = false,
-    size = "default",
-    style: extraStyle,
-  } = options;
+  const { checked = false, disabled = false, size = "default" } = options;
 
   return toAttrs(
     [
@@ -189,12 +177,11 @@ export const segmentedControlItem = (
       checked && segmentedControlStyles.itemChecked,
       disabled && segmentedControlStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Optional sliding indicator backing element. */
-export const segmentedControlIndicator = (extra?: {
-  class?: string;
-  style?: string;
-}): CoatxAttrs => toAttrs([segmentedControlStyles.indicator], extra);
+export const segmentedControlIndicator = (
+  extra?: CoatxExtraOptions
+): CoatxAttrs => toAttrs([segmentedControlStyles.indicator], extra);

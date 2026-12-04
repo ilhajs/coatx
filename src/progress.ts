@@ -1,13 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
-export interface ProgressPartOptions {
-  class?: string;
-  style?: string;
-}
+export type ProgressPartOptions = CoatxExtraOptions;
 
 const TRACK_BG = `color-mix(in oklab, ${colors.primary} 20%, transparent)`;
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";

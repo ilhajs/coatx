@@ -1,20 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
-export interface CommandPartOptions {
-  class?: string;
-  style?: string;
-}
+export type CommandPartOptions = CoatxExtraOptions;
 
-export interface CommandItemOptions {
+export interface CommandItemOptions extends CoatxExtraOptions {
   highlighted?: boolean;
   selected?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
@@ -187,13 +182,7 @@ export const commandGroupHeading = (
 
 /** Individual command / combobox option row. */
 export const commandItem = (options: CommandItemOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    highlighted = false,
-    selected = false,
-    style: extraStyle,
-  } = options;
+  const { disabled = false, highlighted = false, selected = false } = options;
 
   return toAttrs(
     [
@@ -202,7 +191,7 @@ export const commandItem = (options: CommandItemOptions = {}): CoatxAttrs => {
       selected && commandStyles.itemSelected,
       disabled && commandStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 

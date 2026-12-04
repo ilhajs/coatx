@@ -1,28 +1,22 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SliderOrientation = "horizontal" | "vertical";
 
-export interface SliderOptions {
+export interface SliderOptions extends CoatxExtraOptions {
   orientation?: SliderOrientation;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface SliderTrackOptions {
+export interface SliderTrackOptions extends CoatxExtraOptions {
   orientation?: SliderOrientation;
-  class?: string;
-  style?: string;
 }
 
-export interface SliderThumbOptions {
+export interface SliderThumbOptions extends CoatxExtraOptions {
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 4px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -114,12 +108,7 @@ export const sliderStyles = stylex.create({
 
 /** Root slider container. */
 export const slider = (options: SliderOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    orientation = "horizontal",
-    style: extraStyle,
-  } = options;
+  const { disabled = false, orientation = "horizontal" } = options;
 
   return toAttrs(
     [
@@ -127,50 +116,39 @@ export const slider = (options: SliderOptions = {}): CoatxAttrs => {
       orientation === "vertical" && sliderStyles.rootVertical,
       disabled && sliderStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Slider background rail track. */
 export const sliderTrack = (options: SliderTrackOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "horizontal",
-    style: extraStyle,
-  } = options;
+  const { orientation = "horizontal" } = options;
 
   return toAttrs(
     [
       sliderStyles.track,
       orientation === "vertical" && sliderStyles.trackVertical,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Filled range bar inside `sliderTrack()`. */
 export const sliderRange = (options: SliderTrackOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "horizontal",
-    style: extraStyle,
-  } = options;
+  const { orientation = "horizontal" } = options;
 
   return toAttrs(
     [
       sliderStyles.range,
       orientation === "vertical" && sliderStyles.rangeVertical,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Draggable slider thumb handle. */
 export const sliderThumb = (options: SliderThumbOptions = {}): CoatxAttrs => {
-  const { class: extraClass, disabled = false, style: extraStyle } = options;
+  const { disabled = false } = options;
 
-  return toAttrs([sliderStyles.thumb, disabled && sliderStyles.disabled], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([sliderStyles.thumb, disabled && sliderStyles.disabled], {});
 };

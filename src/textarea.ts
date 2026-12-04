@@ -1,14 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
-export interface TextareaRecipeOptions {
+export interface TextareaRecipeOptions extends CoatxExtraOptions {
   invalid?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -77,12 +75,7 @@ export const textareaStyles = stylex.create({
 
 /** shadcn/ui textarea recipe returning `{ class, style }`. */
 export const textarea = (options: TextareaRecipeOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    invalid = false,
-    style: extraStyle,
-  } = options;
+  const { disabled = false, invalid = false } = options;
 
   return toAttrs(
     [
@@ -90,6 +83,6 @@ export const textarea = (options: TextareaRecipeOptions = {}): CoatxAttrs => {
       disabled && textareaStyles.disabled,
       invalid && textareaStyles.invalid,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

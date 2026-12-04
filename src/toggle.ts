@@ -1,26 +1,22 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToggleVariant = "default" | "outline";
 
 export type ToggleSize = "default" | "sm" | "lg";
 
-export interface ToggleRecipeOptions {
+export interface ToggleRecipeOptions extends CoatxExtraOptions {
   variant?: ToggleVariant;
   size?: ToggleSize;
   pressed?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface ToggleGroupOptions {
+export interface ToggleGroupOptions extends CoatxExtraOptions {
   orientation?: "horizontal" | "vertical";
-  class?: string;
-  style?: string;
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
@@ -151,11 +147,9 @@ const sizeMap = {
 /** shadcn/ui two-state toggle button recipe. */
 export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
   const {
-    class: extraClass,
     disabled = false,
     pressed = false,
     size = "default",
-    style: extraStyle,
     variant = "default",
   } = options;
 
@@ -167,23 +161,19 @@ export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
       pressed && toggleStyles.pressed,
       disabled && toggleStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
 /** Container for a group of toggles. */
 export const toggleGroup = (options: ToggleGroupOptions = {}): CoatxAttrs => {
-  const {
-    class: extraClass,
-    orientation = "horizontal",
-    style: extraStyle,
-  } = options;
+  const { orientation = "horizontal" } = options;
 
   return toAttrs(
     [
       toggleStyles.group,
       orientation === "vertical" && toggleStyles.groupVertical,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };

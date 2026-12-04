@@ -1,21 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToastVariant = "default" | "destructive" | "success";
 
-export interface ToastRecipeOptions {
+export interface ToastRecipeOptions extends CoatxExtraOptions {
   variant?: ToastVariant;
-  class?: string;
-  style?: string;
 }
 
-export interface ToastPartOptions {
-  class?: string;
-  style?: string;
-}
+export type ToastPartOptions = CoatxExtraOptions;
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
@@ -197,12 +192,9 @@ export const toastRegion = (options: ToastPartOptions = {}): CoatxAttrs =>
 
 /** Individual toast notification card recipe (interruptible CSS transition). */
 export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
-  const { class: extraClass, style: extraStyle, variant = "default" } = options;
+  const { variant = "default" } = options;
 
-  return toAttrs([toastStyles.base, variantMap[variant]], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([toastStyles.base, variantMap[variant]], {});
 };
 
 /** Toast title slot. */

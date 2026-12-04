@@ -1,49 +1,36 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs } from "./attrs.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
-export interface MenuPartOptions {
-  class?: string;
-  style?: string;
-}
+export type MenuPartOptions = CoatxExtraOptions;
 
-export interface MenuItemOptions {
+export interface MenuItemOptions extends CoatxExtraOptions {
   highlighted?: boolean;
   destructive?: boolean;
   inset?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface MenuCheckableItemOptions {
+export interface MenuCheckableItemOptions extends CoatxExtraOptions {
   highlighted?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface MenuLabelOptions {
+export interface MenuLabelOptions extends CoatxExtraOptions {
   inset?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface MenuSubTriggerOptions {
+export interface MenuSubTriggerOptions extends CoatxExtraOptions {
   highlighted?: boolean;
   open?: boolean;
   inset?: boolean;
   disabled?: boolean;
-  class?: string;
-  style?: string;
 }
 
-export interface MenubarTriggerOptions {
+export interface MenubarTriggerOptions extends CoatxExtraOptions {
   active?: boolean;
-  class?: string;
-  style?: string;
 }
 
 const DESTRUCTIVE_HOVER = `color-mix(in oklab, ${colors.destructive} 12%, transparent)`;
@@ -275,12 +262,10 @@ export const menuContent = (options: MenuPartOptions = {}): CoatxAttrs =>
 /** Action item inside a menu. */
 export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
   const {
-    class: extraClass,
     destructive = false,
     disabled = false,
     highlighted = false,
     inset = false,
-    style: extraStyle,
   } = options;
 
   const highlightStyle = destructive
@@ -295,7 +280,7 @@ export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
       inset && menuStyles.inset,
       disabled && menuStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -303,12 +288,7 @@ export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
 export const menuCheckboxItem = (
   options: MenuCheckableItemOptions = {}
 ): CoatxAttrs => {
-  const {
-    class: extraClass,
-    disabled = false,
-    highlighted = false,
-    style: extraStyle,
-  } = options;
+  const { disabled = false, highlighted = false } = options;
 
   return toAttrs(
     [
@@ -316,7 +296,7 @@ export const menuCheckboxItem = (
       highlighted && menuStyles.itemHighlighted,
       disabled && menuStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -327,12 +307,9 @@ export const menuRadioItem = (
 
 /** Menu section heading label. */
 export const menuLabel = (options: MenuLabelOptions = {}): CoatxAttrs => {
-  const { class: extraClass, inset = false, style: extraStyle } = options;
+  const { inset = false } = options;
 
-  return toAttrs([menuStyles.label, inset && menuStyles.inset], {
-    class: extraClass,
-    style: extraStyle,
-  });
+  return toAttrs([menuStyles.label, inset && menuStyles.inset], {});
 };
 
 /** Horizontal menu divider. */
@@ -348,12 +325,10 @@ export const menuSubTrigger = (
   options: MenuSubTriggerOptions = {}
 ): CoatxAttrs => {
   const {
-    class: extraClass,
     disabled = false,
     highlighted = false,
     inset = false,
     open = false,
-    style: extraStyle,
   } = options;
 
   return toAttrs(
@@ -363,7 +338,7 @@ export const menuSubTrigger = (
       inset && menuStyles.inset,
       disabled && menuStyles.disabled,
     ],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
 
@@ -375,10 +350,10 @@ export const menubar = (options: MenuPartOptions = {}): CoatxAttrs =>
 export const menubarTrigger = (
   options: MenubarTriggerOptions = {}
 ): CoatxAttrs => {
-  const { active = false, class: extraClass, style: extraStyle } = options;
+  const { active = false } = options;
 
   return toAttrs(
     [menuStyles.menubarTrigger, active && menuStyles.menubarTriggerActive],
-    { class: extraClass, style: extraStyle }
+    options
   );
 };
