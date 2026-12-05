@@ -223,35 +223,73 @@ import { tooltipContent } from "coatx/tooltip";
 import { atom } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
+import {
+  AspectRatioDemo,
+  ButtonGroupDemo,
+  CalendarDemo,
+  CarouselDemo,
+  ChartDemo,
+  CollapsibleDemo,
+  ComboboxDemo,
+  DatePickerDemo,
+  DrawerDemo,
+  EmptyDemo,
+  InputOtpDemo,
+  ItemDemo,
+  NativeSelectDemo,
+  NavigationMenuDemo,
+  ResizableDemo,
+  SidebarDemo,
+  SpinnerDemo,
+  TypographyDemo,
+} from "./ExpandedDemos";
+
 export type DemoName =
   | "accordion"
   | "alert"
+  | "aspect-ratio"
   | "avatar"
   | "badge"
   | "breadcrumb"
   | "button"
+  | "button-group"
+  | "calendar"
   | "card"
+  | "carousel"
+  | "chart"
   | "checkbox"
+  | "collapsible"
+  | "combobox"
   | "command"
+  | "date-picker"
   | "dialog"
+  | "drawer"
+  | "empty"
   | "field"
   | "hero"
   | "hover-card"
   | "input"
+  | "input-otp"
+  | "item"
   | "kbd"
   | "label"
   | "menu"
+  | "native-select"
+  | "navigation-menu"
   | "pagination"
   | "popover"
   | "progress"
   | "radio"
+  | "resizable"
   | "scroll-area"
   | "segmented-control"
   | "select"
   | "separator"
   | "sheet"
+  | "sidebar"
   | "skeleton"
   | "slider"
+  | "spinner"
   | "switch"
   | "table"
   | "tabs"
@@ -259,7 +297,8 @@ export type DemoName =
   | "theming"
   | "toast"
   | "toggle"
-  | "tooltip";
+  | "tooltip"
+  | "typography";
 
 interface AccentPreset {
   id: string;
@@ -905,7 +944,7 @@ function SkeletonDemo() {
 function TableDemo() {
   const selected = atom("styles.css");
   const rows = [
-    { file: "styles.css", kind: "Atomic CSS", size: "24.9 kB" },
+    { file: "styles.css", kind: "Atomic CSS", size: "42.3 kB" },
     { file: "tokens.stylex", kind: "VarGroup", size: "1.5 kB" },
     { file: "themes.stylex", kind: "Light / Dark", size: "2.1 kB" },
   ];
@@ -1379,32 +1418,49 @@ function BreadcrumbDemo() {
 const DEMOS: Record<DemoName, () => JSX.Element> = {
   accordion: AccordionDemo,
   alert: AlertDemo,
+  "aspect-ratio": AspectRatioDemo,
   avatar: AvatarDemo,
   badge: BadgeDemo,
   breadcrumb: BreadcrumbDemo,
   button: ButtonDemo,
+  "button-group": ButtonGroupDemo,
+  calendar: CalendarDemo,
   card: CardDemo,
+  carousel: CarouselDemo,
+  chart: ChartDemo,
   checkbox: CheckboxDemo,
+  collapsible: CollapsibleDemo,
+  combobox: ComboboxDemo,
   command: CommandDemo,
+  "date-picker": DatePickerDemo,
   dialog: DialogDemo,
+  drawer: DrawerDemo,
+  empty: EmptyDemo,
   field: FieldDemo,
   hero: HeroDemo,
   "hover-card": HoverCardDemo,
   input: InputDemo,
+  "input-otp": InputOtpDemo,
+  item: ItemDemo,
   kbd: KbdDemo,
   label: LabelDemo,
   menu: MenuDemo,
+  "native-select": NativeSelectDemo,
+  "navigation-menu": NavigationMenuDemo,
   pagination: PaginationDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
   radio: RadioDemo,
+  resizable: ResizableDemo,
   "scroll-area": ScrollAreaDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
   separator: SeparatorDemo,
   sheet: SheetDemo,
+  sidebar: SidebarDemo,
   skeleton: SkeletonDemo,
   slider: SliderDemo,
+  spinner: SpinnerDemo,
   switch: SwitchDemo,
   table: TableDemo,
   tabs: TabsDemo,
@@ -1413,6 +1469,7 @@ const DEMOS: Record<DemoName, () => JSX.Element> = {
   toast: ToastDemo,
   toggle: ToggleDemo,
   tooltip: TooltipDemo,
+  typography: TypographyDemo,
 };
 
 export function ComponentDemo(props: { name: DemoName }) {

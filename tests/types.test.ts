@@ -1,14 +1,22 @@
 import { describe, expect, it } from "bun:test";
 
 import { alert } from "../dist/alert.js";
+import { aspectRatio } from "../dist/aspect-ratio.js";
 import { avatar } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
+import { buttonGroup } from "../dist/button-group.js";
 import { button } from "../dist/button.js";
+import { chartTooltipIndicator } from "../dist/chart.js";
 import { checkbox } from "../dist/checkbox.js";
 import { configureCoatx } from "../dist/config.js";
 import { dialogContent } from "../dist/dialog.js";
+import { drawerContent } from "../dist/drawer.js";
+import { emptyMedia } from "../dist/empty.js";
+import { item } from "../dist/item.js";
+import { nativeSelect } from "../dist/native-select.js";
 import { paginationLink } from "../dist/pagination.js";
 import { radio } from "../dist/radio.js";
+import { resizablePanelGroup } from "../dist/resizable.js";
 import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
   segmentedControl,
@@ -17,7 +25,9 @@ import {
 import { selectTrigger } from "../dist/select.js";
 import { separator } from "../dist/separator.js";
 import { sheetContent } from "../dist/sheet.js";
+import { sidebar } from "../dist/sidebar.js";
 import { slider } from "../dist/slider.js";
+import { spinner } from "../dist/spinner.js";
 import { switchRoot } from "../dist/switch.js";
 import { theme } from "../dist/themes.stylex.js";
 import { toast } from "../dist/toast.js";
@@ -43,7 +53,20 @@ const TypeAnchors = () => {
     switchRoot({ checked: true, size: "sm" }),
     toast({ variant: "success" }),
     toggle({ pressed: true, size: "lg", variant: "outline" }),
-    theme("dark", { primary: "oklch(0.6 0.2 250)" }),
+    aspectRatio({ ratio: "16/9" }),
+    buttonGroup({ orientation: "vertical" }),
+    chartTooltipIndicator({ indicator: "dashed", series: 3 }),
+    drawerContent({ direction: "bottom" }),
+    emptyMedia({ variant: "icon" }),
+    item({ size: "sm", variant: "outline" }),
+    nativeSelect({ size: "sm" }),
+    resizablePanelGroup({ direction: "vertical" }),
+    sidebar({ side: "left", variant: "floating" }),
+    spinner({ size: "lg" }),
+    theme("dark", {
+      chart1: "oklch(0.65 0.2 40)",
+      primary: "oklch(0.6 0.2 250)",
+    }),
   ];
 
   // @ts-expect-error -- invalid button variant
@@ -105,6 +128,36 @@ const TypeAnchors = () => {
 
   // @ts-expect-error -- invalid per-call classProp
   button({ classProp: "cls" });
+
+  // @ts-expect-error -- invalid resizable direction
+  resizablePanelGroup({ direction: "diagonal" });
+
+  // @ts-expect-error -- invalid drawer direction
+  drawerContent({ direction: "center" });
+
+  // @ts-expect-error -- invalid spinner size
+  spinner({ size: "xl" });
+
+  // @ts-expect-error -- invalid aspect ratio preset
+  aspectRatio({ ratio: "5/4" });
+
+  // @ts-expect-error -- invalid item variant
+  item({ variant: "ghost" });
+
+  // @ts-expect-error -- invalid native select size
+  nativeSelect({ size: "lg" });
+
+  // @ts-expect-error -- invalid button group orientation
+  buttonGroup({ orientation: "diagonal" });
+
+  // @ts-expect-error -- invalid empty media variant
+  emptyMedia({ variant: "avatar" });
+
+  // @ts-expect-error -- invalid sidebar variant
+  sidebar({ variant: "overlay" });
+
+  // @ts-expect-error -- invalid chart series number
+  chartTooltipIndicator({ series: 9 });
 
   return ok;
 };

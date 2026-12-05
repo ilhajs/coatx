@@ -1,14 +1,16 @@
 ---
 title: Components
-description: All 34 shadcn/ui component modules ported to StyleX in coatx.
+description: All 51 shadcn/ui component modules ported to StyleX in coatx (100% parity with the official shadcn/ui catalog).
 ---
 
-Every `coatx` component ships pre-compiled atomic CSS in `coatx/styles.css`, zero-compiler recipes returning `{ class, style }`, and compiled StyleX style maps for direct composition.
+Every `coatx` component ships pre-compiled atomic CSS in `coatx/styles.css`, zero-compiler recipes returning `{ class, style }` (or `{ className, style }` for React via `configureCoatx`), and compiled StyleX style maps for direct composition.
 
 ## Forms & Inputs
 
 - [Button](/components/button)
-- [Input](/components/input)
+- [Button Group](/components/button-group)
+- [Input](/components/input) (includes `inputGroup` & `inputAddon`)
+- [Input OTP](/components/input-otp)
 - [Textarea](/components/textarea)
 - [Label](/components/label)
 - [Field](/components/field)
@@ -16,37 +18,55 @@ Every `coatx` component ships pre-compiled atomic CSS in `coatx/styles.css`, zer
 - [Switch](/components/switch)
 - [Radio](/components/radio)
 - [Select](/components/select)
+- [Native Select](/components/native-select)
+- [Combobox](/components/combobox)
+- [Calendar](/components/calendar)
+- [Date Picker](/components/date-picker)
 - [Slider](/components/slider)
-- [Toggle](/components/toggle)
+- [Toggle](/components/toggle) (includes `toggleGroup`)
 - [Segmented Control](/components/segmented-control)
 
 ## Layout & Display
 
+- [Aspect Ratio](/components/aspect-ratio)
 - [Card](/components/card)
+- [Carousel](/components/carousel)
+- [Chart](/components/chart)
 - [Badge](/components/badge)
 - [Separator](/components/separator)
 - [Alert](/components/alert)
 - [Avatar](/components/avatar)
+- [Empty](/components/empty)
+- [Item](/components/item)
 - [Kbd](/components/kbd)
 - [Progress](/components/progress)
+- [Resizable](/components/resizable)
 - [Scroll Area](/components/scroll-area)
 - [Skeleton](/components/skeleton)
-- [Table](/components/table)
+- [Spinner](/components/spinner)
+- [Table](/components/table) (composes with Input & Pagination for Data Table)
+- [Typography](/components/typography)
 
 ## Overlays & Feedback
 
-- [Dialog](/components/dialog)
+- [Dialog](/components/dialog) (covers Alert Dialog)
+- [Drawer](/components/drawer)
 - [Sheet](/components/sheet)
 - [Popover](/components/popover)
 - [Tooltip](/components/tooltip)
 - [Hover Card](/components/hover-card)
-- [Toast](/components/toast)
+- [Toast](/components/toast) (covers Sonner-style notifications)
 
 ## Menus & Navigation
 
 - [Tabs](/components/tabs)
-- [Menu & Menubar](/components/menu)
+- [Menu & Menubar](/components/menu) (covers Dropdown Menu, Context Menu, and Menubar)
+- [Navigation Menu](/components/navigation-menu)
+- [Sidebar](/components/sidebar)
 - [Accordion](/components/accordion)
+- [Collapsible](/components/collapsible)
 - [Command](/components/command)
 - [Pagination](/components/pagination)
 - [Breadcrumb](/components/breadcrumb)
+
+> **Note on RTL / Direction:** `coatx` uses logical CSS properties (`paddingInline`, `marginInline`, etc.), so setting HTML `dir="rtl"` works across all components without a separate Direction wrapper.

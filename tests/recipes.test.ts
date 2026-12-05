@@ -12,6 +12,7 @@ import {
   accordionTrigger,
 } from "../dist/accordion.js";
 import { alert, alertDescription, alertTitle } from "../dist/alert.js";
+import { aspectRatio, aspectRatioContent } from "../dist/aspect-ratio.js";
 import { avatar, avatarFallback, avatarImage } from "../dist/avatar.js";
 import { badge } from "../dist/badge.js";
 import {
@@ -23,7 +24,24 @@ import {
   breadcrumbPage,
   breadcrumbSeparator,
 } from "../dist/breadcrumb.js";
+import {
+  buttonGroup,
+  buttonGroupSeparator,
+  buttonGroupText,
+} from "../dist/button-group.js";
 import { button, buttonStyles } from "../dist/button.js";
+import {
+  calendar,
+  calendarDay,
+  calendarGrid,
+  calendarHeader,
+  calendarHeading,
+  calendarNav,
+  calendarNavButton,
+  calendarWeek,
+  calendarWeekday,
+  calendarWeekdays,
+} from "../dist/calendar.js";
 import {
   card,
   cardAction,
@@ -34,10 +52,48 @@ import {
   cardTitle,
 } from "../dist/card.js";
 import {
+  carousel,
+  carouselContent,
+  carouselDot,
+  carouselDots,
+  carouselItem,
+  carouselNext,
+  carouselPrevious,
+  carouselViewport,
+} from "../dist/carousel.js";
+import {
+  chartContainer,
+  chartLegend,
+  chartLegendItem,
+  chartLegendSwatch,
+  chartTooltip,
+  chartTooltipIndicator,
+  chartTooltipItem,
+  chartTooltipLabel,
+} from "../dist/chart.js";
+import {
   checkbox,
   checkboxGroup,
   checkboxIndicator,
 } from "../dist/checkbox.js";
+import {
+  collapsible,
+  collapsibleContent,
+  collapsibleTrigger,
+} from "../dist/collapsible.js";
+import {
+  combobox,
+  comboboxChip,
+  comboboxChipRemove,
+  comboboxChips,
+  comboboxContent,
+  comboboxEmpty,
+  comboboxGroup,
+  comboboxInput,
+  comboboxItem,
+  comboboxLabel,
+  comboboxList,
+} from "../dist/combobox.js";
 import {
   command,
   commandEmpty,
@@ -65,13 +121,47 @@ import {
   dialogTitle,
 } from "../dist/dialog.js";
 import {
+  drawerBackdrop,
+  drawerContent,
+  drawerDescription,
+  drawerFooter,
+  drawerHandle,
+  drawerHeader,
+  drawerTitle,
+} from "../dist/drawer.js";
+import {
+  empty,
+  emptyContent,
+  emptyDescription,
+  emptyHeader,
+  emptyMedia,
+  emptyTitle,
+} from "../dist/empty.js";
+import {
   field,
   fieldDescription,
   fieldError,
   fieldLabel,
 } from "../dist/field.js";
 import { hoverCardContent } from "../dist/hover-card.js";
+import {
+  inputOtp,
+  inputOtpCaret,
+  inputOtpGroup,
+  inputOtpSeparator,
+  inputOtpSlot,
+} from "../dist/input-otp.js";
 import { input, inputAddon, inputGroup } from "../dist/input.js";
+import {
+  item,
+  itemActions,
+  itemContent,
+  itemDescription,
+  itemGroup,
+  itemMedia,
+  itemSeparator,
+  itemTitle,
+} from "../dist/item.js";
 import { kbd, kbdGroup } from "../dist/kbd.js";
 import { label } from "../dist/label.js";
 import {
@@ -86,6 +176,21 @@ import {
   menuShortcut,
   menuSubTrigger,
 } from "../dist/menu.js";
+import {
+  nativeSelect,
+  nativeSelectIcon,
+  nativeSelectWrapper,
+} from "../dist/native-select.js";
+import {
+  navigationMenu,
+  navigationMenuContent,
+  navigationMenuIndicator,
+  navigationMenuItem,
+  navigationMenuLink,
+  navigationMenuList,
+  navigationMenuTrigger,
+  navigationMenuViewport,
+} from "../dist/navigation-menu.js";
 import {
   pagination,
   paginationContent,
@@ -107,6 +212,12 @@ import {
   progressValue,
 } from "../dist/progress.js";
 import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
+import {
+  resizableHandle,
+  resizableHandleGrip,
+  resizablePanel,
+  resizablePanelGroup,
+} from "../dist/resizable.js";
 import {
   scrollArea,
   scrollAreaCorner,
@@ -138,6 +249,24 @@ import {
   sheetHeader,
   sheetTitle,
 } from "../dist/sheet.js";
+import {
+  sidebar,
+  sidebarContent,
+  sidebarFooter,
+  sidebarGroup,
+  sidebarGroupLabel,
+  sidebarHeader,
+  sidebarInset,
+  sidebarMenu,
+  sidebarMenuBadge,
+  sidebarMenuButton,
+  sidebarMenuItem,
+  sidebarMenuSub,
+  sidebarProvider,
+  sidebarRail,
+  sidebarSeparator,
+  sidebarTrigger,
+} from "../dist/sidebar.js";
 import { skeleton } from "../dist/skeleton.js";
 import {
   slider,
@@ -145,6 +274,7 @@ import {
   sliderThumb,
   sliderTrack,
 } from "../dist/slider.js";
+import { spinner } from "../dist/spinner.js";
 import { switchRoot, switchThumb } from "../dist/switch.js";
 import {
   table,
@@ -176,6 +306,20 @@ import {
 import { toggle, toggleGroup } from "../dist/toggle.js";
 import { colors } from "../dist/tokens.stylex.js";
 import { tooltipArrow, tooltipContent } from "../dist/tooltip.js";
+import {
+  blockquote,
+  h1,
+  h2,
+  h3,
+  h4,
+  inlineCode,
+  large,
+  lead,
+  list,
+  muted,
+  p,
+  small,
+} from "../dist/typography.js";
 
 const DIST_CSS_PATH = path.join(
   import.meta.dirname,
@@ -402,6 +546,173 @@ describe("coatx compiled CSS & recipes", () => {
       breadcrumbPage(),
       breadcrumbSeparator(),
       breadcrumbEllipsis(),
+      buttonGroup(),
+      buttonGroup({ orientation: "vertical" }),
+      buttonGroupSeparator(),
+      buttonGroupSeparator({ orientation: "horizontal" }),
+      buttonGroupText(),
+      inputOtp(),
+      inputOtpGroup(),
+      inputOtpSlot(),
+      inputOtpSlot({ active: true, disabled: true, invalid: true }),
+      inputOtpSeparator(),
+      inputOtpCaret(),
+      nativeSelectWrapper(),
+      nativeSelect(),
+      nativeSelect({ disabled: true, invalid: true, size: "sm" }),
+      nativeSelectIcon(),
+      calendar(),
+      calendarHeader(),
+      calendarHeading(),
+      calendarNav(),
+      calendarNavButton(),
+      calendarGrid(),
+      calendarWeekdays(),
+      calendarWeekday(),
+      calendarWeek(),
+      calendarDay(),
+      calendarDay({ selected: true, today: true }),
+      calendarDay({
+        disabled: true,
+        outside: true,
+        rangeEnd: true,
+        rangeMiddle: true,
+        rangeStart: true,
+      }),
+      combobox(),
+      comboboxChips(),
+      comboboxChip(),
+      comboboxChipRemove(),
+      comboboxInput(),
+      comboboxContent(),
+      comboboxList(),
+      comboboxEmpty(),
+      comboboxGroup(),
+      comboboxLabel(),
+      comboboxItem(),
+      comboboxItem({ disabled: true, highlighted: true, selected: true }),
+      navigationMenu(),
+      navigationMenuList(),
+      navigationMenuItem(),
+      navigationMenuTrigger(),
+      navigationMenuTrigger({ disabled: true, open: true }),
+      navigationMenuContent(),
+      navigationMenuLink(),
+      navigationMenuLink({ active: true }),
+      navigationMenuViewport(),
+      navigationMenuIndicator(),
+      sidebarProvider(),
+      sidebar(),
+      sidebar({ collapsed: true, side: "right", variant: "floating" }),
+      sidebar({ variant: "inset" }),
+      sidebarHeader(),
+      sidebarContent(),
+      sidebarFooter(),
+      sidebarGroup(),
+      sidebarGroupLabel(),
+      sidebarMenu(),
+      sidebarMenuItem(),
+      sidebarMenuButton(),
+      sidebarMenuButton({ active: true, size: "sm" }),
+      sidebarMenuButton({ disabled: true, size: "lg" }),
+      sidebarMenuBadge(),
+      sidebarMenuSub(),
+      sidebarSeparator(),
+      sidebarRail(),
+      sidebarInset(),
+      sidebarTrigger(),
+      resizablePanelGroup(),
+      resizablePanelGroup({ direction: "vertical" }),
+      resizablePanel(),
+      resizableHandle(),
+      resizableHandle({ direction: "vertical", dragging: true }),
+      resizableHandleGrip(),
+      resizableHandleGrip({ direction: "vertical" }),
+      drawerBackdrop(),
+      drawerContent(),
+      drawerContent({ direction: "top" }),
+      drawerContent({ direction: "left" }),
+      drawerContent({ direction: "right" }),
+      drawerHandle(),
+      drawerHeader(),
+      drawerFooter(),
+      drawerTitle(),
+      drawerDescription(),
+      spinner(),
+      spinner({ size: "sm" }),
+      spinner({ size: "lg" }),
+      empty(),
+      emptyHeader(),
+      emptyMedia(),
+      emptyMedia({ variant: "icon" }),
+      emptyTitle(),
+      emptyDescription(),
+      emptyContent(),
+      carousel(),
+      carouselViewport(),
+      carouselViewport({ orientation: "vertical" }),
+      carouselContent(),
+      carouselContent({ orientation: "vertical" }),
+      carouselItem(),
+      carouselItem({ orientation: "vertical" }),
+      carouselPrevious(),
+      carouselNext(),
+      carouselDots(),
+      carouselDot(),
+      carouselDot({ active: true }),
+      aspectRatio(),
+      aspectRatio({ ratio: "1/1" }),
+      aspectRatio({ ratio: "4/3" }),
+      aspectRatio({ ratio: "21/9" }),
+      aspectRatio({ ratio: "3/2" }),
+      aspectRatio({ ratio: "9/16" }),
+      aspectRatioContent(),
+      h1(),
+      h2(),
+      h3(),
+      h4(),
+      p(),
+      lead(),
+      large(),
+      small(),
+      muted(),
+      blockquote(),
+      inlineCode(),
+      list(),
+      itemGroup(),
+      item(),
+      item({
+        interactive: true,
+        selected: true,
+        size: "sm",
+        variant: "outline",
+      }),
+      item({ disabled: true, variant: "muted" }),
+      itemMedia(),
+      itemMedia({ variant: "icon" }),
+      itemMedia({ variant: "image" }),
+      itemContent(),
+      itemTitle(),
+      itemDescription(),
+      itemActions(),
+      itemSeparator(),
+      chartContainer(),
+      chartTooltip(),
+      chartTooltipLabel(),
+      chartTooltipItem(),
+      chartTooltipIndicator(),
+      chartTooltipIndicator({ indicator: "line", series: 2 }),
+      chartTooltipIndicator({ indicator: "dashed", series: 3 }),
+      chartLegend(),
+      chartLegendItem(),
+      chartLegendSwatch(),
+      chartLegendSwatch({ series: 4 }),
+      chartLegendSwatch({ series: 5 }),
+      collapsible(),
+      collapsibleTrigger(),
+      collapsibleTrigger({ disabled: true, open: true }),
+      collapsibleContent(),
+      collapsibleContent({ open: false }),
       theme("light"),
       theme("dark"),
     ];

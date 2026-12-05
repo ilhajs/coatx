@@ -12,6 +12,11 @@ import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
 import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@ilha/ui-sdk/collapsible";
+import {
   Command,
   CommandEmpty,
   CommandGroup,
@@ -30,12 +35,27 @@ import {
   DialogTrigger,
 } from "@ilha/ui-sdk/dialog";
 import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHandle,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@ilha/ui-sdk/drawer";
+import {
   Menu,
   MenuContent,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
 } from "@ilha/ui-sdk/menu";
+import {
+  OTPInput,
+  OTPInputGroup,
+  OTPInputSeparator,
+  OTPInputSlot,
+} from "@ilha/ui-sdk/otp-input";
 import {
   Pagination,
   PaginationItem,
@@ -57,6 +77,11 @@ import {
   ProgressValue,
 } from "@ilha/ui-sdk/progress";
 import { Radio, RadioGroup, RadioIndicator } from "@ilha/ui-sdk/radio";
+import {
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
+} from "@ilha/ui-sdk/resizable";
 import {
   ScrollArea,
   ScrollAreaScrollbar,
@@ -92,6 +117,11 @@ import { avatar, avatarFallback } from "../dist/avatar.js";
 import { button } from "../dist/button.js";
 import { checkbox, checkboxIndicator } from "../dist/checkbox.js";
 import {
+  collapsible,
+  collapsibleContent,
+  collapsibleTrigger,
+} from "../dist/collapsible.js";
+import {
   command,
   commandEmpty,
   commandGroup,
@@ -110,6 +140,20 @@ import {
   dialogHeader,
   dialogTitle,
 } from "../dist/dialog.js";
+import {
+  drawerBackdrop,
+  drawerContent,
+  drawerDescription,
+  drawerHandle,
+  drawerHeader,
+  drawerTitle,
+} from "../dist/drawer.js";
+import {
+  inputOtp,
+  inputOtpGroup,
+  inputOtpSeparator,
+  inputOtpSlot,
+} from "../dist/input-otp.js";
 import { menuContent, menuItem, menuSeparator } from "../dist/menu.js";
 import {
   pagination,
@@ -130,6 +174,12 @@ import {
   progressValue,
 } from "../dist/progress.js";
 import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
+import {
+  resizableHandle,
+  resizableHandleGrip,
+  resizablePanel,
+  resizablePanelGroup,
+} from "../dist/resizable.js";
 import {
   scrollArea,
   scrollAreaScrollbar,
@@ -447,6 +497,81 @@ const StyledNavigation = () => (
   </div>
 );
 
+const StyledExpandedPrimitives = () => (
+  <div {...theme("light")}>
+    <Collapsible defaultOpen={false} {...collapsible()}>
+      <CollapsibleTrigger
+        class={(state) => collapsibleTrigger({ open: state.open }).class}
+      >
+        Toggle details
+      </CollapsibleTrigger>
+      <CollapsiblePanel {...collapsibleContent()}>
+        Hidden disclosure body
+      </CollapsiblePanel>
+    </Collapsible>
+
+    <Resizable orientation="horizontal" {...resizablePanelGroup()}>
+      <ResizablePanel defaultSize={50} {...resizablePanel()}>
+        Pane A
+      </ResizablePanel>
+      <ResizableHandle
+        aria-label="Resize panes"
+        class={(state) => resizableHandle({ dragging: state.dragging }).class}
+      >
+        <div {...resizableHandleGrip()} />
+      </ResizableHandle>
+      <ResizablePanel defaultSize={50} {...resizablePanel()}>
+        Pane B
+      </ResizablePanel>
+    </Resizable>
+
+    <OTPInput
+      maxLength={4}
+      defaultValue="42"
+      aria-label="Passcode"
+      {...inputOtp()}
+    >
+      <OTPInputGroup {...inputOtpGroup()}>
+        <OTPInputSlot
+          index={0}
+          class={(state) => inputOtpSlot({ active: state.active }).class}
+        />
+        <OTPInputSlot
+          index={1}
+          class={(state) => inputOtpSlot({ active: state.active }).class}
+        />
+      </OTPInputGroup>
+      <OTPInputSeparator {...inputOtpSeparator()}>-</OTPInputSeparator>
+      <OTPInputGroup {...inputOtpGroup()}>
+        <OTPInputSlot
+          index={2}
+          class={(state) => inputOtpSlot({ active: state.active }).class}
+        />
+        <OTPInputSlot
+          index={3}
+          class={(state) => inputOtpSlot({ active: state.active }).class}
+        />
+      </OTPInputGroup>
+    </OTPInput>
+
+    <Drawer defaultOpen={true} side="bottom">
+      <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+        Open drawer
+      </DrawerTrigger>
+      <DrawerBackdrop {...drawerBackdrop()} />
+      <DrawerContent {...drawerContent({ direction: "bottom" })}>
+        <DrawerHandle aria-label="Drag handle" {...drawerHandle()} />
+        <div {...drawerHeader()}>
+          <DrawerTitle {...drawerTitle()}>Sheet title</DrawerTitle>
+          <DrawerDescription {...drawerDescription()}>
+            Mobile bottom drawer copy.
+          </DrawerDescription>
+        </div>
+      </DrawerContent>
+    </Drawer>
+  </div>
+);
+
 describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
     const html = await renderToString(StyledAppearance);
@@ -579,6 +704,30 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     await ui.settled();
     expect(pageLinks[1]?.getAttribute("class")).toBe(
       paginationLink({ active: true }).class ?? ""
+    );
+
+    ui.unmount();
+  });
+
+  test("renders and hydrates collapsible, resizable, otp-input, and drawer with coatx classes", async () => {
+    const html = await renderToString(StyledExpandedPrimitives);
+    expect(html).toContain(collapsible().class ?? "");
+    expect(html).toContain(resizablePanelGroup().class ?? "");
+    expect(html).toContain(inputOtp().class ?? "");
+    expect(html).toContain(drawerContent({ direction: "bottom" }).class ?? "");
+
+    const ui = render(StyledExpandedPrimitives, { ssr: true });
+    await ui.settled();
+
+    const disclosureBtn = ui.query<HTMLButtonElement>("button");
+    expect(disclosureBtn?.getAttribute("class")).toBe(
+      collapsibleTrigger({ open: false }).class ?? ""
+    );
+
+    disclosureBtn?.click();
+    await ui.settled();
+    expect(disclosureBtn?.getAttribute("class")).toBe(
+      collapsibleTrigger({ open: true }).class ?? ""
     );
 
     ui.unmount();

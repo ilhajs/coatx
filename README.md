@@ -106,24 +106,25 @@ export const squarePrimaryButton = () =>
 ### Foundation
 
 - `coatx/styles.css` — pre-compiled atomic CSS (no global resets)
-- `coatx/tokens.stylex` (`coatx/tokens`) — `colors`, `radii`, `fonts`, `shadows`
+- `coatx/config` — `configureCoatx`, `getCoatxConfig`, `resetCoatxConfig` (`class` vs `className`, `string` vs `object` styles)
+- `coatx/tokens.stylex` (`coatx/tokens`) — `colors` (including `chart1`–`chart5`), `radii`, `fonts`, `shadows`, `motion`
 - `coatx/themes.stylex` (`coatx/themes`) — `lightTheme`, `darkTheme`, `theme(mode, overrides?)`, `tokenOverrides(overrides)`
 
 ### Core & forms
 
-- `coatx/button`, `coatx/input`, `coatx/textarea`, `coatx/label`, `coatx/field`
-- `coatx/checkbox`, `coatx/switch`, `coatx/radio`, `coatx/select`, `coatx/slider`, `coatx/toggle`
+- `coatx/button`, `coatx/button-group`, `coatx/input` (incl. `inputGroup`, `inputAddon`), `coatx/input-otp`, `coatx/textarea`, `coatx/label`, `coatx/field`
+- `coatx/checkbox`, `coatx/switch`, `coatx/radio`, `coatx/select`, `coatx/native-select`, `coatx/combobox`, `coatx/calendar`, `coatx/slider`, `coatx/toggle` (incl. `toggleGroup`)
 - `coatx/segmented-control`, `coatx/tabs`
 
 ### Layout, display & feedback
 
-- `coatx/card`, `coatx/badge`, `coatx/separator`
-- `coatx/alert`, `coatx/avatar`, `coatx/kbd`, `coatx/progress`, `coatx/scroll-area`, `coatx/skeleton`, `coatx/table`
+- `coatx/aspect-ratio`, `coatx/card`, `coatx/carousel`, `coatx/chart`, `coatx/badge`, `coatx/separator`
+- `coatx/alert`, `coatx/avatar`, `coatx/empty`, `coatx/item`, `coatx/kbd`, `coatx/progress`, `coatx/resizable`, `coatx/scroll-area`, `coatx/skeleton`, `coatx/spinner`, `coatx/table`, `coatx/typography`
 
 ### Overlays, menus & navigation
 
-- `coatx/dialog` (covers `AlertDialog`), `coatx/sheet` (covers `Drawer`), `coatx/popover`, `coatx/tooltip`, `coatx/hover-card`, `coatx/toast`
-- `coatx/menu` (covers DropdownMenu, ContextMenu, Menubar), `coatx/accordion` (covers `Collapsible`), `coatx/command` (covers Combobox / Autocomplete), `coatx/pagination`, `coatx/breadcrumb`
+- `coatx/dialog` (covers `AlertDialog`), `coatx/drawer`, `coatx/sheet`, `coatx/popover`, `coatx/tooltip`, `coatx/hover-card`, `coatx/toast` (covers `Sonner`)
+- `coatx/menu` (covers `DropdownMenu`, `ContextMenu`, `Menubar`), `coatx/navigation-menu`, `coatx/sidebar`, `coatx/accordion`, `coatx/collapsible`, `coatx/command`, `coatx/pagination`, `coatx/breadcrumb`
 
 ## Documentation & Sink
 

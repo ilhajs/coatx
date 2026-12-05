@@ -1,0 +1,43 @@
+---
+title: Collapsible
+description: Standalone disclosure trigger and panel recipes pairing directly with @ilha/ui-sdk/collapsible.
+---
+
+<Demo name="collapsible" />
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@ilha/ui-sdk/collapsible";
+import {
+  collapsible,
+  collapsibleContent,
+  collapsibleTrigger,
+} from "coatx/collapsible";
+
+export const Details = () => (
+  <Collapsible defaultOpen={false} {...collapsible()}>
+    <CollapsibleTrigger
+      class={(s) => collapsibleTrigger({ open: s.open }).class}
+    >
+      Toggle details
+    </CollapsibleTrigger>
+    <CollapsiblePanel {...collapsibleContent()}>
+      Expanded panel content
+    </CollapsiblePanel>
+  </Collapsible>
+);
+```
+
+## Exports (`coatx/collapsible`)
+
+| Export | Description |
+| --- | --- |
+| `collapsible(options?)` | Root vertical stack container |
+| `collapsibleTrigger(options?)` | Disclosure trigger button (`open`, `disabled`) |
+| `collapsibleContent(options?)` | Expandable content container (`open`) |
+| `collapsibleStyles` | Compiled StyleX style map |

@@ -1,0 +1,49 @@
+---
+title: Date Picker
+description: Composed date picker pairing coatx/popover, coatx/calendar, and coatx/button.
+---
+
+<Demo name="date-picker" />
+
+## Usage
+
+Compose `DatePicker` directly from `coatx/popover`, `coatx/calendar`, and `coatx/button` (or pair with `@ilha/ui-sdk/date-picker`):
+
+```tsx
+import { Popover, PopoverContent, PopoverTrigger } from "@ilha/ui-sdk/popover";
+import { button } from "coatx/button";
+import {
+  calendar,
+  calendarDay,
+  calendarGrid,
+  calendarHeader,
+  calendarHeading,
+} from "coatx/calendar";
+import { popoverContent } from "coatx/popover";
+
+export const DatePicker = () => (
+  <Popover>
+    <PopoverTrigger {...button({ variant: "outline" })}>
+      Pick a date
+    </PopoverTrigger>
+    <PopoverContent {...popoverContent()}>
+      <div {...calendar()}>
+        <div {...calendarHeader()}>
+          <span {...calendarHeading()}>December 2026</span>
+        </div>
+        <div {...calendarGrid()}>
+          <button type="button" {...calendarDay({ selected: true })}>
+            15
+          </button>
+        </div>
+      </div>
+    </PopoverContent>
+  </Popover>
+);
+```
+
+## Related modules
+
+- [Calendar](/components/calendar) — month grid, day states, and range highlights
+- [Popover](/components/popover) — floating anchor surface
+- [Button](/components/button) — trigger button styling
