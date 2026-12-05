@@ -53,22 +53,27 @@
   --tile-bg: oklch(0.175 0 0);
 }
 
+/* Element resets sit in `base`, below the StyleX priority layers (see layers.css), so recipe styles win over them. */
+@layer base {
+  :where(.sink) {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+  }
+}
+
 /* Zero specificity, so each tile's own rules still win, as they did on a page of their own. */
 :where(.sink) {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  button,
-  input,
-  textarea,
-  select {
-    font: inherit;
-    color: inherit;
-  }
-
   /* The page */
 
   & {

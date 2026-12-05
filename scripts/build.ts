@@ -121,9 +121,15 @@ const build = async (): Promise<void> => {
   // Pass 3: emit component recipes referencing dist/tokens.stylex.js.
   const recipeRules = await transformGroup(recipeFiles);
 
+  // Plain StyleX `useLayers: true` output: every rule lives in top-level
+  // `@layer priority1..7`, the same layer names a consumer's own StyleX build
+  // emits. Sharing them keeps atomic precedence correct when both sheets carry
+  // the same atom (a consumer's `border-width` shorthand must not outrank a coatx
+  // `border-bottom-width` longhand). Non-StyleX apps that want one named layer
+  // import it as `@import "coatx/styles.css" layer(coatx);`.
   const css = stylexBabelPlugin.processStylexRules(
     [...tokenRules, ...themeRules, ...recipeRules],
-    { useLayers: false }
+    { useLayers: true }
   );
 
   await writeFile(path.join(DIST_DIR, "styles.css"), `${css}\n`);

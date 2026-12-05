@@ -102,7 +102,7 @@ const sinkStylexIntegration = (): AstroIntegration => ({
 
                 return allRules.length > 0
                   ? stylexBabelPlugin.processStylexRules(allRules, {
-                      useLayers: false,
+                      useLayers: true,
                     })
                   : "/* sink stylex */";
               },
@@ -161,7 +161,12 @@ export default defineConfig({
           "/",
           "/getting-started/installation",
           "/getting-started/theming",
+          "/getting-started/vanilla-html",
+          "/getting-started/react",
+          "/getting-started/frameworks",
           "/getting-started/ilha-ui-sdk",
+          "/getting-started/stylex",
+          "/getting-started/headless-ui",
         ],
         label: "Getting Started",
       },

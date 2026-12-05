@@ -61,8 +61,13 @@ describe("StyleX-compiler consumer integration", () => {
     const meta = transformed?.metadata as StylexMetadata | undefined;
 
     const css = stylexBabelPlugin.processStylexRules(meta?.stylex ?? [], {
-      useLayers: false,
+      useLayers: true,
     });
+
+    // Consumer output follows the same layered contract as dist/styles.css:
+    // cascade layers carry ordering, no specificity-bump selectors needed.
+    expect(css).toContain("@layer");
+    expect(css).not.toContain(":not(#\\#)");
 
     const primaryVar = /^var\((?<name>--[^,)]+)/u.exec(String(colors.primary))
       ?.groups?.name;
