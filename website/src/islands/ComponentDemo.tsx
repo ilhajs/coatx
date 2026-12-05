@@ -1180,24 +1180,23 @@ function HoverCardDemo() {
   );
 }
 
+const demoToaster = createToaster({ duration: 5000 });
+
 function ToastDemo() {
-  const toaster = atom.lazy(() => ({
-    send: createToaster({ duration: 5000 }),
-  }));
   const note = atom("Click any button to trigger a live toast.");
 
   watch.once(() => () => {
-    toaster().send.dismiss();
+    demoToaster.dismiss();
   });
 
   const showDefault = () => {
-    const id = toaster().send("Event created", {
+    const id = demoToaster("Event created", {
       action: {
         dismiss: true,
         label: "Undo",
         onAction: () => {
           note.set("Undid event creation.");
-          toaster().send.dismiss(id);
+          demoToaster.dismiss(id);
         },
       },
       description: "Sunday, December 3 at 9:00 AM",
@@ -1207,18 +1206,14 @@ function ToastDemo() {
 
   const showPromise = () => {
     note.set("Running async promise toast...");
-    toaster().send.promise(
+    demoToaster.promise(
       new Promise<{ name: string }>((resolve) => {
         setTimeout(() => resolve({ name: "Event" }), 1400);
       }),
       {
         error: "Could not create event.",
         loading: "Creating event…",
-        success: (data) => {
-          note.set(`${data.name} created.`);
-
-          return `${data.name} created.`;
-        },
+        success: (data) => `${data.name} created.`,
       }
     );
   };
@@ -1255,7 +1250,7 @@ function ToastDemo() {
         <Button
           {...button({ size: "sm", variant: "outline" })}
           onclick={() =>
-            toaster().send.success("Event has been created.", {
+            demoToaster.success("Event has been created.", {
               description: "Synced across all devices.",
             })
           }
@@ -1265,7 +1260,7 @@ function ToastDemo() {
         <Button
           {...button({ size: "sm", variant: "outline" })}
           onclick={() =>
-            toaster().send.info("Arrive 10 minutes before the event.")
+            demoToaster.info("Arrive 10 minutes before the event.")
           }
         >
           Info
@@ -1273,7 +1268,7 @@ function ToastDemo() {
         <Button
           {...button({ size: "sm", variant: "outline" })}
           onclick={() =>
-            toaster().send.warning("The event cannot start before 8:00 AM.")
+            demoToaster.warning("The event cannot start before 8:00 AM.")
           }
         >
           Warning
@@ -1281,7 +1276,7 @@ function ToastDemo() {
         <Button
           {...button({ size: "sm", variant: "outline" })}
           onclick={() =>
-            toaster().send.error("The event could not be created.", {
+            demoToaster.error("The event could not be created.", {
               priority: "assertive",
             })
           }
@@ -1295,7 +1290,7 @@ function ToastDemo() {
       <span style="font-size:0.75rem;opacity:0.7">{note()}</span>
 
       <ToastRegion
-        toaster={toaster().send}
+        toaster={demoToaster}
         side="bottom"
         align="end"
         maxVisible={3}
