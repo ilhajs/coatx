@@ -172,6 +172,8 @@ export const toastStyles = stylex.create({
     opacity: 0,
     pointerEvents: "none",
   },
+  // Toasts dock at the physical bottom-right by design, and the safe-area inset
+  // tracks the physical notch side, so the region keeps physical props in RTL.
   region: {
     backgroundColor: "transparent",
     borderWidth: 0,
@@ -219,7 +221,7 @@ export const toastStyles = stylex.create({
     zIndex: 99,
   },
   stackedCollapsedBack: {
-    height: "var(--toast-front-height)",
+    height: "var(--toast-front-height, auto)",
   },
   stackedExpanded: {
     transform:

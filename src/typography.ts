@@ -8,16 +8,16 @@ export type TypographyOptions = CoatxExtraOptions;
 
 export const typographyStyles = stylex.create({
   blockquote: {
-    borderLeftColor: colors.border,
-    borderLeftStyle: "solid",
-    borderLeftWidth: 2,
+    borderInlineStartColor: colors.border,
+    borderInlineStartStyle: "solid",
+    borderInlineStartWidth: 2,
     color: colors.foreground,
     fontFamily: fonts.sans,
     fontStyle: "italic",
     lineHeight: 1.6,
     marginBlock: "1.5rem",
     marginInline: 0,
-    paddingLeft: "1.5rem",
+    paddingInlineStart: "1.5rem",
   },
   h1: {
     color: colors.foreground,
@@ -96,7 +96,7 @@ export const typographyStyles = stylex.create({
     listStyleType: "disc",
     marginBlock: "1rem",
     marginInline: 0,
-    paddingLeft: "1.5rem",
+    paddingInlineStart: "1.5rem",
   },
   muted: {
     color: colors.mutedForeground,

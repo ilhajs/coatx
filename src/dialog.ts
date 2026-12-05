@@ -32,6 +32,8 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const dialogStyles = stylex.create({
   backdrop: {
     animationDuration: "180ms",
@@ -82,7 +84,7 @@ export const dialogStyles = stylex.create({
     paddingBlock: 0,
     paddingInline: 0,
     position: "absolute",
-    right: "1rem",
+    insetInlineEnd: "1rem",
     top: "1rem",
     touchAction: "manipulation",
     transform: {
@@ -121,10 +123,15 @@ export const dialogStyles = stylex.create({
     display: "grid",
     fontFamily: fonts.sans,
     gap: "1rem",
+    // Physical: pairs with translateX(-50%) to center identically in RTL.
     left: "50%",
     maxHeight: "calc(100dvh - 2rem)",
     maxWidth: "calc(100% - 2rem)",
     outlineStyle: "none",
+    opacity: {
+      default: 1,
+      [OPEN]: 1,
+    },
     overflowY: "auto",
     overscrollBehavior: "contain",
     paddingBlock: "1.5rem",
@@ -153,7 +160,7 @@ export const dialogStyles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: "0.375rem",
-    textAlign: "left",
+    textAlign: "start",
   },
   sizeDefault: {
     maxWidth: "32rem",
@@ -194,7 +201,7 @@ export const dialogContent = (
 ): CoatxAttrs => {
   const { size = "default" } = options;
 
-  return toAttrs([dialogStyles.content, sizeMap[size]], {});
+  return toAttrs([dialogStyles.content, sizeMap[size]], options);
 };
 
 /** Dialog header stack (title + description). */

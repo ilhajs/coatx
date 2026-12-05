@@ -19,10 +19,17 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const collapsibleStyles = stylex.create({
   content: {
     color: colors.foreground,
-    display: "flex",
+    display: {
+      default: "flex",
+      [OPEN]: "flex",
+    },
     flexDirection: "column",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
@@ -53,6 +60,7 @@ export const collapsibleStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [EXPANDED]: `color-mix(in oklab, ${colors.accent} 60%, transparent)`,
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -66,6 +74,7 @@ export const collapsibleStyles = stylex.create({
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     fontFamily: fonts.sans,
@@ -74,9 +83,17 @@ export const collapsibleStyles = stylex.create({
     gap: "0.5rem",
     justifyContent: "space-between",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.5rem",
     paddingInline: "0.75rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transform: {
       default: "scale(1)",

@@ -27,9 +27,10 @@ export const spinnerStyles = stylex.create({
     animationName: spin,
     animationTimingFunction: "linear",
     borderBottomColor: "currentColor",
-    borderLeftColor: "color-mix(in oklab, currentColor 22%, transparent)",
+    borderInlineEndColor: "color-mix(in oklab, currentColor 22%, transparent)",
+    borderInlineStartColor:
+      "color-mix(in oklab, currentColor 22%, transparent)",
     borderRadius: radii.full,
-    borderRightColor: "color-mix(in oklab, currentColor 22%, transparent)",
     borderStyle: "solid",
     borderTopColor: "currentColor",
     borderWidth: 2,

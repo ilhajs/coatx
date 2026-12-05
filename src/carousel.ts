@@ -130,10 +130,10 @@ export const carouselStyles = stylex.create({
     zIndex: 10,
   },
   next: {
-    right: "0.75rem",
+    insetInlineEnd: "0.75rem",
   },
   previous: {
-    left: "0.75rem",
+    insetInlineStart: "0.75rem",
   },
   root: {
     boxSizing: "border-box",

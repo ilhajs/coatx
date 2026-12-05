@@ -8,6 +8,8 @@ export type HoverCardOptions = CoatxExtraOptions;
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const hoverCardStyles = stylex.create({
   content: {
     backgroundColor: colors.popover,
@@ -23,6 +25,7 @@ export const hoverCardStyles = stylex.create({
     opacity: {
       default: 1,
       "@starting-style": 0,
+      [OPEN]: 1,
     },
     outlineStyle: "none",
     paddingBlock: "1rem",

@@ -8,10 +8,13 @@ export type TooltipPartOptions = CoatxExtraOptions;
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const tooltipStyles = stylex.create({
   arrow: {
     backgroundColor: colors.primary,
     height: "0.4375rem",
+    // Symmetric diamond; identical in RTL.
     transform: "rotate(45deg)",
     width: "0.4375rem",
   },
@@ -28,6 +31,7 @@ export const tooltipStyles = stylex.create({
     opacity: {
       default: 1,
       "@starting-style": 0,
+      [OPEN]: 1,
     },
     paddingBlock: "0.375rem",
     paddingInline: "0.75rem",

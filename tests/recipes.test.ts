@@ -107,11 +107,6 @@ import {
   commandShortcut,
 } from "../dist/command.js";
 import {
-  configureCoatx,
-  getCoatxConfig,
-  resetCoatxConfig,
-} from "../dist/config.js";
-import {
   dialogBackdrop,
   dialogClose,
   dialogContent,
@@ -144,6 +139,8 @@ import {
   fieldLabel,
 } from "../dist/field.js";
 import { hoverCardContent } from "../dist/hover-card.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "../dist/index.js";
+import * as coatxIndex from "../dist/index.js";
 import {
   inputOtp,
   inputOtpCaret,
@@ -212,6 +209,7 @@ import {
   progressValue,
 } from "../dist/progress.js";
 import { radio, radioGroup, radioIndicator } from "../dist/radio.js";
+import { reactProps } from "../dist/react.js";
 import {
   resizableHandle,
   resizableHandleGrip,
@@ -293,6 +291,7 @@ import {
   darkTheme,
   lightTheme,
   theme,
+  tokenOverrideVars,
   tokenOverrides,
 } from "../dist/themes.stylex.js";
 import {
@@ -304,7 +303,13 @@ import {
   toastTitle,
 } from "../dist/toast.js";
 import { toggle, toggleGroup } from "../dist/toggle.js";
-import { colors } from "../dist/tokens.stylex.js";
+import {
+  colors,
+  fonts,
+  motion,
+  radii,
+  shadows,
+} from "../dist/tokens.stylex.js";
 import { tooltipArrow, tooltipContent } from "../dist/tooltip.js";
 import {
   blockquote,
@@ -330,6 +335,32 @@ const DIST_CSS_PATH = path.join(
 
 const extractClasses = (classList: string | undefined): string[] =>
   (classList ?? "").split(/\s+/u).filter(Boolean);
+
+const varNameOf = (token: string | stylex.StyleXVar<string>): string => {
+  const name = /^var\((?<name>--[^,)]+)/u.exec(String(token))?.groups?.name;
+
+  if (!name) {
+    throw new Error(`Expected a StyleX var token, got: ${String(token)}`);
+  }
+
+  return name;
+};
+
+type ProbeRecipe = (options: CoatxExtraOptions) => CoatxAttrs;
+
+const forwardsProbes = (
+  result: CoatxAttrs,
+  expectedStyle: readonly string[]
+): result is CoatxAttrs & { class: string; style: string } => {
+  const { class: className, style } = result;
+
+  return (
+    typeof className === "string" &&
+    className.includes("extra-cls") &&
+    typeof style === "string" &&
+    expectedStyle.every((snippet) => style.includes(snippet))
+  );
+};
 
 describe("coatx compiled CSS & recipes", () => {
   test("every recipe emits atomic classes present in dist/styles.css", async () => {
@@ -786,8 +817,10 @@ describe("coatx compiled CSS & recipes", () => {
     expect(ringVar).toBeTruthy();
 
     const scoped = theme("dark", {
-      primary: "oklch(0.62 0.21 255)",
-      ring: "oklch(0.62 0.21 255)",
+      colors: {
+        primary: "oklch(0.62 0.21 255)",
+        ring: "oklch(0.62 0.21 255)",
+      },
     });
 
     expect(scoped.class).toBe(dark.class);
@@ -822,66 +855,181 @@ describe("coatx compiled CSS & recipes", () => {
     );
   });
 
-  test("supports global and per-call class vs className and styleFormat configuration", () => {
-    expect(getCoatxConfig()).toEqual({
-      classProp: "class",
-      styleFormat: "string",
-    });
+  test("every exported recipe forwards extra class and style", () => {
+    const excluded = {
+      colors: true,
+      darkTheme: true,
+      fonts: true,
+      lightTheme: true,
+      motion: true,
+      radii: true,
+      shadows: true,
+      theme: true,
+      toAttrs: true,
+      tokenOverrideVars: true,
+      tokenOverrides: true,
+    } as const;
 
-    // Per-call React override leaves global config untouched.
-    const perCall = button({
-      className: "react-btn",
-      classProp: "className",
-      style: { marginTop: 8 },
-      variant: "outline",
-    });
+    const failures: string[] = [];
+    let probed = 0;
 
-    expect(perCall.class).toBeUndefined();
-    expect(perCall.className).toContain("react-btn");
-    expect(perCall.style).toEqual({ marginTop: 8 });
-    expect(getCoatxConfig().classProp).toBe("class");
+    for (const [name, value] of Object.entries(coatxIndex)) {
+      if (Object.hasOwn(excluded, name) || name.endsWith("Styles")) {
+        continue;
+      }
 
-    // Global React mode emits className + object styles across recipes and theme().
-    try {
-      configureCoatx({ classProp: "className" });
-      expect(getCoatxConfig()).toEqual({
-        classProp: "className",
-        styleFormat: "object",
-      });
+      // SAFETY: every non-excluded dist export is a recipe taking CoatxExtraOptions and returning CoatxAttrs; a mismatch throws below and is recorded as a failure.
+      const recipe = value as ProbeRecipe;
+      probed += 1;
 
-      const reactBtn = button({
-        className: "cta",
-        style: "margin-top:4px;opacity:0.9",
-        variant: "default",
-      });
+      let strResult: CoatxAttrs | undefined;
 
-      expect(reactBtn.class).toBeUndefined();
-      expect(reactBtn.className).toContain("cta");
-      expect(reactBtn.style).toEqual({ marginTop: "4px", opacity: "0.9" });
+      try {
+        strResult = recipe({ class: "extra-cls", style: "--probe:1" });
+      } catch {
+        strResult = undefined;
+      }
 
-      const primaryVar =
-        /^var\((?<name>--[^,)]+)/u.exec(String(colors.primary))?.groups?.name ??
-        "";
+      if (!strResult || !forwardsProbes(strResult, ["--probe:1"])) {
+        failures.push(`${name}: string style not forwarded`);
+      }
 
-      const reactTheme = theme("dark", { primary: "oklch(0.62 0.21 255)" });
-      expect(reactTheme.class).toBeUndefined();
-      expect(reactTheme.className).toBe(stylex.attrs(darkTheme).class);
-      expect(reactTheme.style).toEqual({
-        [primaryVar]: "oklch(0.62 0.21 255)",
-      });
+      let objResult: CoatxAttrs | undefined;
 
-      // Explicit styleFormat override with className.
-      configureCoatx({ classProp: "className", styleFormat: "string" });
-      const strBtn = button({ style: { marginTop: "4px" } });
-      expect(strBtn.className).toBeTruthy();
-      expect(strBtn.style).toBe("margin-top:4px");
-    } finally {
-      resetCoatxConfig();
+      try {
+        objResult = recipe({
+          class: "extra-cls",
+          style: { "--probe": 1, marginTop: "2px" },
+        });
+      } catch {
+        objResult = undefined;
+      }
+
+      if (
+        !objResult ||
+        !forwardsProbes(objResult, ["--probe:1", "margin-top:2px"])
+      ) {
+        failures.push(`${name}: object style not forwarded`);
+      }
     }
 
-    expect(getCoatxConfig()).toEqual({
-      classProp: "class",
-      styleFormat: "string",
+    expect(probed).toBeGreaterThan(100);
+    expect(failures).toEqual([]);
+  });
+
+  test("style parsing keeps data URLs, quotes, and colons intact", () => {
+    const attrs = button({
+      style: 'background-image:url("data:image/svg+xml;utf8,<svg/>");color:red',
     });
+
+    expect(attrs.style).toContain(
+      'background-image:url("data:image/svg+xml;utf8,<svg/>")'
+    );
+    expect(attrs.style).toContain("color:red");
+
+    const colons = button({ style: "--slot:foo:bar;color:red" });
+    expect(colons.style).toContain("--slot:foo:bar");
+  });
+
+  test("vendor prefixes round-trip between CSS and React forms", () => {
+    const attrs = button({
+      style: { msTransition: "all .2s", WebkitLineClamp: 2 },
+    });
+
+    expect(attrs.style).toContain("-ms-transition:all .2s");
+    expect(attrs.style).toContain("-webkit-line-clamp:2");
+    expect(reactProps(attrs).style).toMatchObject({
+      WebkitLineClamp: "2",
+      msTransition: "all .2s",
+    });
+  });
+
+  test("merging never emits empty declarations and lets extra win", () => {
+    expect(button({ style: ";--a:1;;--b:2;" }).style).toBe("--a:1;--b:2");
+    expect(button({ style: ";" }).style).toBeUndefined();
+
+    const primaryVar = varNameOf(colors.primary);
+
+    const overridden = theme(
+      "dark",
+      { colors: { primary: "red" } },
+      { style: { [primaryVar]: "blue" } }
+    );
+
+    expect(overridden.style).toContain(`${primaryVar}:blue`);
+    expect((overridden.style ?? "").split(`${primaryVar}:`).length - 1).toBe(1);
+  });
+
+  test("theme supports every override group and radius derivation", () => {
+    const grouped = theme("dark", {
+      colors: { primary: "oklch(0.62 0.21 255)" },
+      fonts: { sans: "Inter, sans-serif" },
+      motion: { easeOut: "linear" },
+      radii: { lg: "2rem" },
+      shadows: { sm: "none" },
+    });
+
+    expect(grouped.style).toContain(
+      `${varNameOf(colors.primary)}:oklch(0.62 0.21 255)`
+    );
+    expect(grouped.style).toContain(
+      `${varNameOf(fonts.sans)}:Inter, sans-serif`
+    );
+    expect(grouped.style).toContain(`${varNameOf(motion.easeOut)}:linear`);
+    expect(grouped.style).toContain(`${varNameOf(radii.lg)}:2rem`);
+    expect(grouped.style).toContain(`${varNameOf(shadows.sm)}:none`);
+
+    const lgVar = varNameOf(radii.lg);
+    const derived = theme("light", { radius: "1rem" });
+
+    expect(derived.style).toContain(`${lgVar}:1rem`);
+    expect(derived.style).toContain(`${varNameOf(radii.xs)}:calc(1rem - 6px)`);
+    expect(derived.style).toContain(`${varNameOf(radii.sm)}:calc(1rem - 4px)`);
+    expect(derived.style).toContain(`${varNameOf(radii.md)}:calc(1rem - 2px)`);
+    expect(derived.style).toContain(`${varNameOf(radii.xl)}:calc(1rem + 4px)`);
+
+    // Explicit radii entries win over the derived values.
+    const explicit = theme("light", {
+      radii: { lg: "2rem" },
+      radius: "1rem",
+    });
+
+    expect(explicit.style).toContain(`${lgVar}:2rem`);
+    expect(explicit.style).toContain(`${varNameOf(radii.xs)}:calc(1rem - 6px)`);
+    expect(tokenOverrides({})).toBeUndefined();
+    expect(tokenOverrideVars({})).toBeUndefined();
+  });
+
+  test("reactProps adapts attrs to React props", () => {
+    const attrs = button({ variant: "outline" });
+    const props = reactProps(attrs);
+
+    expect(props.className).toBe(attrs.class);
+    expect(props.style).toBeUndefined();
+
+    const styled = reactProps({
+      class: "a b",
+      style: "margin-top:2px;--probe:1",
+    });
+
+    expect(styled.className).toBe("a b");
+    expect(styled.style).toMatchObject({ marginTop: "2px" });
+    expect(styled.style).toHaveProperty("--probe", "1");
+
+    expect(
+      reactProps({
+        style: 'background-image:url("data:image/svg+xml;utf8,<svg/>")',
+      }).style
+    ).toEqual({
+      backgroundImage: 'url("data:image/svg+xml;utf8,<svg/>")',
+    });
+
+    expect(
+      reactProps({
+        style: "-ms-transition:all .2s;-webkit-line-clamp:2",
+      }).style
+    ).toEqual({ WebkitLineClamp: "2", msTransition: "all .2s" });
+
+    expect(reactProps({})).toEqual({});
   });
 });

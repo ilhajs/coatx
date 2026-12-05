@@ -8,6 +8,8 @@ export type PopoverPartOptions = CoatxExtraOptions;
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const popoverStyles = stylex.create({
   arrow: {
     backgroundColor: colors.popover,
@@ -15,6 +17,7 @@ export const popoverStyles = stylex.create({
     borderStyle: "solid",
     borderWidth: 1,
     height: "0.5rem",
+    // Symmetric diamond; identical in RTL.
     transform: "rotate(45deg)",
     width: "0.5rem",
   },
@@ -32,6 +35,7 @@ export const popoverStyles = stylex.create({
     opacity: {
       default: 1,
       "@starting-style": 0,
+      [OPEN]: 1,
     },
     outlineStyle: "none",
     paddingBlock: "1rem",

@@ -18,6 +18,10 @@ export interface AccordionContentOptions extends CoatxExtraOptions {
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const accordionStyles = stylex.create({
   content: {
     color: colors.foreground,
@@ -25,7 +29,10 @@ export const accordionStyles = stylex.create({
     fontSize: "0.875rem",
     lineHeight: 1.5,
     overflow: "hidden",
-    paddingBottom: "1rem",
+    paddingBottom: {
+      default: "1rem",
+      [OPEN]: "1rem",
+    },
     paddingTop: 0,
   },
   contentClosed: {
@@ -42,7 +49,10 @@ export const accordionStyles = stylex.create({
     marginBlock: 0,
   },
   item: {
-    borderBottomColor: colors.border,
+    borderBottomColor: {
+      default: colors.border,
+      [OPEN]: colors.border,
+    },
     borderBottomStyle: "solid",
     borderBottomWidth: 1,
   },
@@ -63,10 +73,14 @@ export const accordionStyles = stylex.create({
       default: "none",
       ":focus-visible": FOCUS_RING,
     },
-    color: colors.foreground,
+    color: {
+      default: colors.foreground,
+      [EXPANDED]: colors.foreground,
+    },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "flex",
     flexGrow: 1,
@@ -76,10 +90,18 @@ export const accordionStyles = stylex.create({
     gap: "1rem",
     justifyContent: "space-between",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "1rem",
     paddingInline: 0,
-    textAlign: "left",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
+    textAlign: "start",
     textDecoration: {
       default: "none",
       ":hover": {

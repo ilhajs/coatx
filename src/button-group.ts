@@ -12,6 +12,8 @@ export interface ButtonGroupOptions extends CoatxExtraOptions {
 
 export type ButtonGroupPartOptions = CoatxExtraOptions;
 
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const buttonGroupStyles = stylex.create({
   root: {
     alignItems: "stretch",
@@ -21,6 +23,10 @@ export const buttonGroupStyles = stylex.create({
     flexDirection: "row",
     gap: 1,
     isolation: "isolate",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     width: "fit-content",
   },
   rootVertical: {

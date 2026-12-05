@@ -23,6 +23,9 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const toggleStyles = stylex.create({
   base: {
     alignItems: "center",
@@ -33,6 +36,7 @@ export const toggleStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.muted,
       },
+      [PRESSED]: colors.accent,
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -49,10 +53,12 @@ export const toggleStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.mutedForeground,
       },
+      [PRESSED]: colors.accentForeground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     fontFamily: fonts.sans,
@@ -64,6 +70,7 @@ export const toggleStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     touchAction: "manipulation",

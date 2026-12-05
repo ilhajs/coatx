@@ -70,7 +70,7 @@ const sizeMap = {
 export const avatar = (options: AvatarRecipeOptions = {}): CoatxAttrs => {
   const { size = "default" } = options;
 
-  return toAttrs([avatarStyles.root, sizeMap[size]], {});
+  return toAttrs([avatarStyles.root, sizeMap[size]], options);
 };
 
 /** Avatar `<img>` element recipe. */

@@ -33,22 +33,33 @@ const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, t
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+
 export const buttonStyles = stylex.create({
   base: {
     alignItems: "center",
     appearance: "none",
-    borderColor: "transparent",
+    borderColor: {
+      default: "transparent",
+      [INVALID]: colors.destructive,
+    },
     borderRadius: radii.md,
     borderStyle: "solid",
     borderWidth: 1,
     boxShadow: {
       default: "none",
       ":focus-visible": FOCUS_RING,
+      [INVALID]: {
+        default: "none",
+        ":focus-visible": INVALID_RING,
+      },
     },
     boxSizing: "border-box",
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     flexShrink: 0,
@@ -61,11 +72,13 @@ export const buttonStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     pointerEvents: {
       default: "auto",
       ":disabled": "none",
+      [DISABLED]: "none",
     },
     textDecoration: "none",
     touchAction: "manipulation",

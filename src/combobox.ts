@@ -13,9 +13,18 @@ export interface ComboboxItemOptions extends CoatxExtraOptions {
 }
 
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
+const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const COARSE_POINTER = "@media (pointer: coarse)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+
+const HIGHLIGHTED = ":is([data-highlighted], [data-focus], [data-focused])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
 
 export const comboboxStyles = stylex.create({
   chip: {
@@ -62,6 +71,10 @@ export const comboboxStyles = stylex.create({
     borderColor: {
       default: colors.input,
       ":focus-within": colors.ring,
+      [INVALID]: {
+        default: colors.destructive,
+        ":focus-within": INVALID_RING,
+      },
     },
     borderRadius: radii.md,
     borderStyle: "solid",
@@ -69,6 +82,10 @@ export const comboboxStyles = stylex.create({
     boxShadow: {
       default: shadows.xs,
       ":focus-within": FOCUS_RING,
+      [INVALID]: {
+        default: shadows.xs,
+        ":focus-within": INVALID_RING,
+      },
     },
     boxSizing: "border-box",
     display: "flex",
@@ -161,6 +178,7 @@ export const comboboxStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [HIGHLIGHTED]: colors.accent,
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
@@ -170,17 +188,33 @@ export const comboboxStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [HIGHLIGHTED]: colors.accentForeground,
     },
-    cursor: "default",
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    fontWeight: {
+      default: 400,
+      [SELECTED]: 500,
+    },
     gap: "0.5rem",
     justifyContent: "space-between",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.375rem",
     paddingInline: "0.5rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     userSelect: "none",
     WebkitTapHighlightColor: "transparent",

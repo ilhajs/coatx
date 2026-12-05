@@ -20,6 +20,11 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const calendarStyles = stylex.create({
   day: {
     alignItems: "center",
@@ -30,6 +35,7 @@ export const calendarStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [SELECTED]: colors.primary,
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -46,17 +52,26 @@ export const calendarStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [SELECTED]: colors.primaryForeground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
     fontVariantNumeric: "tabular-nums",
-    fontWeight: 400,
+    fontWeight: {
+      default: 400,
+      [SELECTED]: 500,
+    },
     height: "2.25rem",
     lineHeight: "2.25rem",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
@@ -87,8 +102,8 @@ export const calendarStyles = stylex.create({
     opacity: 0.5,
   },
   dayRangeEnd: {
-    borderBottomLeftRadius: 0,
-    borderTopLeftRadius: 0,
+    borderEndStartRadius: 0,
+    borderStartStartRadius: 0,
   },
   dayRangeMiddle: {
     backgroundColor: colors.accent,
@@ -96,8 +111,8 @@ export const calendarStyles = stylex.create({
     color: colors.accentForeground,
   },
   dayRangeStart: {
-    borderBottomRightRadius: 0,
-    borderTopRightRadius: 0,
+    borderEndEndRadius: 0,
+    borderStartEndRadius: 0,
   },
   daySelected: {
     backgroundColor: colors.primary,

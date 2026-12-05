@@ -7,6 +7,7 @@ import { colors, fonts } from "./tokens.stylex.js";
 export type BreadcrumbPartOptions = CoatxExtraOptions;
 
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
+const RTL = ":dir(rtl)";
 
 export const breadcrumbStyles = stylex.create({
   ellipsis: {
@@ -63,6 +64,10 @@ export const breadcrumbStyles = stylex.create({
     alignItems: "center",
     color: colors.mutedForeground,
     display: "inline-flex",
+    transform: {
+      default: "none",
+      [RTL]: "scaleX(-1)",
+    },
     userSelect: "none",
   },
 });

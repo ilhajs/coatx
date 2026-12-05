@@ -27,6 +27,11 @@ export type TabsPanelOptions = CoatxExtraOptions;
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const tabsStyles = stylex.create({
   disabled: {
     cursor: "not-allowed",
@@ -79,14 +84,21 @@ export const tabsStyles = stylex.create({
   tab: {
     alignItems: "center",
     appearance: "none",
-    backgroundColor: "transparent",
-    borderColor: "transparent",
+    backgroundColor: {
+      default: "transparent",
+      [SELECTED]: colors.background,
+    },
+    borderColor: {
+      default: "transparent",
+      [SELECTED]: colors.border,
+    },
     borderRadius: radii.sm,
     borderStyle: "solid",
     borderWidth: 1,
     boxShadow: {
       default: "none",
       ":focus-visible": FOCUS_RING,
+      [SELECTED]: shadows.xs,
     },
     boxSizing: "border-box",
     color: {
@@ -95,10 +107,12 @@ export const tabsStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.foreground,
       },
+      [SELECTED]: colors.foreground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     fontFamily: fonts.sans,
@@ -111,10 +125,15 @@ export const tabsStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     paddingBlock: "0.25rem",
     paddingInline: "0.625rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "background-color, border-color, color, box-shadow",
@@ -123,14 +142,30 @@ export const tabsStyles = stylex.create({
     WebkitTapHighlightColor: "transparent",
     whiteSpace: "nowrap",
   },
+  // Zeroed side borders are symmetric; the selected underline uses borderBottomColor.
   tabLine: {
-    borderBottomColor: "transparent",
+    backgroundColor: {
+      default: "transparent",
+      [SELECTED]: "transparent",
+    },
+    borderBottomColor: {
+      default: "transparent",
+      [SELECTED]: colors.foreground,
+    },
     borderBottomStyle: "solid",
     borderBottomWidth: 2,
+    borderColor: {
+      default: "transparent",
+      [SELECTED]: "transparent",
+    },
     borderLeftWidth: 0,
     borderRadius: 0,
     borderRightWidth: 0,
     borderTopWidth: 0,
+    boxShadow: {
+      default: "none",
+      [SELECTED]: "none",
+    },
     height: "2.25rem",
     marginBottom: -1,
     paddingInline: "0.75rem",

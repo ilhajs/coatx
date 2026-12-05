@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
 
+import type { CSSProperties } from "react";
+
 import { alert } from "../dist/alert.js";
 import { aspectRatio } from "../dist/aspect-ratio.js";
 import { avatar } from "../dist/avatar.js";
@@ -8,7 +10,6 @@ import { buttonGroup } from "../dist/button-group.js";
 import { button } from "../dist/button.js";
 import { chartTooltipIndicator } from "../dist/chart.js";
 import { checkbox } from "../dist/checkbox.js";
-import { configureCoatx } from "../dist/config.js";
 import { dialogContent } from "../dist/dialog.js";
 import { drawerContent } from "../dist/drawer.js";
 import { emptyMedia } from "../dist/empty.js";
@@ -16,6 +17,7 @@ import { item } from "../dist/item.js";
 import { nativeSelect } from "../dist/native-select.js";
 import { paginationLink } from "../dist/pagination.js";
 import { radio } from "../dist/radio.js";
+import { reactProps } from "../dist/react.js";
 import { resizablePanelGroup } from "../dist/resizable.js";
 import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
@@ -64,8 +66,10 @@ const TypeAnchors = () => {
     sidebar({ side: "left", variant: "floating" }),
     spinner({ size: "lg" }),
     theme("dark", {
-      chart1: "oklch(0.65 0.2 40)",
-      primary: "oklch(0.6 0.2 250)",
+      colors: {
+        chart1: "oklch(0.65 0.2 40)",
+        primary: "oklch(0.6 0.2 250)",
+      },
     }),
   ];
 
@@ -115,19 +119,21 @@ const TypeAnchors = () => {
   theme("midnight");
 
   // @ts-expect-error -- invalid color token key
-  theme("light", { notAToken: "red" });
+  theme("light", { colors: { notAToken: "red" } });
 
   // @ts-expect-error -- invalid separator orientation
   separator({ orientation: "diagonal" });
 
-  // @ts-expect-error -- invalid classProp
-  configureCoatx({ classProp: "cls" });
+  // @ts-expect-error -- className is not a recipe option; use reactProps()
+  button({ className: "cta" });
 
-  // @ts-expect-error -- invalid styleFormat
-  configureCoatx({ styleFormat: "css" });
+  const adapted: { className?: string; style?: CSSProperties } =
+    reactProps(button());
 
-  // @ts-expect-error -- invalid per-call classProp
-  button({ classProp: "cls" });
+  const btnStyle: string | undefined = button().style;
+
+  void adapted;
+  void btnStyle;
 
   // @ts-expect-error -- invalid resizable direction
   resizablePanelGroup({ direction: "diagonal" });

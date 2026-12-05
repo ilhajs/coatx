@@ -16,6 +16,9 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
 const COARSE_POINTER = "@media (pointer: coarse)";
 
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const inputStyles = stylex.create({
   addon: {
     alignItems: "center",
@@ -33,6 +36,10 @@ export const inputStyles = stylex.create({
     borderColor: {
       default: colors.input,
       ":focus-visible": colors.ring,
+      [INVALID]: {
+        default: colors.destructive,
+        ":focus-visible": INVALID_RING,
+      },
     },
     borderRadius: radii.md,
     borderStyle: "solid",
@@ -40,12 +47,17 @@ export const inputStyles = stylex.create({
     boxShadow: {
       default: shadows.xs,
       ":focus-visible": FOCUS_RING,
+      [INVALID]: {
+        default: shadows.xs,
+        ":focus-visible": INVALID_RING,
+      },
     },
     boxSizing: "border-box",
     color: colors.foreground,
     cursor: {
       default: "text",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "flex",
     fontFamily: fonts.sans,
@@ -58,6 +70,7 @@ export const inputStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     transitionDuration: "150ms",

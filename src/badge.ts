@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
-import { colors, fonts, radii } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
 
@@ -37,7 +37,7 @@ export const badgeStyles = stylex.create({
     paddingInline: "0.5rem",
     transitionDuration: "150ms",
     transitionProperty: "background-color, border-color, color, box-shadow",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionTimingFunction: motion.easeOut,
     whiteSpace: "nowrap",
     width: "fit-content",
   },
@@ -71,5 +71,5 @@ const variantMap = {
 export const badge = (options: BadgeRecipeOptions = {}): CoatxAttrs => {
   const { variant = "default" } = options;
 
-  return toAttrs([badgeStyles.base, variantMap[variant]], {});
+  return toAttrs([badgeStyles.base, variantMap[variant]], options);
 };

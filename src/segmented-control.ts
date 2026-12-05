@@ -24,6 +24,13 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const segmentedControlStyles = stylex.create({
   disabled: {
     cursor: "not-allowed",
@@ -43,7 +50,7 @@ export const segmentedControlStyles = stylex.create({
     boxShadow: shadows.xs,
     boxSizing: "border-box",
     insetBlock: "0.1875rem",
-    left: 0,
+    insetInlineStart: 0,
     pointerEvents: "none",
     position: "absolute",
     transitionDuration: {
@@ -56,14 +63,27 @@ export const segmentedControlStyles = stylex.create({
   item: {
     alignItems: "center",
     appearance: "none",
-    backgroundColor: "transparent",
-    borderColor: "transparent",
-    borderRadius: radii.sm,
-    borderStyle: "solid",
-    borderWidth: 1,
+    backgroundColor: {
+      default: "transparent",
+      [PRESSED]: colors.background,
+      [SELECTED]: colors.background,
+    },
+    borderColor: {
+      default: "transparent",
+      [PRESSED]: colors.border,
+      [SELECTED]: colors.border,
+    },
     boxShadow: {
       default: "none",
       ":focus-visible": FOCUS_RING,
+      [PRESSED]: {
+        default: shadows.xs,
+        ":focus-visible": FOCUS_RING,
+      },
+      [SELECTED]: {
+        default: shadows.xs,
+        ":focus-visible": FOCUS_RING,
+      },
     },
     boxSizing: "border-box",
     color: {
@@ -72,10 +92,13 @@ export const segmentedControlStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.foreground,
       },
+      [PRESSED]: colors.foreground,
+      [SELECTED]: colors.foreground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     flexGrow: 1,
@@ -89,6 +112,7 @@ export const segmentedControlStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     paddingBlock: "0.25rem",

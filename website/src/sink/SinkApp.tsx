@@ -11,8 +11,8 @@ import {
   segmentedControl,
   segmentedControlItem,
 } from "coatx/segmented-control";
-import { theme } from "coatx/themes";
-import type { ColorTokenOverrides, ThemeMode } from "coatx/themes";
+import { theme } from "coatx/themes.stylex";
+import type { ColorTokenOverrides, ThemeMode } from "coatx/themes.stylex";
 import { colors as coatxColors, radii } from "coatx/tokens.stylex";
 import { atom, watch } from "ilha";
 
@@ -229,7 +229,7 @@ const resolveShellTheme = (mode: ThemeMode, accentId: string) => {
   const activeAccent =
     ACCENTS.find((preset) => preset.id === accentId) ?? ACCENTS[0];
   const overrides = mode === "dark" ? activeAccent.dark : activeAccent.light;
-  const rootTheme = theme(mode, overrides);
+  const rootTheme = theme(mode, overrides ? { colors: overrides } : undefined);
   const shellAttrs = stylex.attrs(styles.shell);
   const accentCssVar =
     activeAccent.id === "neutral"

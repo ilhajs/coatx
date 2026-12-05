@@ -27,6 +27,7 @@ export type ItemPartOptions = CoatxExtraOptions;
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
 
 export const itemStyles = stylex.create({
   actions: {
@@ -34,7 +35,7 @@ export const itemStyles = stylex.create({
     display: "flex",
     flexShrink: 0,
     gap: "0.5rem",
-    marginLeft: "auto",
+    marginInlineStart: "auto",
   },
   content: {
     display: "flex",
@@ -118,6 +119,10 @@ export const itemStyles = stylex.create({
     fontFamily: fonts.sans,
     gap: "0.875rem",
     outlineStyle: "none",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     paddingBlock: "0.875rem",
     paddingInline: "1rem",
     textDecoration: "none",

@@ -20,6 +20,12 @@ export interface SwitchThumbOptions extends CoatxExtraOptions {
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const CHECKED =
+  ":is(:checked, [aria-checked=true], [data-state=checked], [data-checked])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const RTL = ":dir(rtl)";
+
 export const switchStyles = stylex.create({
   checked: {
     backgroundColor: colors.primary,
@@ -32,7 +38,10 @@ export const switchStyles = stylex.create({
   root: {
     alignItems: "center",
     appearance: "none",
-    backgroundColor: colors.input,
+    backgroundColor: {
+      default: colors.input,
+      [CHECKED]: colors.primary,
+    },
     borderColor: "transparent",
     borderRadius: radii.full,
     borderStyle: "solid",
@@ -45,6 +54,7 @@ export const switchStyles = stylex.create({
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     flexShrink: 0,
@@ -52,6 +62,7 @@ export const switchStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     paddingBlock: 0,
@@ -85,14 +96,20 @@ export const switchStyles = stylex.create({
     width: "0.875rem",
   },
   thumbChecked: {
-    transform: "translateX(0.85rem)",
+    transform: {
+      default: "translateX(0.85rem)",
+      [RTL]: "translateX(-0.85rem)",
+    },
   },
   thumbSm: {
     height: "0.625rem",
     width: "0.625rem",
   },
   thumbSmChecked: {
-    transform: "translateX(0.625rem)",
+    transform: {
+      default: "translateX(0.625rem)",
+      [RTL]: "translateX(-0.625rem)",
+    },
   },
 });
 

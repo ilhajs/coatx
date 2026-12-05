@@ -13,6 +13,9 @@ export interface TableRowOptions extends CoatxExtraOptions {
 const MUTED_HALF = `color-mix(in oklab, ${colors.muted} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
 export const tableStyles = stylex.create({
   body: {
     backgroundColor: "transparent",
@@ -47,7 +50,7 @@ export const tableStyles = stylex.create({
     fontWeight: 500,
     height: "2.5rem",
     paddingInline: "0.5rem",
-    textAlign: "left",
+    textAlign: "start",
     verticalAlign: "middle",
     whiteSpace: "nowrap",
   },
@@ -59,6 +62,7 @@ export const tableStyles = stylex.create({
   row: {
     backgroundColor: {
       default: "transparent",
+      [SELECTED]: colors.muted,
       ":hover": {
         default: null,
         [FINE_HOVER]: MUTED_HALF,
@@ -107,7 +111,10 @@ export const tableFooter = (options: TablePartOptions = {}): CoatxAttrs =>
 export const tableRow = (options: TableRowOptions = {}): CoatxAttrs => {
   const { selected = false } = options;
 
-  return toAttrs([tableStyles.row, selected && tableStyles.rowSelected], {});
+  return toAttrs(
+    [tableStyles.row, selected && tableStyles.rowSelected],
+    options
+  );
 };
 
 /** `<th>` column header cell recipe. */

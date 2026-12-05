@@ -21,6 +21,8 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const sheetStyles = stylex.create({
   backdrop: {
     animationDuration: "200ms",
@@ -64,7 +66,7 @@ export const sheetStyles = stylex.create({
     paddingBlock: 0,
     paddingInline: 0,
     position: "absolute",
-    right: "1rem",
+    insetInlineEnd: "1rem",
     top: "1rem",
     touchAction: "manipulation",
     transform: {
@@ -96,6 +98,7 @@ export const sheetStyles = stylex.create({
     opacity: {
       default: 1,
       "@starting-style": 0,
+      [OPEN]: 1,
     },
     outlineStyle: "none",
     overflowY: "auto",
@@ -131,6 +134,7 @@ export const sheetStyles = stylex.create({
     flexDirection: "column",
     gap: "0.375rem",
   },
+  // All four sides are physical screen edges (see sideMap note); top/bottom span the full bleed.
   sideBottom: {
     borderTopLeftRadius: radii.lg,
     borderTopRightRadius: radii.lg,
@@ -206,6 +210,8 @@ export const sheetStyles = stylex.create({
   },
 });
 
+// Sheet sides are physical screen edges ("left" always means screen-left, even
+// in RTL documents), so the side styles below intentionally use physical props.
 const sideMap = {
   bottom: sheetStyles.sideBottom,
   left: sheetStyles.sideLeft,
@@ -217,11 +223,11 @@ const sideMap = {
 export const sheetBackdrop = (options: SheetPartOptions = {}): CoatxAttrs =>
   toAttrs([sheetStyles.backdrop], options);
 
-/** Edge-anchored sheet / drawer surface (`top` | `right` | `bottom` | `left`). */
+/** Edge-anchored sheet / drawer surface (`top` | `right` | `bottom` | `left`). Sides are physical screen edges (stay put in RTL). */
 export const sheetContent = (options: SheetContentOptions = {}): CoatxAttrs => {
   const { side = "right" } = options;
 
-  return toAttrs([sheetStyles.content, sideMap[side]], {});
+  return toAttrs([sheetStyles.content, sideMap[side]], options);
 };
 
 /** Sheet header stack. */

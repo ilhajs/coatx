@@ -8,15 +8,6 @@ export type {
 
 export { toAttrs } from "./attrs.js";
 
-export type {
-  ClassPropName,
-  CoatxConfig,
-  ConfigureCoatxOptions,
-  StyleFormat,
-} from "./config.js";
-
-export { configureCoatx, getCoatxConfig, resetCoatxConfig } from "./config.js";
-
 export * from "./accordion.js";
 
 export * from "./alert.js";

@@ -17,6 +17,7 @@ export interface PaginationLinkOptions extends CoatxExtraOptions {
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
 
 export const paginationStyles = stylex.create({
   content: {
@@ -50,17 +51,22 @@ export const paginationStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
+      [CURRENT]: colors.background,
       ":hover": {
         default: null,
         [FINE_HOVER]: colors.accent,
       },
     },
-    borderColor: "transparent",
+    borderColor: {
+      default: "transparent",
+      [CURRENT]: colors.input,
+    },
     borderRadius: radii.md,
     borderStyle: "solid",
     borderWidth: 1,
     boxShadow: {
       default: "none",
+      [CURRENT]: shadows.xs,
       ":focus-visible": FOCUS_RING,
     },
     boxSizing: "border-box",

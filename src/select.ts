@@ -29,6 +29,15 @@ const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, t
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const HIGHLIGHTED = ":is([data-highlighted], [data-focus], [data-focused])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
+
 export const selectStyles = stylex.create({
   content: {
     backgroundColor: colors.popover,
@@ -91,6 +100,7 @@ export const selectStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [HIGHLIGHTED]: colors.accent,
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
@@ -100,17 +110,33 @@ export const selectStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [HIGHLIGHTED]: colors.accentForeground,
     },
-    cursor: "default",
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    fontWeight: {
+      default: 400,
+      [SELECTED]: 500,
+    },
     gap: "0.5rem",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.375rem",
-    paddingLeft: "0.5rem",
-    paddingRight: "2rem",
+    paddingInlineEnd: "2rem",
+    paddingInlineStart: "0.5rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     touchAction: "manipulation",
     userSelect: "none",
@@ -148,6 +174,10 @@ export const selectStyles = stylex.create({
     borderColor: {
       default: colors.input,
       ":focus-visible": colors.ring,
+      [INVALID]: {
+        default: colors.destructive,
+        ":focus-visible": INVALID_RING,
+      },
     },
     borderRadius: radii.md,
     borderStyle: "solid",
@@ -155,12 +185,18 @@ export const selectStyles = stylex.create({
     boxShadow: {
       default: shadows.xs,
       ":focus-visible": FOCUS_RING,
+      [EXPANDED]: FOCUS_RING,
+      [INVALID]: {
+        default: shadows.xs,
+        ":focus-visible": INVALID_RING,
+      },
     },
     boxSizing: "border-box",
     color: colors.foreground,
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     fontFamily: fonts.sans,
@@ -172,6 +208,7 @@ export const selectStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     paddingBlock: "0.5rem",

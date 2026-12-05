@@ -252,7 +252,11 @@ import {
 } from "coatx/table";
 import { tabs, tabsList, tabsPanel, tabsTab } from "coatx/tabs";
 import { textarea } from "coatx/textarea";
-import { theme, type ColorTokenOverrides, type ThemeMode } from "coatx/themes";
+import {
+  theme,
+  type ColorTokenOverrides,
+  type ThemeMode,
+} from "coatx/themes.stylex";
 import {
   toast,
   toastAction,
@@ -816,7 +820,7 @@ function CardDemo() {
         </div>
         <div {...cardContent()}>
           <p style="margin:0;font-size:0.875rem">
-            dist/styles.css is 42.3 kB uncompressed across all 51 modules.
+            dist/styles.css is 34.1 kB uncompressed across all 51 modules.
           </p>
         </div>
         <div {...cardFooter()} style="justify-content:flex-end;gap:8px">
@@ -987,7 +991,7 @@ function SkeletonDemo() {
 function TableDemo() {
   const selected = atom("styles.css");
   const rows = [
-    { file: "styles.css", kind: "Atomic CSS", size: "42.3 kB" },
+    { file: "styles.css", kind: "Atomic CSS", size: "34.1 kB" },
     { file: "tokens.stylex", kind: "VarGroup", size: "1.5 kB" },
     { file: "themes.stylex", kind: "Light / Dark", size: "2.1 kB" },
   ];
@@ -1352,7 +1356,7 @@ function TabsDemo() {
           Default pill-style tabs from coatx/tabs.
         </TabsPanel>
         <TabsPanel value="tokens" {...tabsPanel()}>
-          Override colors via theme(mode, overrides).
+          Override colors via theme(mode, {colors}).
         </TabsPanel>
       </Tabs>
 
@@ -1728,7 +1732,10 @@ export function ComponentDemo(props: { name: DemoName }) {
   const activeAccent = ACCENTS.find((a) => a.id === accentId()) ?? ACCENTS[0];
   const overrides =
     currentMode === "dark" ? activeAccent.dark : activeAccent.light;
-  const scoped = theme(currentMode, overrides);
+  const scoped = theme(
+    currentMode,
+    overrides ? { colors: overrides } : undefined
+  );
   const Render = DEMOS[props.name] ?? ButtonDemo;
 
   return (

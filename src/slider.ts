@@ -23,6 +23,8 @@ const FOCUS_RING = `0 0 0 4px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const sliderStyles = stylex.create({
   disabled: {
     cursor: "not-allowed",
@@ -43,6 +45,14 @@ export const sliderStyles = stylex.create({
     alignItems: "center",
     boxSizing: "border-box",
     display: "flex",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     touchAction: "none",
     userSelect: "none",
@@ -73,6 +83,7 @@ export const sliderStyles = stylex.create({
       default: "grab",
       ":active": "grabbing",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "block",
     flexShrink: 0,
@@ -150,5 +161,8 @@ export const sliderRange = (options: SliderTrackOptions = {}): CoatxAttrs => {
 export const sliderThumb = (options: SliderThumbOptions = {}): CoatxAttrs => {
   const { disabled = false } = options;
 
-  return toAttrs([sliderStyles.thumb, disabled && sliderStyles.disabled], {});
+  return toAttrs(
+    [sliderStyles.thumb, disabled && sliderStyles.disabled],
+    options
+  );
 };

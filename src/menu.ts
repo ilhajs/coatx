@@ -38,6 +38,14 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
+
+const CHECKED =
+  ":is(:checked, [aria-checked=true], [data-state=checked], [data-checked])";
+
+const HIGHLIGHTED = ":is([data-highlighted], [data-focus], [data-focused])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const menuStyles = stylex.create({
   checkableItem: {
     alignItems: "center",
@@ -47,6 +55,7 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [HIGHLIGHTED]: colors.accent,
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
@@ -56,17 +65,33 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [HIGHLIGHTED]: colors.accentForeground,
     },
-    cursor: "default",
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    fontWeight: {
+      default: 400,
+      [CHECKED]: 500,
+    },
     gap: "0.5rem",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.375rem",
-    paddingLeft: "2rem",
-    paddingRight: "0.5rem",
+    paddingInlineEnd: "0.5rem",
+    paddingInlineStart: "2rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     touchAction: "manipulation",
     userSelect: "none",
@@ -116,7 +141,7 @@ export const menuStyles = stylex.create({
     pointerEvents: "none",
   },
   inset: {
-    paddingLeft: "2rem",
+    paddingInlineStart: "2rem",
   },
   item: {
     alignItems: "center",
@@ -126,6 +151,8 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [EXPANDED]: colors.accent,
+      [HIGHLIGHTED]: colors.accent,
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
@@ -135,16 +162,29 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [EXPANDED]: colors.accentForeground,
+      [HIGHLIGHTED]: colors.accentForeground,
     },
-    cursor: "default",
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
     gap: "0.5rem",
     lineHeight: 1.4,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.375rem",
     paddingInline: "0.5rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     touchAction: "manipulation",
     userSelect: "none",
@@ -158,6 +198,7 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: DESTRUCTIVE_HOVER,
       },
+      [HIGHLIGHTED]: DESTRUCTIVE_HOVER,
     },
     color: {
       default: colors.destructive,
@@ -165,6 +206,7 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.destructive,
       },
+      [HIGHLIGHTED]: colors.destructive,
     },
   },
   itemDestructiveHighlighted: {
@@ -207,6 +249,7 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [EXPANDED]: colors.accent,
     },
     borderColor: "transparent",
     borderRadius: radii.sm,
@@ -222,6 +265,7 @@ export const menuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [EXPANDED]: colors.accentForeground,
     },
     cursor: "default",
     display: "inline-flex",
@@ -251,7 +295,7 @@ export const menuStyles = stylex.create({
     fontFamily: fonts.mono,
     fontSize: "0.75rem",
     letterSpacing: "0.06em",
-    marginLeft: "auto",
+    marginInlineStart: "auto",
   },
 });
 
@@ -309,7 +353,7 @@ export const menuRadioItem = (
 export const menuLabel = (options: MenuLabelOptions = {}): CoatxAttrs => {
   const { inset = false } = options;
 
-  return toAttrs([menuStyles.label, inset && menuStyles.inset], {});
+  return toAttrs([menuStyles.label, inset && menuStyles.inset], options);
 };
 
 /** Horizontal menu divider. */

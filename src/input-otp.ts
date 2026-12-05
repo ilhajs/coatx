@@ -22,6 +22,9 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const inputOtpStyles = stylex.create({
   caret: {
     animationDuration: "1s",
@@ -61,13 +64,23 @@ export const inputOtpStyles = stylex.create({
   slot: {
     alignItems: "center",
     backgroundColor: colors.inputBackground,
-    borderColor: colors.input,
+    borderColor: {
+      default: colors.input,
+      [INVALID]: colors.destructive,
+    },
     borderRadius: radii.md,
     borderStyle: "solid",
     borderWidth: 1,
-    boxShadow: shadows.xs,
+    boxShadow: {
+      default: shadows.xs,
+      [INVALID]: INVALID_RING,
+    },
     boxSizing: "border-box",
     color: colors.foreground,
+    cursor: {
+      default: "text",
+      [DISABLED]: "not-allowed",
+    },
     display: "inline-flex",
     fontFamily: fonts.mono,
     fontSize: "1rem",
@@ -75,6 +88,14 @@ export const inputOtpStyles = stylex.create({
     fontWeight: 500,
     height: "2.5rem",
     justifyContent: "center",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     transitionDuration: "140ms",
     transitionProperty: "border-color, box-shadow",

@@ -14,6 +14,8 @@ export type DrawerPartOptions = CoatxExtraOptions;
 
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const OPEN = ":is([open], [data-state=open], [data-open])";
+
 export const drawerStyles = stylex.create({
   backdrop: {
     backgroundColor: "oklch(0 0 0 / 0.5)",
@@ -43,6 +45,7 @@ export const drawerStyles = stylex.create({
     opacity: {
       default: 1,
       "@starting-style": 0,
+      [OPEN]: 1,
     },
     outlineStyle: "none",
     overflowY: "auto",
@@ -65,6 +68,7 @@ export const drawerStyles = stylex.create({
     lineHeight: 1.5,
     marginBlock: 0,
   },
+  // All four directions are physical screen edges (see directionMap note); top/bottom span the full bleed.
   dirBottom: {
     borderTopLeftRadius: radii.xl,
     borderTopRightRadius: radii.xl,
@@ -170,6 +174,8 @@ export const drawerStyles = stylex.create({
   },
 });
 
+// Drawer directions are physical screen edges (Vaul-style: "left" always means
+// screen-left, even in RTL documents), so these intentionally use physical props.
 const directionMap = {
   bottom: drawerStyles.dirBottom,
   left: drawerStyles.dirLeft,

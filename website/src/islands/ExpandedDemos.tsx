@@ -209,7 +209,7 @@ import {
   sidebarTrigger,
 } from "coatx/sidebar";
 import { spinner } from "coatx/spinner";
-import { colors } from "coatx/tokens";
+import { colors } from "coatx/tokens.stylex";
 import {
   blockquote,
   h2,
@@ -237,11 +237,11 @@ const CAROUSEL_SLIDES = [
     title: "Scoped Tokens",
   },
   {
-    desc: "Deduplicated atomic StyleX rules in 42.3 kB uncompressed.",
+    desc: "Deduplicated atomic StyleX rules in 34.1 kB uncompressed.",
     title: "Compact CSS",
   },
   {
-    desc: "Switch between class and className globally or per call.",
+    desc: "One attrs shape everywhere — adapt to React with reactProps().",
     title: "Framework Agnostic",
   },
   {
@@ -796,7 +796,7 @@ export function ItemDemo() {
         <div {...itemContent()}>
           <div {...itemTitle()}>Framework adapter</div>
           <p {...itemDescription()}>
-            Switch between class and className globally or per call.
+            One attrs shape everywhere — adapt to React with reactProps().
           </p>
         </div>
         <div {...itemActions()}>

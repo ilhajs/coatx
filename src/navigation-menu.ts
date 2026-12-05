@@ -19,6 +19,10 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const navigationMenuStyles = stylex.create({
   content: {
     backgroundColor: colors.popover,
@@ -30,7 +34,7 @@ export const navigationMenuStyles = stylex.create({
     boxSizing: "border-box",
     color: colors.popoverForeground,
     fontFamily: fonts.sans,
-    left: 0,
+    insetInlineStart: 0,
     opacity: {
       default: 1,
       "@starting-style": 0,
@@ -78,12 +82,13 @@ export const navigationMenuStyles = stylex.create({
   link: {
     alignItems: "center",
     backgroundColor: {
-      default: "transparent",
+      default: colors.background,
       ":focus-visible": colors.accent,
       ":hover": {
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [CURRENT]: `color-mix(in oklab, ${colors.accent} 70%, transparent)`,
     },
     borderRadius: radii.sm,
     boxShadow: {
@@ -98,12 +103,17 @@ export const navigationMenuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [CURRENT]: colors.accentForeground,
     },
     cursor: "pointer",
     display: "flex",
     flexDirection: "column",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
+    fontWeight: {
+      default: 400,
+      [CURRENT]: 500,
+    },
     gap: "0.25rem",
     lineHeight: 1.4,
     outlineStyle: "none",
@@ -153,6 +163,7 @@ export const navigationMenuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [EXPANDED]: `color-mix(in oklab, ${colors.accent} 70%, transparent)`,
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -170,10 +181,12 @@ export const navigationMenuStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [EXPANDED]: colors.accentForeground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "inline-flex",
     fontFamily: fonts.sans,
@@ -183,9 +196,17 @@ export const navigationMenuStyles = stylex.create({
     height: "2.25rem",
     justifyContent: "center",
     lineHeight: 1,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     paddingBlock: "0.5rem",
     paddingInline: "1rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transform: {
       default: "scale(1)",

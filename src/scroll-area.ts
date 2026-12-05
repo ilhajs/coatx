@@ -41,9 +41,9 @@ export const scrollAreaStyles = stylex.create({
     width: "100%",
   },
   scrollbarVertical: {
-    borderLeftColor: "transparent",
-    borderLeftStyle: "solid",
-    borderLeftWidth: 1,
+    borderInlineStartColor: "transparent",
+    borderInlineStartStyle: "solid",
+    borderInlineStartWidth: 1,
     height: "100%",
     width: "0.625rem",
   },

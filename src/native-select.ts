@@ -18,6 +18,9 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const INVALID_RING = `0 0 0 3px color-mix(in oklab, ${colors.destructive} 25%, transparent)`;
 const COARSE_POINTER = "@media (pointer: coarse)";
 
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const nativeSelectStyles = stylex.create({
   base: {
     appearance: "none",
@@ -25,6 +28,10 @@ export const nativeSelectStyles = stylex.create({
     borderColor: {
       default: colors.input,
       ":focus-visible": colors.ring,
+      [INVALID]: {
+        default: colors.destructive,
+        ":focus-visible": INVALID_RING,
+      },
     },
     borderRadius: radii.md,
     borderStyle: "solid",
@@ -32,12 +39,17 @@ export const nativeSelectStyles = stylex.create({
     boxShadow: {
       default: shadows.xs,
       ":focus-visible": FOCUS_RING,
+      [INVALID]: {
+        default: shadows.xs,
+        ":focus-visible": INVALID_RING,
+      },
     },
     boxSizing: "border-box",
     color: colors.foreground,
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "block",
     fontFamily: fonts.sans,
@@ -50,11 +62,12 @@ export const nativeSelectStyles = stylex.create({
     opacity: {
       default: 1,
       ":disabled": 0.5,
+      [DISABLED]: 0.5,
     },
     outlineStyle: "none",
     paddingBlock: "0.25rem",
-    paddingLeft: "0.75rem",
-    paddingRight: "2.25rem",
+    paddingInlineEnd: "2.25rem",
+    paddingInlineStart: "0.75rem",
     touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",
@@ -73,7 +86,7 @@ export const nativeSelectStyles = stylex.create({
     display: "inline-flex",
     pointerEvents: "none",
     position: "absolute",
-    right: "0.75rem",
+    insetInlineEnd: "0.75rem",
     top: "50%",
     transform: "translateY(-50%)",
   },
@@ -90,8 +103,8 @@ export const nativeSelectStyles = stylex.create({
       [COARSE_POINTER]: "1rem",
     },
     height: "2rem",
-    paddingLeft: "0.625rem",
-    paddingRight: "2rem",
+    paddingInlineEnd: "2rem",
+    paddingInlineStart: "0.625rem",
   },
   wrapper: {
     display: "inline-block",

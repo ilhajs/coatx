@@ -1,12 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { formatAttrs } from "./attrs.js";
-import type {
-  CoatxAttrs,
-  CoatxExtraOptions,
-  CoatxStyleValue,
-} from "./attrs.js";
-import { colors } from "./tokens.stylex.js";
+import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 /** Explicit light theme — resets tokens even when nested inside a dark scope. */
 export const lightTheme = stylex.createTheme(colors, {
@@ -72,7 +68,45 @@ export type ColorTokenName = {
   ]: (typeof colors)[K] extends stylex.StyleXVar<string> ? K : never;
 }[keyof typeof colors];
 
+export type RadiusTokenName = {
+  [K in keyof typeof radii]: (typeof radii)[K] extends stylex.StyleXVar<string>
+    ? K
+    : never;
+}[keyof typeof radii];
+
+export type FontTokenName = {
+  [K in keyof typeof fonts]: (typeof fonts)[K] extends stylex.StyleXVar<string>
+    ? K
+    : never;
+}[keyof typeof fonts];
+
+export type ShadowTokenName = {
+  [
+    K in keyof typeof shadows
+  ]: (typeof shadows)[K] extends stylex.StyleXVar<string> ? K : never;
+}[keyof typeof shadows];
+
+export type MotionTokenName = {
+  [
+    K in keyof typeof motion
+  ]: (typeof motion)[K] extends stylex.StyleXVar<string> ? K : never;
+}[keyof typeof motion];
+
 export type ColorTokenOverrides = Partial<Record<ColorTokenName, string>>;
+
+/**
+ * Runtime token overrides grouped by token, plus the shadcn-style `radius`
+ * shorthand (mirrors `--radius`: derives xs/sm/md/lg/xl; explicit `radii`
+ * entries win over the derived values).
+ */
+export interface ThemeOverrides {
+  colors?: Partial<Record<ColorTokenName, string>>;
+  radii?: Partial<Record<RadiusTokenName, string>>;
+  radius?: string;
+  fonts?: Partial<Record<FontTokenName, string>>;
+  shadows?: Partial<Record<ShadowTokenName, string>>;
+  motion?: Partial<Record<MotionTokenName, string>>;
+}
 
 export type ThemeMode = "light" | "dark";
 
@@ -86,44 +120,106 @@ const isNonEmptyString = (value: unknown): value is string =>
 const extractVarName = (token: string): string | undefined =>
   CSS_VAR_PATTERN.exec(token)?.groups?.name;
 
-/**
- * Turn color token overrides into a CSS custom-property map (`{ "--x...": value }`).
- */
-export const tokenOverrideVars = (
-  overrides: ColorTokenOverrides
-): Record<string, string> | undefined => {
-  const vars: Record<string, string> = {};
-  let hasAny = false;
+/** Derive the shadcn `--radius` scale (xs/sm/md/lg/xl) from a base radius. */
+const radiiFromBase = (
+  base: string
+): Partial<Record<RadiusTokenName, string>> => ({
+  lg: base,
+  md: `calc(${base} - 2px)`,
+  sm: `calc(${base} - 4px)`,
+  xl: `calc(${base} + 4px)`,
+  xs: `calc(${base} - 6px)`,
+});
 
-  for (const [key, tokenValue] of Object.entries(colors)) {
+type TokenVarGroup =
+  | typeof colors
+  | typeof fonts
+  | typeof motion
+  | typeof radii
+  | typeof shadows;
+
+type TokenOverrideValues =
+  | Partial<Record<ColorTokenName, string>>
+  | Partial<Record<FontTokenName, string>>
+  | Partial<Record<MotionTokenName, string>>
+  | Partial<Record<RadiusTokenName, string>>
+  | Partial<Record<ShadowTokenName, string>>;
+
+const groupVarNames = (group: TokenVarGroup): Map<string, string> => {
+  const names = new Map<string, string>();
+
+  for (const [key, tokenValue] of Object.entries(group)) {
     if (key === "__varGroupHash__" || !isNonEmptyString(tokenValue)) {
-      continue;
-    }
-
-    // SAFETY: `__varGroupHash__` was skipped above, so remaining own keys of `colors` are `ColorTokenName`.
-    const override = overrides[key as ColorTokenName];
-
-    if (!isNonEmptyString(override)) {
       continue;
     }
 
     const cssVar = extractVarName(tokenValue);
 
     if (cssVar) {
-      vars[cssVar] = override;
+      names.set(key, cssVar);
+    }
+  }
+
+  return names;
+};
+
+const collectGroupVars = (
+  group: TokenVarGroup,
+  values: TokenOverrideValues | undefined,
+  vars: Record<string, string>
+): boolean => {
+  if (!values) {
+    return false;
+  }
+
+  const names = groupVarNames(group);
+  let hasAny = false;
+
+  for (const [key, value] of Object.entries(values)) {
+    if (!isNonEmptyString(value)) {
+      continue;
+    }
+
+    const cssVar = names.get(key);
+
+    if (cssVar) {
+      vars[cssVar] = value;
       hasAny = true;
     }
   }
+
+  return hasAny;
+};
+
+/**
+ * Turn token overrides into a CSS custom-property map (`{ "--x...": value }`).
+ */
+export const tokenOverrideVars = (
+  overrides: ThemeOverrides
+): Record<string, string> | undefined => {
+  const vars: Record<string, string> = {};
+
+  const radiiOverrides =
+    overrides.radius === undefined
+      ? overrides.radii
+      : { ...radiiFromBase(overrides.radius), ...overrides.radii };
+
+  let hasAny = false;
+  hasAny = collectGroupVars(colors, overrides.colors, vars) || hasAny;
+  hasAny = collectGroupVars(radii, radiiOverrides, vars) || hasAny;
+  hasAny = collectGroupVars(fonts, overrides.fonts, vars) || hasAny;
+  hasAny = collectGroupVars(shadows, overrides.shadows, vars) || hasAny;
+  hasAny = collectGroupVars(motion, overrides.motion, vars) || hasAny;
 
   return hasAny ? vars : undefined;
 };
 
 /**
- * Turn color token overrides into an inline CSS custom-property string scoped to
+ * Turn token overrides into an inline CSS custom-property string scoped to
  * the element you spread it on. Works with zero StyleX bundler plugin.
  */
 export const tokenOverrides = (
-  overrides: ColorTokenOverrides
+  overrides: ThemeOverrides
 ): string | undefined => {
   const vars = tokenOverrideVars(overrides);
 
@@ -136,35 +232,19 @@ export const tokenOverrides = (
     .join(";");
 };
 
-const isString = (value: CoatxStyleValue | undefined): value is string =>
-  typeof value === "string";
-
 /**
  * Scoped theme attributes for a light or dark subtree, with optional runtime
- * color overrides (e.g. brand accent `primary` + `ring`). Honors `configureCoatx()`
- * (`class` or `className`, `string` or `object` style).
+ * token overrides grouped by token (`colors`, `radii`, `radius`, `fonts`,
+ * `shadows`, `motion`). Returns framework-neutral `{ class, style }`;
+ * adapt to React with `reactProps()` from `coatx/react`.
  */
 export const theme = (
   mode: ThemeMode = "light",
-  overrides?: ColorTokenOverrides,
+  overrides?: ThemeOverrides,
   extra?: CoatxExtraOptions
 ): ThemeAttrs => {
-  const overrideVars = overrides ? tokenOverrideVars(overrides) : undefined;
   const inline = overrides ? tokenOverrides(overrides) : undefined;
-  const extraStyle = extra?.style;
-
-  let style = extraStyle ?? inline;
-
-  if (inline && isString(extraStyle)) {
-    style = `${inline};${extraStyle}`;
-  } else if (overrideVars && extraStyle && !isString(extraStyle)) {
-    style = { ...overrideVars, ...extraStyle };
-  }
-
   const base = stylex.attrs(mode === "dark" ? darkTheme : lightTheme);
 
-  return formatAttrs(base.class, base.style, {
-    ...extra,
-    style,
-  });
+  return formatAttrs(base.class, inline ?? base.style, extra);
 };

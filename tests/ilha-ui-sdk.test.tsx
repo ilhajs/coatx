@@ -246,8 +246,10 @@ if (typeof document === "undefined") {
 const StyledAppearance = () => (
   <section
     {...theme("dark", {
-      primary: "oklch(0.62 0.21 255)",
-      ring: "oklch(0.62 0.21 255)",
+      colors: {
+        primary: "oklch(0.62 0.21 255)",
+        ring: "oklch(0.62 0.21 255)",
+      },
     })}
   >
     <SegmentedControl

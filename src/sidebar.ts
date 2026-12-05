@@ -28,6 +28,12 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
 export const sidebarStyles = stylex.create({
   content: {
     display: "flex",
@@ -118,7 +124,7 @@ export const sidebarStyles = stylex.create({
     fontVariantNumeric: "tabular-nums",
     height: "1.25rem",
     justifyContent: "center",
-    marginLeft: "auto",
+    marginInlineStart: "auto",
     minWidth: "1.25rem",
     paddingInline: "0.25rem",
     pointerEvents: "none",
@@ -134,6 +140,8 @@ export const sidebarStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accent,
       },
+      [SELECTED]: colors.accent,
+      [CURRENT]: colors.accent,
     },
     borderColor: "transparent",
     borderRadius: radii.md,
@@ -151,23 +159,38 @@ export const sidebarStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.accentForeground,
       },
+      [SELECTED]: colors.accentForeground,
+      [CURRENT]: colors.accentForeground,
     },
     cursor: {
       default: "pointer",
       ":disabled": "not-allowed",
+      [DISABLED]: "not-allowed",
     },
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
-    fontWeight: 400,
+    fontWeight: {
+      default: 400,
+      [SELECTED]: 500,
+      [CURRENT]: 500,
+    },
     gap: "0.5rem",
     height: "2rem",
     lineHeight: 1.35,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
     overflow: "hidden",
     paddingBlock: "0.375rem",
     paddingInline: "0.5rem",
-    textAlign: "left",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
+    textAlign: "start",
     textDecoration: "none",
     textOverflow: "ellipsis",
     touchAction: "manipulation",
@@ -206,19 +229,19 @@ export const sidebarStyles = stylex.create({
     position: "relative",
   },
   menuSub: {
-    borderLeftColor: colors.border,
-    borderLeftStyle: "solid",
-    borderLeftWidth: 1,
+    borderInlineStartColor: colors.border,
+    borderInlineStartStyle: "solid",
+    borderInlineStartWidth: 1,
     display: "flex",
     flexDirection: "column",
     gap: "0.125rem",
     listStyle: "none",
     marginBlock: "0.125rem",
     marginInline: 0,
-    marginLeft: "0.875rem",
+    marginInlineStart: "0.875rem",
     paddingBlock: "0.125rem",
     paddingInline: 0,
-    paddingLeft: "0.625rem",
+    paddingInlineStart: "0.625rem",
   },
   provider: {
     backgroundColor: colors.background,
@@ -229,6 +252,9 @@ export const sidebarStyles = stylex.create({
     minHeight: "100%",
     width: "100%",
   },
+
+  // Physical edge handle shared by both sides: the drag rail always sits at the
+  // sidebar's physical right border regardless of text direction.
   rail: {
     appearance: "none",
     backgroundColor: {
@@ -295,6 +321,8 @@ export const sidebarStyles = stylex.create({
     backgroundColor: colors.muted,
     borderWidth: 0,
   },
+  // Physical screen sides: `side` is a screen edge, not a text-direction edge,
+  // so these content-side borders intentionally stay physical in RTL documents.
   sidebarLeft: {
     borderRightWidth: 1,
   },
@@ -354,7 +382,10 @@ const buttonSizeMap = {
 export const sidebarProvider = (options: SidebarPartOptions = {}): CoatxAttrs =>
   toAttrs([sidebarStyles.provider], options);
 
-/** Collapsible sidebar rail container (`sidebar`, `floating`, or `inset`). */
+/**
+ * Collapsible sidebar rail container (`sidebar`, `floating`, or `inset`).
+ * `side` is a physical screen edge (stays screen-left/right in RTL).
+ */
 export const sidebar = (options: SidebarOptions = {}): CoatxAttrs => {
   const { collapsed = false, side = "left", variant = "sidebar" } = options;
 
