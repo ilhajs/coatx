@@ -5,6 +5,15 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "@ilha/ui-sdk/accordion";
+import {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@ilha/ui-sdk/alert-dialog";
 import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
@@ -27,13 +36,34 @@ import {
   DialogTrigger,
 } from "@ilha/ui-sdk/dialog";
 import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@ilha/ui-sdk/drawer";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@ilha/ui-sdk/hover-card";
+import {
   Menu,
+  MenuCheckboxItem,
   MenuContent,
+  MenuContextTrigger,
   MenuItem,
+  MenuItemIndicator,
   MenuSeparator,
   MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
   MenuTrigger,
 } from "@ilha/ui-sdk/menu";
+import { Menubar } from "@ilha/ui-sdk/menubar";
 import {
   Pagination,
   PaginationEllipsis,
@@ -83,6 +113,15 @@ import {
 } from "@ilha/ui-sdk/slider";
 import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ilha/ui-sdk/tabs";
+import {
+  createToaster,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastRegion,
+  ToastTitle,
+} from "@ilha/ui-sdk/toast";
 import { Toggle, ToggleGroup } from "@ilha/ui-sdk/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import {
@@ -143,10 +182,12 @@ import { label } from "coatx/label";
 import {
   menubar,
   menubarTrigger,
+  menuCheckboxItem,
   menuContent,
   menuItem,
   menuSeparator,
   menuShortcut,
+  menuSubTrigger,
 } from "coatx/menu";
 import {
   pagination,
@@ -197,6 +238,7 @@ import {
 } from "coatx/sheet";
 import { skeleton } from "coatx/skeleton";
 import { slider, sliderRange, sliderThumb, sliderTrack } from "coatx/slider";
+import { spinner } from "coatx/spinner";
 import { switchRoot, switchThumb } from "coatx/switch";
 import {
   table,
@@ -216,11 +258,12 @@ import {
   toastAction,
   toastClose,
   toastDescription,
+  toastRegion,
   toastTitle,
 } from "coatx/toast";
 import { toggle, toggleGroup } from "coatx/toggle";
 import { tooltipContent } from "coatx/tooltip";
-import { atom } from "ilha";
+import { atom, watch } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
 import {
@@ -773,7 +816,7 @@ function CardDemo() {
         </div>
         <div {...cardContent()}>
           <p style="margin:0;font-size:0.875rem">
-            dist/styles.css is 24.9 kB uncompressed across all 28 modules.
+            dist/styles.css is 42.3 kB uncompressed across all 51 modules.
           </p>
         </div>
         <div {...cardFooter()} style="justify-content:flex-end;gap:8px">
@@ -982,82 +1025,107 @@ function TableDemo() {
 }
 
 function DialogDemo() {
+  const status = atom("Ready");
+
   return (
-    <Dialog>
-      <DialogTrigger {...button({ variant: "outline" })}>
-        Open dialog
-      </DialogTrigger>
-      <DialogBackdrop {...dialogBackdrop()} />
-      <DialogContent {...dialogContent({ size: "sm" })}>
-        <div {...dialogHeader()}>
-          <DialogTitle {...dialogTitle()}>Delete workspace?</DialogTitle>
-          <DialogDescription {...dialogDescription()}>
-            This permanently removes all deployments and tokens.
-          </DialogDescription>
-        </div>
-        <div {...dialogFooter()}>
-          <DialogClose {...button({ size: "sm", variant: "outline" })}>
-            Cancel
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
+      <Dialog>
+        <DialogTrigger {...button({ variant: "outline" })}>
+          Open dialog
+        </DialogTrigger>
+        <DialogBackdrop {...dialogBackdrop()} />
+        <DialogContent {...dialogContent({ size: "sm" })}>
+          <div {...dialogHeader()}>
+            <DialogTitle {...dialogTitle()}>Edit profile</DialogTitle>
+            <DialogDescription {...dialogDescription()}>
+              Press Escape or click outside to close this modal dialog.
+            </DialogDescription>
+          </div>
+          <div {...dialogFooter()}>
+            <DialogClose {...button({ size: "sm", variant: "outline" })}>
+              Cancel
+            </DialogClose>
+            <DialogClose
+              {...button({ size: "sm" })}
+              onclick={() => status.set("Profile saved")}
+            >
+              Save changes
+            </DialogClose>
+          </div>
+          <DialogClose aria-label="Close" {...dialogClose()}>
+            ×
           </DialogClose>
-          <DialogClose {...button({ size: "sm", variant: "destructive" })}>
-            Delete
-          </DialogClose>
-        </div>
-        <DialogClose aria-label="Close" {...dialogClose()}>
-          ×
-        </DialogClose>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog
+        onOpenChange={(open, details) => {
+          if (!open && details.reason === "action") {
+            status.set("Workspace deleted");
+          }
+        }}
+      >
+        <AlertDialogTrigger {...button({ variant: "destructive" })}>
+          Alert dialog
+        </AlertDialogTrigger>
+        <AlertDialogBackdrop {...dialogBackdrop()} />
+        <AlertDialogContent {...dialogContent({ size: "sm" })}>
+          <div {...dialogHeader()}>
+            <AlertDialogTitle {...dialogTitle()}>
+              Are you absolutely sure?
+            </AlertDialogTitle>
+            <AlertDialogDescription {...dialogDescription()}>
+              Alert dialogs require an explicit choice and cannot be dismissed
+              by clicking the backdrop.
+            </AlertDialogDescription>
+          </div>
+          <div {...dialogFooter()}>
+            <AlertDialogClose {...button({ size: "sm", variant: "outline" })}>
+              Cancel
+            </AlertDialogClose>
+            <AlertDialogClose
+              action={() => status.set("Workspace deleted")}
+              {...button({ size: "sm", variant: "destructive" })}
+            >
+              Continue
+            </AlertDialogClose>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <span style="font-size:0.75rem;opacity:0.7">{status()}</span>
+    </div>
   );
 }
 
 function SheetDemo() {
-  const open = atom(false);
-  const side = atom<SheetSide>("right");
+  const sides: SheetSide[] = ["left", "right", "top", "bottom"];
 
   return (
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-      {(["left", "right", "top", "bottom"] as const).map((s) => (
-        <Button
-          key={s}
-          {...button({ size: "sm", variant: "outline" })}
-          onclick={() => {
-            side.set(s);
-            open.set(true);
-          }}
-        >
-          Open {s}
-        </Button>
-      ))}
-      {open() && (
-        <>
-          <div {...sheetBackdrop()} onclick={() => open.set(false)} />
-          <div role="dialog" {...sheetContent({ side: side() })}>
+      {sides.map((s) => (
+        <Drawer key={s} side={s}>
+          <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+            Open {s}
+          </DrawerTrigger>
+          <DrawerBackdrop {...sheetBackdrop()} />
+          <DrawerContent {...sheetContent({ side: s })}>
             <div {...sheetHeader()}>
-              <h3 {...sheetTitle()}>Sheet ({side()})</h3>
-              <p {...sheetDescription()}>
-                Edge-anchored drawer styled with coatx/sheet.
-              </p>
+              <DrawerTitle {...sheetTitle()}>Sheet ({s})</DrawerTitle>
+              <DrawerDescription {...sheetDescription()}>
+                Real modal sheet via @ilha/ui-sdk/drawer with Escape, focus
+                trap, and backdrop dismiss.
+              </DrawerDescription>
             </div>
             <div {...sheetFooter()}>
-              <Button
-                {...button({ size: "sm" })}
-                onclick={() => open.set(false)}
-              >
-                Close sheet
-              </Button>
+              <DrawerClose {...button({ size: "sm" })}>Done</DrawerClose>
             </div>
-            <button
-              type="button"
-              aria-label="Close"
-              {...sheetClose()}
-              onclick={() => open.set(false)}
-            >
+            <DrawerClose aria-label="Close" {...sheetClose()}>
               ×
-            </button>
-          </div>
-        </>
-      )}
+            </DrawerClose>
+          </DrawerContent>
+        </Drawer>
+      ))}
     </div>
   );
 }
@@ -1092,69 +1160,177 @@ function TooltipDemo() {
 }
 
 function HoverCardDemo() {
-  const open = atom(true);
-
   return (
-    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
-      <Button
+    <HoverCard delay={200}>
+      <HoverCardTrigger
+        href="#coatx"
         {...button({ size: "sm", variant: "link" })}
-        onclick={() => open.update((v) => !v)}
+        onclick={(e: MouseEvent) => e.preventDefault()}
       >
-        @ilhajs/coatx
-      </Button>
-      {open() && (
-        <div {...hoverCardContent()}>
-          <div style="font-weight:600;margin-bottom:4px">coatx</div>
-          <p style="margin:0;font-size:0.8125rem;opacity:0.75">
-            Framework-neutral shadcn/ui styling ported to StyleX.
-          </p>
-        </div>
-      )}
-    </div>
+        Hover or focus @ilhajs/coatx
+      </HoverCardTrigger>
+      <HoverCardContent sideOffset={8} {...hoverCardContent()}>
+        <div style="font-weight:600;margin-bottom:4px">coatx</div>
+        <p style="margin:0;font-size:0.8125rem;opacity:0.75">
+          Framework-neutral shadcn/ui styling ported to StyleX. Opens on hover
+          or keyboard focus rest.
+        </p>
+      </HoverCardContent>
+    </HoverCard>
   );
 }
 
 function ToastDemo() {
-  const variant = atom<"default" | "success" | "destructive">("default");
+  const toaster = atom.lazy(() => ({
+    send: createToaster({ duration: 5000 }),
+  }));
+  const note = atom("Click any button to trigger a live toast.");
+
+  watch.once(() => () => {
+    toaster().send.dismiss();
+  });
+
+  const showDefault = () => {
+    const id = toaster().send("Event created", {
+      action: {
+        dismiss: true,
+        label: "Undo",
+        onAction: () => {
+          note.set("Undid event creation.");
+          toaster().send.dismiss(id);
+        },
+      },
+      description: "Sunday, December 3 at 9:00 AM",
+    });
+    note.set("Toast shown (hover to pause, swipe or press × to dismiss).");
+  };
+
+  const showPromise = () => {
+    note.set("Running async promise toast...");
+    toaster().send.promise(
+      new Promise<{ name: string }>((resolve) => {
+        setTimeout(() => resolve({ name: "Event" }), 1400);
+      }),
+      {
+        error: "Could not create event.",
+        loading: "Creating event…",
+        success: (data) => {
+          note.set(`${data.name} created.`);
+
+          return `${data.name} created.`;
+        },
+      }
+    );
+  };
+
+  const renderBadge = (type: string) => {
+    if (type === "loading") {
+      return <span aria-hidden="true" {...spinner({ size: "sm" })} />;
+    }
+    if (type === "success") {
+      return <span aria-hidden="true">✓</span>;
+    }
+    if (type === "info") {
+      return <span aria-hidden="true">ℹ</span>;
+    }
+    if (type === "warning") {
+      return <span aria-hidden="true">⚠</span>;
+    }
+    if (type === "error") {
+      return <span aria-hidden="true">✕</span>;
+    }
+
+    return null;
+  };
 
   return (
-    <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px">
-      <div style="display:flex;gap:8px;justify-content:center">
-        {(["default", "success", "destructive"] as const).map((v) => (
-          <Button
-            key={v}
-            {...button({
-              size: "xs",
-              variant: variant() === v ? "default" : "outline",
-            })}
-            onclick={() => variant.set(v)}
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+        <Button
+          {...button({ size: "sm", variant: "outline" })}
+          onclick={showDefault}
+        >
+          Show Toast
+        </Button>
+        <Button
+          {...button({ size: "sm", variant: "outline" })}
+          onclick={() =>
+            toaster().send.success("Event has been created.", {
+              description: "Synced across all devices.",
+            })
+          }
+        >
+          Success
+        </Button>
+        <Button
+          {...button({ size: "sm", variant: "outline" })}
+          onclick={() =>
+            toaster().send.info("Arrive 10 minutes before the event.")
+          }
+        >
+          Info
+        </Button>
+        <Button
+          {...button({ size: "sm", variant: "outline" })}
+          onclick={() =>
+            toaster().send.warning("The event cannot start before 8:00 AM.")
+          }
+        >
+          Warning
+        </Button>
+        <Button
+          {...button({ size: "sm", variant: "outline" })}
+          onclick={() =>
+            toaster().send.error("The event could not be created.", {
+              priority: "assertive",
+            })
+          }
+        >
+          Error
+        </Button>
+        <Button {...button({ size: "sm" })} onclick={showPromise}>
+          Promise
+        </Button>
+      </div>
+      <span style="font-size:0.75rem;opacity:0.7">{note()}</span>
+
+      <ToastRegion
+        toaster={toaster().send}
+        side="bottom"
+        align="end"
+        maxVisible={3}
+        class={(s) =>
+          toastRegion({ expanded: s.expanded, stacked: true }).class
+        }
+      >
+        {(_data, item) => (
+          <Toast
+            class={(s) =>
+              toast({
+                expanded: s.expanded,
+                front: s.front,
+                leaving: s.leaving,
+                stacked: true,
+                variant: s.type,
+              }).class
+            }
           >
-            {v}
-          </Button>
-        ))}
-      </div>
-      <div {...toast({ variant: variant() })}>
-        <div>
-          <p {...toastTitle()}>
-            {variant() === "success"
-              ? "Deployment live"
-              : variant() === "destructive"
-                ? "Build failed"
-                : "Event scheduled"}
-          </p>
-          <p {...toastDescription()}>
-            Styled with coatx/toast without global CSS resets.
-          </p>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button type="button" {...toastAction()}>
-            Undo
-          </button>
-          <button type="button" aria-label="Dismiss" {...toastClose()}>
-            ×
-          </button>
-        </div>
-      </div>
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+              {renderBadge(item.toast.type)}
+              <div style="min-width:0">
+                <ToastTitle {...toastTitle()} />
+                <ToastDescription {...toastDescription()} />
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              {item.toast.action && <ToastAction {...toastAction()} />}
+              <ToastClose aria-label="Dismiss" {...toastClose()}>
+                ×
+              </ToastClose>
+            </div>
+          </Toast>
+        )}
+      </ToastRegion>
     </div>
   );
 }
@@ -1217,48 +1393,125 @@ function TabsDemo() {
 
 function MenuDemo() {
   const last = atom("None");
+  const showToolbar = atom(true);
 
   return (
-    <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-      <div {...menubar()}>
-        <button type="button" {...menubarTrigger({ active: true })}>
-          File
-        </button>
-        <button type="button" {...menubarTrigger()}>
-          Edit
-        </button>
-        <button type="button" {...menubarTrigger()}>
-          View
-        </button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <Menubar aria-label="Editor" {...menubar()}>
+        <Menu>
+          <MenuTrigger class={(s) => menubarTrigger({ active: s.open }).class}>
+            File
+          </MenuTrigger>
+          <MenuContent {...menuContent()}>
+            <MenuItem
+              onSelect={() => last.set("New tab")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              New Tab <MenuShortcut {...menuShortcut()}>⌘T</MenuShortcut>
+            </MenuItem>
+            <MenuSub>
+              <MenuSubTrigger
+                class={(s) => menuSubTrigger({ open: s.open }).class}
+              >
+                Share <span style="margin-left:auto">›</span>
+              </MenuSubTrigger>
+              <MenuSubContent {...menuContent()}>
+                <MenuItem
+                  onSelect={() => last.set("Copy link")}
+                  class={(s) => menuItem({ highlighted: s.highlighted }).class}
+                >
+                  Copy link
+                </MenuItem>
+                <MenuItem
+                  onSelect={() => last.set("Email")}
+                  class={(s) => menuItem({ highlighted: s.highlighted }).class}
+                >
+                  Email
+                </MenuItem>
+              </MenuSubContent>
+            </MenuSub>
+            <MenuSeparator {...menuSeparator()} />
+            <MenuItem
+              onSelect={() => last.set("Print")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              Print <MenuShortcut {...menuShortcut()}>⌘P</MenuShortcut>
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+
+        <Menu>
+          <MenuTrigger class={(s) => menubarTrigger({ active: s.open }).class}>
+            View
+          </MenuTrigger>
+          <MenuContent {...menuContent()}>
+            <MenuCheckboxItem
+              checked={showToolbar()}
+              onCheckedChange={(v) => showToolbar.set(v)}
+              class={(s) =>
+                menuCheckboxItem({ highlighted: s.highlighted }).class
+              }
+            >
+              <MenuItemIndicator style="position:absolute;left:8px">
+                ✓
+              </MenuItemIndicator>
+              Always Show Toolbar
+            </MenuCheckboxItem>
+          </MenuContent>
+        </Menu>
+      </Menubar>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
+        <Menu>
+          <MenuTrigger {...button({ size: "sm", variant: "outline" })}>
+            Dropdown ({last()})
+          </MenuTrigger>
+          <MenuContent {...menuContent()}>
+            <MenuItem
+              onSelect={() => last.set("Duplicate")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              Duplicate <MenuShortcut {...menuShortcut()}>⌘D</MenuShortcut>
+            </MenuItem>
+            <MenuItem
+              onSelect={() => last.set("Archive")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              Archive <MenuShortcut {...menuShortcut()}>⌘E</MenuShortcut>
+            </MenuItem>
+            <MenuSeparator {...menuSeparator()} />
+            <MenuItem
+              onSelect={() => last.set("Delete")}
+              class={(s) =>
+                menuItem({ destructive: true, highlighted: s.highlighted })
+                  .class
+              }
+            >
+              Delete <MenuShortcut {...menuShortcut()}>⌫</MenuShortcut>
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+
+        <Menu>
+          <MenuContextTrigger style="border:1px dashed oklch(0.5 0 0 / 0.35);border-radius:8px;padding:8px 14px;font-size:0.8125rem;cursor:context-menu;user-select:none">
+            Right-click here (Context Menu)
+          </MenuContextTrigger>
+          <MenuContent {...menuContent()}>
+            <MenuItem
+              onSelect={() => last.set("Back")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              Back <MenuShortcut {...menuShortcut()}>⌘[</MenuShortcut>
+            </MenuItem>
+            <MenuItem
+              onSelect={() => last.set("Reload")}
+              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+            >
+              Reload <MenuShortcut {...menuShortcut()}>⌘R</MenuShortcut>
+            </MenuItem>
+          </MenuContent>
+        </Menu>
       </div>
-      <Menu>
-        <MenuTrigger {...button({ size: "sm", variant: "outline" })}>
-          Actions (last: {last()})
-        </MenuTrigger>
-        <MenuContent {...menuContent()}>
-          <MenuItem
-            onSelect={() => last.set("Duplicate")}
-            class={(s) => menuItem({ highlighted: s.highlighted }).class}
-          >
-            Duplicate <MenuShortcut {...menuShortcut()}>⌘D</MenuShortcut>
-          </MenuItem>
-          <MenuItem
-            onSelect={() => last.set("Archive")}
-            class={(s) => menuItem({ highlighted: s.highlighted }).class}
-          >
-            Archive <MenuShortcut {...menuShortcut()}>⌘E</MenuShortcut>
-          </MenuItem>
-          <MenuSeparator {...menuSeparator()} />
-          <MenuItem
-            onSelect={() => last.set("Delete")}
-            class={(s) =>
-              menuItem({ destructive: true, highlighted: s.highlighted }).class
-            }
-          >
-            Delete <MenuShortcut {...menuShortcut()}>⌫</MenuShortcut>
-          </MenuItem>
-        </MenuContent>
-      </Menu>
     </div>
   );
 }

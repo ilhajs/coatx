@@ -10,6 +10,18 @@ import {
 } from "@ilha/ui-sdk/accordion";
 import { Avatar, AvatarFallback } from "@ilha/ui-sdk/avatar";
 import { Button } from "@ilha/ui-sdk/button";
+import {
+  Calendar,
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+} from "@ilha/ui-sdk/calendar";
+import type { CalendarGridCell } from "@ilha/ui-sdk/calendar";
 import { Checkbox, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
 import {
   Collapsible,
@@ -101,6 +113,15 @@ import {
   SelectValue,
 } from "@ilha/ui-sdk/select";
 import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
+import {
+  createToaster,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastRegion,
+  ToastTitle,
+} from "@ilha/ui-sdk/toast";
 import { Toggle } from "@ilha/ui-sdk/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import { renderToString } from "ilha";
@@ -115,6 +136,15 @@ import {
 } from "../dist/accordion.js";
 import { avatar, avatarFallback } from "../dist/avatar.js";
 import { button } from "../dist/button.js";
+import {
+  calendar,
+  calendarDay,
+  calendarGrid,
+  calendarHeader,
+  calendarHeading,
+  calendarNavButton,
+  calendarWeekday,
+} from "../dist/calendar.js";
 import { checkbox, checkboxIndicator } from "../dist/checkbox.js";
 import {
   collapsible,
@@ -198,6 +228,14 @@ import {
 } from "../dist/select.js";
 import { switchRoot, switchThumb } from "../dist/switch.js";
 import { theme } from "../dist/themes.stylex.js";
+import {
+  toast,
+  toastAction,
+  toastClose,
+  toastDescription,
+  toastRegion,
+  toastTitle,
+} from "../dist/toast.js";
 import { toggle } from "../dist/toggle.js";
 import { tooltipContent } from "../dist/tooltip.js";
 
@@ -569,8 +607,93 @@ const StyledExpandedPrimitives = () => (
         </div>
       </DrawerContent>
     </Drawer>
+
+    <Calendar
+      mode="single"
+      defaultMonth="2026-12"
+      defaultValue="2026-12-12"
+      {...calendar()}
+    >
+      <div {...calendarHeader()}>
+        <CalendarPrevious aria-label="Previous" {...calendarNavButton()}>
+          ‹
+        </CalendarPrevious>
+        <CalendarHeading {...calendarHeading()} />
+        <CalendarNext aria-label="Next" {...calendarNavButton()}>
+          ›
+        </CalendarNext>
+      </div>
+      <CalendarGrid {...calendarGrid()}>
+        <CalendarWeekdays>
+          {(index: number) => (
+            <CalendarWeekday index={index} {...calendarWeekday()} />
+          )}
+        </CalendarWeekdays>
+        <CalendarWeeks>
+          {(cell: CalendarGridCell) => (
+            <CalendarDay
+              value={cell.date}
+              class={(s) =>
+                calendarDay({
+                  outside: s.outside,
+                  selected: s.selected,
+                  today: s.today,
+                }).class
+              }
+            />
+          )}
+        </CalendarWeeks>
+      </CalendarGrid>
+    </Calendar>
   </div>
 );
+
+const StyledLiveToast = () => {
+  const toaster = createToaster({ duration: 5000 });
+
+  return (
+    <div {...theme("light")}>
+      <Button
+        {...button({ variant: "outline" })}
+        onclick={() =>
+          toaster.success("Event created", {
+            action: { label: "Undo" },
+            description: "Sunday at 9:00 AM",
+          })
+        }
+      >
+        Show Toast
+      </Button>
+      <ToastRegion
+        toaster={toaster}
+        side="bottom"
+        align="end"
+        class={(s) =>
+          toastRegion({ expanded: s.expanded, stacked: true }).class
+        }
+      >
+        {() => (
+          <Toast
+            class={(s) =>
+              toast({
+                expanded: s.expanded,
+                front: s.front,
+                leaving: s.leaving,
+                stacked: true,
+                variant: s.type,
+              }).class
+            }
+          >
+            <ToastTitle {...toastTitle()} />
+            <ToastDescription {...toastDescription()} />
+            <ToastAction {...toastAction()} />
+            <ToastClose {...toastClose()}>×</ToastClose>
+          </Toast>
+        )}
+      </ToastRegion>
+    </div>
+  );
+};
 
 describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
@@ -729,6 +852,22 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     expect(disclosureBtn?.getAttribute("class")).toBe(
       collapsibleTrigger({ open: true }).class ?? ""
     );
+
+    ui.unmount();
+  });
+
+  test("triggers live stacked toasts via @ilha/ui-sdk/toast with coatx classes", async () => {
+    const ui = render(StyledLiveToast, { ssr: true });
+    await ui.settled();
+
+    const trigger = ui.query<HTMLButtonElement>("button");
+    trigger?.click();
+    await ui.settled();
+
+    const toastEl = ui.query<HTMLLIElement>("li[data-type='success']");
+    expect(toastEl).toBeTruthy();
+    expect(toastEl?.textContent).toContain("Event created");
+    expect(toastEl?.textContent).toContain("Undo");
 
     ui.unmount();
   });

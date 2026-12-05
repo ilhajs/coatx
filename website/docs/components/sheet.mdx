@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Edge-anchored drawer panel supporting top, right, bottom, and left sides.
+description: Edge-anchored modal sheet panel supporting top, right, bottom, and left sides.
 ---
 
 <Demo name="sheet" />
@@ -9,21 +9,42 @@ description: Edge-anchored drawer panel supporting top, right, bottom, and left 
 
 ```tsx
 import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@ilha/ui-sdk/drawer";
+import { button } from "coatx/button";
+import {
   sheetBackdrop,
+  sheetClose,
   sheetContent,
+  sheetDescription,
   sheetHeader,
   sheetTitle,
 } from "coatx/sheet";
 
-export const SideDrawer = () => (
-  <>
-    <div {...sheetBackdrop()} />
-    <div role="dialog" {...sheetContent({ side: "right" })}>
+export const SideSheet = () => (
+  <Drawer side="right">
+    <DrawerTrigger {...button({ variant: "outline" })}>
+      Open sheet
+    </DrawerTrigger>
+    <DrawerBackdrop {...sheetBackdrop()} />
+    <DrawerContent {...sheetContent({ side: "right" })}>
       <div {...sheetHeader()}>
-        <h2 {...sheetTitle()}>Inspector</h2>
+        <DrawerTitle {...sheetTitle()}>Inspector</DrawerTitle>
+        <DrawerDescription {...sheetDescription()}>
+          Press Escape or click outside to close.
+        </DrawerDescription>
       </div>
-    </div>
-  </>
+      <DrawerClose aria-label="Close" {...sheetClose()}>
+        ×
+      </DrawerClose>
+    </DrawerContent>
+  </Drawer>
 );
 ```
 

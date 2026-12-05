@@ -106,7 +106,7 @@ const TypeAnchors = () => {
   sheetContent({ side: "center" });
 
   // @ts-expect-error -- invalid toast variant
-  toast({ variant: "warning" });
+  toast({ variant: "rainbow" });
 
   // @ts-expect-error -- invalid pagination link size
   paginationLink({ size: "lg" });

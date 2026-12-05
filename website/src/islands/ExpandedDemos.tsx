@@ -1,16 +1,78 @@
 import { Button } from "@ilha/ui-sdk/button";
 import {
+  Calendar,
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  type CalendarGridCell,
+} from "@ilha/ui-sdk/calendar";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselViewport,
+} from "@ilha/ui-sdk/carousel";
+import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@ilha/ui-sdk/collapsible";
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxValue,
+} from "@ilha/ui-sdk/combobox";
+import {
+  DatePicker,
+  DatePickerContent,
+  DatePickerHint,
+  DatePickerInput,
+  DatePickerTrigger,
+} from "@ilha/ui-sdk/date-picker";
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHandle,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@ilha/ui-sdk/drawer";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "@ilha/ui-sdk/navigation-menu";
 import {
   OTPInput,
   OTPInputGroup,
   OTPInputSeparator,
   OTPInputSlot,
 } from "@ilha/ui-sdk/otp-input";
-import { Popover, PopoverContent, PopoverTrigger } from "@ilha/ui-sdk/popover";
 import {
   Resizable,
   ResizableHandle,
@@ -34,11 +96,8 @@ import {
   calendarGrid,
   calendarHeader,
   calendarHeading,
-  calendarNav,
   calendarNavButton,
-  calendarWeek,
   calendarWeekday,
-  calendarWeekdays,
 } from "coatx/calendar";
 import {
   carousel,
@@ -96,6 +155,7 @@ import {
   emptyMedia,
   emptyTitle,
 } from "coatx/empty";
+import { input } from "coatx/input";
 import {
   inputOtp,
   inputOtpGroup,
@@ -119,11 +179,11 @@ import {
 } from "coatx/native-select";
 import {
   navigationMenu,
-  navigationMenuContent,
   navigationMenuItem,
   navigationMenuLink,
   navigationMenuList,
   navigationMenuTrigger,
+  navigationMenuViewport,
 } from "coatx/navigation-menu";
 import { popoverContent } from "coatx/popover";
 import {
@@ -163,44 +223,31 @@ import {
 } from "coatx/typography";
 import { atom } from "ilha";
 
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const CALENDAR_WEEKS = [
-  [
-    { day: 30, outside: true },
-    { day: 1, outside: false },
-    { day: 2, outside: false },
-    { day: 3, outside: false },
-    { day: 4, outside: false },
-    { day: 5, outside: false },
-    { day: 6, outside: false },
-  ],
-  [
-    { day: 7, outside: false },
-    { day: 8, outside: false },
-    { day: 9, outside: false },
-    { day: 10, outside: false },
-    { day: 11, outside: false },
-    { day: 12, outside: false },
-    { day: 13, outside: false },
-  ],
-  [
-    { day: 14, outside: false },
-    { day: 15, outside: false },
-    { day: 16, outside: false },
-    { day: 17, outside: false },
-    { day: 18, outside: false },
-    { day: 19, outside: false },
-    { day: 20, outside: false },
-  ],
-  [
-    { day: 21, outside: false },
-    { day: 22, outside: false },
-    { day: 23, outside: false },
-    { day: 24, outside: false },
-    { day: 25, outside: false },
-    { day: 26, outside: false },
-    { day: 27, outside: false },
-  ],
+const COMBOBOX_OPTIONS = [
+  { label: "TypeScript", value: "ts" },
+  { label: "StyleX", value: "stylex" },
+  { label: "Ilha", value: "ilha" },
+  { label: "Astro", value: "astro" },
+  { label: "Bun", value: "bun" },
+];
+
+const CAROUSEL_SLIDES = [
+  {
+    desc: "Scoped oklch variables with zero global CSS resets.",
+    title: "Scoped Tokens",
+  },
+  {
+    desc: "Deduplicated atomic StyleX rules in 42.3 kB uncompressed.",
+    title: "Compact CSS",
+  },
+  {
+    desc: "Switch between class and className globally or per call.",
+    title: "Framework Agnostic",
+  },
+  {
+    desc: "Native touch scroll-snap and keyboard arrow navigation.",
+    title: "Real Carousel",
+  },
 ];
 
 export function AspectRatioDemo() {
@@ -270,118 +317,112 @@ export function ButtonGroupDemo() {
 }
 
 export function CalendarDemo() {
-  const selectedDay = atom(12);
+  const selected = atom<string | null>("2026-12-12");
 
   return (
-    <div {...calendar()}>
-      <div {...calendarHeader()}>
-        <button type="button" aria-label="Previous" {...calendarNavButton()}>
-          ‹
-        </button>
-        <span {...calendarHeading()}>December 2026</span>
-        <div {...calendarNav()}>
-          <button type="button" aria-label="Next" {...calendarNavButton()}>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <Calendar
+        mode="single"
+        defaultMonth="2026-12"
+        today="2026-12-05"
+        value={selected()}
+        onValueChange={(next) =>
+          selected.set(typeof next === "string" ? next : null)
+        }
+        {...calendar()}
+      >
+        <div {...calendarHeader()}>
+          <CalendarPrevious
+            aria-label="Previous month"
+            {...calendarNavButton()}
+          >
+            ‹
+          </CalendarPrevious>
+          <CalendarHeading {...calendarHeading()} />
+          <CalendarNext aria-label="Next month" {...calendarNavButton()}>
             ›
-          </button>
+          </CalendarNext>
         </div>
-      </div>
-      <div {...calendarGrid()}>
-        <div {...calendarWeekdays()}>
-          {WEEKDAYS.map((day) => (
-            <span key={day} {...calendarWeekday()}>
-              {day}
-            </span>
-          ))}
-        </div>
-        {CALENDAR_WEEKS.map((week, idx) => (
-          <div key={idx} {...calendarWeek()}>
-            {week.map((cell) => (
-              <button
-                key={`${idx}-${cell.day}`}
-                type="button"
-                {...calendarDay({
-                  outside: cell.outside,
-                  selected: !cell.outside && selectedDay() === cell.day,
-                  today: !cell.outside && cell.day === 5,
-                })}
-                onclick={() => {
-                  if (!cell.outside) {
-                    selectedDay.set(cell.day);
-                  }
-                }}
-              >
-                {cell.day}
-              </button>
-            ))}
-          </div>
-        ))}
-      </div>
+        <CalendarGrid {...calendarGrid()}>
+          <CalendarWeekdays>
+            {(index: number) => (
+              <CalendarWeekday index={index} {...calendarWeekday()} />
+            )}
+          </CalendarWeekdays>
+          <CalendarWeeks>
+            {(cell: CalendarGridCell) => (
+              <CalendarDay
+                value={cell.date}
+                class={(s) =>
+                  calendarDay({
+                    disabled: s.disabled,
+                    outside: s.outside,
+                    rangeEnd: s.rangeEnd,
+                    rangeMiddle: s.inRange && !s.rangeStart && !s.rangeEnd,
+                    rangeStart: s.rangeStart,
+                    selected: s.selected,
+                    today: s.today,
+                  }).class
+                }
+              />
+            )}
+          </CalendarWeeks>
+        </CalendarGrid>
+      </Calendar>
+      <span style="font-size:0.75rem;opacity:0.7">
+        Selected: {selected() ?? "None"} (use arrow keys or ‹ › to change
+        months)
+      </span>
     </div>
   );
 }
 
 export function CarouselDemo() {
-  const active = atom(0);
-  const slides = [
-    { desc: "Zero global CSS resets.", title: "Scoped Tokens" },
-    { desc: "Deduplicated atomic StyleX rules.", title: "Compact CSS" },
-    {
-      desc: "Switch between class and className.",
-      title: "Framework Agnostic",
-    },
-  ];
-
-  const current = active();
-
   return (
-    <div {...carousel()} style="max-width:360px">
-      <div {...carouselViewport()}>
-        <div {...carouselContent()}>
-          <div {...carouselItem()}>
-            <div style="border:1px solid oklch(0.5 0 0 / 0.18);border-radius:10px;padding:28px 44px;text-align:center">
-              <div style="font-size:0.75rem;opacity:0.65;margin-bottom:4px">
-                Slide {current + 1} / {slides.length}
+    <Carousel
+      aria-label="CoatX highlights"
+      slidesPerPage={1}
+      {...carousel()}
+      style="max-width:380px"
+    >
+      <CarouselViewport {...carouselViewport()}>
+        <CarouselContent {...carouselContent()}>
+          {CAROUSEL_SLIDES.map((slide, idx) => (
+            <CarouselItem
+              key={slide.title}
+              aria-label={`Slide ${idx + 1}: ${slide.title}`}
+              {...carouselItem()}
+            >
+              <div style="border:1px solid oklch(0.5 0 0 / 0.18);border-radius:10px;padding:28px 48px;text-align:center">
+                <div style="font-size:0.75rem;opacity:0.65;margin-bottom:4px">
+                  Slide {idx + 1} / {CAROUSEL_SLIDES.length}
+                </div>
+                <div style="font-weight:600;margin-bottom:4px">
+                  {slide.title}
+                </div>
+                <div style="font-size:0.8125rem;opacity:0.75">{slide.desc}</div>
               </div>
-              <div style="font-weight:600;margin-bottom:4px">
-                {slides[current]?.title}
-              </div>
-              <div style="font-size:0.8125rem;opacity:0.75">
-                {slides[current]?.desc}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button
-        type="button"
-        aria-label="Previous slide"
-        disabled={current === 0}
-        {...carouselPrevious()}
-        onclick={() => active.update((n) => Math.max(0, n - 1))}
-      >
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </CarouselViewport>
+      <CarouselPrevious aria-label="Previous slide" {...carouselPrevious()}>
         ‹
-      </button>
-      <button
-        type="button"
-        aria-label="Next slide"
-        disabled={current === slides.length - 1}
-        {...carouselNext()}
-        onclick={() => active.update((n) => Math.min(slides.length - 1, n + 1))}
-      >
+      </CarouselPrevious>
+      <CarouselNext aria-label="Next slide" {...carouselNext()}>
         ›
-      </button>
-      <div {...carouselDots()}>
-        {slides.map((slide, i) => (
-          <button
+      </CarouselNext>
+      <CarouselIndicatorGroup aria-label="Slides" {...carouselDots()}>
+        {CAROUSEL_SLIDES.map((slide, i) => (
+          <CarouselIndicator
             key={slide.title}
-            type="button"
+            page={i}
             aria-label={`Go to slide ${i + 1}`}
-            {...carouselDot({ active: current === i })}
-            onclick={() => active.set(i)}
+            class={(s) => carouselDot({ active: s.current }).class}
           />
         ))}
-      </div>
-    </div>
+      </CarouselIndicatorGroup>
+    </Carousel>
   );
 }
 
@@ -404,6 +445,8 @@ export function ChartDemo() {
             <button
               key={d.label}
               type="button"
+              onmouseenter={() => hovered.set(i)}
+              onfocus={() => hovered.set(i)}
               onclick={() => hovered.set(i)}
               style="display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:0;cursor:pointer;padding:0;color:inherit"
             >
@@ -478,171 +521,176 @@ export function CollapsibleDemo() {
 }
 
 export function ComboboxDemo() {
-  const query = atom("");
-  const selected = atom<string[]>(["TypeScript", "StyleX"]);
-  const options = ["TypeScript", "StyleX", "Ilha", "Astro", "Bun"];
+  const picked = atom<string[]>(["ts", "stylex"]);
 
-  const filtered = options.filter((opt) =>
-    opt.toLowerCase().includes(query().trim().toLowerCase())
-  );
-
-  const toggleOption = (opt: string) => {
-    selected.update((curr) =>
-      curr.includes(opt) ? curr.filter((x) => x !== opt) : [...curr, opt]
-    );
-  };
+  const labelFor = (val: string) =>
+    COMBOBOX_OPTIONS.find((o) => o.value === val)?.label ?? val;
 
   return (
-    <div {...combobox()} style="max-width:320px">
-      <div {...comboboxChips()}>
-        {selected().map((chip) => (
-          <span key={chip} {...comboboxChip()}>
-            {chip}
-            <button
-              type="button"
-              aria-label={`Remove ${chip}`}
-              {...comboboxChipRemove()}
-              onclick={() => toggleOption(chip)}
-            >
-              ×
-            </button>
-          </span>
-        ))}
-        <input
-          type="text"
-          value={query()}
-          placeholder="Filter stack..."
-          {...comboboxInput()}
-          oninput={(e) => query.set(e.currentTarget.value)}
-        />
-      </div>
-      <div {...comboboxContent()}>
-        <div {...comboboxList()}>
-          {filtered.length === 0 ? (
-            <div {...comboboxEmpty()}>No matching frameworks.</div>
-          ) : (
-            <div {...comboboxGroup()}>
-              <div {...comboboxLabel()}>Frameworks & tools</div>
-              {filtered.map((opt) => {
-                const isSelected = selected().includes(opt);
-
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    {...comboboxItem({ selected: isSelected })}
-                    onclick={() => toggleOption(opt)}
+    <div {...combobox()} style="max-width:340px">
+      <Combobox
+        multiple
+        value={picked()}
+        onValueChange={(next) => picked.set((next as string[]) ?? [])}
+        itemToLabel={(v) => labelFor(String(v))}
+      >
+        <ComboboxChips {...comboboxChips()}>
+          <ComboboxValue>
+            {(state) =>
+              (state.value as string[]).map((val, index) => (
+                <ComboboxChip key={val} value={val} {...comboboxChip()}>
+                  {state.labels[index]}
+                  <ComboboxChipRemove
+                    aria-label={`Remove ${state.labels[index]}`}
+                    {...comboboxChipRemove()}
                   >
-                    <span>{opt}</span>
-                    <span style="margin-left:auto;opacity:0.75">
-                      {isSelected ? "✓" : ""}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
+                    ×
+                  </ComboboxChipRemove>
+                </ComboboxChip>
+              ))
+            }
+          </ComboboxValue>
+          <ComboboxInput
+            aria-label="Filter stack"
+            placeholder={picked().length ? "Add more..." : "Search stack..."}
+            {...comboboxInput()}
+          />
+        </ComboboxChips>
+        <ComboboxContent sideOffset={6} {...comboboxContent()}>
+          <ComboboxEmpty {...comboboxEmpty()}>
+            No matching frameworks.
+          </ComboboxEmpty>
+          <ComboboxList {...comboboxList()}>
+            <ComboboxGroup {...comboboxGroup()}>
+              <ComboboxGroupLabel {...comboboxLabel()}>
+                Frameworks & tools
+              </ComboboxGroupLabel>
+              {COMBOBOX_OPTIONS.map((opt) => (
+                <ComboboxItem
+                  key={opt.value}
+                  value={opt.value}
+                  label={opt.label}
+                  class={(s) =>
+                    comboboxItem({
+                      disabled: s.disabled,
+                      highlighted: s.highlighted,
+                      selected: s.selected,
+                    }).class
+                  }
+                >
+                  <span>{opt.label}</span>
+                  <ComboboxItemIndicator style="margin-left:auto">
+                    ✓
+                  </ComboboxItemIndicator>
+                </ComboboxItem>
+              ))}
+            </ComboboxGroup>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
     </div>
   );
 }
 
 export function DatePickerDemo() {
-  const day = atom(15);
-
   return (
-    <Popover>
-      <PopoverTrigger {...button({ variant: "outline" })}>
-        Dec {day()}, 2026
-      </PopoverTrigger>
-      <PopoverContent {...popoverContent()} style="padding:8px;width:auto">
-        <div {...calendar()} style="border:0;padding:4px">
-          <div {...calendarHeader()}>
-            <span {...calendarHeading()}>December 2026</span>
-          </div>
-          <div {...calendarGrid()}>
-            <div {...calendarWeekdays()}>
-              {WEEKDAYS.map((w) => (
-                <span key={w} {...calendarWeekday()}>
-                  {w}
-                </span>
-              ))}
-            </div>
-            {CALENDAR_WEEKS.map((week, idx) => (
-              <div key={idx} {...calendarWeek()}>
-                {week.map((cell) => (
-                  <button
-                    key={`${idx}-${cell.day}`}
-                    type="button"
-                    {...calendarDay({
-                      outside: cell.outside,
-                      selected: !cell.outside && day() === cell.day,
-                      today: !cell.outside && cell.day === 5,
-                    })}
-                    onclick={() => {
-                      if (!cell.outside) {
-                        day.set(cell.day);
-                      }
-                    }}
-                  >
-                    {cell.day}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
+    <DatePicker
+      locale="en-US"
+      defaultValue="2026-12-15"
+      style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:260px"
+    >
+      <div style="display:flex;gap:6px;align-items:center">
+        <DatePickerInput aria-label="Event date" {...input({ size: "sm" })} />
+        <DatePickerTrigger
+          aria-label="Open calendar"
+          {...button({ size: "iconSm", variant: "outline" })}
+        >
+          📅
+        </DatePickerTrigger>
+      </div>
+      <DatePickerHint style="font-size:0.75rem;opacity:0.7">
+        {(state) => `Type a date like ${state.example} or open the calendar`}
+      </DatePickerHint>
+      <DatePickerContent
+        sideOffset={6}
+        {...popoverContent()}
+        style="padding:10px;width:auto"
+      >
+        <div {...calendarHeader()}>
+          <CalendarPrevious
+            aria-label="Previous month"
+            {...calendarNavButton()}
+          >
+            ‹
+          </CalendarPrevious>
+          <CalendarHeading {...calendarHeading()} />
+          <CalendarNext aria-label="Next month" {...calendarNavButton()}>
+            ›
+          </CalendarNext>
         </div>
-      </PopoverContent>
-    </Popover>
+        <CalendarGrid {...calendarGrid()}>
+          <CalendarWeekdays>
+            {(index: number) => (
+              <CalendarWeekday index={index} {...calendarWeekday()} />
+            )}
+          </CalendarWeekdays>
+          <CalendarWeeks>
+            {(cell: CalendarGridCell) => (
+              <CalendarDay
+                value={cell.date}
+                class={(s) =>
+                  calendarDay({
+                    disabled: s.disabled,
+                    outside: s.outside,
+                    selected: s.selected,
+                    today: s.today,
+                  }).class
+                }
+              />
+            )}
+          </CalendarWeeks>
+        </CalendarGrid>
+      </DatePickerContent>
+    </DatePicker>
   );
 }
 
 export function DrawerDemo() {
-  const open = atom(false);
-  const direction = atom<DrawerDirection>("bottom");
+  const directions: DrawerDirection[] = ["bottom", "right", "left", "top"];
 
   return (
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-      {(["bottom", "right", "left", "top"] as const).map((dir) => (
-        <Button
+      {directions.map((dir) => (
+        <Drawer
           key={dir}
-          {...button({ size: "sm", variant: "outline" })}
-          onclick={() => {
-            direction.set(dir);
-            open.set(true);
-          }}
+          side={dir}
+          snapPoints={dir === "bottom" ? [0.5, 1] : undefined}
+          defaultSnapPoint={dir === "bottom" ? 0.5 : undefined}
         >
-          Open {dir}
-        </Button>
-      ))}
-      {open() && (
-        <>
-          <div {...drawerBackdrop()} onclick={() => open.set(false)} />
-          <div role="dialog" {...drawerContent({ direction: direction() })}>
-            {(direction() === "bottom" || direction() === "top") && (
-              <div {...drawerHandle()} />
+          <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+            Open {dir}
+          </DrawerTrigger>
+          <DrawerBackdrop {...drawerBackdrop()} />
+          <DrawerContent {...drawerContent({ direction: dir })}>
+            {(dir === "bottom" || dir === "top") && (
+              <DrawerHandle aria-label="Resize drawer" {...drawerHandle()} />
             )}
             <div {...drawerHeader()}>
-              <h3 {...drawerTitle()}>Move goal</h3>
-              <p {...drawerDescription()}>
-                Set your daily activity target in a mobile-native drawer.
-              </p>
+              <DrawerTitle {...drawerTitle()}>Move goal ({dir})</DrawerTitle>
+              <DrawerDescription {...drawerDescription()}>
+                Real swipe/drag drawer via @ilha/ui-sdk/drawer with snap points,
+                Escape dismiss, and focus trap.
+              </DrawerDescription>
             </div>
             <div {...drawerFooter()}>
-              <Button {...button()} onclick={() => open.set(false)}>
-                Save goal
-              </Button>
-              <Button
-                {...button({ variant: "outline" })}
-                onclick={() => open.set(false)}
-              >
+              <DrawerClose {...button()}>Save goal</DrawerClose>
+              <DrawerClose {...button({ variant: "outline" })}>
                 Cancel
-              </Button>
+              </DrawerClose>
             </div>
-          </div>
-        </>
-      )}
+          </DrawerContent>
+        </Drawer>
+      ))}
     </div>
   );
 }
@@ -789,75 +837,89 @@ export function NativeSelectDemo() {
 }
 
 export function NavigationMenuDemo() {
-  const openMenu = atom<"docs" | "components" | null>("docs");
+  const picked = atom("Hover or tab through triggers");
 
   return (
-    <nav aria-label="Main" {...navigationMenu()} style="min-height:150px">
-      <ul {...navigationMenuList()}>
-        <li {...navigationMenuItem()}>
-          <button
-            type="button"
-            {...navigationMenuTrigger({ open: openMenu() === "docs" })}
-            onclick={() =>
-              openMenu.update((curr) => (curr === "docs" ? null : "docs"))
-            }
-          >
-            Getting Started ▾
-          </button>
-          {openMenu() === "docs" && (
-            <div {...navigationMenuContent()} style="width:240px">
-              <a
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-height:170px">
+      <NavigationMenu aria-label="Main" delay={120} {...navigationMenu()}>
+        <NavigationMenuList {...navigationMenuList()}>
+          <NavigationMenuItem value="getting-started" {...navigationMenuItem()}>
+            <NavigationMenuTrigger
+              class={(s) => navigationMenuTrigger({ open: s.open }).class}
+            >
+              Getting Started ▾
+            </NavigationMenuTrigger>
+            <NavigationMenuContent style="width:260px;padding:8px">
+              <NavigationMenuLink
                 href="#install"
-                {...navigationMenuLink({ active: true })}
-                onclick={(e) => e.preventDefault()}
+                current
+                class={(s) => navigationMenuLink({ active: s.current }).class}
+                onclick={(e: MouseEvent) => {
+                  e.preventDefault();
+                  picked.set("Selected Installation");
+                }}
               >
                 <strong>Installation</strong>
                 <span style="font-size:0.75rem;opacity:0.7">
                   Zero-compiler or StyleX mode
                 </span>
-              </a>
-              <a
+              </NavigationMenuLink>
+              <NavigationMenuLink
                 href="#theming"
-                {...navigationMenuLink()}
-                onclick={(e) => e.preventDefault()}
+                class={(s) => navigationMenuLink({ active: s.current }).class}
+                onclick={(e: MouseEvent) => {
+                  e.preventDefault();
+                  picked.set("Selected Theming");
+                }}
               >
                 <strong>Theming</strong>
                 <span style="font-size:0.75rem;opacity:0.7">
                   Scoped oklch light & dark palettes
                 </span>
-              </a>
-            </div>
-          )}
-        </li>
-        <li {...navigationMenuItem()}>
-          <button
-            type="button"
-            {...navigationMenuTrigger({ open: openMenu() === "components" })}
-            onclick={() =>
-              openMenu.update((curr) =>
-                curr === "components" ? null : "components"
-              )
-            }
-          >
-            Components ▾
-          </button>
-          {openMenu() === "components" && (
-            <div {...navigationMenuContent()} style="width:220px">
-              <a
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+
+          <NavigationMenuItem value="components" {...navigationMenuItem()}>
+            <NavigationMenuTrigger
+              class={(s) => navigationMenuTrigger({ open: s.open }).class}
+            >
+              Components ▾
+            </NavigationMenuTrigger>
+            <NavigationMenuContent style="width:240px;padding:8px">
+              <NavigationMenuLink
                 href="#resizable"
-                {...navigationMenuLink()}
-                onclick={(e) => e.preventDefault()}
+                class={(s) => navigationMenuLink({ active: s.current }).class}
+                onclick={(e: MouseEvent) => {
+                  e.preventDefault();
+                  picked.set("Selected Resizable");
+                }}
               >
                 <strong>Resizable</strong>
                 <span style="font-size:0.75rem;opacity:0.7">
                   Draggable split panels
                 </span>
-              </a>
-            </div>
-          )}
-        </li>
-      </ul>
-    </nav>
+              </NavigationMenuLink>
+              <NavigationMenuLink
+                href="#toast"
+                class={(s) => navigationMenuLink({ active: s.current }).class}
+                onclick={(e: MouseEvent) => {
+                  e.preventDefault();
+                  picked.set("Selected Toast");
+                }}
+              >
+                <strong>Toast</strong>
+                <span style="font-size:0.75rem;opacity:0.7">
+                  Stacked notifications & promises
+                </span>
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+        <NavigationMenuViewport sideOffset={8} {...navigationMenuViewport()} />
+      </NavigationMenu>
+      <span style="font-size:0.75rem;opacity:0.7">{picked()}</span>
+    </div>
   );
 }
 

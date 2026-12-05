@@ -4,10 +4,26 @@ import { toAttrs } from "./attrs.js";
 import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
-export type ToastVariant = "default" | "destructive" | "success";
+export type ToastVariant =
+  | "default"
+  | "success"
+  | "info"
+  | "warning"
+  | "error"
+  | "destructive"
+  | "loading";
+
+export interface ToastRegionOptions extends CoatxExtraOptions {
+  expanded?: boolean;
+  stacked?: boolean;
+}
 
 export interface ToastRecipeOptions extends CoatxExtraOptions {
   variant?: ToastVariant;
+  stacked?: boolean;
+  front?: boolean;
+  expanded?: boolean;
+  leaving?: boolean;
 }
 
 export type ToastPartOptions = CoatxExtraOptions;
@@ -74,6 +90,7 @@ export const toastStyles = stylex.create({
     fontFamily: fonts.sans,
     gap: "0.75rem",
     justifyContent: "space-between",
+    listStyle: "none",
     maxWidth: "24rem",
     opacity: {
       default: 1,
@@ -84,21 +101,21 @@ export const toastStyles = stylex.create({
     pointerEvents: "auto",
     position: "relative",
     transform: {
-      default: "translateY(0)",
+      default: "translateY(0) scale(1)",
       "@starting-style": {
-        default: "translateY(100%)",
-        [REDUCED_MOTION]: "translateY(0)",
+        default: "translateY(100%) scale(0.96)",
+        [REDUCED_MOTION]: "translateY(0) scale(1)",
       },
     },
     transitionDuration: {
-      default: "400ms",
-      [REDUCED_MOTION]: "180ms",
+      default: "280ms",
+      [REDUCED_MOTION]: "140ms",
     },
     transitionProperty: {
-      default: "transform, opacity",
+      default: "transform, opacity, height",
       [REDUCED_MOTION]: "opacity",
     },
-    transitionTimingFunction: "ease",
+    transitionTimingFunction: motion.easeOut,
     width: "100%",
   },
   close: {
@@ -151,17 +168,64 @@ export const toastStyles = stylex.create({
     lineHeight: 1.4,
     marginBlock: 0,
   },
+  leaving: {
+    opacity: 0,
+    pointerEvents: "none",
+  },
   region: {
+    backgroundColor: "transparent",
+    borderWidth: 0,
     bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
     boxSizing: "border-box",
     display: "flex",
-    flexDirection: "column",
-    gap: "0.5rem",
+    flexDirection: "column-reverse",
+    gap: "0.625rem",
+    left: "auto",
+    marginBlock: 0,
+    marginInline: 0,
     maxWidth: "calc(100vw - 2rem)",
+    outlineStyle: "none",
+    overflow: "visible",
+    paddingBlock: 0,
+    paddingInline: 0,
     pointerEvents: "none",
     position: "fixed",
     right: "calc(1rem + env(safe-area-inset-right, 0px))",
+    top: "auto",
     width: "24rem",
+    zIndex: 100,
+  },
+  regionStacked: {
+    display: "block",
+    height: "var(--toast-front-height, auto)",
+  },
+  regionStackedExpanded: {
+    height:
+      "calc(var(--toast-stack-height, 0px) + (var(--toast-count, 1) - 1) * 10px)",
+  },
+  stacked: {
+    bottom: 0,
+    insetInline: 0,
+    overflow: "hidden",
+    position: "absolute",
+    transform: {
+      default:
+        "translate(var(--toast-swipe-x, 0px), calc(var(--toast-index, 0) * -10px + var(--toast-swipe-y, 0px))) scale(calc(1 - var(--toast-index, 0) * 0.05))",
+      "@starting-style": {
+        default: "translateY(100%) scale(0.96)",
+        [REDUCED_MOTION]: "translateY(0) scale(1)",
+      },
+    },
+    zIndex: 99,
+  },
+  stackedCollapsedBack: {
+    height: "var(--toast-front-height)",
+  },
+  stackedExpanded: {
+    transform:
+      "translate(var(--toast-swipe-x, 0px), calc((var(--toast-offset, 0px) + var(--toast-index, 0) * 10px) * -1 + var(--toast-swipe-y, 0px))) scale(1)",
+  },
+  stackedFront: {
     zIndex: 100,
   },
   title: {
@@ -175,26 +239,66 @@ export const toastStyles = stylex.create({
     borderColor: `color-mix(in oklab, ${colors.destructive} 55%, transparent)`,
     color: colors.destructive,
   },
+  variantInfo: {
+    borderColor: "oklch(0.62 0.16 250 / 0.55)",
+  },
+  variantLoading: {
+    borderColor: colors.border,
+  },
   variantSuccess: {
     borderColor: "oklch(0.62 0.17 152 / 0.55)",
+  },
+  variantWarning: {
+    borderColor: "oklch(0.75 0.17 75 / 0.65)",
   },
 });
 
 const variantMap = {
   default: undefined,
   destructive: toastStyles.variantDestructive,
+  error: toastStyles.variantDestructive,
+  info: toastStyles.variantInfo,
+  loading: toastStyles.variantLoading,
   success: toastStyles.variantSuccess,
+  warning: toastStyles.variantWarning,
 } as const;
 
 /** Fixed viewport region that stacks toast notifications (safe-area aware). */
-export const toastRegion = (options: ToastPartOptions = {}): CoatxAttrs =>
-  toAttrs([toastStyles.region], options);
+export const toastRegion = (options: ToastRegionOptions = {}): CoatxAttrs => {
+  const { expanded = false, stacked = false } = options;
 
-/** Individual toast notification card recipe (interruptible CSS transition). */
+  return toAttrs(
+    [
+      toastStyles.region,
+      stacked && toastStyles.regionStacked,
+      stacked && expanded && toastStyles.regionStackedExpanded,
+    ],
+    options
+  );
+};
+
+/** Individual toast notification card recipe matching shadcn/ui toast types & stacking. */
 export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
-  const { variant = "default" } = options;
+  const {
+    expanded = false,
+    front = true,
+    leaving = false,
+    stacked = false,
+    variant = "default",
+  } = options;
 
-  return toAttrs([toastStyles.base, variantMap[variant]], {});
+  return toAttrs(
+    [
+      toastStyles.base,
+      variantMap[variant],
+      stacked && toastStyles.stacked,
+      stacked && front && toastStyles.stackedFront,
+      stacked && !front && !expanded && toastStyles.stackedCollapsedBack,
+      stacked && expanded && toastStyles.stackedExpanded,
+      leaving && toastStyles.leaving,
+    ],
+    options
+  );
 };
 
 /** Toast title slot. */

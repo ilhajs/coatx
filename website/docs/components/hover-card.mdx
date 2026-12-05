@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: Floating rich preview surface for hovered links and mentions.
+description: Floating rich preview surface opening on pointer hover or keyboard focus rest.
 ---
 
 <Demo name="hover-card" />
@@ -8,10 +8,20 @@ description: Floating rich preview surface for hovered links and mentions.
 ## Usage
 
 ```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@ilha/ui-sdk/hover-card";
 import { hoverCardContent } from "coatx/hover-card";
 
 export const ProfilePreview = () => (
-  <div {...hoverCardContent()}>Preview card content</div>
+  <HoverCard delay={200}>
+    <HoverCardTrigger href="#coatx">@ilhajs/coatx</HoverCardTrigger>
+    <HoverCardContent sideOffset={8} {...hoverCardContent()}>
+      Framework-neutral shadcn/ui styling ported to StyleX.
+    </HoverCardContent>
+  </HoverCard>
 );
 ```
 
