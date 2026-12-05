@@ -2,8 +2,9 @@
 
 Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/) — inspired by [Basecoat](https://github.com/hunvreus/basecoat) and shadcn/ui's Tailwind v4 `oklch` design tokens.
 
-- **Dual-mode build** — works **with zero StyleX bundler plugin** (import `coatx/styles.css` + spread recipe attributes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`).
-- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes emit `{ class, style }` by default, or `{ className, style: { ... } }` for React via `configureCoatx({ classProp: "className" })`.
+- **Zero-compiler recipes** — import `coatx/styles.css`, spread `{ class, style }` onto any element. No Babel plugin, no PostCSS setup.
+- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes emit `{ class, style }` everywhere; React converts via `reactProps` from `coatx/react`.
+- **Headless-ready** — stateful styles match native pseudo-classes and `data-*` / ARIA attributes from Radix, Ark, Base UI, React Aria, Headless UI, and native HTML.
 - **No global CSS reset** — scoped semantic `oklch` tokens and atomic classes only, so `coatx` coexists with existing stylesheets (e.g. daisyUI).
 
 ## Install
@@ -12,9 +13,138 @@ Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/
 bun add coatx
 ```
 
-## Usage (zero compiler required)
+## Usage (any framework)
 
-Import the pre-compiled stylesheet once, apply a scoped theme, and spread recipe attributes onto native HTML elements or `@ilha/ui-sdk` parts:
+Import the pre-compiled stylesheet once, apply a scoped theme, and spread recipe attributes:
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+import { theme } from "coatx/themes.stylex";
+
+export function Actions() {
+  return (
+    <div {...theme("dark")}>
+      <button type="button" {...button({ variant: "default" })}>
+        Save
+      </button>
+      <button type="button" {...button({ variant: "outline" })}>
+        Cancel
+      </button>
+    </div>
+  );
+```
+
+`coatx/styles.css` is fully layered (StyleX's standard `@layer priority1` … `priority7`), so any unlayered app CSS such as `.my-btn{padding-inline:2rem}` overrides it with no `!important`.
+
+With Tailwind v4, import coatx into a named layer and pin the order once, so coatx sits above Tailwind's preflight (`base`) and below `utilities`:
+
+```css
+@layer theme, base, coatx, components, utilities;
+@import "tailwindcss";
+@import "coatx/styles.css" layer(coatx);
+```
+
+Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities. Apps that compile their own StyleX should skip `layer(coatx)` and follow the [StyleX guide](https://ilhajs.github.io/coatx/getting-started/stylex) instead.
+
+This works as-is in plain HTML, Ilha, Preact, Solid, Vue, Svelte, Astro, Lit, and SSR strings — see [Other frameworks](https://ilhajs.github.io/coatx/getting-started/frameworks) and [Plain HTML](https://ilhajs.github.io/coatx/getting-started/vanilla-html). Native elements like `<input type="checkbox">`, `<details>`, and `<dialog>` pick up checked/open/disabled/validity styling automatically.
+
+## React
+
+React needs `className` and object `style`, so convert with `reactProps` from `coatx/react`:
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+import { reactProps } from "coatx/react";
+
+export function SaveButton() {
+  return (
+    <button type="button" {...reactProps(button({ variant: "default" }))}>
+      Save changes
+    </button>
+  );
+}
+```
+
+Works with Base UI parts directly, Radix/Ark `data-state` / `data-highlighted` attributes automatically, and React Aria render props via JS boolean props — see [React](https://ilhajs.github.io/coatx/getting-started/react).
+
+## Preact
+
+Preact accepts `class` natively, so recipes spread directly with no adapter:
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+
+export const SaveButton = () => (
+  <button type="button" {...button({ variant: "outline" })}>
+    Save changes
+  </button>
+);
+```
+
+## Solid
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+
+export const SaveButton = () => (
+  <button type="button" {...button({ variant: "outline" })}>
+    Save changes
+  </button>
+);
+```
+
+Stateful recipes take plain JS booleans, which compose with Solid signals: `toggle({ pressed: on() })`.
+
+## Vue
+
+```vue
+<script setup lang="ts">
+import "coatx/styles.css";
+import { button } from "coatx/button";
+</script>
+
+<template>
+  <button type="button" v-bind="button({ variant: 'outline' })">
+    Save changes
+  </button>
+</template>
+```
+
+## Svelte
+
+```svelte
+<script lang="ts">
+  import "coatx/styles.css";
+  import { button } from "coatx/button";
+</script>
+
+<button type="button" {...button({ variant: "outline" })}>Save changes</button>
+```
+
+## Astro
+
+Astro templates accept `class` and `style` directly:
+
+```astro
+---
+import "coatx/styles.css";
+import { button } from "coatx/button";
+---
+
+<button type="button" {...button({ variant: "outline" })}>Save changes</button>
+```
+
+## Ilha (+ @ilha/ui-sdk)
+
+`coatx` has zero runtime coupling to `@ilha/ui-sdk`, yet every recipe maps onto its state callbacks (`state.checked`, `state.selected`, `state.highlighted`, `state.pressed`, `state.open`):
+
+```bash
+bun add coatx ilha @ilha/ui-sdk @ui-sdk/core@0.1.0-beta.23 effect
+```
 
 ```tsx
 import "coatx/styles.css";
@@ -22,66 +152,67 @@ import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@ilha/ui-sdk/segmented-control";
-import { button } from "coatx/button";
-import { card, cardContent, cardHeader, cardTitle } from "coatx/card";
 import {
   segmentedControl,
   segmentedControlItem,
 } from "coatx/segmented-control";
-import { theme } from "coatx/themes";
+import { theme } from "coatx/themes.stylex";
 
-export function AppearanceCard() {
+export const Appearance = () => (
+  <div {...theme("dark")}>
+    <SegmentedControl
+      aria-label="Appearance"
+      defaultValue="system"
+      {...segmentedControl()}
+    >
+      <SegmentedControlItem
+        value="system"
+        class={(state) =>
+          segmentedControlItem({ checked: state.checked }).class
+        }
+      >
+        System
+      </SegmentedControlItem>
+    </SegmentedControl>
+  </div>
+);
+```
+
+Hydrate islands in Astro with `@ilha/astro` — see [Ilha UI SDK & Astro](https://ilhajs.github.io/coatx/getting-started/ilha-ui-sdk).
+
+## Theming
+
+`theme(mode, overrides?, extra?)` scopes light/dark tokens to any container, with grouped overrides:
+
+```tsx
+import { theme } from "coatx/themes.stylex";
+
+export function BrandPanel() {
   return (
     <section
       {...theme("dark", {
-        primary: "oklch(0.62 0.21 255)",
-        ring: "oklch(0.62 0.21 255)",
+        colors: {
+          primary: "oklch(0.62 0.21 255)",
+          ring: "oklch(0.62 0.21 255)",
+        },
+        radii: { lg: "0.75rem" },
+        radius: "0.625rem",
+        fonts: { sans: "Inter, sans-serif" },
+        shadows: { md: "0 4px 12px rgb(0 0 0 / 0.15)" },
+        motion: { easeOut: "cubic-bezier(0.22, 1, 0.36, 1)" },
       })}
     >
-      <div {...card()}>
-        <div {...cardHeader()}>
-          <h2 {...cardTitle()}>Appearance</h2>
-        </div>
-        <div {...cardContent()}>
-          <SegmentedControl {...segmentedControl()} defaultValue="system">
-            <SegmentedControlItem
-              value="system"
-              class={(state) =>
-                segmentedControlItem({ checked: state.checked }).class
-              }
-            >
-              System
-            </SegmentedControlItem>
-            <SegmentedControlItem
-              value="light"
-              class={(state) =>
-                segmentedControlItem({ checked: state.checked }).class
-              }
-            >
-              Light
-            </SegmentedControlItem>
-            <SegmentedControlItem
-              value="dark"
-              class={(state) =>
-                segmentedControlItem({ checked: state.checked }).class
-              }
-            >
-              Dark
-            </SegmentedControlItem>
-          </SegmentedControl>
-          <button type="button" {...button({ variant: "outline", size: "sm" })}>
-            Reset
-          </button>
-        </div>
-      </div>
+      {/* Every coatx recipe inside inherits this scoped theme */}
     </section>
   );
 }
 ```
 
-## Usage (StyleX-compiled apps)
+`radius` mirrors shadcn's `--radius` (explicit `radii` entries win). See [Theming](https://ilhajs.github.io/coatx/getting-started/theming).
 
-Import compiled style maps and `tokens.stylex` directly:
+## StyleX compiler users
+
+Apps that already compile StyleX import tokens from `coatx/tokens.stylex` — the `.stylex` extension is required, because the Babel plugin only resolves token files ending in `.stylex`:
 
 ```ts
 import * as stylex from "@stylexjs/stylex";
@@ -101,14 +232,16 @@ export const squarePrimaryButton = () =>
   stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
 ```
 
+See [StyleX compiler mode](https://ilhajs.github.io/coatx/getting-started/stylex).
+
 ## Component & token catalog
 
 ### Foundation
 
 - `coatx/styles.css` — pre-compiled atomic CSS (no global resets)
-- `coatx/config` — `configureCoatx`, `getCoatxConfig`, `resetCoatxConfig` (`class` vs `className`, `string` vs `object` styles)
-- `coatx/tokens.stylex` (`coatx/tokens`) — `colors` (including `chart1`–`chart5`), `radii`, `fonts`, `shadows`, `motion`
-- `coatx/themes.stylex` (`coatx/themes`) — `lightTheme`, `darkTheme`, `theme(mode, overrides?)`, `tokenOverrides(overrides)`
+- `coatx/react` — `reactProps` (`class`/`style` → `className`/object `style` for React)
+- `coatx/tokens.stylex` — `colors` (including `chart1`–`chart5`), `radii`, `fonts`, `shadows`, `motion`
+- `coatx/themes` — `lightTheme`, `darkTheme`, `theme(mode, overrides?, extra?)`, `tokenOverrides(overrides)`, `tokenOverrideVars(overrides)`
 
 ### Core & forms
 

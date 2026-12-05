@@ -12,15 +12,17 @@ Every `coatx` component reads semantic `oklch` tokens from `coatx/tokens.stylex`
 Call `theme(mode, overrides?)` and spread the returned `{ class, style }` onto any container. You can even nest a dark card inside a light page (or vice versa):
 
 ```tsx
-import { theme } from "coatx/themes";
+import { theme } from "coatx/themes.stylex";
 
 export function BrandPanel() {
   return (
     <section
       {...theme("dark", {
-        primary: "oklch(0.62 0.21 255)",
-        primaryForeground: "oklch(0.985 0 0)",
-        ring: "oklch(0.62 0.21 255)",
+        colors: {
+          primary: "oklch(0.62 0.21 255)",
+          primaryForeground: "oklch(0.985 0 0)",
+          ring: "oklch(0.62 0.21 255)",
+        },
       })}
     >
       {/* Every coatx recipe inside inherits this scoped theme */}
@@ -29,16 +31,41 @@ export function BrandPanel() {
 }
 ```
 
-## Token overrides helper
+## Override groups
 
-If you only want the inline CSS custom-property string without switching light/dark mode, call `tokenOverrides(overrides)`:
+`theme(mode, overrides?, extra?)` accepts grouped overrides — one group per token family:
 
 ```ts
-import { tokenOverrides } from "coatx/themes";
+theme("dark", {
+  colors: { primary: "oklch(0.62 0.21 255)" }, // semantic palette + chart1–chart5
+  radii: { lg: "0.75rem" }, // xs, sm, md, lg, xl, full
+  radius: "0.625rem", // shadcn-style base: derives xs–xl unless radii is explicit
+  fonts: { sans: "Inter, sans-serif" }, // sans, mono
+  shadows: { md: "0 4px 12px rgb(0 0 0 / 0.15)" }, // xs, sm, md, lg
+  motion: { easeOut: "cubic-bezier(0.22, 1, 0.36, 1)" }, // easeOut, easeInOut, easeDrawer
+});
+```
+
+`radius` mirrors shadcn's `--radius`: `lg` equals the value, and `xs` / `sm` / `md` / `xl` derive from it (`calc(r - 6px)`, `calc(r - 4px)`, `calc(r - 2px)`, `calc(r + 4px)`). Explicit `radii` entries win over the derived values.
+
+The optional third argument merges extra `class` / `style` into the returned attributes, exactly like recipe options:
+
+```ts
+theme("dark", { colors: { primary: "brand" } }, { class: "my-panel" });
+```
+
+## Token overrides helper
+
+If you only want the inline CSS custom-property string without switching light/dark mode, call `tokenOverrides(overrides)` (or `tokenOverrideVars(overrides)` for the plain object):
+
+```ts
+import { tokenOverrides } from "coatx/themes.stylex";
 
 const style = tokenOverrides({
-  primary: "oklch(0.55 0.22 258)",
-  ring: "oklch(0.62 0.2 258)",
+  colors: {
+    primary: "oklch(0.55 0.22 258)",
+    ring: "oklch(0.62 0.2 258)",
+  },
 });
 ```
 
