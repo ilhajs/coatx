@@ -29,6 +29,9 @@ const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
 
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
 export const itemStyles = stylex.create({
   actions: {
     alignItems: "center",
@@ -104,8 +107,14 @@ export const itemStyles = stylex.create({
   },
   root: {
     alignItems: "center",
-    backgroundColor: "transparent",
-    borderColor: "transparent",
+    backgroundColor: {
+      default: "transparent",
+      [SELECTED]: colors.accent,
+    },
+    borderColor: {
+      default: "transparent",
+      [SELECTED]: colors.border,
+    },
     borderRadius: radii.md,
     borderStyle: "solid",
     borderWidth: 1,
@@ -115,6 +124,10 @@ export const itemStyles = stylex.create({
     },
     boxSizing: "border-box",
     color: colors.foreground,
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     fontFamily: fonts.sans,
     gap: "0.875rem",
@@ -125,6 +138,10 @@ export const itemStyles = stylex.create({
     },
     paddingBlock: "0.875rem",
     paddingInline: "1rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     textDecoration: "none",
     transitionDuration: "140ms",
     transitionProperty: "background-color, border-color, box-shadow, transform",

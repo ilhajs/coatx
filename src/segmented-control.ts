@@ -29,6 +29,9 @@ const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
 const SELECTED =
   ":is([aria-selected=true], [data-selected], [data-state=active])";
 
+const CHECKED =
+  ":is(:checked, [aria-checked=true], [data-state=checked], [data-checked])";
+
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
 
 export const segmentedControlStyles = stylex.create({
@@ -67,11 +70,13 @@ export const segmentedControlStyles = stylex.create({
       default: "transparent",
       [PRESSED]: colors.background,
       [SELECTED]: colors.background,
+      [CHECKED]: colors.background,
     },
     borderColor: {
       default: "transparent",
       [PRESSED]: colors.border,
       [SELECTED]: colors.border,
+      [CHECKED]: colors.border,
     },
     boxShadow: {
       default: "none",
@@ -81,6 +86,10 @@ export const segmentedControlStyles = stylex.create({
         ":focus-visible": FOCUS_RING,
       },
       [SELECTED]: {
+        default: shadows.xs,
+        ":focus-visible": FOCUS_RING,
+      },
+      [CHECKED]: {
         default: shadows.xs,
         ":focus-visible": FOCUS_RING,
       },
@@ -94,6 +103,7 @@ export const segmentedControlStyles = stylex.create({
       },
       [PRESSED]: colors.foreground,
       [SELECTED]: colors.foreground,
+      [CHECKED]: colors.foreground,
     },
     cursor: {
       default: "pointer",
@@ -117,6 +127,10 @@ export const segmentedControlStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.25rem",
     paddingInline: "0.75rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
     touchAction: "manipulation",
     transform: {
@@ -155,10 +169,22 @@ export const segmentedControlStyles = stylex.create({
     borderRadius: radii.md,
     boxSizing: "border-box",
     color: colors.mutedForeground,
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "inline-flex",
     gap: "0.1875rem",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     paddingBlock: "0.1875rem",
     paddingInline: "0.1875rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     position: "relative",
   },
   vertical: {

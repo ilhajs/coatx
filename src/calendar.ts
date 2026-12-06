@@ -23,6 +23,12 @@ const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 const SELECTED =
   ":is([aria-selected=true], [data-selected], [data-state=active])";
 
+const TODAY = ":is([data-today], [aria-current=date])";
+const RANGE_START = ":is([data-range-start])";
+const RANGE_MIDDLE = ":is([data-range-middle])";
+const RANGE_END = ":is([data-range-end])";
+const OUTSIDE = ":is([data-outside])";
+
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
 
 export const calendarStyles = stylex.create({
@@ -36,9 +42,32 @@ export const calendarStyles = stylex.create({
         [FINE_HOVER]: colors.accent,
       },
       [SELECTED]: colors.primary,
+      [TODAY]: colors.accent,
+      [RANGE_MIDDLE]: colors.accent,
+      [RANGE_START]: colors.primary,
+      [RANGE_END]: colors.primary,
     },
     borderColor: "transparent",
-    borderRadius: radii.md,
+    borderEndEndRadius: {
+      default: null,
+      [RANGE_START]: 0,
+    },
+    borderEndStartRadius: {
+      default: null,
+      [RANGE_END]: 0,
+    },
+    borderRadius: {
+      default: radii.md,
+      [RANGE_MIDDLE]: 0,
+    },
+    borderStartEndRadius: {
+      default: null,
+      [RANGE_START]: 0,
+    },
+    borderStartStartRadius: {
+      default: null,
+      [RANGE_END]: 0,
+    },
     borderStyle: "solid",
     borderWidth: 1,
     boxShadow: {
@@ -53,6 +82,11 @@ export const calendarStyles = stylex.create({
         [FINE_HOVER]: colors.accentForeground,
       },
       [SELECTED]: colors.primaryForeground,
+      [TODAY]: colors.accentForeground,
+      [RANGE_MIDDLE]: colors.accentForeground,
+      [RANGE_START]: colors.primaryForeground,
+      [RANGE_END]: colors.primaryForeground,
+      [OUTSIDE]: colors.mutedForeground,
     },
     cursor: {
       default: "pointer",
@@ -65,12 +99,20 @@ export const calendarStyles = stylex.create({
     fontWeight: {
       default: 400,
       [SELECTED]: 500,
+      [TODAY]: 500,
+      [RANGE_START]: 500,
+      [RANGE_END]: 500,
     },
     height: "2.25rem",
     lineHeight: "2.25rem",
     opacity: {
       default: 1,
-      [DISABLED]: 0.5,
+      [DISABLED]: 0.4,
+      [OUTSIDE]: 0.5,
+    },
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
     },
     outlineStyle: "none",
     paddingBlock: 0,

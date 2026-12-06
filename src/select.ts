@@ -213,6 +213,10 @@ export const selectStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.5rem",
     paddingInline: "0.75rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transform: {
       default: "none",

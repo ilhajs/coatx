@@ -81,6 +81,10 @@ export const checkboxStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transform: {
       default: "none",

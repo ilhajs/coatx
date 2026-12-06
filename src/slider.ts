@@ -44,6 +44,10 @@ export const sliderStyles = stylex.create({
   root: {
     alignItems: "center",
     boxSizing: "border-box",
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "flex",
     opacity: {
       default: 1,
@@ -88,7 +92,15 @@ export const sliderStyles = stylex.create({
     display: "block",
     flexShrink: 0,
     height: "1rem",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     outlineStyle: "none",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     transform: {
       default: "scale(1)",
       ":active": {

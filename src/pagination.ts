@@ -18,6 +18,7 @@ const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparen
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
 
 export const paginationStyles = stylex.create({
   content: {
@@ -77,7 +78,10 @@ export const paginationStyles = stylex.create({
         [FINE_HOVER]: colors.accentForeground,
       },
     },
-    cursor: "pointer",
+    cursor: {
+      default: "pointer",
+      [DISABLED]: "not-allowed",
+    },
     display: "inline-flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
@@ -87,7 +91,15 @@ export const paginationStyles = stylex.create({
     justifyContent: "center",
     lineHeight: 1,
     outlineStyle: "none",
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
     paddingInline: "0.625rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     textDecoration: "none",
     touchAction: "manipulation",
     transform: {

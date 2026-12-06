@@ -19,6 +19,12 @@ export type CarouselPartOptions = CoatxExtraOptions;
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
 
 export const carouselStyles = stylex.create({
   content: {
@@ -37,6 +43,9 @@ export const carouselStyles = stylex.create({
         default: null,
         [FINE_HOVER]: colors.mutedForeground,
       },
+      [CURRENT]: colors.primary,
+      [SELECTED]: colors.primary,
+      [PRESSED]: colors.primary,
     },
     borderRadius: radii.full,
     borderWidth: 0,
@@ -54,7 +63,12 @@ export const carouselStyles = stylex.create({
     transitionProperty: "background-color, width, box-shadow",
     transitionTimingFunction: motion.easeOut,
     WebkitTapHighlightColor: "transparent",
-    width: "0.5rem",
+    width: {
+      default: "0.5rem",
+      [CURRENT]: "1.25rem",
+      [SELECTED]: "1.25rem",
+      [PRESSED]: "1.25rem",
+    },
   },
   dotActive: {
     backgroundColor: colors.primary,

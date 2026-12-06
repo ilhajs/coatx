@@ -67,6 +67,10 @@ export const switchStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: 0,
     paddingInline: 0,
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transitionDuration: "160ms",
     transitionProperty: "background-color, border-color, box-shadow",
@@ -86,7 +90,13 @@ export const switchStyles = stylex.create({
     display: "block",
     height: "0.875rem",
     pointerEvents: "none",
-    transform: "translateX(0)",
+    transform: {
+      default: "translateX(0)",
+      [CHECKED]: {
+        default: "translateX(0.85rem)",
+        [RTL]: "translateX(-0.85rem)",
+      },
+    },
     transitionDuration: {
       default: "180ms",
       [REDUCED_MOTION]: "0ms",
@@ -104,6 +114,13 @@ export const switchStyles = stylex.create({
   thumbSm: {
     height: "0.625rem",
     width: "0.625rem",
+    transform: {
+      default: null,
+      [CHECKED]: {
+        default: "translateX(0.625rem)",
+        [RTL]: "translateX(-0.625rem)",
+      },
+    },
   },
   thumbSmChecked: {
     transform: {

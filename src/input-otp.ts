@@ -24,6 +24,12 @@ const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
 
 export const inputOtpStyles = stylex.create({
   caret: {
@@ -67,6 +73,9 @@ export const inputOtpStyles = stylex.create({
     borderColor: {
       default: colors.input,
       [INVALID]: colors.destructive,
+      [CURRENT]: colors.ring,
+      [SELECTED]: colors.ring,
+      [PRESSED]: colors.ring,
     },
     borderRadius: radii.md,
     borderStyle: "solid",
@@ -74,6 +83,9 @@ export const inputOtpStyles = stylex.create({
     boxShadow: {
       default: shadows.xs,
       [INVALID]: INVALID_RING,
+      [CURRENT]: FOCUS_RING,
+      [SELECTED]: FOCUS_RING,
+      [PRESSED]: FOCUS_RING,
     },
     boxSizing: "border-box",
     color: colors.foreground,
@@ -102,6 +114,12 @@ export const inputOtpStyles = stylex.create({
     transitionTimingFunction: motion.easeOut,
     userSelect: "none",
     width: "2.25rem",
+    zIndex: {
+      default: "auto",
+      [CURRENT]: 1,
+      [SELECTED]: 1,
+      [PRESSED]: 1,
+    },
   },
   slotActive: {
     borderColor: colors.ring,

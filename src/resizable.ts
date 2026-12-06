@@ -20,6 +20,7 @@ export type ResizablePartOptions = CoatxExtraOptions;
 const FOCUS_RING = `0 0 0 2px color-mix(in oklab, ${colors.ring} 60%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const HANDLE_ACTIVE = ":is([data-resize-handle-active])";
+const DRAGGING = ":is([data-dragging])";
 
 export const resizableStyles = stylex.create({
   group: {
@@ -37,6 +38,7 @@ export const resizableStyles = stylex.create({
     backgroundColor: {
       default: colors.border,
       [HANDLE_ACTIVE]: colors.ring,
+      [DRAGGING]: colors.ring,
       ":focus-visible": colors.ring,
       ":hover": {
         default: null,
@@ -46,6 +48,7 @@ export const resizableStyles = stylex.create({
     boxShadow: {
       default: "none",
       [HANDLE_ACTIVE]: FOCUS_RING,
+      [DRAGGING]: FOCUS_RING,
       ":focus-visible": FOCUS_RING,
     },
     cursor: "col-resize",

@@ -9,16 +9,34 @@ export interface LabelRecipeOptions extends CoatxExtraOptions {
   invalid?: boolean;
 }
 
+const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const INVALID = ":is(:user-invalid, [aria-invalid=true], [data-invalid])";
+
 export const labelStyles = stylex.create({
   base: {
     alignItems: "center",
-    color: colors.foreground,
+    color: {
+      default: colors.foreground,
+      [INVALID]: colors.destructive,
+    },
+    cursor: {
+      default: "default",
+      [DISABLED]: "not-allowed",
+    },
     display: "inline-flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
     fontWeight: 500,
     gap: "0.5rem",
     lineHeight: 1,
+    opacity: {
+      default: 1,
+      [DISABLED]: 0.5,
+    },
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     userSelect: "none",
   },
   disabled: {

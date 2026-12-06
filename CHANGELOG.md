@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Static recipes now style every state that ui-sdk (`@ui-sdk/react`, `vue`, `svelte`, `solid`, `angular`, `web`) and `@ilha/ui-sdk` put on their parts, child parts included: a `switchThumb()` slides on `data-checked`, calendar days follow `data-today`, `data-range-start|middle|end` and `data-outside`, resizable handles follow `data-dragging`, the front toast follows `data-front`, and disabled parts block pointer events under `data-disabled`. Every JS state prop now has an attribute equivalent.
+- Docs pair each framework with its ui-sdk package (React, Vue, Svelte, Solid, Angular, Web Components, Astro, Preact, Ilha).
+
 ## 0.1.0-beta.1 (2026-12-05)
 
 First public beta. Framework-neutral shadcn/ui styling on StyleX: pre-compiled atomic CSS, zero-compiler recipes, and composable StyleX tokens.

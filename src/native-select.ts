@@ -68,6 +68,10 @@ export const nativeSelectStyles = stylex.create({
     paddingBlock: "0.25rem",
     paddingInlineEnd: "2.25rem",
     paddingInlineStart: "0.75rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",

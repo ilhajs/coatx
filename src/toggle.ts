@@ -73,6 +73,10 @@ export const toggleStyles = stylex.create({
       [DISABLED]: 0.5,
     },
     outlineStyle: "none",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     touchAction: "manipulation",
     transform: {
       default: "none",

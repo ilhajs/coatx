@@ -73,6 +73,10 @@ export const inputStyles = stylex.create({
       [DISABLED]: 0.5,
     },
     outlineStyle: "none",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",
     transitionTimingFunction: motion.easeOut,

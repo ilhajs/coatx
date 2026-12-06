@@ -17,6 +17,13 @@ const STATE_SELECTORS = [
   ":is(:user-invalid, [aria-invalid=true], [data-invalid])",
   ":is(:disabled, [aria-disabled=true], [data-disabled])",
   ":dir(rtl)",
+  ":is([data-today], [aria-current=date])",
+  ":is([data-range-start])",
+  ":is([data-range-middle])",
+  ":is([data-range-end])",
+  ":is([data-outside])",
+  ":is([data-dragging])",
+  ":is([data-front])",
 ] as const;
 
 const css = await readFile(CSS_PATH, "utf-8");

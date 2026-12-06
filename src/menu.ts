@@ -45,6 +45,12 @@ const CHECKED =
 
 const HIGHLIGHTED = ":is([data-highlighted], [data-focus], [data-focused])";
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const CURRENT = ":is([aria-current=page], [aria-current=true], [data-active])";
+
+const SELECTED =
+  ":is([aria-selected=true], [data-selected], [data-state=active])";
+
+const PRESSED = ":is([aria-pressed=true], [data-state=on], [data-pressed])";
 
 export const menuStyles = stylex.create({
   checkableItem: {
@@ -250,6 +256,9 @@ export const menuStyles = stylex.create({
         [FINE_HOVER]: colors.accent,
       },
       [EXPANDED]: colors.accent,
+      [CURRENT]: colors.accent,
+      [SELECTED]: colors.accent,
+      [PRESSED]: colors.accent,
     },
     borderColor: "transparent",
     borderRadius: radii.sm,
@@ -266,6 +275,9 @@ export const menuStyles = stylex.create({
         [FINE_HOVER]: colors.accentForeground,
       },
       [EXPANDED]: colors.accentForeground,
+      [CURRENT]: colors.accentForeground,
+      [SELECTED]: colors.accentForeground,
+      [PRESSED]: colors.accentForeground,
     },
     cursor: "default",
     display: "inline-flex",

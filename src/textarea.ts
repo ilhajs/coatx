@@ -62,6 +62,10 @@ export const textareaStyles = stylex.create({
     outlineStyle: "none",
     paddingBlock: "0.5rem",
     paddingInline: "0.75rem",
+    pointerEvents: {
+      default: "auto",
+      [DISABLED]: "none",
+    },
     resize: "vertical",
     transitionDuration: "150ms",
     transitionProperty: "border-color, box-shadow, color",

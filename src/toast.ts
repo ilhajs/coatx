@@ -31,6 +31,7 @@ export type ToastPartOptions = CoatxExtraOptions;
 const FOCUS_RING = `0 0 0 3px color-mix(in oklab, ${colors.ring} 50%, transparent)`;
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+const FRONT = ":is([data-front])";
 
 export const toastStyles = stylex.create({
   action: {
@@ -218,7 +219,10 @@ export const toastStyles = stylex.create({
         [REDUCED_MOTION]: "translateY(0) scale(1)",
       },
     },
-    zIndex: 99,
+    zIndex: {
+      default: 99,
+      [FRONT]: 100,
+    },
   },
   stackedCollapsedBack: {
     height: "var(--toast-front-height, auto)",
