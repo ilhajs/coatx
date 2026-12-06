@@ -426,7 +426,7 @@ function TabsShowcase() {
 function DisplayAndTable() {
   const selectedRow = atom("styles.css");
   const rows = [
-    { file: "styles.css", size: "34.1 kB", mode: "Atomic CSS" },
+    { file: "styles.css", size: "38.1 kB", mode: "Atomic CSS" },
     { file: "tokens.stylex", size: "1.9 kB", mode: "VarGroup" },
     { file: "themes.stylex", size: "3.6 kB", mode: "Light / Dark" },
   ];

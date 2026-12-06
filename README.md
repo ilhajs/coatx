@@ -4,7 +4,7 @@ Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/
 
 - **Zero-compiler recipes** — import `coatx/styles.css`, spread `{ class, style }` onto any element. No Babel plugin, no PostCSS setup.
 - **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes emit `{ class, style }` everywhere; React converts via `reactProps` from `coatx/react`.
-- **Headless-ready** — stateful styles match native pseudo-classes and `data-*` / ARIA attributes from Radix, Ark, Base UI, React Aria, Headless UI, and native HTML.
+- **Headless-ready** — stateful styles match native pseudo-classes and `data-*` / ARIA attributes from the matching `@ui-sdk/*` headless package (or `@ilha/ui-sdk` for Ilha) and native HTML.
 - **No global CSS reset** — scoped semantic `oklch` tokens and atomic classes only, so `coatx` coexists with existing stylesheets (e.g. daisyUI).
 
 ## Install
@@ -67,7 +67,7 @@ export function SaveButton() {
 }
 ```
 
-Works with Base UI parts directly, Radix/Ark `data-state` / `data-highlighted` attributes automatically, and React Aria render props via JS boolean props — see [React](https://coatx.ilha.build/installation/react).
+Pairs with `@ui-sdk/react` parts directly — spread a static recipe on each part and `data-*` state does the rest; state functions (`className={(state) => …}`) and JS boolean props cover the rest — see [React](https://coatx.ilha.build/installation/react).
 
 ## Preact
 

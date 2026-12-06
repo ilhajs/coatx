@@ -1,44 +1,73 @@
 ---
 title: Preact
-description: Use coatx in Preact — spread { class, style } directly, no adapter needed.
+description: Pair coatx with @ui-sdk/web custom elements — recipes on the tags, no adapter needed.
 ---
 
-Every coatx recipe returns plain `{ class, style }` HTML attributes, and Preact accepts `class` natively — so recipes spread directly with no adapter.
+Pair coatx with [`@ui-sdk/web`](https://ui-sdk.dev/docs/web-components) custom elements — there is no `@ui-sdk/preact` package, and Preact renders custom elements directly. Put the recipe classes on the custom element tags; the elements carry the same `data-*` state attributes as every other ui-sdk package, so CSS follows the attributes with no state wiring.
 
-## 1. Install coatx
+## 1. Install coatx with ui-sdk
 
 ```bash
-bun add coatx
+bun add coatx @ui-sdk/web @ui-sdk/core preact
 ```
 
-## 2. Import the stylesheet
+## 2. Import the stylesheets
 
-Import the pre-compiled stylesheet once at your app entry:
+Import the ui-sdk layer first so its hidden/popover rules sit below coatx, then the pre-compiled coatx stylesheet. Do **not** also import `@ui-sdk/core/web.css` — coatx replaces that default look:
 
 ```tsx
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ```
 
-## 3. Spread a recipe onto any element
+## 3. Declare the custom elements for TypeScript
+
+Preact's JSX types only know built-in tags — teach it the two you use (add one line per tag):
 
 ```tsx
-import "coatx/styles.css";
-import { button } from "coatx/button";
-import { theme } from "coatx/themes.stylex";
+import type { HTMLAttributes } from "preact";
 
-export function Actions() {
+declare module "preact" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "ui-switch": HTMLAttributes<HTMLElement>;
+      "ui-switch-thumb": HTMLAttributes<HTMLElement>;
+    }
+  }
+}
+```
+
+## 4. Style a Switch
+
+Import each component from its own entry to register its tags, then put the recipe classes on the tags. Child parts (like `ui-switch-thumb`) carry the state attributes themselves, so style them directly:
+
+```tsx
+import "@ui-sdk/web/switch";
+import { switchRoot, switchThumb } from "coatx/switch";
+
+export function AirplaneMode() {
   return (
-    <div {...theme("dark")}>
-      <button type="button" {...button({ variant: "outline" })}>
-        Save
-      </button>
-    </div>
+    <label>
+      Airplane mode
+      <ui-switch class={switchRoot().class} style={switchRoot().style}>
+        <ui-switch-thumb class={switchThumb().class} />
+      </ui-switch>
+    </label>
   );
 }
 ```
 
+Plain HTML works too — without JSX, no declaration is needed. Query the element and add the recipe classes (the browser handles state changes from there):
+
+```js
+import "@ui-sdk/web/switch";
+import { switchRoot, switchThumb } from "coatx/switch";
+
+document.querySelector("ui-switch").className = switchRoot().class;
+document.querySelector("ui-switch-thumb").className = switchThumb().class;
+```
+
 ## Notes
 
-Stateful recipes take plain JS booleans (`checked`, `open`, `pressed`, …), which compose naturally with Preact signals or `useState`.
-
-> **React users:** React needs `className` instead of `class` — use `reactProps` from `coatx/react`. See [React](/installation/react).
+- Stateful recipes take plain JS booleans (`switchRoot({ checked: true })`), which compose naturally with Preact signals or `useState` for fully controlled parts.
+- All ui-sdk state (checked, open, highlighted, selected, pressed, disabled, invalid, …) arrives as `data-*` attributes — see [Headless UI & state](/headless-ui) for the full selector list.

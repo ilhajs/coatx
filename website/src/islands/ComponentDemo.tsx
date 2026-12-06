@@ -820,7 +820,7 @@ function CardDemo() {
         </div>
         <div {...cardContent()}>
           <p style="margin:0;font-size:0.875rem">
-            dist/styles.css is 34.1 kB uncompressed across all 51 modules.
+            dist/styles.css is 38.1 kB uncompressed across all 51 modules.
           </p>
         </div>
         <div {...cardFooter()} style="justify-content:flex-end;gap:8px">
@@ -991,7 +991,7 @@ function SkeletonDemo() {
 function TableDemo() {
   const selected = atom("styles.css");
   const rows = [
-    { file: "styles.css", kind: "Atomic CSS", size: "34.1 kB" },
+    { file: "styles.css", kind: "Atomic CSS", size: "38.1 kB" },
     { file: "tokens.stylex", kind: "VarGroup", size: "1.9 kB" },
     { file: "themes.stylex", kind: "Light / Dark", size: "3.6 kB" },
   ];

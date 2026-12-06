@@ -3,7 +3,7 @@ title: Ilha
 description: Pair coatx recipes with @ilha/ui-sdk headless behaviors and hydrate islands in Astro with @ilha/astro.
 ---
 
-`coatx` has zero runtime coupling to `@ilha/ui-sdk`, yet every recipe maps cleanly onto `@ilha/ui-sdk` state callbacks (`state.checked`, `state.selected`, `state.highlighted`, `state.pressed`, `state.open`).
+Pair coatx with [`@ilha/ui-sdk`](https://github.com/ilhajs/ilha) — our port of ui-sdk's headless behaviors to Ilha. It renders the same `data-*` state attributes as ui-sdk, so static recipe spreads style every state with no wiring; `class={(state) => …}` callbacks stay available when you want JS-driven variants.
 
 ## 1. Install coatx with Ilha
 
@@ -11,54 +11,61 @@ description: Pair coatx recipes with @ilha/ui-sdk headless behaviors and hydrate
 bun add coatx ilha @ilha/ui-sdk @ui-sdk/core@0.1.0-beta.23 effect
 ```
 
-## 2. Import the stylesheet
+## 2. Import the stylesheets
 
-Import the pre-compiled stylesheet once at your app entry:
+Import the ui-sdk layer first so its hidden/popover rules sit below coatx, then the pre-compiled coatx stylesheet. Do **not** also import `@ui-sdk/core/web.css` — coatx replaces that default look:
 
 ```tsx
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ```
 
 ## 3. Feed recipe classes from part state
 
-Pass recipe `.class` values from part state callbacks so server HTML and hydrated DOM stay in sync with zero hydration mismatches:
+Pass recipe `.class` values from part state callbacks so server HTML and hydrated DOM stay in sync with zero hydration mismatches. Child parts carry the state themselves, so style them directly:
 
 ```tsx
 import "coatx/styles.css";
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@ilha/ui-sdk/segmented-control";
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ilha/ui-sdk/dialog";
+import { Switch, SwitchThumb } from "@ilha/ui-sdk/switch";
+import { button } from "coatx/button";
 import {
-  segmentedControl,
-  segmentedControlItem,
-} from "coatx/segmented-control";
+  dialogBackdrop,
+  dialogClose,
+  dialogContent,
+  dialogDescription,
+  dialogTitle,
+} from "coatx/dialog";
+import { switchRoot, switchThumb } from "coatx/switch";
 import { theme } from "coatx/themes.stylex";
 
-export const Appearance = () => (
+export const Settings = () => (
   <div {...theme("dark")}>
-    <SegmentedControl
-      aria-label="Appearance"
-      defaultValue="system"
-      {...segmentedControl()}
-    >
-      <SegmentedControlItem
-        value="system"
-        class={(state) =>
-          segmentedControlItem({ checked: state.checked }).class
-        }
-      >
-        System
-      </SegmentedControlItem>
-      <SegmentedControlItem
-        value="dark"
-        class={(state) =>
-          segmentedControlItem({ checked: state.checked }).class
-        }
-      >
-        Dark
-      </SegmentedControlItem>
-    </SegmentedControl>
+    <label>
+      Airplane mode
+      <Switch aria-label="Airplane mode" {...switchRoot()}>
+        <SwitchThumb {...switchThumb()} />
+      </Switch>
+    </label>
+    <Dialog>
+      <DialogTrigger {...button({ variant: "outline" })}>Share</DialogTrigger>
+      <DialogBackdrop {...dialogBackdrop()} />
+      <DialogContent {...dialogContent()}>
+        <DialogTitle {...dialogTitle()}>Share link</DialogTitle>
+        <DialogDescription {...dialogDescription()}>
+          Anyone with this link can view.
+        </DialogDescription>
+        <DialogClose {...dialogClose()}>Done</DialogClose>
+      </DialogContent>
+    </Dialog>
   </div>
 );
 ```
@@ -98,10 +105,10 @@ Then mount any island with an Astro client directive (`client:load`, `client:idl
 ```astro
 ---
 import "coatx/styles.css";
-import { Appearance } from "../islands/Appearance";
+import { Settings } from "../islands/Settings";
 ---
 
-<Appearance client:load />
+<Settings client:load />
 ```
 
 > **Note:** Ilha components do not forward Astro `<slot />` children — pass data through props instead.

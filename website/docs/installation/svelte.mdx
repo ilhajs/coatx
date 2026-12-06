@@ -1,38 +1,84 @@
 ---
 title: Svelte
-description: Use coatx in Svelte — spread { class, style } as component props, no adapter needed.
+description: Pair coatx with @ui-sdk/svelte — spread { class, style } as component props, no adapter needed.
 ---
 
-Every coatx recipe returns plain `{ class, style }` HTML attributes, so Svelte needs no adapter — spread the result as component props.
+Pair coatx with [`@ui-sdk/svelte`](https://ui-sdk.dev/docs/svelte) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns plain `{ class, style }` HTML attributes, so Svelte needs no adapter — spread the result as component props.
 
-## 1. Install coatx
+## 1. Install coatx with ui-sdk
 
 ```bash
-bun add coatx
+bun add coatx @ui-sdk/svelte @ui-sdk/core
 ```
 
-## 2. Import the stylesheet
+## 2. Import the stylesheets
 
-Import the pre-compiled stylesheet once at your app entry:
+Import the ui-sdk layer first so its hidden/popover rules sit below coatx, then the pre-compiled coatx stylesheet. Do **not** also import `@ui-sdk/core/web.css` — coatx replaces that default look:
 
 ```ts
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ```
 
-## 3. Spread a recipe onto any element
+## 3. Style a Switch
+
+Pass one recipe per part via `class` / `style`. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
 
 ```svelte
 <script lang="ts">
-  import "coatx/styles.css";
-  import { button } from "coatx/button";
-  import { theme } from "coatx/themes.stylex";
+  import { Switch, SwitchThumb } from "@ui-sdk/svelte/switch";
+  import { switchRoot, switchThumb } from "coatx/switch";
 </script>
 
-<div {...theme("dark")}>
-  <button type="button" {...button({ variant: "outline" })}>Save</button>
-</div>
+<label>
+  Airplane mode
+  <Switch class={switchRoot().class} style={switchRoot().style}>
+    <SwitchThumb class={switchThumb().class} style={switchThumb().style} />
+  </Switch>
+</label>
 ```
+
+## 4. Style a Dialog
+
+The trigger is a plain button, so style it with the button recipe:
+
+```svelte
+<script lang="ts">
+  import {
+    Dialog,
+    DialogBackdrop,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+    DialogTrigger,
+  } from "@ui-sdk/svelte/dialog";
+  import { button } from "coatx/button";
+  import {
+    dialogBackdrop,
+    dialogClose,
+    dialogContent,
+    dialogDescription,
+    dialogTitle,
+  } from "coatx/dialog";
+</script>
+
+<Dialog>
+  <DialogTrigger class={button().class}>Share</DialogTrigger>
+  <DialogBackdrop class={dialogBackdrop().class} />
+  <DialogContent class={dialogContent().class}>
+    <DialogTitle class={dialogTitle().class}>Share link</DialogTitle>
+    <DialogDescription class={dialogDescription().class}>
+      Anyone with this link can view.
+    </DialogDescription>
+    <DialogClose class={dialogClose().class}>Done</DialogClose>
+  </DialogContent>
+</Dialog>
+```
+
+Open/closed visuals follow `data-open` / `data-closed` automatically — no extra wiring.
 
 ## Notes
 
-Stateful recipes take plain JS booleans (`checked`, `open`, `pressed`, …) — pass runes or local state straight into the recipe call.
+- Stateful recipes take plain JS booleans (`switchRoot({ checked: true })`), which compose with runes or local state for fully controlled parts.
+- All ui-sdk state (checked, open, highlighted, selected, pressed, disabled, invalid, …) arrives as `data-*` attributes — see [Headless UI & state](/headless-ui) for the full selector list.

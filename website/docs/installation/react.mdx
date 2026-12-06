@@ -1,123 +1,93 @@
 ---
 title: React
-description: Use coatx in React via reactProps, plus Base UI, Radix, and React Aria examples.
+description: Pair coatx with @ui-sdk/react — install, import the stylesheet, spread recipes on parts.
 ---
 
-React uses `className` and object `style`, while coatx recipes return framework-neutral `{ class, style }`. Convert with `reactProps` from `coatx/react`.
+Pair coatx with [`@ui-sdk/react`](https://ui-sdk.dev/docs/react) — it renders the headless behaviors, coatx styles the parts. Every part renders the same `data-*` state attributes, so CSS follows the attributes with no state wiring. React needs `className` and object `style`, so convert recipes with `reactProps` from `coatx/react`.
 
-## 1. Install coatx
+## 1. Install coatx with ui-sdk
 
 ```bash
-bun add coatx
+bun add coatx @ui-sdk/react @ui-sdk/core
 ```
 
-## 2. Import the stylesheet
+## 2. Import the stylesheets
 
-Import the pre-compiled stylesheet once at your app entry:
+Import the ui-sdk layer first so its hidden/popover rules sit below coatx, then the pre-compiled coatx stylesheet. Do **not** also import `@ui-sdk/core/web.css` — coatx replaces that default look:
 
 ```tsx
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ```
 
-## 3. Spread recipes through reactProps
+## 3. Style a Switch
+
+Spread one static recipe per part. Every part, child parts like `SwitchThumb` included, carries its own state attributes (`data-checked`, `data-disabled`, …), and the coatx CSS follows them, so no state wiring is needed:
 
 ```tsx
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
+import { switchRoot, switchThumb } from "coatx/switch";
+import { reactProps } from "coatx/react";
+
+export function AirplaneMode() {
+  return (
+    <label>
+      Airplane mode
+      <Switch {...reactProps(switchRoot())}>
+        <SwitchThumb {...reactProps(switchThumb())} />
+      </Switch>
+    </label>
+  );
+}
+```
+
+## 4. Style a Dialog
+
+Spread one recipe per part. The trigger is a plain button, so style it with the button recipe:
+
+```tsx
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog";
 import { button } from "coatx/button";
+import {
+  dialogBackdrop,
+  dialogClose,
+  dialogContent,
+  dialogDescription,
+  dialogTitle,
+} from "coatx/dialog";
 import { reactProps } from "coatx/react";
-import { theme } from "coatx/themes.stylex";
 
-export function Actions() {
+export function ShareDialog() {
   return (
-    <div {...reactProps(theme("dark"))}>
-      <button type="button" {...reactProps(button({ variant: "outline" }))}>
-        Save
-      </button>
-    </div>
+    <Dialog>
+      <DialogTrigger {...reactProps(button())}>Share</DialogTrigger>
+      <DialogBackdrop {...reactProps(dialogBackdrop())} />
+      <DialogContent {...reactProps(dialogContent())}>
+        <DialogTitle {...reactProps(dialogTitle())}>Share link</DialogTitle>
+        <DialogDescription {...reactProps(dialogDescription())}>
+          Anyone with this link can view.
+        </DialogDescription>
+        <DialogClose {...reactProps(dialogClose())}>Done</DialogClose>
+      </DialogContent>
+    </Dialog>
   );
 }
 ```
 
-`reactProps` maps `class` to `className` and parses the style string into a camelCase object (`--custom-props` are kept verbatim). Extra `class`/`style` inputs merge the same way as everywhere else:
+Open/closed visuals follow `data-open` / `data-closed` automatically — no render prop needed.
 
-```tsx
-<button
-  type="button"
-  {...reactProps(button({ class: "my-btn", variant: "outline" }))}
-/>
-```
+## Notes
 
-## Base UI
-
-[Base UI](https://base-ui.com) parts render plain HTML elements, so spread converted props directly. Stateful styles also respond to Base UI's `data-*` attributes (see [Headless UI & state](/headless-ui)), so checked/pressed/selected states work with no extra wiring:
-
-```tsx
-import { Checkbox } from "@base-ui/react/checkbox";
-import { checkbox, checkboxIndicator } from "coatx/checkbox";
-import { reactProps } from "coatx/react";
-
-export function Agree() {
-  return (
-    <Checkbox.Root {...reactProps(checkbox())}>
-      <Checkbox.Indicator {...reactProps(checkboxIndicator())} />
-    </Checkbox.Root>
-  );
-}
-```
-
-## Radix
-
-[Radix Primitives](https://www.radix-ui.com/primitives) communicate state through `data-state` / `data-highlighted` attributes, which coatx CSS already matches. Render the primitive, spread the recipe, done:
-
-```tsx
-import * as Select from "@radix-ui/react-select";
-import { reactProps } from "coatx/react";
-import { selectContent, selectItem, selectTrigger } from "coatx/select";
-
-export function Picker() {
-  return (
-    <Select.Root>
-      <Select.Trigger {...reactProps(selectTrigger())} />
-      <Select.Content {...reactProps(selectContent())}>
-        <Select.Item value="apple" {...reactProps(selectItem())}>
-          <Select.ItemText>Apple</Select.ItemText>
-        </Select.Item>
-      </Select.Content>
-    </Select.Root>
-  );
-}
-```
-
-Open/checked/highlighted visuals follow `data-state` automatically — no render prop needed.
-
-## React Aria
-
-[React Aria Components](https://react-spectrum.adobe.com/react-aria/) uses the render-prop pattern (`className` as a function of state). Pass the coatx recipe through the JS props for state-dependent parts:
-
-```tsx
-import { Checkbox } from "react-aria-components";
-import { checkbox, checkboxIndicator } from "coatx/checkbox";
-import { reactProps } from "coatx/react";
-
-export function Agree() {
-  return (
-    <Checkbox>
-      {({ isSelected, isIndeterminate, isInvalid }) => (
-        <span
-          {...reactProps(
-            checkbox({
-              checked: isSelected,
-              indeterminate: isIndeterminate,
-              invalid: isInvalid,
-            })
-          )}
-        >
-          <span {...reactProps(checkboxIndicator())} />
-        </span>
-      )}
-    </Checkbox>
-  );
-}
-```
-
-The same pattern applies to any render-prop library: read state from the render prop, feed it to the recipe as plain JS booleans.
+- `reactProps` maps `class` to `className` and parses the style string into a camelCase object (`--custom-props` are kept verbatim). Extra `class`/`style` inputs merge the same way as everywhere else.
+- Stateful recipes also take plain JS booleans (`switchRoot({ checked: true })`), which compose with `useState` for fully controlled parts.
+- All ui-sdk state (checked, open, highlighted, selected, pressed, disabled, invalid, …) arrives as `data-*` attributes — see [Headless UI & state](/headless-ui) for the full selector list.

@@ -7,14 +7,18 @@ Add coatx to any framework in three steps: install the package, import the style
 
 ## Pick your framework
 
-- [Plain HTML](/installation/html) — style native elements with zero JavaScript.
-- [React](/installation/react) — convert with `reactProps` from `coatx/react`.
-- [Preact](/installation/preact) — spread `{ class, style }` directly.
-- [Solid](/installation/solid) — spread `{ class, style }` directly.
-- [Vue](/installation/vue) — bind with `v-bind`.
-- [Svelte](/installation/svelte) — spread as component props.
+Every framework below pairs coatx with the matching ui-sdk headless package — same parts, same `data-*` state attributes, styled by the same recipes:
+
+- [Plain HTML](/installation/html) — native elements, plus the no-build `@ui-sdk/web` script option.
+- [React](/installation/react) — pair with `@ui-sdk/react`.
+- [Preact](/installation/preact) — pair with `@ui-sdk/web` custom elements.
+- [Solid](/installation/solid) — pair with `@ui-sdk/solid` (Solid 2 only).
+- [Vue](/installation/vue) — pair with `@ui-sdk/vue`.
+- [Svelte](/installation/svelte) — pair with `@ui-sdk/svelte`.
+- [Angular](/installation/angular) — pair with `@ui-sdk/angular`.
+- [Web Components](/installation/web-components) — pair with `@ui-sdk/web`, bundler or no-build.
 - [Astro](/installation/astro) — static markup plus hydrated islands.
-- [Ilha](/installation/ilha) — pair with `@ilha/ui-sdk` headless behaviors.
+- [Ilha](/installation/ilha) — pair with `@ilha/ui-sdk`.
 
 Already compiling StyleX with `@stylexjs/babel-plugin`? See [StyleX compiler mode](/stylex) to compose tokens and style maps directly.
 
@@ -70,6 +74,8 @@ With Tailwind v4, import coatx into a named layer and pin the order once, so coa
 - Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities.
 - Apps that compile their own StyleX: skip `layer(coatx)`, compile with `useLayers: true`, and see [StyleX compiler mode](/stylex) — your rules share coatx's priority layers.
 - No Tailwind? `import "coatx/styles.css"` is all you need.
+
+When pairing with ui-sdk, also import `@ui-sdk/core/layer.css` first (see any framework page) — and never `@ui-sdk/core/web.css`: coatx replaces that default look.
 
 ## Subpath exports
 

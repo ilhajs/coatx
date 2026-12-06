@@ -1,9 +1,9 @@
 ---
 title: Plain HTML
-description: Style native checkbox, details, dialog, and aria-invalid states with zero JavaScript.
+description: Style native elements with zero JavaScript, or pair with @ui-sdk/web custom elements.
 ---
 
-coatx CSS matches native pseudo-classes and ARIA attributes, so plain HTML elements pick up component styling with no framework and no JS props.
+coatx CSS matches native pseudo-classes and ARIA attributes, so plain HTML elements pick up component styling with no framework and no JS props. For headless behaviors (switches, dialogs, selects) without a build step, pair with [`@ui-sdk/web`](https://ui-sdk.dev/docs/web-components) custom elements — see [Web Components](/installation/web-components).
 
 ## 1. Install coatx
 
@@ -83,5 +83,17 @@ Inputs, textareas, selects, and checkboxes style `:user-invalid` and `[aria-inva
 ```
 
 Mark the field `aria-invalid="true"` from server-rendered validation errors (or let the browser apply `:user-invalid` after interaction) and the error ring appears — no JS state required.
+
+## No-build headless components
+
+Without a bundler, load the ui-sdk custom elements and the coatx stylesheet from a CDN, then apply recipe classes through an import map — full setup in [Web Components](/installation/web-components#5-without-a-build-step):
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.1/dist/styles.css"
+/>
+<script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+```
 
 See [Headless UI & state](/headless-ui) for the full list of selectors coatx matches.

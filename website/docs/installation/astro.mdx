@@ -3,20 +3,23 @@ title: Astro
 description: Use coatx in Astro — spread { class, style } in .astro templates, hydrate islands for interactivity.
 ---
 
-Astro templates accept `class` and `style` directly, so coatx recipes spread with no adapter. Use `.astro` files for static markup, or hydrate an Ilha island for interactivity.
+Astro templates accept `class` and `style` directly, so coatx recipes spread with no adapter. Use `.astro` files for static markup, and hydrate an island for anything interactive — any `@ui-sdk` framework package works inside islands, or Ilha via `@ilha/astro`.
 
-## 1. Install coatx
+## 1. Install coatx with ui-sdk
 
 ```bash
-bun add coatx
+bun add coatx @ui-sdk/react @ui-sdk/core
 ```
 
-## 2. Import the stylesheet
+Pick the `@ui-sdk/<framework>` package that matches your island framework (`@ui-sdk/solid`, `@ui-sdk/vue`, `@ui-sdk/svelte` work the same way).
 
-Import the pre-compiled stylesheet once at your app entry:
+## 2. Import the stylesheets
+
+Import the ui-sdk layer first so its hidden/popover rules sit below coatx, then the pre-compiled coatx stylesheet. Do **not** also import `@ui-sdk/core/web.css` — coatx replaces that default look:
 
 ```astro
 ---
+import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ---
 ```
@@ -35,6 +38,37 @@ import { theme } from "coatx/themes.stylex";
 </div>
 ```
 
+## 4. Hydrate an interactive island
+
+Static markup cannot toggle a switch or open a dialog — put the ui-sdk parts in an island and hydrate it. This React island spreads converted recipes on each part (child parts carry the state attributes themselves):
+
+```tsx
+// src/islands/AirplaneMode.tsx
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
+import { switchRoot, switchThumb } from "coatx/switch";
+import { reactProps } from "coatx/react";
+
+export function AirplaneMode() {
+  return (
+    <label>
+      Airplane mode
+      <Switch {...reactProps(switchRoot())}>
+        <SwitchThumb {...reactProps(switchThumb())} />
+      </Switch>
+    </label>
+  );
+}
+```
+
+```astro
+---
+import { AirplaneMode } from "../islands/AirplaneMode";
+---
+
+<AirplaneMode client:load />
+```
+
 ## Notes
 
-For interactive components, hydrate an Ilha island (see [Ilha](/installation/ilha)) or a React island with `reactProps` from `coatx/react` (see [React](/installation/react)). In mixed-framework apps, convert only the React side — Astro and plain HTML keep the raw `{ class, style }` output.
+- For Ilha islands, register `@ilha/astro` and pass recipe classes from part state callbacks instead — see [Ilha](/installation/ilha). In mixed-framework apps, convert only the React side with `reactProps` — Astro and plain HTML keep the raw `{ class, style }` output.
+- Stateful recipes take plain JS booleans (`switchRoot({ checked: true })`); interactive state itself lives in the ui-sdk parts and reaches CSS as `data-*` attributes — see [Headless UI & state](/headless-ui).

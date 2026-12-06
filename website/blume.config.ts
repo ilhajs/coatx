@@ -176,6 +176,8 @@ export default defineConfig({
           "/installation/solid",
           "/installation/vue",
           "/installation/svelte",
+          "/installation/angular",
+          "/installation/web-components",
           "/installation/astro",
           "/installation/ilha",
         ],
