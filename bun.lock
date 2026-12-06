@@ -12,7 +12,7 @@
         "@babel/plugin-syntax-typescript": "^7.28.0",
         "@babel/preset-typescript": "^7.28.0",
         "@happy-dom/global-registrator": "^21.0.4",
-        "@ilha/ui-sdk": "https://pkg.pr.new/ilhajs/ilha/@ilha/ui-sdk@8149c70",
+        "@ilha/ui-sdk": "0.1.0-beta.1",
         "@stylexjs/babel-plugin": "^0.19.2",
         "@types/babel__core": "^7.20.5",
         "@types/bun": "^1.4.5",
@@ -26,6 +26,12 @@
         "typescript": "^7.0.2",
         "ultracite": "8.3.1",
       },
+      "peerDependencies": {
+        "@types/react": ">=18",
+      },
+      "optionalPeers": [
+        "@types/react",
+      ],
     },
   },
   "packages": {
@@ -93,7 +99,7 @@
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 
-    "@ilha/ui-sdk": ["@ilha/ui-sdk@https://pkg.pr.new/ilhajs/ilha/@ilha/ui-sdk@8149c70", { "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.4", "ilha": ">=0.17.1" } }, "sha512-hUGQXLFrK/7ZfDEfRreHUf8aDQK9vvrTMcip0YJ9+dWgRBPv4IjZi/amla8bcfFdk0+smh6z26y8aIv/Oqwp8A=="],
+    "@ilha/ui-sdk": ["@ilha/ui-sdk@0.1.0-beta.1", "", { "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.4", "ilha": ">=0.17.1" } }, "sha512-D2ooJjAyFx1WDAIxWbWx8i3t8UwsowYHR0BgLdWSQitz63RPAEg3TNgXOm54Cy6ANbnIxem4FbbA/aCPfY0cRQ=="],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
 

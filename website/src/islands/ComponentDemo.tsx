@@ -992,8 +992,8 @@ function TableDemo() {
   const selected = atom("styles.css");
   const rows = [
     { file: "styles.css", kind: "Atomic CSS", size: "34.1 kB" },
-    { file: "tokens.stylex", kind: "VarGroup", size: "1.5 kB" },
-    { file: "themes.stylex", kind: "Light / Dark", size: "2.1 kB" },
+    { file: "tokens.stylex", kind: "VarGroup", size: "1.9 kB" },
+    { file: "themes.stylex", kind: "Light / Dark", size: "3.6 kB" },
   ];
 
   return (

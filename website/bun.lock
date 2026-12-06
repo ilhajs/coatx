@@ -6,7 +6,7 @@
       "name": "coatx-docs",
       "dependencies": {
         "@ilha/astro": "^0.4.5",
-        "@ilha/ui-sdk": "https://pkg.pr.new/ilhajs/ilha/@ilha/ui-sdk@8149c70",
+        "@ilha/ui-sdk": "0.1.0-beta.1",
         "@stylexjs/stylex": "^0.19.2",
         "@ui-sdk/core": "0.1.0-beta.23",
         "astro": "^7.4.13",
@@ -221,7 +221,7 @@
 
     "@ilha/astro": ["@ilha/astro@0.4.5", "", { "peerDependencies": { "astro": "^7.3.5", "ilha": "^0.17.0" } }, "sha512-DPYR2wi7OJg8UGyzDK54OHcN6NzUTCd2NI2+Bm2xP0vWnSERLerKVO/aWIKH/ZfIhBn7j16b9Br/GEVThpjTeg=="],
 
-    "@ilha/ui-sdk": ["@ilha/ui-sdk@https://pkg.pr.new/ilhajs/ilha/@ilha/ui-sdk@8149c70", { "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.4", "ilha": ">=0.17.1" } }, "sha512-hUGQXLFrK/7ZfDEfRreHUf8aDQK9vvrTMcip0YJ9+dWgRBPv4IjZi/amla8bcfFdk0+smh6z26y8aIv/Oqwp8A=="],
+    "@ilha/ui-sdk": ["@ilha/ui-sdk@0.1.0-beta.1", "", { "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.4", "ilha": ">=0.17.1" } }, "sha512-D2ooJjAyFx1WDAIxWbWx8i3t8UwsowYHR0BgLdWSQitz63RPAEg3TNgXOm54Cy6ANbnIxem4FbbA/aCPfY0cRQ=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
@@ -941,7 +941,7 @@
 
     "clsx": ["clsx@2.1.1", "", {}, "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA=="],
 
-    "coatx": ["coatx@file:..", { "dependencies": { "@stylexjs/stylex": "^0.19.2" }, "devDependencies": { "@babel/core": "^7.28.0", "@babel/plugin-syntax-typescript": "^7.28.0", "@babel/preset-typescript": "^7.28.0", "@happy-dom/global-registrator": "^21.0.4", "@ilha/ui-sdk": "https://pkg.pr.new/ilhajs/ilha/@ilha/ui-sdk@8149c70", "@stylexjs/babel-plugin": "^0.19.2", "@types/babel__core": "^7.20.5", "@types/bun": "^1.4.5", "@types/react": "^19", "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.6", "ilha": "^0.17.1", "oxfmt": "^0.80.0", "oxlint": "^1.95.0", "rimraf": "^6.1.4", "typescript": "^7.0.2", "ultracite": "8.3.1" }, "peerDependencies": { "@types/react": ">=18" }, "optionalPeers": ["@types/react"] }],
+    "coatx": ["coatx@file:..", { "dependencies": { "@stylexjs/stylex": "^0.19.2" }, "devDependencies": { "@babel/core": "^7.28.0", "@babel/plugin-syntax-typescript": "^7.28.0", "@babel/preset-typescript": "^7.28.0", "@happy-dom/global-registrator": "^21.0.4", "@ilha/ui-sdk": "0.1.0-beta.1", "@stylexjs/babel-plugin": "^0.19.2", "@types/babel__core": "^7.20.5", "@types/bun": "^1.4.5", "@types/react": "^19", "@ui-sdk/core": "0.1.0-beta.23", "effect": "^4.1.6", "ilha": "^0.17.1", "oxfmt": "^0.80.0", "oxlint": "^1.95.0", "rimraf": "^6.1.4", "typescript": "^7.0.2", "ultracite": "8.3.1" }, "peerDependencies": { "@types/react": ">=18" }, "optionalPeers": ["@types/react"] }],
 
     "comma-separated-tokens": ["comma-separated-tokens@2.0.3", "", {}, "sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg=="],
 
