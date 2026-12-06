@@ -55,11 +55,16 @@ module.exports = stylex({})({
 
 See the [StyleX Next.js guide](https://stylexjs.com/docs/api/nextjs-plugin/) for version-specific setup.
 
-## Layered output (`useLayers`)
+## Layered output
 
-coatx's pre-compiled `styles.css` is plain StyleX `useLayers: true` output: every rule sits in the standard `@layer priority1` … `priority7` layers. Compile your app with `useLayers: true` too. Your rules then join the same layers, so StyleX's shorthand/longhand ordering holds across both stylesheets, and your CSS wins ties because it loads after coatx.
+coatx's pre-compiled `styles.css` is plain StyleX `useLayers: true` output in `@layer priority1` … `priority7`. StyleX numbers those layers by the priority groups present in **each compile**, so your app's own `priority1` is not coatx's `priority1`: an app without coatx's level-one group shifts every name by one, and coatx longhands start beating your layout. Never let the two sets share names. Nest coatx in one named layer declared before anything else:
 
-Do not compile your app with `useLayers: false` next to coatx. StyleX gives identical declarations identical class names, so your unlayered copy of an atom (say `border-width: 1px`) would outrank coatx's layered longhands (`border-bottom-width: 2px`) on the same element.
+```css
+@layer coatx;
+@import "coatx/styles.css" layer(coatx);
+```
+
+Compile your app with `useLayers: true` (`useCSSLayers: true` in `@stylexjs/unplugin`). Its top-level `priority*` layers come after `coatx`, so every app rule beats every coatx rule on the same element, shorthands included — the same result as `stylex.props(coatxStyles, appStyles)`. Within each stylesheet StyleX's own ordering still holds. Put the `@layer coatx;` statement in the first stylesheet the page loads (or an inline `<style>` at the top of `<head>`): a layer's position is fixed by its first declaration.
 
 Without a compiler, compose the same style maps with `cx()` from `coatx` — it returns a class string, so the result works as any framework's class attribute:
 
@@ -72,12 +77,12 @@ const primaryClass = cx([buttonStyles.base, buttonStyles.variantDefault]);
 
 Every recipe is itself a thin wrapper around `cx()` with its option-to-style mapping, so hand-rolled `cx()` calls compose identically.
 
-Alongside Tailwind v4, put the StyleX layers between preflight and utilities:
+Alongside Tailwind v4 the same rule holds; declare `coatx` between preflight and utilities, and your StyleX output follows after:
 
 ```css
-@layer theme, base, priority1, priority2, priority3, priority4, priority5, priority6, priority7, components, utilities;
+@layer theme, base, coatx, components, utilities;
 @import "tailwindcss";
-@import "coatx/styles.css";
+@import "coatx/styles.css" layer(coatx);
 ```
 
 Plain unlayered app CSS always beats coatx.

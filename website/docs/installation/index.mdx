@@ -74,7 +74,7 @@ With Tailwind v4, import coatx into a named layer and pin the order once, so coa
 ```
 
 - Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities.
-- Apps that compile their own StyleX: skip `layer(coatx)`, compile with `useLayers: true`, and see [StyleX compiler mode](/stylex) — your rules share coatx's priority layers.
+- Apps that compile their own StyleX: keep `layer(coatx)` and compile with `useLayers: true` — your top-level `priority*` layers then sit above all of coatx. See [StyleX compiler mode](/stylex) for why the layer names must not be shared.
 - No Tailwind? `import "coatx/styles.css"` is all you need.
 
 When pairing with ui-sdk, also import `@ui-sdk/core/layer.css` first (see any framework page) — and never `@ui-sdk/core/web.css`: coatx replaces that default look.

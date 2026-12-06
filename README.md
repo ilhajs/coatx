@@ -45,7 +45,7 @@ With Tailwind v4, import coatx into a named layer and pin the order once, so coa
 @import "coatx/styles.css" layer(coatx);
 ```
 
-Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities. Apps that compile their own StyleX should skip `layer(coatx)` and follow the [StyleX guide](https://coatx.ilha.build/stylex) instead.
+Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities. Apps that compile their own StyleX keep `layer(coatx)` too: StyleX numbers its `priority*` layers per compile, so the app's and coatx's never line up — see the [StyleX guide](https://coatx.ilha.build/stylex).
 
 This works as-is in plain HTML, Ilha, Preact, Solid, Vue, Svelte, Astro, Lit, and SSR strings — see [Other frameworks](https://coatx.ilha.build/installation) and [Plain HTML](https://coatx.ilha.build/installation/html). Native elements like `<input type="checkbox">`, `<details>`, and `<dialog>` pick up checked/open/disabled/validity styling automatically.
 
