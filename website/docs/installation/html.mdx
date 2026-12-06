@@ -5,18 +5,19 @@ description: Style native checkbox, details, dialog, and aria-invalid states wit
 
 coatx CSS matches native pseudo-classes and ARIA attributes, so plain HTML elements pick up component styling with no framework and no JS props.
 
-## Native checkbox & radio
+## 1. Install coatx
 
-The `checkbox` recipe styles `:checked`, `:indeterminate`, and `:disabled` natively:
+```bash
+bun add coatx
+```
+
+## 2. Import the stylesheet
+
+Add the stylesheet first so your own CSS wins ties, then apply recipe classes at render time:
 
 ```html
 <link rel="stylesheet" href="coatx/styles.css" />
 <!-- When combining with Tailwind or your own stylesheet, the coatx <link> goes first. -->
-
-<label>
-  <input type="checkbox" class="..." />
-  Accept the terms
-</label>
 ```
 
 ```js
@@ -26,7 +27,20 @@ import { checkbox } from "coatx/checkbox";
 input.className = checkbox().class;
 ```
 
+## 3. Use native elements
+
 Checking, unchecking, or disabling the input updates the visuals automatically — no re-render needed.
+
+## Native checkbox & radio
+
+The `checkbox` recipe styles `:checked`, `:indeterminate`, and `:disabled` natively:
+
+```html
+<label>
+  <input type="checkbox" class="..." />
+  Accept the terms
+</label>
+```
 
 ## Native disclosure with details
 
@@ -70,4 +84,4 @@ Inputs, textareas, selects, and checkboxes style `:user-invalid` and `[aria-inva
 
 Mark the field `aria-invalid="true"` from server-rendered validation errors (or let the browser apply `:user-invalid` after interaction) and the error ring appears — no JS state required.
 
-See [Headless UI & state](/getting-started/headless-ui) for the full list of selectors coatx matches.
+See [Headless UI & state](/headless-ui) for the full list of selectors coatx matches.

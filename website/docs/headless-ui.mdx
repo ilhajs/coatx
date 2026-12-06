@@ -1,6 +1,6 @@
 ---
-title: Headless UI & state
-description: The exact CSS selectors coatx matches, and which headless libraries they cover.
+title: Headless UI
+description: Pair coatx styles with any headless library — the exact CSS selectors coatx matches.
 ---
 
 coatx recipes take plain JS boolean props (`checked`, `open`, `highlighted`, `invalid`, `pressed`, `selected`, `disabled`, …). In addition, every stateful style also responds to native pseudo-classes and `data-*` / ARIA attributes, so headless libraries work with zero state wiring: spread the recipe and the CSS follows the library's attributes.
@@ -27,14 +27,14 @@ Every component part uses only the selectors meaningful for its state (a menu it
 
 | Library | How state flows | Example |
 | --- | --- | --- |
-| Native HTML | pseudo-classes (`:checked`, `:disabled`, `:user-invalid`) and attributes (`open`, `aria-*`) | `<input type="checkbox">`, `<details>`, `<dialog>` — see [Plain HTML](/getting-started/vanilla-html) |
+| Native HTML | pseudo-classes (`:checked`, `:disabled`, `:user-invalid`) and attributes (`open`, `aria-*`) | `<input type="checkbox">`, `<details>`, `<dialog>` — see [Plain HTML](/installation/html) |
 | Radix Primitives | `data-state`, `data-highlighted`, `data-disabled` | `Select.Item` highlights via `data-highlighted`; no render prop needed |
 | Ark UI / Zag.js | `data-state`, `data-selected`, `data-focus`, `data-disabled` | `Tabs.Trigger` selects via `data-selected` |
 | Base UI | `data-checked`, `data-pressed`, `data-open`, `data-selected` | `Checkbox.Root` checks via `data-checked` |
 | React Aria (silent) | `data-selected`, `data-focused`, `data-disabled`, `data-pressed` | `ListBox` options select via `data-selected` |
 | Headless UI | `data-headlessui-state`, `aria-*` | `aria-checked` / `aria-selected` / `aria-disabled` match directly |
-| `@ilha/ui-sdk` | JS state callbacks (`state.checked`, `state.open`, …) | pass booleans from part `class` callbacks — see [Ilha UI SDK & Astro](/getting-started/ilha-ui-sdk) |
-| Render-prop libs | JS props | feed render-prop state (`isSelected`, …) into the recipe — see [React](/getting-started/react) |
+| `@ilha/ui-sdk` | JS state callbacks (`state.checked`, `state.open`, …) | pass booleans from part `class` callbacks — see [Ilha UI SDK & Astro](/installation/ilha) |
+| Render-prop libs | JS props | feed render-prop state (`isSelected`, …) into the recipe — see [React](/installation/react) |
 
 Libraries that expose state only through render props (React Aria Components, Headless UI's render-prop API) need the JS boolean props; libraries that write `data-*` / ARIA attributes to the DOM (Radix, Ark, Base UI, native HTML) need no extra code.
 

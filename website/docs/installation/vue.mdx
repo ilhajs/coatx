@@ -1,0 +1,40 @@
+---
+title: Vue
+description: Use coatx in Vue — bind { class, style } with v-bind, no adapter needed.
+---
+
+Every coatx recipe returns plain `{ class, style }` HTML attributes, so Vue needs no adapter — bind the result with `v-bind`.
+
+## 1. Install coatx
+
+```bash
+bun add coatx
+```
+
+## 2. Import the stylesheet
+
+Import the pre-compiled stylesheet once at your app entry:
+
+```ts
+import "coatx/styles.css";
+```
+
+## 3. Bind a recipe with v-bind
+
+```vue
+<script setup lang="ts">
+import "coatx/styles.css";
+import { button } from "coatx/button";
+import { theme } from "coatx/themes.stylex";
+</script>
+
+<template>
+  <div v-bind="theme('dark')">
+    <button type="button" v-bind="button({ variant: 'outline' })">Save</button>
+  </div>
+</template>
+```
+
+## Notes
+
+Stateful recipes take plain JS booleans (`checked`, `open`, `pressed`, …) — pass refs or computed values straight into the recipe call.

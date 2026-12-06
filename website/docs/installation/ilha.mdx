@@ -1,15 +1,25 @@
 ---
-title: Ilha UI SDK & Astro
+title: Ilha
 description: Pair coatx recipes with @ilha/ui-sdk headless behaviors and hydrate islands in Astro with @ilha/astro.
 ---
 
 `coatx` has zero runtime coupling to `@ilha/ui-sdk`, yet every recipe maps cleanly onto `@ilha/ui-sdk` state callbacks (`state.checked`, `state.selected`, `state.highlighted`, `state.pressed`, `state.open`).
 
-## Install with Ilha
+## 1. Install coatx with Ilha
 
 ```bash
 bun add coatx ilha @ilha/ui-sdk @ui-sdk/core@0.1.0-beta.23 effect
 ```
+
+## 2. Import the stylesheet
+
+Import the pre-compiled stylesheet once at your app entry:
+
+```tsx
+import "coatx/styles.css";
+```
+
+## 3. Feed recipe classes from part state
 
 Pass recipe `.class` values from part state callbacks so server HTML and hydrated DOM stay in sync with zero hydration mismatches:
 

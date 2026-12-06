@@ -3,7 +3,23 @@ title: React
 description: Use coatx in React via reactProps, plus Base UI, Radix, and React Aria examples.
 ---
 
-React uses `className` and object `style`, while coatx recipes return framework-neutral `{ class, style }`. Convert with `reactProps` from `coatx/react`:
+React uses `className` and object `style`, while coatx recipes return framework-neutral `{ class, style }`. Convert with `reactProps` from `coatx/react`.
+
+## 1. Install coatx
+
+```bash
+bun add coatx
+```
+
+## 2. Import the stylesheet
+
+Import the pre-compiled stylesheet once at your app entry:
+
+```tsx
+import "coatx/styles.css";
+```
+
+## 3. Spread recipes through reactProps
 
 ```tsx
 import "coatx/styles.css";
@@ -33,7 +49,7 @@ export function Actions() {
 
 ## Base UI
 
-[Base UI](https://base-ui.com) parts render plain HTML elements, so spread converted props directly. Stateful styles also respond to Base UI's `data-*` attributes (see [Headless UI & state](/getting-started/headless-ui)), so checked/pressed/selected states work with no extra wiring:
+[Base UI](https://base-ui.com) parts render plain HTML elements, so spread converted props directly. Stateful styles also respond to Base UI's `data-*` attributes (see [Headless UI & state](/headless-ui)), so checked/pressed/selected states work with no extra wiring:
 
 ```tsx
 import { Checkbox } from "@base-ui/react/checkbox";

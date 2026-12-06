@@ -45,9 +45,9 @@ With Tailwind v4, import coatx into a named layer and pin the order once, so coa
 @import "coatx/styles.css" layer(coatx);
 ```
 
-Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities. Apps that compile their own StyleX should skip `layer(coatx)` and follow the [StyleX guide](https://coatx.ilha.build/getting-started/stylex) instead.
+Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities. Apps that compile their own StyleX should skip `layer(coatx)` and follow the [StyleX guide](https://coatx.ilha.build/stylex) instead.
 
-This works as-is in plain HTML, Ilha, Preact, Solid, Vue, Svelte, Astro, Lit, and SSR strings — see [Other frameworks](https://coatx.ilha.build/getting-started/frameworks) and [Plain HTML](https://coatx.ilha.build/getting-started/vanilla-html). Native elements like `<input type="checkbox">`, `<details>`, and `<dialog>` pick up checked/open/disabled/validity styling automatically.
+This works as-is in plain HTML, Ilha, Preact, Solid, Vue, Svelte, Astro, Lit, and SSR strings — see [Other frameworks](https://coatx.ilha.build/installation) and [Plain HTML](https://coatx.ilha.build/installation/html). Native elements like `<input type="checkbox">`, `<details>`, and `<dialog>` pick up checked/open/disabled/validity styling automatically.
 
 ## React
 
@@ -67,7 +67,7 @@ export function SaveButton() {
 }
 ```
 
-Works with Base UI parts directly, Radix/Ark `data-state` / `data-highlighted` attributes automatically, and React Aria render props via JS boolean props — see [React](https://coatx.ilha.build/getting-started/react).
+Works with Base UI parts directly, Radix/Ark `data-state` / `data-highlighted` attributes automatically, and React Aria render props via JS boolean props — see [React](https://coatx.ilha.build/installation/react).
 
 ## Preact
 
@@ -178,7 +178,7 @@ export const Appearance = () => (
 );
 ```
 
-Hydrate islands in Astro with `@ilha/astro` — see [Ilha UI SDK & Astro](https://coatx.ilha.build/getting-started/ilha-ui-sdk).
+Hydrate islands in Astro with `@ilha/astro` — see [Ilha UI SDK & Astro](https://coatx.ilha.build/installation/ilha).
 
 ## Theming
 
@@ -208,7 +208,7 @@ export function BrandPanel() {
 }
 ```
 
-`radius` mirrors shadcn's `--radius` (explicit `radii` entries win). See [Theming](https://coatx.ilha.build/getting-started/theming).
+`radius` mirrors shadcn's `--radius` (explicit `radii` entries win). See [Theming](https://coatx.ilha.build/theming).
 
 ## StyleX compiler users
 
@@ -232,7 +232,7 @@ export const squarePrimaryButton = () =>
   stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);
 ```
 
-See [StyleX compiler mode](https://coatx.ilha.build/getting-started/stylex).
+See [StyleX compiler mode](https://coatx.ilha.build/stylex).
 
 ## Component & token catalog
 

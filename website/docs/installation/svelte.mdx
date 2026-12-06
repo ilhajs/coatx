@@ -1,0 +1,38 @@
+---
+title: Svelte
+description: Use coatx in Svelte — spread { class, style } as component props, no adapter needed.
+---
+
+Every coatx recipe returns plain `{ class, style }` HTML attributes, so Svelte needs no adapter — spread the result as component props.
+
+## 1. Install coatx
+
+```bash
+bun add coatx
+```
+
+## 2. Import the stylesheet
+
+Import the pre-compiled stylesheet once at your app entry:
+
+```ts
+import "coatx/styles.css";
+```
+
+## 3. Spread a recipe onto any element
+
+```svelte
+<script lang="ts">
+  import "coatx/styles.css";
+  import { button } from "coatx/button";
+  import { theme } from "coatx/themes.stylex";
+</script>
+
+<div {...theme("dark")}>
+  <button type="button" {...button({ variant: "outline" })}>Save</button>
+</div>
+```
+
+## Notes
+
+Stateful recipes take plain JS booleans (`checked`, `open`, `pressed`, …) — pass runes or local state straight into the recipe call.

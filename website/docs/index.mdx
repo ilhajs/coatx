@@ -1,22 +1,36 @@
 ---
-title: coatx
+title: Introduction
 description: Framework-neutral shadcn/ui styling ported to StyleX — pre-compiled atomic CSS, zero-compiler recipes, and composable StyleX tokens.
 ---
 
 **coatx** brings shadcn/ui's Tailwind v4 `oklch` design language (inspired by [Basecoat](https://github.com/hunvreus/basecoat)) to [StyleX](https://stylexjs.com/). Every recipe returns plain HTML `{ class, style }` attributes via `stylex.attrs(...)`, with zero dependency on React, Ilha, or any UI runtime.
 
+**coatx is not a component library with its own behaviour — it styles your elements, or any headless library you pair it with.**
+
 <Demo name="hero" />
 
-## Why coatx
+## Framework-neutral
 
-- **Dual-mode distribution** — works with **zero StyleX bundler plugin** (`import "coatx/styles.css"` + recipes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`).
-- **Zero global CSS reset** — scoped semantic `oklch` variables and atomic utility classes only, so `coatx` coexists safely alongside existing stylesheets like daisyUI or Tailwind.
-- **Framework-neutral HTML & React output** — emits standard `class` + string `style` everywhere (Ilha, Astro, Solid, Vue, Svelte, plain HTML), and converts to `{ className, style: {...} }` for React via `reactProps` from `coatx/react`.
-- **Compact atomic bundle** — all 51 shadcn/ui component modules share deduplicated StyleX rules totaling **34.1 kB** uncompressed CSS.
+Recipes emit standard `class` + string `style` everywhere (Ilha, Astro, Solid, Vue, Svelte, plain HTML), and convert to `{ className, style: {...} }` for React via `reactProps` from `coatx/react`.
 
-## Explore
+## Headless-ready
 
-- Follow [Installation](/getting-started/installation) to wire up zero-compiler or StyleX mode.
-- Customize light, dark, and brand accent tokens in [Theming](/getting-started/theming).
-- Pair headless accessibility primitives in [Ilha UI SDK & Astro](/getting-started/ilha-ui-sdk).
-- Browse all 52 component docs pages in the sidebar, or explore the full 151-tile interactive [Sink](/sink).
+Stateful styles respond to native pseudo-classes and `data-*` / ARIA attributes, so headless libraries work with zero state wiring — spread the recipe and the CSS follows the library's attributes. See [Headless UI](/headless-ui).
+
+## Dual-mode StyleX
+
+Works with **zero StyleX bundler plugin** (`import "coatx/styles.css"` + recipes) _and_ composes natively in **StyleX-compiled apps** (`stylex.createTheme(colors, ...)` + `stylex.attrs(buttonStyles.base, custom)`). See [StyleX](/stylex).
+
+## Beautiful defaults
+
+Every component reads scoped semantic `oklch` variables — hover states, focus rings, and subtle fills derive from those variables via `color-mix(in oklab, ...)`, so the default theme looks right before you customize anything. See [Theming](/theming).
+
+## Zero global reset
+
+Scoped semantic `oklch` variables and atomic utility classes only — no global CSS reset — so `coatx` coexists safely alongside existing stylesheets like daisyUI or Tailwind. All 51 shadcn/ui component modules share deduplicated StyleX rules totaling **34.1 kB** uncompressed CSS.
+
+## Next steps
+
+- Follow [Installation](/installation) to wire up zero-compiler or StyleX mode.
+- Customize light, dark, and brand accent tokens in [Theming](/theming).
+- Browse all component docs in [Components](/components), or explore the full 151-tile interactive [Sink](/sink).

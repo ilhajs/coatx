@@ -1,0 +1,76 @@
+---
+title: Installation
+description: Add coatx to any framework — pick your setup below, or install manually with zero bundler plugin.
+---
+
+Add coatx to any framework in three steps: install the package, import the stylesheet, spread a recipe.
+
+## Pick your framework
+
+- [Plain HTML](/installation/html) — style native elements with zero JavaScript.
+- [React](/installation/react) — convert with `reactProps` from `coatx/react`.
+- [Preact](/installation/preact) — spread `{ class, style }` directly.
+- [Solid](/installation/solid) — spread `{ class, style }` directly.
+- [Vue](/installation/vue) — bind with `v-bind`.
+- [Svelte](/installation/svelte) — spread as component props.
+- [Astro](/installation/astro) — static markup plus hydrated islands.
+- [Ilha](/installation/ilha) — pair with `@ilha/ui-sdk` headless behaviors.
+
+Already compiling StyleX with `@stylexjs/babel-plugin`? See [StyleX compiler mode](/stylex) to compose tokens and style maps directly.
+
+## Manual installation
+
+Install `coatx` from npm:
+
+```bash
+bun add coatx
+```
+
+`@stylexjs/stylex` is the only runtime dependency. `coatx` has zero dependency on React, Ilha, or `@ilha/ui-sdk`.
+
+Import the pre-compiled stylesheet once at your app entry, apply a scoped theme, and spread recipe attributes onto any element:
+
+```tsx
+import "coatx/styles.css";
+import { button } from "coatx/button";
+import { theme } from "coatx/themes.stylex";
+
+export function Actions() {
+  return (
+    <div {...theme("dark")}>
+      <button type="button" {...button({ variant: "default" })}>
+        Save
+      </button>
+      <button type="button" {...button({ variant: "outline" })}>
+        Cancel
+      </button>
+    </div>
+  );
+}
+```
+
+No Babel plugin, no Vite plugin, and no PostCSS configuration are required.
+
+Every recipe and `theme()` emits `{ class, style }`, which works natively in HTML, Ilha, Preact, Solid, Vue, Svelte, and Astro. For **React**, convert with `reactProps` from `coatx/react` — see [React](/installation/react).
+
+Apps that already compile StyleX can import `coatx/tokens.stylex` and any module's `*Styles` map directly instead — see [StyleX compiler mode](/stylex).
+
+## CSS import order
+
+`coatx/styles.css` is fully layered (StyleX's standard `@layer priority1` … `priority7`), so any unlayered app CSS such as `.my-btn{padding-inline:2rem}` overrides it with no `!important`.
+
+With Tailwind v4, import coatx into a named layer and pin the order once, so coatx sits above Tailwind's preflight (`base`) and below `utilities`:
+
+```css
+@layer theme, base, coatx, components, utilities;
+@import "tailwindcss";
+@import "coatx/styles.css" layer(coatx);
+```
+
+- Without the `@layer` line, whichever stylesheet loads first declares its layers first: coatx-first lets Tailwind's preflight reset button padding and backgrounds, Tailwind-first puts coatx above your utilities.
+- Apps that compile their own StyleX: skip `layer(coatx)`, compile with `useLayers: true`, and see [StyleX compiler mode](/stylex) — your rules share coatx's priority layers.
+- No Tailwind? `import "coatx/styles.css"` is all you need.
+
+## Subpath exports
+
+Import from individual subpaths (`coatx/button`, `coatx/dialog`, `coatx/themes`, `coatx/tokens.stylex`, `coatx/react`) or from the root barrel (`coatx`). All published files under `dist/` are strictly MIT licensed.

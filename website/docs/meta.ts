@@ -1,5 +1,15 @@
 import { defineMeta } from "blume";
 
 export default defineMeta({
-  pages: ["index", "getting-started", "components"],
+  pages: [
+    "index",
+    "installation",
+    "theming",
+    "dark-mode",
+    "rtl",
+    "headless-ui",
+    "stylex",
+    "changelog",
+    "components",
+  ],
 });
