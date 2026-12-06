@@ -137,8 +137,7 @@ const sinkStylexIntegration = (): AstroIntegration => ({
 export default defineConfig({
   agents: { llmsTxt: true },
   deployment: {
-    base: "/coatx",
-    site: "https://ilhajs.github.io",
+    site: "https://coatx.ilha.build",
   },
   description:
     "Framework-neutral shadcn/ui styling ported to StyleX — ships pre-compiled atomic CSS, zero-compiler recipes, and composable StyleX tokens.",
