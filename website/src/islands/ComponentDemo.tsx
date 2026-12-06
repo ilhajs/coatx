@@ -1356,7 +1356,7 @@ function TabsDemo() {
           Default pill-style tabs from coatx/tabs.
         </TabsPanel>
         <TabsPanel value="tokens" {...tabsPanel()}>
-          Override colors via theme(mode, {colors}).
+          {"Override colors via theme(mode, { colors })."}
         </TabsPanel>
       </Tabs>
 
