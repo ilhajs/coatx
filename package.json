@@ -297,7 +297,7 @@
     "@types/react": "^19",
     "@ui-sdk/core": "0.1.0-beta.23",
     "effect": "^4.1.6",
-    "ilha": "^0.17.1",
+    "ilha": "^0.17.2",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "rimraf": "^6.1.4",

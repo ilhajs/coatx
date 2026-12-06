@@ -19,7 +19,7 @@
     "coatx": "file:..",
     "effect": "^4.1.6",
     "geist": "^1.9.2",
-    "ilha": "^0.17.1"
+    "ilha": "^0.17.2"
   },
   "devDependencies": {
     "@babel/core": "^7.28.0",

@@ -19,7 +19,7 @@
         "@types/react": "^19",
         "@ui-sdk/core": "0.1.0-beta.23",
         "effect": "^4.1.6",
-        "ilha": "^0.17.1",
+        "ilha": "^0.17.2",
         "oxfmt": "^0.80.0",
         "oxlint": "^1.95.0",
         "rimraf": "^6.1.4",
@@ -351,7 +351,7 @@
 
     "human-signals": ["human-signals@8.0.1", "", {}, "sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ=="],
 
-    "ilha": ["ilha@0.17.1", "", { "peerDependencies": { "effect": "^4.1.0" } }, "sha512-o5yB3VQ0GcMxaHJUJCd6HoHEBWDTAKGFt2iJCumPbWoh/J0VLO8l3RebkqCIKEtXmFjFlRvcTT+d1fop1tgKSg=="],
+    "ilha": ["ilha@0.17.2", "", { "peerDependencies": { "effect": "^4.1.0" } }, "sha512-gkr6E9SU7D2k8xVUDM97GA/fUueMCO9OqYIHsp8u2AV7OGzyQnBFf8NMrlrn1FYxcG0TO2/pRRUqQIVc7gZR3w=="],
 
     "is-extglob": ["is-extglob@2.1.1", "", {}, "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ=="],
 
