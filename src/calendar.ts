@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type CalendarPartOptions = CoatxExtraOptions;
@@ -276,47 +276,43 @@ export const calendarStyles = stylex.create({
 });
 
 /** Root shadcn/ui calendar surface (also pairs with `popover` for Date Picker). */
-export const calendar = (options: CalendarPartOptions = {}): CoatxAttrs =>
-  toAttrs([calendarStyles.root], options);
+export const calendar = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.root], options);
 
 /** Calendar month header bar. */
-export const calendarHeader = (options: CalendarPartOptions = {}): CoatxAttrs =>
-  toAttrs([calendarStyles.header], options);
+export const calendarHeader = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.header], options);
 
 /** Month + year heading slot. */
-export const calendarHeading = (
-  options: CalendarPartOptions = {}
-): CoatxAttrs => toAttrs([calendarStyles.heading], options);
+export const calendarHeading = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.heading], options);
 
 /** Previous/next month button cluster. */
-export const calendarNav = (options: CalendarPartOptions = {}): CoatxAttrs =>
-  toAttrs([calendarStyles.nav], options);
+export const calendarNav = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.nav], options);
 
 /** Previous/next month button. */
-export const calendarNavButton = (
-  options: CalendarPartOptions = {}
-): CoatxAttrs => toAttrs([calendarStyles.navButton], options);
+export const calendarNavButton = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.navButton], options);
 
 /** Calendar grid wrapper. */
-export const calendarGrid = (options: CalendarPartOptions = {}): CoatxAttrs =>
-  toAttrs([calendarStyles.grid], options);
+export const calendarGrid = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.grid], options);
 
 /** 7-column weekday header row. */
-export const calendarWeekdays = (
-  options: CalendarPartOptions = {}
-): CoatxAttrs => toAttrs([calendarStyles.weekdays], options);
+export const calendarWeekdays = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.weekdays], options);
 
 /** Individual weekday label cell (`Mo`, `Tu`, ...). */
-export const calendarWeekday = (
-  options: CalendarPartOptions = {}
-): CoatxAttrs => toAttrs([calendarStyles.weekday], options);
+export const calendarWeekday = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.weekday], options);
 
 /** 7-column week row. */
-export const calendarWeek = (options: CalendarPartOptions = {}): CoatxAttrs =>
-  toAttrs([calendarStyles.week], options);
+export const calendarWeek = (options: CalendarPartOptions = {}): string =>
+  cx([calendarStyles.week], options);
 
 /** Individual interactive day button with selected, today, outside, and range states. */
-export const calendarDay = (options: CalendarDayOptions = {}): CoatxAttrs => {
+export const calendarDay = (options: CalendarDayOptions = {}): string => {
   const {
     disabled = false,
     outside = false,
@@ -327,7 +323,7 @@ export const calendarDay = (options: CalendarDayOptions = {}): CoatxAttrs => {
     today = false,
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       calendarStyles.day,
       today && calendarStyles.dayToday,

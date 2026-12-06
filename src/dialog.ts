@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type DialogSize = "sm" | "default" | "lg" | "xl";
@@ -192,35 +192,32 @@ const sizeMap = {
 } as const;
 
 /** Dimmed full-screen modal backdrop (Dialog & AlertDialog). */
-export const dialogBackdrop = (options: DialogPartOptions = {}): CoatxAttrs =>
-  toAttrs([dialogStyles.backdrop], options);
+export const dialogBackdrop = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.backdrop], options);
 
 /** Centered modal dialog panel (Dialog & AlertDialog). */
-export const dialogContent = (
-  options: DialogContentOptions = {}
-): CoatxAttrs => {
+export const dialogContent = (options: DialogContentOptions = {}): string => {
   const { size = "default" } = options;
 
-  return toAttrs([dialogStyles.content, sizeMap[size]], options);
+  return cx([dialogStyles.content, sizeMap[size]], options);
 };
 
 /** Dialog header stack (title + description). */
-export const dialogHeader = (options: DialogPartOptions = {}): CoatxAttrs =>
-  toAttrs([dialogStyles.header], options);
+export const dialogHeader = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.header], options);
 
 /** Dialog footer action row. */
-export const dialogFooter = (options: DialogPartOptions = {}): CoatxAttrs =>
-  toAttrs([dialogStyles.footer], options);
+export const dialogFooter = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.footer], options);
 
 /** Dialog heading slot. */
-export const dialogTitle = (options: DialogPartOptions = {}): CoatxAttrs =>
-  toAttrs([dialogStyles.title], options);
+export const dialogTitle = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.title], options);
 
 /** Dialog body description slot. */
-export const dialogDescription = (
-  options: DialogPartOptions = {}
-): CoatxAttrs => toAttrs([dialogStyles.description], options);
+export const dialogDescription = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.description], options);
 
 /** Top-right dismiss icon button inside `dialogContent()`. */
-export const dialogClose = (options: DialogPartOptions = {}): CoatxAttrs =>
-  toAttrs([dialogStyles.close], options);
+export const dialogClose = (options: DialogPartOptions = {}): string =>
+  cx([dialogStyles.close], options);

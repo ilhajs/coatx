@@ -16,9 +16,9 @@ import {
 import { progress, progressIndicator, progressTrack } from "coatx/progress";
 
 export const UploadBar = () => (
-  <Progress aria-label="Upload" value={60} max={100} {...progress()}>
-    <ProgressTrack {...progressTrack()}>
-      <ProgressIndicator {...progressIndicator()} />
+  <Progress aria-label="Upload" value={60} max={100} class={progress()}>
+    <ProgressTrack class={progressTrack()}>
+      <ProgressIndicator class={progressIndicator()} />
     </ProgressTrack>
   </Progress>
 );

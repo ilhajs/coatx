@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
 export type TablePartOptions = CoatxExtraOptions;
@@ -88,43 +88,40 @@ export const tableStyles = stylex.create({
 });
 
 /** Horizontally scrollable table wrapper. */
-export const tableContainer = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.container], options);
+export const tableContainer = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.container], options);
 
 /** Semantic `<table>` recipe. */
-export const table = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.table], options);
+export const table = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.table], options);
 
 /** `<thead>` recipe. */
-export const tableHeader = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.header], options);
+export const tableHeader = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.header], options);
 
 /** `<tbody>` recipe. */
-export const tableBody = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.body], options);
+export const tableBody = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.body], options);
 
 /** `<tfoot>` recipe. */
-export const tableFooter = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.footer], options);
+export const tableFooter = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.footer], options);
 
 /** `<tr>` recipe with optional selected highlight. */
-export const tableRow = (options: TableRowOptions = {}): CoatxAttrs => {
+export const tableRow = (options: TableRowOptions = {}): string => {
   const { selected = false } = options;
 
-  return toAttrs(
-    [tableStyles.row, selected && tableStyles.rowSelected],
-    options
-  );
+  return cx([tableStyles.row, selected && tableStyles.rowSelected], options);
 };
 
 /** `<th>` column header cell recipe. */
-export const tableHead = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.head], options);
+export const tableHead = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.head], options);
 
 /** `<td>` data cell recipe. */
-export const tableCell = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.cell], options);
+export const tableCell = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.cell], options);
 
 /** `<caption>` recipe. */
-export const tableCaption = (options: TablePartOptions = {}): CoatxAttrs =>
-  toAttrs([tableStyles.caption], options);
+export const tableCaption = (options: TablePartOptions = {}): string =>
+  cx([tableStyles.caption], options);

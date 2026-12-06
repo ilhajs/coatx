@@ -61,6 +61,17 @@ coatx's pre-compiled `styles.css` is plain StyleX `useLayers: true` output: ever
 
 Do not compile your app with `useLayers: false` next to coatx. StyleX gives identical declarations identical class names, so your unlayered copy of an atom (say `border-width: 1px`) would outrank coatx's layered longhands (`border-bottom-width: 2px`) on the same element.
 
+Without a compiler, compose the same style maps with `cx()` from `coatx` — it returns a class string, so the result works as any framework's class attribute:
+
+```ts
+import { buttonStyles } from "coatx/button";
+import { cx } from "coatx";
+
+const primaryClass = cx([buttonStyles.base, buttonStyles.variantDefault]);
+```
+
+Every recipe is itself a thin wrapper around `cx()` with its option-to-style mapping, so hand-rolled `cx()` calls compose identically.
+
 Alongside Tailwind v4, put the StyleX layers between preflight and utilities:
 
 ```css

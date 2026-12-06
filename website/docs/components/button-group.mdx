@@ -16,13 +16,13 @@ import {
 } from "coatx/button-group";
 
 export const ToolbarGroup = () => (
-  <div {...buttonGroup()}>
-    <span {...buttonGroupText()}>Sort</span>
-    <button type="button" {...button({ size: "sm", variant: "outline" })}>
+  <div class={buttonGroup()}>
+    <span class={buttonGroupText()}>Sort</span>
+    <button type="button" class={button({ size: "sm", variant: "outline" })}>
       Newest
     </button>
-    <div {...buttonGroupSeparator()} />
-    <button type="button" {...button({ size: "sm", variant: "outline" })}>
+    <div class={buttonGroupSeparator()} />
+    <button type="button" class={button({ size: "sm", variant: "outline" })}>
       Popular
     </button>
   </div>

@@ -254,6 +254,7 @@ import { tabs, tabsList, tabsPanel, tabsTab } from "coatx/tabs";
 import { textarea } from "coatx/textarea";
 import {
   theme,
+  themeStyle,
   type ColorTokenOverrides,
   type ThemeMode,
 } from "coatx/themes.stylex";
@@ -425,28 +426,28 @@ function HeroDemo() {
 
   return (
     <div style="width:100%;max-width:440px">
-      <div {...card()}>
-        <div {...cardHeader()}>
-          <h3 {...cardTitle()}>Workspace Preferences</h3>
-          <p {...cardDescription()}>
+      <div class={card()}>
+        <div class={cardHeader()}>
+          <h3 class={cardTitle()}>Workspace Preferences</h3>
+          <p class={cardDescription()}>
             Styled with coatx recipes over @ilha/ui-sdk headless primitives.
           </p>
-          <div {...cardAction()}>
-            <span {...badge({ variant: "secondary" })}>v0.1</span>
+          <div class={cardAction()}>
+            <span class={badge({ variant: "secondary" })}>v0.1</span>
           </div>
         </div>
         <div
-          {...cardContent()}
+          class={cardContent()}
           style="display:flex;flex-direction:column;gap:14px"
         >
-          <div {...field()}>
-            <label {...fieldLabel()} for="hero-name">
+          <div class={field()}>
+            <label class={fieldLabel()} for="hero-name">
               Project name
             </label>
             <input
               id="hero-name"
               defaultValue="coatx-app"
-              {...input({ size: "sm" })}
+              class={input({ size: "sm" })}
             />
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -455,12 +456,12 @@ function HeroDemo() {
               aria-label="Tier"
               value={plan()}
               onValueChange={(v) => v && plan.set(v)}
-              {...segmentedControl()}
+              class={segmentedControl()}
             >
               <SegmentedControlItem
                 value="hobby"
                 class={(s) =>
-                  segmentedControlItem({ checked: s.checked, size: "sm" }).class
+                  segmentedControlItem({ checked: s.checked, size: "sm" })
                 }
               >
                 Hobby
@@ -468,7 +469,7 @@ function HeroDemo() {
               <SegmentedControlItem
                 value="studio"
                 class={(s) =>
-                  segmentedControlItem({ checked: s.checked, size: "sm" }).class
+                  segmentedControlItem({ checked: s.checked, size: "sm" })
                 }
               >
                 Studio
@@ -480,19 +481,17 @@ function HeroDemo() {
             <Switch
               checked={notifications()}
               onCheckedChange={(v) => notifications.set(v)}
-              class={(s) => switchRoot({ checked: s.checked }).class}
+              class={(s) => switchRoot({ checked: s.checked })}
             >
-              <SwitchThumb
-                class={(s) => switchThumb({ checked: s.checked }).class}
-              />
+              <SwitchThumb class={(s) => switchThumb({ checked: s.checked })} />
             </Switch>
           </label>
         </div>
-        <div {...cardFooter()} style="justify-content:flex-end;gap:8px">
-          <Button {...button({ size: "sm", variant: "outline" })}>
+        <div class={cardFooter()} style="justify-content:flex-end;gap:8px">
+          <Button class={button({ size: "sm", variant: "outline" })}>
             Cancel
           </Button>
-          <Button {...button({ size: "sm", variant: "default" })}>
+          <Button class={button({ size: "sm", variant: "default" })}>
             Save changes
           </Button>
         </div>
@@ -508,25 +507,29 @@ function ButtonDemo() {
     <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
         <Button
-          {...button({ variant: "default" })}
+          class={button({ variant: "default" })}
           onclick={() => count.update((n) => n + 1)}
         >
           Default {count() > 0 ? `(${count()})` : ""}
         </Button>
-        <Button {...button({ variant: "secondary" })}>Secondary</Button>
-        <Button {...button({ variant: "outline" })}>Outline</Button>
-        <Button {...button({ variant: "ghost" })}>Ghost</Button>
-        <Button {...button({ variant: "destructive" })}>Destructive</Button>
-        <Button {...button({ variant: "link" })}>Link</Button>
+        <Button class={button({ variant: "secondary" })}>Secondary</Button>
+        <Button class={button({ variant: "outline" })}>Outline</Button>
+        <Button class={button({ variant: "ghost" })}>Ghost</Button>
+        <Button class={button({ variant: "destructive" })}>Destructive</Button>
+        <Button class={button({ variant: "link" })}>Link</Button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center">
-        <Button {...button({ size: "xs", variant: "outline" })}>XS</Button>
-        <Button {...button({ size: "sm", variant: "outline" })}>Small</Button>
-        <Button {...button({ size: "default", variant: "outline" })}>
+        <Button class={button({ size: "xs", variant: "outline" })}>XS</Button>
+        <Button class={button({ size: "sm", variant: "outline" })}>
+          Small
+        </Button>
+        <Button class={button({ size: "default", variant: "outline" })}>
           Default
         </Button>
-        <Button {...button({ size: "lg", variant: "outline" })}>Large</Button>
-        <Button {...button({ disabled: true, variant: "default" })} disabled>
+        <Button class={button({ size: "lg", variant: "outline" })}>
+          Large
+        </Button>
+        <Button class={button({ disabled: true, variant: "default" })} disabled>
           Disabled
         </Button>
       </div>
@@ -537,20 +540,20 @@ function ButtonDemo() {
 function InputDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px">
-      <input type="email" placeholder="you@ilha.build" {...input()} />
-      <div {...inputGroup()}>
-        <span {...inputAddon()}>https://</span>
+      <input type="email" placeholder="you@ilha.build" class={input()} />
+      <div class={inputGroup()}>
+        <span class={inputAddon()}>https://</span>
         <input
           type="text"
           defaultValue="ilha.build"
-          {...input({ size: "sm" })}
+          class={input({ size: "sm" })}
         />
       </div>
       <input
         type="text"
         defaultValue="invalid-value"
         aria-invalid="true"
-        {...input({ invalid: true })}
+        class={input({ invalid: true })}
       />
     </div>
   );
@@ -562,7 +565,7 @@ function TextareaDemo() {
       <textarea
         rows={3}
         placeholder="Describe your component tokens or layout..."
-        {...textarea()}
+        class={textarea()}
       />
     </div>
   );
@@ -571,13 +574,13 @@ function TextareaDemo() {
 function LabelDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:300px">
-      <label {...label()} for="demo-label-input">
+      <label class={label()} for="demo-label-input">
         Display name
       </label>
       <input
         id="demo-label-input"
         placeholder="Ada Lovelace"
-        {...input({ size: "sm" })}
+        class={input({ size: "sm" })}
       />
     </div>
   );
@@ -589,20 +592,20 @@ function FieldDemo() {
 
   return (
     <div style="width:100%;max-width:340px">
-      <div {...field()}>
-        <label {...fieldLabel()} for="demo-field-email">
+      <div class={field()}>
+        <label class={fieldLabel()} for="demo-field-email">
           Email address
         </label>
         <input
           id="demo-field-email"
           value={email()}
           oninput={(e) => email.set(e.currentTarget.value)}
-          {...input({ invalid })}
+          class={input({ invalid })}
         />
         {invalid ? (
-          <p {...fieldError()}>Enter a valid email containing @.</p>
+          <p class={fieldError()}>Enter a valid email containing @.</p>
         ) : (
-          <p {...fieldDescription()}>
+          <p class={fieldDescription()}>
             Clear the @ symbol to preview the invalid field state.
           </p>
         )}
@@ -620,12 +623,12 @@ function CheckboxDemo() {
         checked={checked()}
         onCheckedChange={(v) => checked.set(v === true)}
         class={(s) =>
-          checkbox({ checked: s.checked, indeterminate: s.indeterminate }).class
+          checkbox({ checked: s.checked, indeterminate: s.indeterminate })
         }
       >
         <CheckboxIndicator
           keepMounted
-          class={(s) => checkboxIndicator({ checked: s.checked }).class}
+          class={(s) => checkboxIndicator({ checked: s.checked })}
         >
           ✓
         </CheckboxIndicator>
@@ -644,11 +647,9 @@ function SwitchDemo() {
         <Switch
           checked={on()}
           onCheckedChange={(v) => on.set(v)}
-          class={(s) => switchRoot({ checked: s.checked }).class}
+          class={(s) => switchRoot({ checked: s.checked })}
         >
-          <SwitchThumb
-            class={(s) => switchThumb({ checked: s.checked }).class}
-          />
+          <SwitchThumb class={(s) => switchThumb({ checked: s.checked })} />
         </Switch>
         Default
       </label>
@@ -656,10 +657,10 @@ function SwitchDemo() {
         <Switch
           checked={on()}
           onCheckedChange={(v) => on.set(v)}
-          class={(s) => switchRoot({ checked: s.checked, size: "sm" }).class}
+          class={(s) => switchRoot({ checked: s.checked, size: "sm" })}
         >
           <SwitchThumb
-            class={(s) => switchThumb({ checked: s.checked, size: "sm" }).class}
+            class={(s) => switchThumb({ checked: s.checked, size: "sm" })}
           />
         </Switch>
         Small
@@ -676,7 +677,7 @@ function RadioDemo() {
       aria-label="Distribution mode"
       value={mode()}
       onValueChange={(v) => v && mode.set(v)}
-      {...radioGroup()}
+      class={radioGroup()}
     >
       {[
         { id: "css", label: "Zero-compiler CSS (coatx/styles.css)" },
@@ -686,13 +687,10 @@ function RadioDemo() {
           key={opt.id}
           style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:0.875rem"
         >
-          <Radio
-            value={opt.id}
-            class={(s) => radio({ checked: s.checked }).class}
-          >
+          <Radio value={opt.id} class={(s) => radio({ checked: s.checked })}>
             <RadioIndicator
               keepMounted
-              class={(s) => radioIndicator({ checked: s.checked }).class}
+              class={(s) => radioIndicator({ checked: s.checked })}
             />
           </Radio>
           {opt.label}
@@ -705,10 +703,10 @@ function RadioDemo() {
 function SelectDemo() {
   return (
     <Select defaultValue="vega">
-      <SelectTrigger aria-label="Preset" {...selectTrigger()}>
-        <SelectValue {...selectValue()} />
+      <SelectTrigger aria-label="Preset" class={selectTrigger()}>
+        <SelectValue class={selectValue()} />
       </SelectTrigger>
-      <SelectContent {...selectContent()}>
+      <SelectContent class={selectContent()}>
         <SelectList>
           {[
             { id: "vega", label: "Neutral / Vega" },
@@ -744,12 +742,12 @@ function SliderDemo() {
       <Slider
         value={val()}
         onValueChange={(v) => val.set(v as number)}
-        {...slider()}
+        class={slider()}
       >
         <SliderControl style="width:100%;padding:6px 0;cursor:pointer">
-          <SliderTrack {...sliderTrack()}>
-            <SliderIndicator {...sliderRange()} />
-            <SliderThumb aria-label="Opacity" {...sliderThumb()} />
+          <SliderTrack class={sliderTrack()}>
+            <SliderIndicator class={sliderRange()} />
+            <SliderThumb aria-label="Opacity" class={sliderThumb()} />
           </SliderTrack>
         </SliderControl>
       </Slider>
@@ -766,15 +764,13 @@ function ToggleDemo() {
       aria-label="Formatting"
       value={active()}
       onValueChange={(v) => active.set(v)}
-      {...toggleGroup()}
+      class={toggleGroup()}
     >
       {["bold", "italic", "underline"].map((mark) => (
         <Toggle
           key={mark}
           value={mark}
-          class={(s) =>
-            toggle({ pressed: s.pressed, variant: "outline" }).class
-          }
+          class={(s) => toggle({ pressed: s.pressed, variant: "outline" })}
         >
           {mark[0]?.toUpperCase()}
           {mark.slice(1)}
@@ -792,13 +788,13 @@ function SegmentedControlDemo() {
       aria-label="Layout view"
       value={view()}
       onValueChange={(v) => v && view.set(v)}
-      {...segmentedControl()}
+      class={segmentedControl()}
     >
       {["list", "grid", "board"].map((opt) => (
         <SegmentedControlItem
           key={opt}
           value={opt}
-          class={(s) => segmentedControlItem({ checked: s.checked }).class}
+          class={(s) => segmentedControlItem({ checked: s.checked })}
         >
           {opt[0]?.toUpperCase()}
           {opt.slice(1)}
@@ -811,21 +807,23 @@ function SegmentedControlDemo() {
 function CardDemo() {
   return (
     <div style="width:100%;max-width:360px">
-      <div {...card()}>
-        <div {...cardHeader()}>
-          <h3 {...cardTitle()}>Deploy preview</h3>
-          <p {...cardDescription()}>
+      <div class={card()}>
+        <div class={cardHeader()}>
+          <h3 class={cardTitle()}>Deploy preview</h3>
+          <p class={cardDescription()}>
             Ship atomic CSS without bundling a compiler plugin.
           </p>
         </div>
-        <div {...cardContent()}>
+        <div class={cardContent()}>
           <p style="margin:0;font-size:0.875rem">
             dist/styles.css is 38.1 kB uncompressed across all 51 modules.
           </p>
         </div>
-        <div {...cardFooter()} style="justify-content:flex-end;gap:8px">
-          <Button {...button({ size: "sm", variant: "ghost" })}>Inspect</Button>
-          <Button {...button({ size: "sm" })}>Deploy</Button>
+        <div class={cardFooter()} style="justify-content:flex-end;gap:8px">
+          <Button class={button({ size: "sm", variant: "ghost" })}>
+            Inspect
+          </Button>
+          <Button class={button({ size: "sm" })}>Deploy</Button>
         </div>
       </div>
     </div>
@@ -835,10 +833,10 @@ function CardDemo() {
 function BadgeDemo() {
   return (
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-      <span {...badge()}>Default</span>
-      <span {...badge({ variant: "secondary" })}>Secondary</span>
-      <span {...badge({ variant: "outline" })}>Outline</span>
-      <span {...badge({ variant: "destructive" })}>Destructive</span>
+      <span class={badge()}>Default</span>
+      <span class={badge({ variant: "secondary" })}>Secondary</span>
+      <span class={badge({ variant: "outline" })}>Outline</span>
+      <span class={badge({ variant: "destructive" })}>Destructive</span>
     </div>
   );
 }
@@ -850,12 +848,12 @@ function SeparatorDemo() {
       <p style="margin:4px 0 12px;font-size:0.8125rem;opacity:0.75">
         shadcn/ui tokens and recipes ported to StyleX.
       </p>
-      <div {...separator()} />
+      <div class={separator()} />
       <div style="display:flex;align-items:center;gap:12px;height:20px;margin-top:12px;font-size:0.8125rem">
         <span>Docs</span>
-        <div {...separator({ orientation: "vertical" })} />
+        <div class={separator({ orientation: "vertical" })} />
         <span>Components</span>
-        <div {...separator({ orientation: "vertical" })} />
+        <div class={separator({ orientation: "vertical" })} />
         <span>Sink</span>
       </div>
     </div>
@@ -865,16 +863,16 @@ function SeparatorDemo() {
 function AlertDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px">
-      <div {...alert()}>
-        <p {...alertTitle()}>Dual-mode build</p>
-        <p {...alertDescription()}>
+      <div class={alert()}>
+        <p class={alertTitle()}>Dual-mode build</p>
+        <p class={alertDescription()}>
           Import coatx/styles.css for zero-compiler apps or compose StyleX maps
           directly.
         </p>
       </div>
-      <div {...alert({ variant: "destructive" })}>
-        <p {...alertTitle()}>Missing stylesheet</p>
-        <p {...alertDescription()}>
+      <div class={alert({ variant: "destructive" })}>
+        <p class={alertTitle()}>Missing stylesheet</p>
+        <p class={alertDescription()}>
           Include coatx/styles.css once at your application root.
         </p>
       </div>
@@ -885,14 +883,14 @@ function AlertDemo() {
 function AvatarDemo() {
   return (
     <div style="display:flex;align-items:center;gap:12px">
-      <Avatar {...avatar({ size: "sm" })}>
-        <AvatarFallback {...avatarFallback()}>SM</AvatarFallback>
+      <Avatar class={avatar({ size: "sm" })}>
+        <AvatarFallback class={avatarFallback()}>SM</AvatarFallback>
       </Avatar>
-      <Avatar {...avatar({ size: "default" })}>
-        <AvatarFallback {...avatarFallback()}>CX</AvatarFallback>
+      <Avatar class={avatar({ size: "default" })}>
+        <AvatarFallback class={avatarFallback()}>CX</AvatarFallback>
       </Avatar>
-      <Avatar {...avatar({ size: "lg" })}>
-        <AvatarFallback {...avatarFallback()}>LG</AvatarFallback>
+      <Avatar class={avatar({ size: "lg" })}>
+        <AvatarFallback class={avatarFallback()}>LG</AvatarFallback>
       </Avatar>
     </div>
   );
@@ -901,16 +899,16 @@ function AvatarDemo() {
 function KbdDemo() {
   return (
     <div style="display:flex;align-items:center;gap:16px">
-      <span {...kbdGroup()}>
-        <kbd {...kbd()}>⌘</kbd>
-        <kbd {...kbd()}>K</kbd>
+      <span class={kbdGroup()}>
+        <kbd class={kbd()}>⌘</kbd>
+        <kbd class={kbd()}>K</kbd>
       </span>
-      <span {...kbdGroup()}>
-        <kbd {...kbd()}>⇧</kbd>
-        <kbd {...kbd()}>⌘</kbd>
-        <kbd {...kbd()}>P</kbd>
+      <span class={kbdGroup()}>
+        <kbd class={kbd()}>⇧</kbd>
+        <kbd class={kbd()}>⌘</kbd>
+        <kbd class={kbd()}>P</kbd>
       </span>
-      <kbd {...kbd()}>Esc</kbd>
+      <kbd class={kbd()}>Esc</kbd>
     </div>
   );
 }
@@ -920,24 +918,26 @@ function ProgressDemo() {
 
   return (
     <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px">
-      <Progress value={pct()} max={100} {...progress()}>
+      <Progress value={pct()} max={100} class={progress()}>
         <div style="display:flex;justify-content:space-between">
-          <ProgressLabel {...progressLabel()}>Compiling StyleX</ProgressLabel>
-          <ProgressValue {...progressValue()} />
+          <ProgressLabel class={progressLabel()}>
+            Compiling StyleX
+          </ProgressLabel>
+          <ProgressValue class={progressValue()} />
         </div>
-        <ProgressTrack {...progressTrack()}>
-          <ProgressIndicator {...progressIndicator()} />
+        <ProgressTrack class={progressTrack()}>
+          <ProgressIndicator class={progressIndicator()} />
         </ProgressTrack>
       </Progress>
       <div style="display:flex;gap:8px">
         <Button
-          {...button({ size: "xs", variant: "outline" })}
+          class={button({ size: "xs", variant: "outline" })}
           onclick={() => pct.update((v) => Math.max(0, v - 15))}
         >
           -15%
         </Button>
         <Button
-          {...button({ size: "xs", variant: "outline" })}
+          class={button({ size: "xs", variant: "outline" })}
           onclick={() => pct.update((v) => Math.min(100, v + 15))}
         >
           +15%
@@ -950,10 +950,10 @@ function ProgressDemo() {
 function ScrollAreaDemo() {
   return (
     <ScrollArea
-      {...scrollArea()}
+      class={scrollArea()}
       style="height:140px;width:100%;max-width:300px;border:1px solid currentColor;border-radius:8px"
     >
-      <ScrollAreaViewport {...scrollAreaViewport()} style="padding:12px">
+      <ScrollAreaViewport class={scrollAreaViewport()} style="padding:12px">
         {Array.from({ length: 12 }, (_, idx) => (
           <div
             key={idx}
@@ -965,9 +965,9 @@ function ScrollAreaDemo() {
       </ScrollAreaViewport>
       <ScrollAreaScrollbar
         orientation="vertical"
-        {...scrollAreaScrollbar({ orientation: "vertical" })}
+        class={scrollAreaScrollbar({ orientation: "vertical" })}
       >
-        <ScrollAreaThumb {...scrollAreaThumb()} />
+        <ScrollAreaThumb class={scrollAreaThumb()} />
       </ScrollAreaScrollbar>
     </ScrollArea>
   );
@@ -977,12 +977,12 @@ function SkeletonDemo() {
   return (
     <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:300px">
       <div
-        {...skeleton()}
+        class={skeleton()}
         style="width:40px;height:40px;border-radius:9999px"
       />
       <div style="display:flex;flex-direction:column;gap:8px;flex:1">
-        <div {...skeleton()} style="height:14px;width:75%" />
-        <div {...skeleton()} style="height:12px;width:50%" />
+        <div class={skeleton()} style="height:14px;width:75%" />
+        <div class={skeleton()} style="height:12px;width:50%" />
       </div>
     </div>
   );
@@ -993,33 +993,33 @@ function TableDemo() {
   const rows = [
     { file: "styles.css", kind: "Atomic CSS", size: "38.1 kB" },
     { file: "tokens.stylex", kind: "VarGroup", size: "1.9 kB" },
-    { file: "themes.stylex", kind: "Light / Dark", size: "3.6 kB" },
+    { file: "themes.stylex", kind: "Light / Dark", size: "3.5 kB" },
   ];
 
   return (
-    <div {...tableContainer()} style="max-width:460px">
-      <table {...table()}>
-        <caption {...tableCaption()}>
+    <div class={tableContainer()} style="max-width:460px">
+      <table class={table()}>
+        <caption class={tableCaption()}>
           Click any row to toggle selection.
         </caption>
-        <thead {...tableHeader()}>
-          <tr {...tableRow()}>
-            <th {...tableHead()}>Export</th>
-            <th {...tableHead()}>Kind</th>
-            <th {...tableHead()}>Size</th>
+        <thead class={tableHeader()}>
+          <tr class={tableRow()}>
+            <th class={tableHead()}>Export</th>
+            <th class={tableHead()}>Kind</th>
+            <th class={tableHead()}>Size</th>
           </tr>
         </thead>
-        <tbody {...tableBody()}>
+        <tbody class={tableBody()}>
           {rows.map((r) => (
             <tr
               key={r.file}
-              {...tableRow({ selected: selected() === r.file })}
+              class={tableRow({ selected: selected() === r.file })}
               style="cursor:pointer"
               onclick={() => selected.set(r.file)}
             >
-              <td {...tableCell()}>{r.file}</td>
-              <td {...tableCell()}>{r.kind}</td>
-              <td {...tableCell()}>{r.size}</td>
+              <td class={tableCell()}>{r.file}</td>
+              <td class={tableCell()}>{r.kind}</td>
+              <td class={tableCell()}>{r.size}</td>
             </tr>
           ))}
         </tbody>
@@ -1034,29 +1034,29 @@ function DialogDemo() {
   return (
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
       <Dialog>
-        <DialogTrigger {...button({ variant: "outline" })}>
+        <DialogTrigger class={button({ variant: "outline" })}>
           Open dialog
         </DialogTrigger>
-        <DialogBackdrop {...dialogBackdrop()} />
-        <DialogContent {...dialogContent({ size: "sm" })}>
-          <div {...dialogHeader()}>
-            <DialogTitle {...dialogTitle()}>Edit profile</DialogTitle>
-            <DialogDescription {...dialogDescription()}>
+        <DialogBackdrop class={dialogBackdrop()} />
+        <DialogContent class={dialogContent({ size: "sm" })}>
+          <div class={dialogHeader()}>
+            <DialogTitle class={dialogTitle()}>Edit profile</DialogTitle>
+            <DialogDescription class={dialogDescription()}>
               Press Escape or click outside to close this modal dialog.
             </DialogDescription>
           </div>
-          <div {...dialogFooter()}>
-            <DialogClose {...button({ size: "sm", variant: "outline" })}>
+          <div class={dialogFooter()}>
+            <DialogClose class={button({ size: "sm", variant: "outline" })}>
               Cancel
             </DialogClose>
             <DialogClose
-              {...button({ size: "sm" })}
+              class={button({ size: "sm" })}
               onclick={() => status.set("Profile saved")}
             >
               Save changes
             </DialogClose>
           </div>
-          <DialogClose aria-label="Close" {...dialogClose()}>
+          <DialogClose aria-label="Close" class={dialogClose()}>
             ×
           </DialogClose>
         </DialogContent>
@@ -1069,27 +1069,29 @@ function DialogDemo() {
           }
         }}
       >
-        <AlertDialogTrigger {...button({ variant: "destructive" })}>
+        <AlertDialogTrigger class={button({ variant: "destructive" })}>
           Alert dialog
         </AlertDialogTrigger>
-        <AlertDialogBackdrop {...dialogBackdrop()} />
-        <AlertDialogContent {...dialogContent({ size: "sm" })}>
-          <div {...dialogHeader()}>
-            <AlertDialogTitle {...dialogTitle()}>
+        <AlertDialogBackdrop class={dialogBackdrop()} />
+        <AlertDialogContent class={dialogContent({ size: "sm" })}>
+          <div class={dialogHeader()}>
+            <AlertDialogTitle class={dialogTitle()}>
               Are you absolutely sure?
             </AlertDialogTitle>
-            <AlertDialogDescription {...dialogDescription()}>
+            <AlertDialogDescription class={dialogDescription()}>
               Alert dialogs require an explicit choice and cannot be dismissed
               by clicking the backdrop.
             </AlertDialogDescription>
           </div>
-          <div {...dialogFooter()}>
-            <AlertDialogClose {...button({ size: "sm", variant: "outline" })}>
+          <div class={dialogFooter()}>
+            <AlertDialogClose
+              class={button({ size: "sm", variant: "outline" })}
+            >
               Cancel
             </AlertDialogClose>
             <AlertDialogClose
               action={() => status.set("Workspace deleted")}
-              {...button({ size: "sm", variant: "destructive" })}
+              class={button({ size: "sm", variant: "destructive" })}
             >
               Continue
             </AlertDialogClose>
@@ -1109,22 +1111,22 @@ function SheetDemo() {
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
       {sides.map((s) => (
         <Drawer key={s} side={s}>
-          <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+          <DrawerTrigger class={button({ size: "sm", variant: "outline" })}>
             Open {s}
           </DrawerTrigger>
-          <DrawerBackdrop {...sheetBackdrop()} />
-          <DrawerContent {...sheetContent({ side: s })}>
-            <div {...sheetHeader()}>
-              <DrawerTitle {...sheetTitle()}>Sheet ({s})</DrawerTitle>
-              <DrawerDescription {...sheetDescription()}>
+          <DrawerBackdrop class={sheetBackdrop()} />
+          <DrawerContent class={sheetContent({ side: s })}>
+            <div class={sheetHeader()}>
+              <DrawerTitle class={sheetTitle()}>Sheet ({s})</DrawerTitle>
+              <DrawerDescription class={sheetDescription()}>
                 Real modal sheet via @ilha/ui-sdk/drawer with Escape, focus
                 trap, and backdrop dismiss.
               </DrawerDescription>
             </div>
-            <div {...sheetFooter()}>
-              <DrawerClose {...button({ size: "sm" })}>Done</DrawerClose>
+            <div class={sheetFooter()}>
+              <DrawerClose class={button({ size: "sm" })}>Done</DrawerClose>
             </div>
-            <DrawerClose aria-label="Close" {...sheetClose()}>
+            <DrawerClose aria-label="Close" class={sheetClose()}>
               ×
             </DrawerClose>
           </DrawerContent>
@@ -1137,12 +1139,12 @@ function SheetDemo() {
 function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger {...button({ variant: "outline" })}>
+      <PopoverTrigger class={button({ variant: "outline" })}>
         Open popover
       </PopoverTrigger>
-      <PopoverContent {...popoverContent()}>
-        <PopoverTitle {...popoverTitle()}>Token scope</PopoverTitle>
-        <PopoverDescription {...popoverDescription()}>
+      <PopoverContent class={popoverContent()}>
+        <PopoverTitle class={popoverTitle()}>Token scope</PopoverTitle>
+        <PopoverDescription class={popoverDescription()}>
           Popovers automatically inherit the active coatx theme variables.
         </PopoverDescription>
       </PopoverContent>
@@ -1153,10 +1155,10 @@ function PopoverDemo() {
 function TooltipDemo() {
   return (
     <Tooltip>
-      <TooltipTrigger {...button({ variant: "outline" })}>
+      <TooltipTrigger class={button({ variant: "outline" })}>
         Hover or focus me
       </TooltipTrigger>
-      <TooltipContent {...tooltipContent()}>
+      <TooltipContent class={tooltipContent()}>
         Zero global CSS reset
       </TooltipContent>
     </Tooltip>
@@ -1168,12 +1170,12 @@ function HoverCardDemo() {
     <HoverCard delay={200}>
       <HoverCardTrigger
         href="#coatx"
-        {...button({ size: "sm", variant: "link" })}
+        class={button({ size: "sm", variant: "link" })}
         onclick={(e: MouseEvent) => e.preventDefault()}
       >
         Hover or focus @ilhajs/coatx
       </HoverCardTrigger>
-      <HoverCardContent sideOffset={8} {...hoverCardContent()}>
+      <HoverCardContent sideOffset={8} class={hoverCardContent()}>
         <div style="font-weight:600;margin-bottom:4px">coatx</div>
         <p style="margin:0;font-size:0.8125rem;opacity:0.75">
           Framework-neutral shadcn/ui styling ported to StyleX. Opens on hover
@@ -1224,7 +1226,7 @@ function ToastDemo() {
 
   const renderBadge = (type: string) => {
     if (type === "loading") {
-      return <span aria-hidden="true" {...spinner({ size: "sm" })} />;
+      return <span aria-hidden="true" class={spinner({ size: "sm" })} />;
     }
     if (type === "success") {
       return <span aria-hidden="true">✓</span>;
@@ -1246,13 +1248,13 @@ function ToastDemo() {
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
         <Button
-          {...button({ size: "sm", variant: "outline" })}
+          class={button({ size: "sm", variant: "outline" })}
           onclick={showDefault}
         >
           Show Toast
         </Button>
         <Button
-          {...button({ size: "sm", variant: "outline" })}
+          class={button({ size: "sm", variant: "outline" })}
           onclick={() =>
             demoToaster.success("Event has been created.", {
               description: "Synced across all devices.",
@@ -1262,7 +1264,7 @@ function ToastDemo() {
           Success
         </Button>
         <Button
-          {...button({ size: "sm", variant: "outline" })}
+          class={button({ size: "sm", variant: "outline" })}
           onclick={() =>
             demoToaster.info("Arrive 10 minutes before the event.")
           }
@@ -1270,7 +1272,7 @@ function ToastDemo() {
           Info
         </Button>
         <Button
-          {...button({ size: "sm", variant: "outline" })}
+          class={button({ size: "sm", variant: "outline" })}
           onclick={() =>
             demoToaster.warning("The event cannot start before 8:00 AM.")
           }
@@ -1278,7 +1280,7 @@ function ToastDemo() {
           Warning
         </Button>
         <Button
-          {...button({ size: "sm", variant: "outline" })}
+          class={button({ size: "sm", variant: "outline" })}
           onclick={() =>
             demoToaster.error("The event could not be created.", {
               priority: "assertive",
@@ -1287,7 +1289,7 @@ function ToastDemo() {
         >
           Error
         </Button>
-        <Button {...button({ size: "sm" })} onclick={showPromise}>
+        <Button class={button({ size: "sm" })} onclick={showPromise}>
           Promise
         </Button>
       </div>
@@ -1298,9 +1300,7 @@ function ToastDemo() {
         side="bottom"
         align="end"
         maxVisible={3}
-        class={(s) =>
-          toastRegion({ expanded: s.expanded, stacked: true }).class
-        }
+        class={(s) => toastRegion({ expanded: s.expanded, stacked: true })}
       >
         {(_data, item) => (
           <Toast
@@ -1311,19 +1311,19 @@ function ToastDemo() {
                 leaving: s.leaving,
                 stacked: true,
                 variant: s.type,
-              }).class
+              })
             }
           >
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
               {renderBadge(item.toast.type)}
               <div style="min-width:0">
-                <ToastTitle {...toastTitle()} />
-                <ToastDescription {...toastDescription()} />
+                <ToastTitle class={toastTitle()} />
+                <ToastDescription class={toastDescription()} />
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-              {item.toast.action && <ToastAction {...toastAction()} />}
-              <ToastClose aria-label="Dismiss" {...toastClose()}>
+              {item.toast.action && <ToastAction class={toastAction()} />}
+              <ToastClose aria-label="Dismiss" class={toastClose()}>
                 ×
               </ToastClose>
             </div>
@@ -1337,52 +1337,48 @@ function ToastDemo() {
 function TabsDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:18px;width:100%;max-width:380px">
-      <Tabs defaultValue="account" {...tabs()}>
-        <TabsList {...tabsList()}>
+      <Tabs defaultValue="account" class={tabs()}>
+        <TabsList class={tabsList()}>
           <TabsTab
             value="account"
-            class={(s) => tabsTab({ selected: s.selected }).class}
+            class={(s) => tabsTab({ selected: s.selected })}
           >
             Account
           </TabsTab>
           <TabsTab
             value="tokens"
-            class={(s) => tabsTab({ selected: s.selected }).class}
+            class={(s) => tabsTab({ selected: s.selected })}
           >
             Tokens
           </TabsTab>
         </TabsList>
-        <TabsPanel value="account" {...tabsPanel()}>
+        <TabsPanel value="account" class={tabsPanel()}>
           Default pill-style tabs from coatx/tabs.
         </TabsPanel>
-        <TabsPanel value="tokens" {...tabsPanel()}>
-          {"Override colors via theme(mode, { colors })."}
+        <TabsPanel value="tokens" class={tabsPanel()}>
+          {"Override tokens with themeStyle({ colors })."}
         </TabsPanel>
       </Tabs>
 
-      <Tabs defaultValue="css" {...tabs()}>
-        <TabsList {...tabsList({ variant: "line" })}>
+      <Tabs defaultValue="css" class={tabs()}>
+        <TabsList class={tabsList({ variant: "line" })}>
           <TabsTab
             value="css"
-            class={(s) =>
-              tabsTab({ selected: s.selected, variant: "line" }).class
-            }
+            class={(s) => tabsTab({ selected: s.selected, variant: "line" })}
           >
             Zero-compiler
           </TabsTab>
           <TabsTab
             value="stylex"
-            class={(s) =>
-              tabsTab({ selected: s.selected, variant: "line" }).class
-            }
+            class={(s) => tabsTab({ selected: s.selected, variant: "line" })}
           >
             StyleX
           </TabsTab>
         </TabsList>
-        <TabsPanel value="css" {...tabsPanel()}>
+        <TabsPanel value="css" class={tabsPanel()}>
           Line-variant tabs with bottom active indicator.
         </TabsPanel>
-        <TabsPanel value="stylex" {...tabsPanel()}>
+        <TabsPanel value="stylex" class={tabsPanel()}>
           Compose directly with tabsStyles in StyleX apps.
         </TabsPanel>
       </Tabs>
@@ -1396,60 +1392,56 @@ function MenuDemo() {
 
   return (
     <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-      <Menubar aria-label="Editor" {...menubar()}>
+      <Menubar aria-label="Editor" class={menubar()}>
         <Menu>
-          <MenuTrigger class={(s) => menubarTrigger({ active: s.open }).class}>
+          <MenuTrigger class={(s) => menubarTrigger({ active: s.open })}>
             File
           </MenuTrigger>
-          <MenuContent {...menuContent()}>
+          <MenuContent class={menuContent()}>
             <MenuItem
               onSelect={() => last.set("New tab")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              New Tab <MenuShortcut {...menuShortcut()}>⌘T</MenuShortcut>
+              New Tab <MenuShortcut class={menuShortcut()}>⌘T</MenuShortcut>
             </MenuItem>
             <MenuSub>
-              <MenuSubTrigger
-                class={(s) => menuSubTrigger({ open: s.open }).class}
-              >
+              <MenuSubTrigger class={(s) => menuSubTrigger({ open: s.open })}>
                 Share <span style="margin-left:auto">›</span>
               </MenuSubTrigger>
-              <MenuSubContent {...menuContent()}>
+              <MenuSubContent class={menuContent()}>
                 <MenuItem
                   onSelect={() => last.set("Copy link")}
-                  class={(s) => menuItem({ highlighted: s.highlighted }).class}
+                  class={(s) => menuItem({ highlighted: s.highlighted })}
                 >
                   Copy link
                 </MenuItem>
                 <MenuItem
                   onSelect={() => last.set("Email")}
-                  class={(s) => menuItem({ highlighted: s.highlighted }).class}
+                  class={(s) => menuItem({ highlighted: s.highlighted })}
                 >
                   Email
                 </MenuItem>
               </MenuSubContent>
             </MenuSub>
-            <MenuSeparator {...menuSeparator()} />
+            <MenuSeparator class={menuSeparator()} />
             <MenuItem
               onSelect={() => last.set("Print")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              Print <MenuShortcut {...menuShortcut()}>⌘P</MenuShortcut>
+              Print <MenuShortcut class={menuShortcut()}>⌘P</MenuShortcut>
             </MenuItem>
           </MenuContent>
         </Menu>
 
         <Menu>
-          <MenuTrigger class={(s) => menubarTrigger({ active: s.open }).class}>
+          <MenuTrigger class={(s) => menubarTrigger({ active: s.open })}>
             View
           </MenuTrigger>
-          <MenuContent {...menuContent()}>
+          <MenuContent class={menuContent()}>
             <MenuCheckboxItem
               checked={showToolbar()}
               onCheckedChange={(v) => showToolbar.set(v)}
-              class={(s) =>
-                menuCheckboxItem({ highlighted: s.highlighted }).class
-              }
+              class={(s) => menuCheckboxItem({ highlighted: s.highlighted })}
             >
               <MenuItemIndicator style="position:absolute;left:8px">
                 ✓
@@ -1462,23 +1454,23 @@ function MenuDemo() {
 
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
         <Menu>
-          <MenuTrigger {...button({ size: "sm", variant: "outline" })}>
+          <MenuTrigger class={button({ size: "sm", variant: "outline" })}>
             Dropdown ({last()})
           </MenuTrigger>
-          <MenuContent {...menuContent()}>
+          <MenuContent class={menuContent()}>
             <MenuItem
               onSelect={() => last.set("Duplicate")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              Duplicate <MenuShortcut {...menuShortcut()}>⌘D</MenuShortcut>
+              Duplicate <MenuShortcut class={menuShortcut()}>⌘D</MenuShortcut>
             </MenuItem>
             <MenuItem
               onSelect={() => last.set("Archive")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              Archive <MenuShortcut {...menuShortcut()}>⌘E</MenuShortcut>
+              Archive <MenuShortcut class={menuShortcut()}>⌘E</MenuShortcut>
             </MenuItem>
-            <MenuSeparator {...menuSeparator()} />
+            <MenuSeparator class={menuSeparator()} />
             <MenuItem
               onSelect={() => last.set("Delete")}
               class={(s) =>
@@ -1486,7 +1478,7 @@ function MenuDemo() {
                   .class
               }
             >
-              Delete <MenuShortcut {...menuShortcut()}>⌫</MenuShortcut>
+              Delete <MenuShortcut class={menuShortcut()}>⌫</MenuShortcut>
             </MenuItem>
           </MenuContent>
         </Menu>
@@ -1495,18 +1487,18 @@ function MenuDemo() {
           <MenuContextTrigger style="border:1px dashed oklch(0.5 0 0 / 0.35);border-radius:8px;padding:8px 14px;font-size:0.8125rem;cursor:context-menu;user-select:none">
             Right-click here (Context Menu)
           </MenuContextTrigger>
-          <MenuContent {...menuContent()}>
+          <MenuContent class={menuContent()}>
             <MenuItem
               onSelect={() => last.set("Back")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              Back <MenuShortcut {...menuShortcut()}>⌘[</MenuShortcut>
+              Back <MenuShortcut class={menuShortcut()}>⌘[</MenuShortcut>
             </MenuItem>
             <MenuItem
               onSelect={() => last.set("Reload")}
-              class={(s) => menuItem({ highlighted: s.highlighted }).class}
+              class={(s) => menuItem({ highlighted: s.highlighted })}
             >
-              Reload <MenuShortcut {...menuShortcut()}>⌘R</MenuShortcut>
+              Reload <MenuShortcut class={menuShortcut()}>⌘R</MenuShortcut>
             </MenuItem>
           </MenuContent>
         </Menu>
@@ -1518,29 +1510,25 @@ function MenuDemo() {
 function AccordionDemo() {
   return (
     <div style="width:100%;max-width:400px">
-      <Accordion defaultValue={["q1"]} {...accordion()}>
-        <AccordionItem value="q1" {...accordionItem()}>
-          <AccordionHeader {...accordionHeader()}>
-            <AccordionTrigger
-              class={(s) => accordionTrigger({ open: s.open }).class}
-            >
+      <Accordion defaultValue={["q1"]} class={accordion()}>
+        <AccordionItem value="q1" class={accordionItem()}>
+          <AccordionHeader class={accordionHeader()}>
+            <AccordionTrigger class={(s) => accordionTrigger({ open: s.open })}>
               Does coatx require a StyleX plugin?
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionPanel {...accordionContent()}>
-            No. Import coatx/styles.css once and spread recipe attributes onto
-            any HTML element or @ilha/ui-sdk part.
+          <AccordionPanel class={accordionContent()}>
+            No. Import coatx/styles.css once and pass each recipe class string
+            to the class of any HTML element or @ilha/ui-sdk part.
           </AccordionPanel>
         </AccordionItem>
-        <AccordionItem value="q2" {...accordionItem()}>
-          <AccordionHeader {...accordionHeader()}>
-            <AccordionTrigger
-              class={(s) => accordionTrigger({ open: s.open }).class}
-            >
+        <AccordionItem value="q2" class={accordionItem()}>
+          <AccordionHeader class={accordionHeader()}>
+            <AccordionTrigger class={(s) => accordionTrigger({ open: s.open })}>
               Can StyleX apps still compose styles?
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionPanel {...accordionContent()}>
+          <AccordionPanel class={accordionContent()}>
             Yes — every module exports its compiled StyleX map plus
             tokens.stylex with matching CSS variable hashes.
           </AccordionPanel>
@@ -1553,40 +1541,40 @@ function AccordionDemo() {
 function CommandDemo() {
   return (
     <div style="width:100%;max-width:360px">
-      <Command {...command()}>
-        <div {...commandInputWrapper()}>
+      <Command class={command()}>
+        <div class={commandInputWrapper()}>
           <CommandInput
             aria-label="Search commands"
             placeholder="Type a command or search..."
-            {...commandInput()}
+            class={commandInput()}
           />
         </div>
-        <CommandList {...commandList()}>
-          <CommandGroup {...commandGroup()}>
-            <CommandGroupLabel {...commandGroupHeading()}>
+        <CommandList class={commandList()}>
+          <CommandGroup class={commandGroup()}>
+            <CommandGroupLabel class={commandGroupHeading()}>
               Suggestions
             </CommandGroupLabel>
             <CommandItem
               value="button"
-              class={(s) => commandItem({ highlighted: s.highlighted }).class}
+              class={(s) => commandItem({ highlighted: s.highlighted })}
             >
-              Button <span {...commandShortcut()}>⌘B</span>
+              Button <span class={commandShortcut()}>⌘B</span>
             </CommandItem>
             <CommandItem
               value="dialog"
-              class={(s) => commandItem({ highlighted: s.highlighted }).class}
+              class={(s) => commandItem({ highlighted: s.highlighted })}
             >
-              Dialog <span {...commandShortcut()}>⌘D</span>
+              Dialog <span class={commandShortcut()}>⌘D</span>
             </CommandItem>
             <CommandItem
               value="theming"
-              class={(s) => commandItem({ highlighted: s.highlighted }).class}
+              class={(s) => commandItem({ highlighted: s.highlighted })}
             >
-              Theming <span {...commandShortcut()}>⌘T</span>
+              Theming <span class={commandShortcut()}>⌘T</span>
             </CommandItem>
           </CommandGroup>
         </CommandList>
-        <CommandEmpty {...commandEmpty()}>No results found.</CommandEmpty>
+        <CommandEmpty class={commandEmpty()}>No results found.</CommandEmpty>
       </Command>
     </div>
   );
@@ -1598,24 +1586,24 @@ function PaginationDemo() {
       aria-label="Pagination"
       pageCount={5}
       defaultPage={2}
-      {...pagination()}
+      class={pagination()}
     >
-      <PaginationList {...paginationContent()}>
+      <PaginationList class={paginationContent()}>
         {[1, 2, 3].map((p) => (
-          <PaginationItem key={p} {...paginationItem()}>
+          <PaginationItem key={p} class={paginationItem()}>
             <PaginationLink
               page={p}
-              class={(s) => paginationLink({ active: s.current }).class}
+              class={(s) => paginationLink({ active: s.current })}
             />
           </PaginationItem>
         ))}
-        <PaginationItem {...paginationItem()}>
-          <PaginationEllipsis {...paginationEllipsis()} />
+        <PaginationItem class={paginationItem()}>
+          <PaginationEllipsis class={paginationEllipsis()} />
         </PaginationItem>
-        <PaginationItem {...paginationItem()}>
+        <PaginationItem class={paginationItem()}>
           <PaginationLink
             page={5}
-            class={(s) => paginationLink({ active: s.current }).class}
+            class={(s) => paginationLink({ active: s.current })}
           />
         </PaginationItem>
       </PaginationList>
@@ -1625,40 +1613,40 @@ function PaginationDemo() {
 
 function BreadcrumbDemo() {
   return (
-    <nav aria-label="Breadcrumb" {...breadcrumb()}>
-      <ol {...breadcrumbList()}>
-        <li {...breadcrumbItem()}>
+    <nav aria-label="Breadcrumb" class={breadcrumb()}>
+      <ol class={breadcrumbList()}>
+        <li class={breadcrumbItem()}>
           <a
             href="#home"
-            {...breadcrumbLink()}
+            class={breadcrumbLink()}
             onclick={(e) => e.preventDefault()}
           >
             Docs
           </a>
         </li>
-        <li {...breadcrumbSeparator()} aria-hidden="true">
+        <li class={breadcrumbSeparator()} aria-hidden="true">
           /
         </li>
-        <li {...breadcrumbItem()}>
-          <span {...breadcrumbEllipsis()}>…</span>
+        <li class={breadcrumbItem()}>
+          <span class={breadcrumbEllipsis()}>…</span>
         </li>
-        <li {...breadcrumbSeparator()} aria-hidden="true">
+        <li class={breadcrumbSeparator()} aria-hidden="true">
           /
         </li>
-        <li {...breadcrumbItem()}>
+        <li class={breadcrumbItem()}>
           <a
             href="#components"
-            {...breadcrumbLink()}
+            class={breadcrumbLink()}
             onclick={(e) => e.preventDefault()}
           >
             Components
           </a>
         </li>
-        <li {...breadcrumbSeparator()} aria-hidden="true">
+        <li class={breadcrumbSeparator()} aria-hidden="true">
           /
         </li>
-        <li {...breadcrumbItem()}>
-          <span {...breadcrumbPage()} aria-current="page">
+        <li class={breadcrumbItem()}>
+          <span class={breadcrumbPage()} aria-current="page">
             Breadcrumb
           </span>
         </li>
@@ -1732,17 +1720,15 @@ export function ComponentDemo(props: { name: DemoName }) {
   const activeAccent = ACCENTS.find((a) => a.id === accentId()) ?? ACCENTS[0];
   const overrides =
     currentMode === "dark" ? activeAccent.dark : activeAccent.light;
-  const scoped = theme(
-    currentMode,
-    overrides ? { colors: overrides } : undefined
-  );
+  const scoped = theme(currentMode);
+  const scopedStyle = overrides ? themeStyle({ colors: overrides }) : undefined;
   const Render = DEMOS[props.name] ?? ButtonDemo;
 
   return (
     <div
-      {...scoped}
+      class={scoped}
       style={[
-        scoped.style,
+        scopedStyle,
         "border:1px solid oklch(0.5 0 0 / 0.18)",
         "border-radius:12px",
         "overflow:visible",
@@ -1779,12 +1765,12 @@ export function ComponentDemo(props: { name: DemoName }) {
               mode.set(next);
             }
           }}
-          {...segmentedControl()}
+          class={segmentedControl()}
         >
           <SegmentedControlItem
             value="light"
             class={(s) =>
-              segmentedControlItem({ checked: s.checked, size: "sm" }).class
+              segmentedControlItem({ checked: s.checked, size: "sm" })
             }
           >
             Light
@@ -1792,7 +1778,7 @@ export function ComponentDemo(props: { name: DemoName }) {
           <SegmentedControlItem
             value="dark"
             class={(s) =>
-              segmentedControlItem({ checked: s.checked, size: "sm" }).class
+              segmentedControlItem({ checked: s.checked, size: "sm" })
             }
           >
             Dark

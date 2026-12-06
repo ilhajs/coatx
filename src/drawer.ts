@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type DrawerDirection = "bottom" | "top" | "right" | "left";
@@ -184,35 +184,32 @@ const directionMap = {
 } as const;
 
 /** Dimmed backdrop behind a Vaul-style drawer. */
-export const drawerBackdrop = (options: DrawerPartOptions = {}): CoatxAttrs =>
-  toAttrs([drawerStyles.backdrop], options);
+export const drawerBackdrop = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.backdrop], options);
 
 /** Mobile-friendly drawer panel with safe-area padding and iOS drawer curve. */
-export const drawerContent = (
-  options: DrawerContentOptions = {}
-): CoatxAttrs => {
+export const drawerContent = (options: DrawerContentOptions = {}): string => {
   const { direction = "bottom" } = options;
 
-  return toAttrs([drawerStyles.content, directionMap[direction]], options);
+  return cx([drawerStyles.content, directionMap[direction]], options);
 };
 
 /** Centered drag-handle pill for bottom/top drawers. */
-export const drawerHandle = (options: DrawerPartOptions = {}): CoatxAttrs =>
-  toAttrs([drawerStyles.handle], options);
+export const drawerHandle = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.handle], options);
 
 /** Drawer header stack. */
-export const drawerHeader = (options: DrawerPartOptions = {}): CoatxAttrs =>
-  toAttrs([drawerStyles.header], options);
+export const drawerHeader = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.header], options);
 
 /** Drawer footer action area. */
-export const drawerFooter = (options: DrawerPartOptions = {}): CoatxAttrs =>
-  toAttrs([drawerStyles.footer], options);
+export const drawerFooter = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.footer], options);
 
 /** Drawer title slot. */
-export const drawerTitle = (options: DrawerPartOptions = {}): CoatxAttrs =>
-  toAttrs([drawerStyles.title], options);
+export const drawerTitle = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.title], options);
 
 /** Drawer description slot. */
-export const drawerDescription = (
-  options: DrawerPartOptions = {}
-): CoatxAttrs => toAttrs([drawerStyles.description], options);
+export const drawerDescription = (options: DrawerPartOptions = {}): string =>
+  cx([drawerStyles.description], options);

@@ -29,13 +29,13 @@ import {
 
 export const MobileDrawer = () => (
   <Drawer side="bottom">
-    <DrawerTrigger {...button({ variant: "outline" })}>Open</DrawerTrigger>
-    <DrawerBackdrop {...drawerBackdrop()} />
-    <DrawerContent {...drawerContent({ direction: "bottom" })}>
-      <DrawerHandle aria-label="Drag handle" {...drawerHandle()} />
-      <div {...drawerHeader()}>
-        <DrawerTitle {...drawerTitle()}>Move goal</DrawerTitle>
-        <DrawerDescription {...drawerDescription()}>
+    <DrawerTrigger class={button({ variant: "outline" })}>Open</DrawerTrigger>
+    <DrawerBackdrop class={drawerBackdrop()} />
+    <DrawerContent class={drawerContent({ direction: "bottom" })}>
+      <DrawerHandle aria-label="Drag handle" class={drawerHandle()} />
+      <div class={drawerHeader()}>
+        <DrawerTitle class={drawerTitle()}>Move goal</DrawerTitle>
+        <DrawerDescription class={drawerDescription()}>
           Set your daily target.
         </DrawerDescription>
       </div>

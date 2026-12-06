@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type CommandPartOptions = CoatxExtraOptions;
@@ -177,40 +177,38 @@ export const commandStyles = stylex.create({
 });
 
 /** Root command palette / combobox panel. */
-export const command = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.root], options);
+export const command = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.root], options);
 
 /** Search input bar wrapper with bottom divider. */
-export const commandInputWrapper = (
-  options: CommandPartOptions = {}
-): CoatxAttrs => toAttrs([commandStyles.inputWrapper], options);
+export const commandInputWrapper = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.inputWrapper], options);
 
 /** Borderless search input inside `commandInputWrapper()`. */
-export const commandInput = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.input], options);
+export const commandInput = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.input], options);
 
 /** Scrollable command results list. */
-export const commandList = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.list], options);
+export const commandList = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.list], options);
 
 /** Empty state message when no command matches. */
-export const commandEmpty = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.empty], options);
+export const commandEmpty = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.empty], options);
 
 /** Grouped section of commands. */
-export const commandGroup = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.group], options);
+export const commandGroup = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.group], options);
 
 /** Heading label inside `commandGroup()`. */
-export const commandGroupHeading = (
-  options: CommandPartOptions = {}
-): CoatxAttrs => toAttrs([commandStyles.groupHeading], options);
+export const commandGroupHeading = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.groupHeading], options);
 
 /** Individual command / combobox option row. */
-export const commandItem = (options: CommandItemOptions = {}): CoatxAttrs => {
+export const commandItem = (options: CommandItemOptions = {}): string => {
   const { disabled = false, highlighted = false, selected = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       commandStyles.item,
       highlighted && commandStyles.itemHighlighted,
@@ -222,10 +220,9 @@ export const commandItem = (options: CommandItemOptions = {}): CoatxAttrs => {
 };
 
 /** Divider between command groups. */
-export const commandSeparator = (
-  options: CommandPartOptions = {}
-): CoatxAttrs => toAttrs([commandStyles.separator], options);
+export const commandSeparator = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.separator], options);
 
 /** Right-aligned keyboard shortcut hint inside `commandItem()`. */
-export const commandShortcut = (options: CommandPartOptions = {}): CoatxAttrs =>
-  toAttrs([commandStyles.shortcut], options);
+export const commandShortcut = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.shortcut], options);

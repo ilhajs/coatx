@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SidebarSide = "left" | "right";
@@ -379,17 +379,17 @@ const buttonSizeMap = {
 } as const;
 
 /** Layout shell wrapping a `sidebar()` and `sidebarInset()` workspace. */
-export const sidebarProvider = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.provider], options);
+export const sidebarProvider = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.provider], options);
 
 /**
  * Collapsible sidebar rail container (`sidebar`, `floating`, or `inset`).
  * `side` is a physical screen edge (stays screen-left/right in RTL).
  */
-export const sidebar = (options: SidebarOptions = {}): CoatxAttrs => {
+export const sidebar = (options: SidebarOptions = {}): string => {
   const { collapsed = false, side = "left", variant = "sidebar" } = options;
 
-  return toAttrs(
+  return cx(
     [
       sidebarStyles.sidebar,
       variant === "sidebar" &&
@@ -405,41 +405,40 @@ export const sidebar = (options: SidebarOptions = {}): CoatxAttrs => {
 };
 
 /** Sticky top header region inside `sidebar()`. */
-export const sidebarHeader = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.header], options);
+export const sidebarHeader = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.header], options);
 
 /** Scrollable main navigation body inside `sidebar()`. */
-export const sidebarContent = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.content], options);
+export const sidebarContent = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.content], options);
 
 /** Bottom footer region inside `sidebar()`. */
-export const sidebarFooter = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.footer], options);
+export const sidebarFooter = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.footer], options);
 
 /** Logical group of sidebar menu items. */
-export const sidebarGroup = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.group], options);
+export const sidebarGroup = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.group], options);
 
 /** Muted section heading for a `sidebarGroup()`. */
-export const sidebarGroupLabel = (
-  options: SidebarPartOptions = {}
-): CoatxAttrs => toAttrs([sidebarStyles.groupLabel], options);
+export const sidebarGroupLabel = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.groupLabel], options);
 
 /** Unordered navigation list inside a `sidebarGroup()`. */
-export const sidebarMenu = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.menu], options);
+export const sidebarMenu = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.menu], options);
 
 /** Individual `<li>` entry inside `sidebarMenu()`. */
-export const sidebarMenuItem = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.menuItem], options);
+export const sidebarMenuItem = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.menuItem], options);
 
 /** Interactive button or link row inside `sidebarMenuItem()`. */
 export const sidebarMenuButton = (
   options: SidebarMenuButtonOptions = {}
-): CoatxAttrs => {
+): string => {
   const { active = false, disabled = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       sidebarStyles.menuButton,
       buttonSizeMap[size],
@@ -451,27 +450,25 @@ export const sidebarMenuButton = (
 };
 
 /** Trailing count or status badge aligned to the end of a sidebar menu item. */
-export const sidebarMenuBadge = (
-  options: SidebarPartOptions = {}
-): CoatxAttrs => toAttrs([sidebarStyles.menuBadge], options);
+export const sidebarMenuBadge = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.menuBadge], options);
 
 /** Indented nested sub-menu list with a subtle vertical guide rule. */
-export const sidebarMenuSub = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.menuSub], options);
+export const sidebarMenuSub = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.menuSub], options);
 
 /** Horizontal rule separating sidebar sections. */
-export const sidebarSeparator = (
-  options: SidebarPartOptions = {}
-): CoatxAttrs => toAttrs([sidebarStyles.separator], options);
+export const sidebarSeparator = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.separator], options);
 
 /** Edge drag/toggle rail positioned along the sidebar border. */
-export const sidebarRail = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.rail], options);
+export const sidebarRail = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.rail], options);
 
 /** Main content canvas adjacent to `sidebar()`. */
-export const sidebarInset = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.inset], options);
+export const sidebarInset = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.inset], options);
 
 /** Compact icon button for toggling the sidebar open or collapsed. */
-export const sidebarTrigger = (options: SidebarPartOptions = {}): CoatxAttrs =>
-  toAttrs([sidebarStyles.trigger], options);
+export const sidebarTrigger = (options: SidebarPartOptions = {}): string =>
+  cx([sidebarStyles.trigger], options);

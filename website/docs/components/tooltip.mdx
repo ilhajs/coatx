@@ -14,8 +14,10 @@ import { tooltipContent } from "coatx/tooltip";
 
 export const HintButton = () => (
   <Tooltip>
-    <TooltipTrigger {...button({ size: "sm" })}>Hover</TooltipTrigger>
-    <TooltipContent {...tooltipContent()}>Keyboard shortcut: ⌘K</TooltipContent>
+    <TooltipTrigger class={button({ size: "sm" })}>Hover</TooltipTrigger>
+    <TooltipContent class={tooltipContent()}>
+      Keyboard shortcut: ⌘K
+    </TooltipContent>
   </Tooltip>
 );
 ```

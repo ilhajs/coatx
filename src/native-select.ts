@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type NativeSelectSize = "default" | "sm";
@@ -118,10 +118,10 @@ export const nativeSelectStyles = stylex.create({
 });
 
 /** Styled native HTML `<select>` recipe (16px on coarse pointers to prevent iOS zoom). */
-export const nativeSelect = (options: NativeSelectOptions = {}): CoatxAttrs => {
+export const nativeSelect = (options: NativeSelectOptions = {}): string => {
   const { disabled = false, invalid = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       nativeSelectStyles.base,
       size === "sm" && nativeSelectStyles.sizeSm,
@@ -135,9 +135,9 @@ export const nativeSelect = (options: NativeSelectOptions = {}): CoatxAttrs => {
 /** Relative wrapper around `<select>` and its custom chevron icon. */
 export const nativeSelectWrapper = (
   options: NativeSelectPartOptions = {}
-): CoatxAttrs => toAttrs([nativeSelectStyles.wrapper], options);
+): string => cx([nativeSelectStyles.wrapper], options);
 
 /** Trailing chevron slot inside `nativeSelectWrapper()`. */
 export const nativeSelectIcon = (
   options: NativeSelectPartOptions = {}
-): CoatxAttrs => toAttrs([nativeSelectStyles.icon], options);
+): string => cx([nativeSelectStyles.icon], options);

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SwitchSize = "default" | "sm";
@@ -131,10 +131,10 @@ export const switchStyles = stylex.create({
 });
 
 /** shadcn/ui switch track recipe. */
-export const switchRoot = (options: SwitchRecipeOptions = {}): CoatxAttrs => {
+export const switchRoot = (options: SwitchRecipeOptions = {}): string => {
   const { checked = false, disabled = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       switchStyles.root,
       size === "sm" && switchStyles.rootSm,
@@ -146,13 +146,13 @@ export const switchRoot = (options: SwitchRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Sliding thumb inside a switch track. */
-export const switchThumb = (options: SwitchThumbOptions = {}): CoatxAttrs => {
+export const switchThumb = (options: SwitchThumbOptions = {}): string => {
   const { checked = false, size = "default" } = options;
 
   const checkedTransform =
     size === "sm" ? switchStyles.thumbSmChecked : switchStyles.thumbChecked;
 
-  return toAttrs(
+  return cx(
     [
       switchStyles.thumb,
       size === "sm" && switchStyles.thumbSm,

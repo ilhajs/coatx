@@ -11,7 +11,7 @@ description: Accessible action button recipes with six variants and seven sizes.
 import { button } from "coatx/button";
 
 export const SaveButton = () => (
-  <button type="button" {...button({ variant: "default", size: "sm" })}>
+  <button type="button" class={button({ variant: "default", size: "sm" })}>
     Save changes
   </button>
 );
@@ -21,7 +21,7 @@ export const SaveButton = () => (
 
 | Export             | Description                                      |
 | ------------------ | ------------------------------------------------ |
-| `button(options?)` | Button recipe returning `{ class, style }`       |
+| `button(options?)` | Button recipe returning a class string           |
 | `buttonStyles`     | Compiled StyleX style map for direct composition |
 
 ## Options

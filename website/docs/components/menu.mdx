@@ -20,10 +20,10 @@ import { menuContent, menuItem, menuShortcut } from "coatx/menu";
 
 export const ActionMenu = () => (
   <Menu>
-    <MenuTrigger {...button({ variant: "outline" })}>Actions</MenuTrigger>
-    <MenuContent {...menuContent()}>
-      <MenuItem class={(s) => menuItem({ highlighted: s.highlighted }).class}>
-        Duplicate <MenuShortcut {...menuShortcut()}>⌘D</MenuShortcut>
+    <MenuTrigger class={button({ variant: "outline" })}>Actions</MenuTrigger>
+    <MenuContent class={menuContent()}>
+      <MenuItem class={(s) => menuItem({ highlighted: s.highlighted })}>
+        Duplicate <MenuShortcut class={menuShortcut()}>⌘D</MenuShortcut>
       </MenuItem>
     </MenuContent>
   </Menu>

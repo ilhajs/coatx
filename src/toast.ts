@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToastVariant =
@@ -270,10 +270,10 @@ const variantMap = {
 } as const;
 
 /** Fixed viewport region that stacks toast notifications (safe-area aware). */
-export const toastRegion = (options: ToastRegionOptions = {}): CoatxAttrs => {
+export const toastRegion = (options: ToastRegionOptions = {}): string => {
   const { expanded = false, stacked = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       toastStyles.region,
       stacked && toastStyles.regionStacked,
@@ -284,7 +284,7 @@ export const toastRegion = (options: ToastRegionOptions = {}): CoatxAttrs => {
 };
 
 /** Individual toast notification card recipe matching shadcn/ui toast types & stacking. */
-export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
+export const toast = (options: ToastRecipeOptions = {}): string => {
   const {
     expanded = false,
     front = true,
@@ -293,7 +293,7 @@ export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
     variant = "default",
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       toastStyles.base,
       variantMap[variant],
@@ -308,17 +308,17 @@ export const toast = (options: ToastRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Toast title slot. */
-export const toastTitle = (options: ToastPartOptions = {}): CoatxAttrs =>
-  toAttrs([toastStyles.title], options);
+export const toastTitle = (options: ToastPartOptions = {}): string =>
+  cx([toastStyles.title], options);
 
 /** Toast description slot. */
-export const toastDescription = (options: ToastPartOptions = {}): CoatxAttrs =>
-  toAttrs([toastStyles.description], options);
+export const toastDescription = (options: ToastPartOptions = {}): string =>
+  cx([toastStyles.description], options);
 
 /** Toast inline action button recipe. */
-export const toastAction = (options: ToastPartOptions = {}): CoatxAttrs =>
-  toAttrs([toastStyles.action], options);
+export const toastAction = (options: ToastPartOptions = {}): string =>
+  cx([toastStyles.action], options);
 
 /** Toast dismiss button recipe. */
-export const toastClose = (options: ToastPartOptions = {}): CoatxAttrs =>
-  toAttrs([toastStyles.close], options);
+export const toastClose = (options: ToastPartOptions = {}): string =>
+  cx([toastStyles.close], options);

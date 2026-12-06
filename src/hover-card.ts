@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type HoverCardOptions = CoatxExtraOptions;
@@ -50,5 +50,5 @@ export const hoverCardStyles = stylex.create({
 });
 
 /** Floating hover-card preview panel recipe (origin-aware). */
-export const hoverCardContent = (options: HoverCardOptions = {}): CoatxAttrs =>
-  toAttrs([hoverCardStyles.content], options);
+export const hoverCardContent = (options: HoverCardOptions = {}): string =>
+  cx([hoverCardStyles.content], options);

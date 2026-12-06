@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type TypographyOptions = CoatxExtraOptions;
@@ -122,49 +122,49 @@ export const typographyStyles = stylex.create({
 });
 
 /** Display page heading (`<h1>`). */
-export const h1 = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.h1], options);
+export const h1 = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.h1], options);
 
 /** Section heading with subtle bottom divider (`<h2>`). */
-export const h2 = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.h2], options);
+export const h2 = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.h2], options);
 
 /** Subsection heading (`<h3>`). */
-export const h3 = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.h3], options);
+export const h3 = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.h3], options);
 
 /** Minor heading (`<h4>`). */
-export const h4 = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.h4], options);
+export const h4 = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.h4], options);
 
 /** Body paragraph (`<p>`). */
-export const p = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.p], options);
+export const p = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.p], options);
 
 /** Intro / summary lead paragraph. */
-export const lead = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.lead], options);
+export const lead = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.lead], options);
 
 /** Emphasized large callout text. */
-export const large = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.large], options);
+export const large = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.large], options);
 
 /** Compact medium-weight caption or meta label (`<small>`). */
-export const small = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.small], options);
+export const small = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.small], options);
 
 /** Muted helper or secondary text. */
-export const muted = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.muted], options);
+export const muted = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.muted], options);
 
 /** Indented italic quotation (`<blockquote>`). */
-export const blockquote = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.blockquote], options);
+export const blockquote = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.blockquote], options);
 
 /** Monospace inline code chip (`<code>`). */
-export const inlineCode = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.inlineCode], options);
+export const inlineCode = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.inlineCode], options);
 
 /** Bulleted prose list (`<ul>`). */
-export const list = (options: TypographyOptions = {}): CoatxAttrs =>
-  toAttrs([typographyStyles.list], options);
+export const list = (options: TypographyOptions = {}): string =>
+  cx([typographyStyles.list], options);

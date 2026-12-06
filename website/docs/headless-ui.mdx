@@ -3,21 +3,21 @@ title: Headless UI
 description: Pair coatx styles with ui-sdk headless behaviors — the exact CSS selectors coatx matches.
 ---
 
-coatx recipes take plain JS boolean props (`checked`, `open`, `highlighted`, `invalid`, `pressed`, `selected`, `disabled`, …). In addition, every stateful style also responds to native pseudo-classes and `data-*` / ARIA attributes, so [ui-sdk](https://ui-sdk.dev) headless packages work with zero state wiring: spread the recipe and the CSS follows the library's attributes. Child parts (a switch thumb, a select indicator, a dialog title) carry the state attributes themselves — style them directly, never through the parent.
+coatx recipes take plain JS boolean props (`checked`, `open`, `highlighted`, `invalid`, `pressed`, `selected`, `disabled`, …). In addition, every stateful style also responds to native pseudo-classes and `data-*` / ARIA attributes, so [ui-sdk](https://ui-sdk.dev) headless packages work with zero state wiring: pass the recipe class and the CSS follows the library's attributes. Child parts (a switch thumb, a select indicator, a dialog title) carry the state attributes themselves — style them directly, never through the parent.
 
-The recommended pairing for every framework is the matching ui-sdk package plus a static coatx recipe spread on each part:
+The recommended pairing for every framework is the matching ui-sdk package plus a static coatx recipe class on each part:
 
 | Framework | Headless package | Recipe spread |
 | --- | --- | --- |
-| React | `@ui-sdk/react` | `className={switchRoot().class}` or `{...reactProps(switchRoot())}` |
-| Vue | `@ui-sdk/vue` | `v-bind="switchRoot()"` or `:class="switchRoot().class"` |
-| Svelte | `@ui-sdk/svelte` | `{...switchRoot()}` or `class={switchRoot().class}` |
-| Solid | `@ui-sdk/solid` | `class={switchRoot().class}` (also accepts state functions) |
+| React | `@ui-sdk/react` | `className={switchRoot()}` |
+| Vue | `@ui-sdk/vue` | `:class="switchRoot()"` |
+| Svelte | `@ui-sdk/svelte` | `class={switchRoot()}` |
+| Solid | `@ui-sdk/solid` | `class={switchRoot()}` (also accepts state functions) |
 | Angular | `@ui-sdk/angular` | `[class]="switchClass"` with directives on your own elements |
 | Web Components | `@ui-sdk/web` | classes on the `ui-*` tags, bundler or no-build script |
-| Preact | `@ui-sdk/web` | classes on the `ui-*` tags (plus a small JSX declaration) |
-| Astro | any of the above | static spread, or an island in your framework |
-| Ilha | `@ilha/ui-sdk` | `{...switchRoot()}` |
+| Preact | `@ui-sdk/web` | `class={switchRoot()}` on the `ui-*` tags (plus a small JSX declaration) |
+| Astro | any of the above | `class={...}` statically, or an island in your framework |
+| Ilha | `@ilha/ui-sdk` | `class={switchRoot()}` |
 
 ## Exact selectors
 

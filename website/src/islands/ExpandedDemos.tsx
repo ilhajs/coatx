@@ -241,7 +241,7 @@ const CAROUSEL_SLIDES = [
     title: "Compact CSS",
   },
   {
-    desc: "One attrs shape everywhere — adapt to React with reactProps().",
+    desc: "Plain class strings everywhere — drop into any framework's class.",
     title: "Framework Agnostic",
   },
   {
@@ -260,7 +260,7 @@ export function AspectRatioDemo() {
         {presets.map((preset) => (
           <Button
             key={preset}
-            {...button({
+            class={button({
               size: "xs",
               variant: ratio() === preset ? "default" : "outline",
             })}
@@ -271,11 +271,11 @@ export function AspectRatioDemo() {
         ))}
       </div>
       <div
-        {...aspectRatio({ ratio: ratio() })}
+        class={aspectRatio({ ratio: ratio() })}
         style="background:linear-gradient(135deg, oklch(0.62 0.16 250 / 0.25), oklch(0.65 0.19 41 / 0.25));border:1px solid oklch(0.5 0 0 / 0.2)"
       >
         <div
-          {...aspectRatioContent()}
+          class={aspectRatioContent()}
           style="display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.875rem"
         >
           {ratio()} frame
@@ -290,12 +290,12 @@ export function ButtonGroupDemo() {
 
   return (
     <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-      <div {...buttonGroup()}>
-        <span {...buttonGroupText()}>Range</span>
+      <div class={buttonGroup()}>
+        <span class={buttonGroupText()}>Range</span>
         {["Day", "Week", "Month"].map((unit) => (
           <Button
             key={unit}
-            {...button({
+            class={button({
               size: "sm",
               variant: active() === unit ? "default" : "outline",
             })}
@@ -305,12 +305,18 @@ export function ButtonGroupDemo() {
           </Button>
         ))}
       </div>
-      <div {...buttonGroup()}>
-        <Button {...button({ size: "sm", variant: "outline" })}>Archive</Button>
-        <div {...buttonGroupSeparator()} />
-        <Button {...button({ size: "sm", variant: "outline" })}>Report</Button>
-        <div {...buttonGroupSeparator()} />
-        <Button {...button({ size: "sm", variant: "outline" })}>Snooze</Button>
+      <div class={buttonGroup()}>
+        <Button class={button({ size: "sm", variant: "outline" })}>
+          Archive
+        </Button>
+        <div class={buttonGroupSeparator()} />
+        <Button class={button({ size: "sm", variant: "outline" })}>
+          Report
+        </Button>
+        <div class={buttonGroupSeparator()} />
+        <Button class={button({ size: "sm", variant: "outline" })}>
+          Snooze
+        </Button>
       </div>
     </div>
   );
@@ -329,24 +335,24 @@ export function CalendarDemo() {
         onValueChange={(next) =>
           selected.set(typeof next === "string" ? next : null)
         }
-        {...calendar()}
+        class={calendar()}
       >
-        <div {...calendarHeader()}>
+        <div class={calendarHeader()}>
           <CalendarPrevious
             aria-label="Previous month"
-            {...calendarNavButton()}
+            class={calendarNavButton()}
           >
             ‹
           </CalendarPrevious>
-          <CalendarHeading {...calendarHeading()} />
-          <CalendarNext aria-label="Next month" {...calendarNavButton()}>
+          <CalendarHeading class={calendarHeading()} />
+          <CalendarNext aria-label="Next month" class={calendarNavButton()}>
             ›
           </CalendarNext>
         </div>
-        <CalendarGrid {...calendarGrid()}>
+        <CalendarGrid class={calendarGrid()}>
           <CalendarWeekdays>
             {(index: number) => (
-              <CalendarWeekday index={index} {...calendarWeekday()} />
+              <CalendarWeekday index={index} class={calendarWeekday()} />
             )}
           </CalendarWeekdays>
           <CalendarWeeks>
@@ -362,7 +368,7 @@ export function CalendarDemo() {
                     rangeStart: s.rangeStart,
                     selected: s.selected,
                     today: s.today,
-                  }).class
+                  })
                 }
               />
             )}
@@ -382,16 +388,16 @@ export function CarouselDemo() {
     <Carousel
       aria-label="CoatX highlights"
       slidesPerPage={1}
-      {...carousel()}
+      class={carousel()}
       style="max-width:380px"
     >
-      <CarouselViewport {...carouselViewport()}>
-        <CarouselContent {...carouselContent()}>
+      <CarouselViewport class={carouselViewport()}>
+        <CarouselContent class={carouselContent()}>
           {CAROUSEL_SLIDES.map((slide, idx) => (
             <CarouselItem
               key={slide.title}
               aria-label={`Slide ${idx + 1}: ${slide.title}`}
-              {...carouselItem()}
+              class={carouselItem()}
             >
               <div style="border:1px solid oklch(0.5 0 0 / 0.18);border-radius:10px;padding:28px 48px;text-align:center">
                 <div style="font-size:0.75rem;opacity:0.65;margin-bottom:4px">
@@ -406,19 +412,19 @@ export function CarouselDemo() {
           ))}
         </CarouselContent>
       </CarouselViewport>
-      <CarouselPrevious aria-label="Previous slide" {...carouselPrevious()}>
+      <CarouselPrevious aria-label="Previous slide" class={carouselPrevious()}>
         ‹
       </CarouselPrevious>
-      <CarouselNext aria-label="Next slide" {...carouselNext()}>
+      <CarouselNext aria-label="Next slide" class={carouselNext()}>
         ›
       </CarouselNext>
-      <CarouselIndicatorGroup aria-label="Slides" {...carouselDots()}>
+      <CarouselIndicatorGroup aria-label="Slides" class={carouselDots()}>
         {CAROUSEL_SLIDES.map((slide, i) => (
           <CarouselIndicator
             key={slide.title}
             page={i}
             aria-label={`Go to slide ${i + 1}`}
-            class={(s) => carouselDot({ active: s.current }).class}
+            class={(s) => carouselDot({ active: s.current })}
           />
         ))}
       </CarouselIndicatorGroup>
@@ -439,7 +445,7 @@ export function ChartDemo() {
 
   return (
     <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px">
-      <div {...chartContainer()}>
+      <div class={chartContainer()}>
         <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:10px;align-items:end;height:140px;padding:8px 4px">
           {data.map((d, i) => (
             <button
@@ -462,28 +468,30 @@ export function ChartDemo() {
             </button>
           ))}
         </div>
-        <div {...chartLegend()}>
-          <span {...chartLegendItem()}>
-            <span {...chartLegendSwatch({ series: 1 })} /> Desktop
+        <div class={chartLegend()}>
+          <span class={chartLegendItem()}>
+            <span class={chartLegendSwatch({ series: 1 })} /> Desktop
           </span>
-          <span {...chartLegendItem()}>
-            <span {...chartLegendSwatch({ series: 2 })} /> Mobile
+          <span class={chartLegendItem()}>
+            <span class={chartLegendSwatch({ series: 2 })} /> Mobile
           </span>
         </div>
       </div>
-      <div {...chartTooltip()} style="align-self:center">
-        <div {...chartTooltipLabel()}>{point?.label} 2026</div>
-        <div {...chartTooltipItem()}>
+      <div class={chartTooltip()} style="align-self:center">
+        <div class={chartTooltipLabel()}>{point?.label} 2026</div>
+        <div class={chartTooltipItem()}>
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <span {...chartTooltipIndicator({ indicator: "dot", series: 1 })} />
+            <span
+              class={chartTooltipIndicator({ indicator: "dot", series: 1 })}
+            />
             Desktop
           </span>
           <strong>{point?.desktop}k</strong>
         </div>
-        <div {...chartTooltipItem()}>
+        <div class={chartTooltipItem()}>
           <span style="display:inline-flex;align-items:center;gap:6px">
             <span
-              {...chartTooltipIndicator({ indicator: "line", series: 2 })}
+              class={chartTooltipIndicator({ indicator: "line", series: 2 })}
             />
             Mobile
           </span>
@@ -497,17 +505,15 @@ export function ChartDemo() {
 export function CollapsibleDemo() {
   return (
     <div style="width:100%;max-width:340px">
-      <Collapsible defaultOpen={true} {...collapsible()}>
-        <CollapsibleTrigger
-          class={(s) => collapsibleTrigger({ open: s.open }).class}
-        >
+      <Collapsible defaultOpen={true} class={collapsible()}>
+        <CollapsibleTrigger class={(s) => collapsibleTrigger({ open: s.open })}>
           <span>@ilhajs/coatx starred packages</span>
           <span>Toggle</span>
         </CollapsibleTrigger>
         <div style="border:1px solid oklch(0.5 0 0 / 0.16);border-radius:8px;padding:8px 12px;font-size:0.875rem">
           coatx/styles.css
         </div>
-        <CollapsiblePanel {...collapsibleContent()}>
+        <CollapsiblePanel class={collapsibleContent()}>
           <div style="border:1px solid oklch(0.5 0 0 / 0.16);border-radius:8px;padding:8px 12px;font-size:0.875rem">
             @ilha/ui-sdk
           </div>
@@ -527,22 +533,22 @@ export function ComboboxDemo() {
     COMBOBOX_OPTIONS.find((o) => o.value === val)?.label ?? val;
 
   return (
-    <div {...combobox()} style="max-width:340px">
+    <div class={combobox()} style="max-width:340px">
       <Combobox
         multiple
         value={picked()}
         onValueChange={(next) => picked.set((next as string[]) ?? [])}
         itemToLabel={(v) => labelFor(String(v))}
       >
-        <ComboboxChips {...comboboxChips()}>
+        <ComboboxChips class={comboboxChips()}>
           <ComboboxValue>
             {(state) =>
               (state.value as string[]).map((val, index) => (
-                <ComboboxChip key={val} value={val} {...comboboxChip()}>
+                <ComboboxChip key={val} value={val} class={comboboxChip()}>
                   {state.labels[index]}
                   <ComboboxChipRemove
                     aria-label={`Remove ${state.labels[index]}`}
-                    {...comboboxChipRemove()}
+                    class={comboboxChipRemove()}
                   >
                     ×
                   </ComboboxChipRemove>
@@ -553,16 +559,16 @@ export function ComboboxDemo() {
           <ComboboxInput
             aria-label="Filter stack"
             placeholder={picked().length ? "Add more..." : "Search stack..."}
-            {...comboboxInput()}
+            class={comboboxInput()}
           />
         </ComboboxChips>
-        <ComboboxContent sideOffset={6} {...comboboxContent()}>
-          <ComboboxEmpty {...comboboxEmpty()}>
+        <ComboboxContent sideOffset={6} class={comboboxContent()}>
+          <ComboboxEmpty class={comboboxEmpty()}>
             No matching frameworks.
           </ComboboxEmpty>
-          <ComboboxList {...comboboxList()}>
-            <ComboboxGroup {...comboboxGroup()}>
-              <ComboboxGroupLabel {...comboboxLabel()}>
+          <ComboboxList class={comboboxList()}>
+            <ComboboxGroup class={comboboxGroup()}>
+              <ComboboxGroupLabel class={comboboxLabel()}>
                 Frameworks & tools
               </ComboboxGroupLabel>
               {COMBOBOX_OPTIONS.map((opt) => (
@@ -575,7 +581,7 @@ export function ComboboxDemo() {
                       disabled: s.disabled,
                       highlighted: s.highlighted,
                       selected: s.selected,
-                    }).class
+                    })
                   }
                 >
                   <span>{opt.label}</span>
@@ -600,10 +606,13 @@ export function DatePickerDemo() {
       style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:260px"
     >
       <div style="display:flex;gap:6px;align-items:center">
-        <DatePickerInput aria-label="Event date" {...input({ size: "sm" })} />
+        <DatePickerInput
+          aria-label="Event date"
+          class={input({ size: "sm" })}
+        />
         <DatePickerTrigger
           aria-label="Open calendar"
-          {...button({ size: "iconSm", variant: "outline" })}
+          class={button({ size: "iconSm", variant: "outline" })}
         >
           📅
         </DatePickerTrigger>
@@ -613,25 +622,25 @@ export function DatePickerDemo() {
       </DatePickerHint>
       <DatePickerContent
         sideOffset={6}
-        {...popoverContent()}
+        class={popoverContent()}
         style="padding:10px;width:auto"
       >
-        <div {...calendarHeader()}>
+        <div class={calendarHeader()}>
           <CalendarPrevious
             aria-label="Previous month"
-            {...calendarNavButton()}
+            class={calendarNavButton()}
           >
             ‹
           </CalendarPrevious>
-          <CalendarHeading {...calendarHeading()} />
-          <CalendarNext aria-label="Next month" {...calendarNavButton()}>
+          <CalendarHeading class={calendarHeading()} />
+          <CalendarNext aria-label="Next month" class={calendarNavButton()}>
             ›
           </CalendarNext>
         </div>
-        <CalendarGrid {...calendarGrid()}>
+        <CalendarGrid class={calendarGrid()}>
           <CalendarWeekdays>
             {(index: number) => (
-              <CalendarWeekday index={index} {...calendarWeekday()} />
+              <CalendarWeekday index={index} class={calendarWeekday()} />
             )}
           </CalendarWeekdays>
           <CalendarWeeks>
@@ -644,7 +653,7 @@ export function DatePickerDemo() {
                     outside: s.outside,
                     selected: s.selected,
                     today: s.today,
-                  }).class
+                  })
                 }
               />
             )}
@@ -667,24 +676,24 @@ export function DrawerDemo() {
           snapPoints={dir === "bottom" ? [0.5, 1] : undefined}
           defaultSnapPoint={dir === "bottom" ? 0.5 : undefined}
         >
-          <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+          <DrawerTrigger class={button({ size: "sm", variant: "outline" })}>
             Open {dir}
           </DrawerTrigger>
-          <DrawerBackdrop {...drawerBackdrop()} />
-          <DrawerContent {...drawerContent({ direction: dir })}>
+          <DrawerBackdrop class={drawerBackdrop()} />
+          <DrawerContent class={drawerContent({ direction: dir })}>
             {(dir === "bottom" || dir === "top") && (
-              <DrawerHandle aria-label="Resize drawer" {...drawerHandle()} />
+              <DrawerHandle aria-label="Resize drawer" class={drawerHandle()} />
             )}
-            <div {...drawerHeader()}>
-              <DrawerTitle {...drawerTitle()}>Move goal ({dir})</DrawerTitle>
-              <DrawerDescription {...drawerDescription()}>
+            <div class={drawerHeader()}>
+              <DrawerTitle class={drawerTitle()}>Move goal ({dir})</DrawerTitle>
+              <DrawerDescription class={drawerDescription()}>
                 Real swipe/drag drawer via @ilha/ui-sdk/drawer with snap points,
                 Escape dismiss, and focus trap.
               </DrawerDescription>
             </div>
-            <div {...drawerFooter()}>
-              <DrawerClose {...button()}>Save goal</DrawerClose>
-              <DrawerClose {...button({ variant: "outline" })}>
+            <div class={drawerFooter()}>
+              <DrawerClose class={button()}>Save goal</DrawerClose>
+              <DrawerClose class={button({ variant: "outline" })}>
                 Cancel
               </DrawerClose>
             </div>
@@ -697,18 +706,18 @@ export function DrawerDemo() {
 
 export function EmptyDemo() {
   return (
-    <div {...empty()} style="max-width:380px">
-      <div {...emptyHeader()}>
-        <div {...emptyMedia({ variant: "icon" })} aria-hidden="true">
+    <div class={empty()} style="max-width:380px">
+      <div class={emptyHeader()}>
+        <div class={emptyMedia({ variant: "icon" })} aria-hidden="true">
           ✦
         </div>
-        <h3 {...emptyTitle()}>No projects yet</h3>
-        <p {...emptyDescription()}>
+        <h3 class={emptyTitle()}>No projects yet</h3>
+        <p class={emptyDescription()}>
           Create your first workspace to manage tokens, themes, and deployments.
         </p>
       </div>
-      <div {...emptyContent()}>
-        <Button {...button({ size: "sm" })}>Create project</Button>
+      <div class={emptyContent()}>
+        <Button class={button({ size: "sm" })}>Create project</Button>
       </div>
     </div>
   );
@@ -720,35 +729,35 @@ export function InputOtpDemo() {
       maxLength={6}
       defaultValue="482"
       aria-label="One-time verification code"
-      {...inputOtp()}
+      class={inputOtp()}
     >
-      <OTPInputGroup {...inputOtpGroup()}>
+      <OTPInputGroup class={inputOtpGroup()}>
         <OTPInputSlot
           index={0}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
         <OTPInputSlot
           index={1}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
         <OTPInputSlot
           index={2}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
       </OTPInputGroup>
-      <OTPInputSeparator {...inputOtpSeparator()}>-</OTPInputSeparator>
-      <OTPInputGroup {...inputOtpGroup()}>
+      <OTPInputSeparator class={inputOtpSeparator()}>-</OTPInputSeparator>
+      <OTPInputGroup class={inputOtpGroup()}>
         <OTPInputSlot
           index={3}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
         <OTPInputSlot
           index={4}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
         <OTPInputSlot
           index={5}
-          class={(s) => inputOtpSlot({ active: s.active }).class}
+          class={(s) => inputOtpSlot({ active: s.active })}
         />
       </OTPInputGroup>
     </OTPInput>
@@ -759,48 +768,50 @@ export function ItemDemo() {
   const selected = atom("tokens");
 
   return (
-    <div {...itemGroup()} style="max-width:400px">
+    <div class={itemGroup()} style="max-width:400px">
       <div
-        {...item({
+        class={item({
           interactive: true,
           selected: selected() === "tokens",
           variant: "outline",
         })}
         onclick={() => selected.set("tokens")}
       >
-        <div {...itemMedia({ variant: "icon" })} aria-hidden="true">
+        <div class={itemMedia({ variant: "icon" })} aria-hidden="true">
           ◈
         </div>
-        <div {...itemContent()}>
-          <div {...itemTitle()}>Design tokens</div>
-          <p {...itemDescription()}>
+        <div class={itemContent()}>
+          <div class={itemTitle()}>Design tokens</div>
+          <p class={itemDescription()}>
             Semantic oklch colors, radii, shadows, and motion curves.
           </p>
         </div>
-        <div {...itemActions()}>
-          <span {...badge({ variant: "secondary" })}>v0.1</span>
+        <div class={itemActions()}>
+          <span class={badge({ variant: "secondary" })}>v0.1</span>
         </div>
       </div>
-      <hr {...itemSeparator()} />
+      <hr class={itemSeparator()} />
       <div
-        {...item({
+        class={item({
           interactive: true,
           selected: selected() === "config",
           variant: "muted",
         })}
         onclick={() => selected.set("config")}
       >
-        <div {...itemMedia({ variant: "icon" })} aria-hidden="true">
+        <div class={itemMedia({ variant: "icon" })} aria-hidden="true">
           ⚙
         </div>
-        <div {...itemContent()}>
-          <div {...itemTitle()}>Framework adapter</div>
-          <p {...itemDescription()}>
-            One attrs shape everywhere — adapt to React with reactProps().
+        <div class={itemContent()}>
+          <div class={itemTitle()}>Plain class strings</div>
+          <p class={itemDescription()}>
+            No adapters — pass the recipe result straight to class.
           </p>
         </div>
-        <div {...itemActions()}>
-          <Button {...button({ size: "xs", variant: "outline" })}>Edit</Button>
+        <div class={itemActions()}>
+          <Button class={button({ size: "xs", variant: "outline" })}>
+            Edit
+          </Button>
         </div>
       </div>
     </div>
@@ -812,25 +823,28 @@ export function NativeSelectDemo() {
 
   return (
     <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px">
-      <div {...nativeSelectWrapper()}>
+      <div class={nativeSelectWrapper()}>
         <select
           aria-label="Runtime"
           value={value()}
-          {...nativeSelect()}
+          class={nativeSelect()}
           onchange={(e) => value.set(e.currentTarget.value)}
         >
           <option value="bun">Bun</option>
           <option value="node">Node.js</option>
           <option value="deno">Deno</option>
         </select>
-        <span {...nativeSelectIcon()}>▾</span>
+        <span class={nativeSelectIcon()}>▾</span>
       </div>
-      <div {...nativeSelectWrapper()}>
-        <select aria-label="Compact select" {...nativeSelect({ size: "sm" })}>
+      <div class={nativeSelectWrapper()}>
+        <select
+          aria-label="Compact select"
+          class={nativeSelect({ size: "sm" })}
+        >
           <option value="sm">Small size (sm)</option>
           <option value="default">Default size</option>
         </select>
-        <span {...nativeSelectIcon()}>▾</span>
+        <span class={nativeSelectIcon()}>▾</span>
       </div>
     </div>
   );
@@ -841,11 +855,14 @@ export function NavigationMenuDemo() {
 
   return (
     <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-height:170px">
-      <NavigationMenu aria-label="Main" delay={120} {...navigationMenu()}>
-        <NavigationMenuList {...navigationMenuList()}>
-          <NavigationMenuItem value="getting-started" {...navigationMenuItem()}>
+      <NavigationMenu aria-label="Main" delay={120} class={navigationMenu()}>
+        <NavigationMenuList class={navigationMenuList()}>
+          <NavigationMenuItem
+            value="getting-started"
+            class={navigationMenuItem()}
+          >
             <NavigationMenuTrigger
-              class={(s) => navigationMenuTrigger({ open: s.open }).class}
+              class={(s) => navigationMenuTrigger({ open: s.open })}
             >
               Getting Started ▾
             </NavigationMenuTrigger>
@@ -853,7 +870,7 @@ export function NavigationMenuDemo() {
               <NavigationMenuLink
                 href="#install"
                 current
-                class={(s) => navigationMenuLink({ active: s.current }).class}
+                class={(s) => navigationMenuLink({ active: s.current })}
                 onclick={(e: MouseEvent) => {
                   e.preventDefault();
                   picked.set("Selected Installation");
@@ -866,7 +883,7 @@ export function NavigationMenuDemo() {
               </NavigationMenuLink>
               <NavigationMenuLink
                 href="#theming"
-                class={(s) => navigationMenuLink({ active: s.current }).class}
+                class={(s) => navigationMenuLink({ active: s.current })}
                 onclick={(e: MouseEvent) => {
                   e.preventDefault();
                   picked.set("Selected Theming");
@@ -880,16 +897,16 @@ export function NavigationMenuDemo() {
             </NavigationMenuContent>
           </NavigationMenuItem>
 
-          <NavigationMenuItem value="components" {...navigationMenuItem()}>
+          <NavigationMenuItem value="components" class={navigationMenuItem()}>
             <NavigationMenuTrigger
-              class={(s) => navigationMenuTrigger({ open: s.open }).class}
+              class={(s) => navigationMenuTrigger({ open: s.open })}
             >
               Components ▾
             </NavigationMenuTrigger>
             <NavigationMenuContent style="width:240px;padding:8px">
               <NavigationMenuLink
                 href="#resizable"
-                class={(s) => navigationMenuLink({ active: s.current }).class}
+                class={(s) => navigationMenuLink({ active: s.current })}
                 onclick={(e: MouseEvent) => {
                   e.preventDefault();
                   picked.set("Selected Resizable");
@@ -902,7 +919,7 @@ export function NavigationMenuDemo() {
               </NavigationMenuLink>
               <NavigationMenuLink
                 href="#toast"
-                class={(s) => navigationMenuLink({ active: s.current }).class}
+                class={(s) => navigationMenuLink({ active: s.current })}
                 onclick={(e: MouseEvent) => {
                   e.preventDefault();
                   picked.set("Selected Toast");
@@ -916,7 +933,10 @@ export function NavigationMenuDemo() {
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>
-        <NavigationMenuViewport sideOffset={8} {...navigationMenuViewport()} />
+        <NavigationMenuViewport
+          sideOffset={8}
+          class={navigationMenuViewport()}
+        />
       </NavigationMenu>
       <span style="font-size:0.75rem;opacity:0.7">{picked()}</span>
     </div>
@@ -926,19 +946,19 @@ export function NavigationMenuDemo() {
 export function ResizableDemo() {
   return (
     <div style="width:100%;max-width:440px;height:180px;border:1px solid oklch(0.5 0 0 / 0.18);border-radius:10px;overflow:hidden">
-      <Resizable orientation="horizontal" {...resizablePanelGroup()}>
-        <ResizablePanel defaultSize={38} minSize={20} {...resizablePanel()}>
+      <Resizable orientation="horizontal" class={resizablePanelGroup()}>
+        <ResizablePanel defaultSize={38} minSize={20} class={resizablePanel()}>
           <div style="display:flex;height:100%;align-items:center;justify-content:center;font-weight:600;font-size:0.875rem">
             Sidebar
           </div>
         </ResizablePanel>
         <ResizableHandle
           aria-label="Resize split view"
-          class={(s) => resizableHandle({ dragging: s.dragging }).class}
+          class={(s) => resizableHandle({ dragging: s.dragging })}
         >
-          <div {...resizableHandleGrip()}>⋮</div>
+          <div class={resizableHandleGrip()}>⋮</div>
         </ResizableHandle>
-        <ResizablePanel defaultSize={62} minSize={30} {...resizablePanel()}>
+        <ResizablePanel defaultSize={62} minSize={30} class={resizablePanel()}>
           <div style="display:flex;height:100%;align-items:center;justify-content:center;font-weight:600;font-size:0.875rem">
             Content
           </div>
@@ -954,11 +974,11 @@ export function SidebarDemo() {
 
   return (
     <div
-      {...sidebarProvider()}
+      class={sidebarProvider()}
       style="max-width:480px;height:240px;border:1px solid oklch(0.5 0 0 / 0.18);border-radius:10px;overflow:hidden"
     >
-      <aside {...sidebar({ collapsed: collapsed() })}>
-        <div {...sidebarHeader()}>
+      <aside class={sidebar({ collapsed: collapsed() })}>
+        <div class={sidebarHeader()}>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
             {!collapsed() && (
               <span style="font-weight:600;font-size:0.875rem">coatx</span>
@@ -966,33 +986,33 @@ export function SidebarDemo() {
             <button
               type="button"
               aria-label="Toggle sidebar"
-              {...sidebarTrigger()}
+              class={sidebarTrigger()}
               onclick={() => collapsed.update((v) => !v)}
             >
               ☰
             </button>
           </div>
         </div>
-        <div {...sidebarContent()}>
-          <div {...sidebarGroup()}>
-            {!collapsed() && <div {...sidebarGroupLabel()}>Workspace</div>}
-            <ul {...sidebarMenu()}>
+        <div class={sidebarContent()}>
+          <div class={sidebarGroup()}>
+            {!collapsed() && <div class={sidebarGroupLabel()}>Workspace</div>}
+            <ul class={sidebarMenu()}>
               {[
                 { badge: "4", label: "Overview" },
                 { badge: "51", label: "Components" },
                 { badge: "", label: "Themes" },
               ].map((entry) => (
-                <li key={entry.label} {...sidebarMenuItem()}>
+                <li key={entry.label} class={sidebarMenuItem()}>
                   <button
                     type="button"
-                    {...sidebarMenuButton({
+                    class={sidebarMenuButton({
                       active: activeItem() === entry.label,
                     })}
                     onclick={() => activeItem.set(entry.label)}
                   >
                     <span>{collapsed() ? entry.label[0] : entry.label}</span>
                     {!collapsed() && entry.badge && (
-                      <span {...sidebarMenuBadge()}>{entry.badge}</span>
+                      <span class={sidebarMenuBadge()}>{entry.badge}</span>
                     )}
                   </button>
                 </li>
@@ -1000,14 +1020,14 @@ export function SidebarDemo() {
             </ul>
           </div>
         </div>
-        <hr {...sidebarSeparator()} />
-        <div {...sidebarFooter()}>
+        <hr class={sidebarSeparator()} />
+        <div class={sidebarFooter()}>
           <span style="font-size:0.75rem;opacity:0.7">
             {collapsed() ? "v0" : "v0.1.0 · MIT"}
           </span>
         </div>
       </aside>
-      <div {...sidebarInset()} style="padding:16px">
+      <div class={sidebarInset()} style="padding:16px">
         <div style="font-weight:600;margin-bottom:4px">{activeItem()}</div>
         <div style="font-size:0.8125rem;opacity:0.75">
           Click the rail button to collapse or expand the sidebar.
@@ -1023,16 +1043,16 @@ export function SpinnerDemo() {
       <span
         role="status"
         aria-label="Small loading"
-        {...spinner({ size: "sm" })}
+        class={spinner({ size: "sm" })}
       />
-      <span role="status" aria-label="Loading" {...spinner()} />
+      <span role="status" aria-label="Loading" class={spinner()} />
       <span
         role="status"
         aria-label="Large loading"
-        {...spinner({ size: "lg" })}
+        class={spinner({ size: "lg" })}
       />
-      <Button {...button({ disabled: true, size: "sm" })} disabled>
-        <span {...spinner({ size: "sm" })} /> Deploying...
+      <Button class={button({ disabled: true, size: "sm" })} disabled>
+        <span class={spinner({ size: "sm" })} /> Deploying...
       </Button>
     </div>
   );
@@ -1041,25 +1061,25 @@ export function SpinnerDemo() {
 export function TypographyDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:10px;max-width:460px;text-align:left">
-      <h2 {...h2()}>Typography scale</h2>
-      <p {...lead()}>
+      <h2 class={h2()}>Typography scale</h2>
+      <p class={lead()}>
         Zero-reset semantic typography recipes from coatx/typography.
       </p>
-      <p {...p()}>
-        Use <code {...inlineCode()}>coatx/typography</code> for headings,
+      <p class={p()}>
+        Use <code class={inlineCode()}>coatx/typography</code> for headings,
         paragraphs, and prose blocks without clobbering surrounding page styles.
       </p>
-      <h3 {...h3()}>Highlights</h3>
-      <ul {...list()}>
+      <h3 class={h3()}>Highlights</h3>
+      <ul class={list()}>
         <li>Balanced headings with tight tracking</li>
         <li>Inline code chips using monospace font tokens</li>
       </ul>
-      <blockquote {...blockquote()}>
+      <blockquote class={blockquote()}>
         "Good defaults should never leak outside the elements you opt in."
       </blockquote>
       <div style="display:flex;gap:12px;align-items:baseline">
-        <small {...small()}>Small caption</small>
-        <span {...muted()}>Muted helper copy</span>
+        <small class={small()}>Small caption</small>
+        <span class={muted()}>Muted helper copy</span>
       </div>
     </div>
   );

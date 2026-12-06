@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ToggleVariant = "default" | "outline";
@@ -156,7 +156,7 @@ const sizeMap = {
 } as const;
 
 /** shadcn/ui two-state toggle button recipe. */
-export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
+export const toggle = (options: ToggleRecipeOptions = {}): string => {
   const {
     disabled = false,
     pressed = false,
@@ -164,7 +164,7 @@ export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
     variant = "default",
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       toggleStyles.base,
       variant === "outline" && toggleStyles.variantOutline,
@@ -177,10 +177,10 @@ export const toggle = (options: ToggleRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Container for a group of toggles. */
-export const toggleGroup = (options: ToggleGroupOptions = {}): CoatxAttrs => {
+export const toggleGroup = (options: ToggleGroupOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       toggleStyles.group,
       orientation === "vertical" && toggleStyles.groupVertical,

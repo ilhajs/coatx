@@ -22,34 +22,34 @@ import {
 } from "coatx/input-otp";
 
 export const VerifyCode = () => (
-  <OTPInput maxLength={6} aria-label="Verification code" {...inputOtp()}>
-    <OTPInputGroup {...inputOtpGroup()}>
+  <OTPInput maxLength={6} aria-label="Verification code" class={inputOtp()}>
+    <OTPInputGroup class={inputOtpGroup()}>
       <OTPInputSlot
         index={0}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
       <OTPInputSlot
         index={1}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
       <OTPInputSlot
         index={2}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
     </OTPInputGroup>
-    <OTPInputSeparator {...inputOtpSeparator()}>-</OTPInputSeparator>
-    <OTPInputGroup {...inputOtpGroup()}>
+    <OTPInputSeparator class={inputOtpSeparator()}>-</OTPInputSeparator>
+    <OTPInputGroup class={inputOtpGroup()}>
       <OTPInputSlot
         index={3}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
       <OTPInputSlot
         index={4}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
       <OTPInputSlot
         index={5}
-        class={(s) => inputOtpSlot({ active: s.active }).class}
+        class={(s) => inputOtpSlot({ active: s.active })}
       />
     </OTPInputGroup>
   </OTPInput>

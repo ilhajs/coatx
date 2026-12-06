@@ -2,8 +2,8 @@
 
 Framework-neutral **shadcn/ui** styling ported to [StyleX](https://stylexjs.com/) — inspired by [Basecoat](https://github.com/hunvreus/basecoat) and shadcn/ui's Tailwind v4 `oklch` design tokens.
 
-- **Zero-compiler recipes** — import `coatx/styles.css`, spread `{ class, style }` onto any element. No Babel plugin, no PostCSS setup.
-- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes emit `{ class, style }` everywhere; React converts via `reactProps` from `coatx/react`.
+- **Zero-compiler recipes** — import `coatx/styles.css`, pass the class string to any element. No Babel plugin, no PostCSS setup.
+- **Framework-neutral** — zero dependency on Ilha, React, Solid, or `@ilha/ui-sdk`. Recipes return class strings: `className={…}` in React, `class={…}` (or `:class`, `[class]`) everywhere else. No adapters.
 - **Headless-ready** — stateful styles match native pseudo-classes and `data-*` / ARIA attributes from the matching `@ui-sdk/*` headless package (or `@ilha/ui-sdk` for Ilha) and native HTML.
 - **No global CSS reset** — scoped semantic `oklch` tokens and atomic classes only, so `coatx` coexists with existing stylesheets (e.g. daisyUI).
 
@@ -15,7 +15,7 @@ bun add coatx
 
 ## Usage (any framework)
 
-Import the pre-compiled stylesheet once, apply a scoped theme, and spread recipe attributes:
+Import the pre-compiled stylesheet once, apply a scoped theme, and pass recipe class strings:
 
 ```tsx
 import "coatx/styles.css";
@@ -24,11 +24,11 @@ import { theme } from "coatx/themes.stylex";
 
 export function Actions() {
   return (
-    <div {...theme("dark")}>
-      <button type="button" {...button({ variant: "default" })}>
+    <div class={theme("dark")}>
+      <button type="button" class={button({ variant: "default" })}>
         Save
       </button>
-      <button type="button" {...button({ variant: "outline" })}>
+      <button type="button" class={button({ variant: "outline" })}>
         Cancel
       </button>
     </div>
@@ -51,34 +51,33 @@ This works as-is in plain HTML, Ilha, Preact, Solid, Vue, Svelte, Astro, Lit, an
 
 ## React
 
-React needs `className` and object `style`, so convert with `reactProps` from `coatx/react`:
+Recipes return class strings — pass them as `className`:
 
 ```tsx
 import "coatx/styles.css";
 import { button } from "coatx/button";
-import { reactProps } from "coatx/react";
 
 export function SaveButton() {
   return (
-    <button type="button" {...reactProps(button({ variant: "default" }))}>
+    <button type="button" className={button({ variant: "default" })}>
       Save changes
     </button>
   );
 }
 ```
 
-Pairs with `@ui-sdk/react` parts directly — spread a static recipe on each part and `data-*` state does the rest; state functions (`className={(state) => …}`) and JS boolean props cover the rest — see [React](https://coatx.ilha.build/installation/react).
+Pairs with `@ui-sdk/react` parts directly — pass a static recipe class to each part and `data-*` state does the rest; state functions (`className={(state) => …}`) and JS boolean props cover the rest — see [React](https://coatx.ilha.build/installation/react).
 
 ## Preact
 
-Preact accepts `class` natively, so recipes spread directly with no adapter:
+Preact accepts `class` natively, so recipe strings need no adapter:
 
 ```tsx
 import "coatx/styles.css";
 import { button } from "coatx/button";
 
 export const SaveButton = () => (
-  <button type="button" {...button({ variant: "outline" })}>
+  <button type="button" class={button({ variant: "outline" })}>
     Save changes
   </button>
 );
@@ -91,7 +90,7 @@ import "coatx/styles.css";
 import { button } from "coatx/button";
 
 export const SaveButton = () => (
-  <button type="button" {...button({ variant: "outline" })}>
+  <button type="button" class={button({ variant: "outline" })}>
     Save changes
   </button>
 );
@@ -122,12 +121,12 @@ import { button } from "coatx/button";
   import { button } from "coatx/button";
 </script>
 
-<button type="button" {...button({ variant: "outline" })}>Save changes</button>
+<button type="button" class={button({ variant: "outline" })}>Save changes</button>
 ```
 
 ## Astro
 
-Astro templates accept `class` and `style` directly:
+Astro templates accept `class` directly:
 
 ```astro
 ---
@@ -135,7 +134,7 @@ import "coatx/styles.css";
 import { button } from "coatx/button";
 ---
 
-<button type="button" {...button({ variant: "outline" })}>Save changes</button>
+<button type="button" class={button({ variant: "outline" })}>Save changes</button>
 ```
 
 ## Ilha (+ @ilha/ui-sdk)
@@ -159,17 +158,15 @@ import {
 import { theme } from "coatx/themes.stylex";
 
 export const Appearance = () => (
-  <div {...theme("dark")}>
+  <div class={theme("dark")}>
     <SegmentedControl
       aria-label="Appearance"
       defaultValue="system"
-      {...segmentedControl()}
+      class={segmentedControl()}
     >
       <SegmentedControlItem
         value="system"
-        class={(state) =>
-          segmentedControlItem({ checked: state.checked }).class
-        }
+        class={(state) => segmentedControlItem({ checked: state.checked })}
       >
         System
       </SegmentedControlItem>
@@ -182,15 +179,16 @@ Hydrate islands in Astro with `@ilha/astro` — see [Ilha UI SDK & Astro](https:
 
 ## Theming
 
-`theme(mode, overrides?, extra?)` scopes light/dark tokens to any container, with grouped overrides:
+`theme(mode)` scopes light/dark tokens to any container; `themeVars()` (object `style`) / `themeStyle()` (string `style`) apply grouped overrides:
 
 ```tsx
-import { theme } from "coatx/themes.stylex";
+import { theme, themeVars } from "coatx/themes.stylex";
 
 export function BrandPanel() {
   return (
     <section
-      {...theme("dark", {
+      className={theme("dark")}
+      style={themeVars({
         colors: {
           primary: "oklch(0.62 0.21 255)",
           ring: "oklch(0.62 0.21 255)",
@@ -239,9 +237,8 @@ See [StyleX compiler mode](https://coatx.ilha.build/stylex).
 ### Foundation
 
 - `coatx/styles.css` — pre-compiled atomic CSS (no global resets)
-- `coatx/react` — `reactProps` (`class`/`style` → `className`/object `style` for React)
 - `coatx/tokens.stylex` — `colors` (including `chart1`–`chart5`), `radii`, `fonts`, `shadows`, `motion`
-- `coatx/themes` — `lightTheme`, `darkTheme`, `theme(mode, overrides?, extra?)`, `tokenOverrides(overrides)`, `tokenOverrideVars(overrides)`
+- `coatx/themes.stylex` — `lightTheme`, `darkTheme`, `theme(mode, extra?)`, `themeVars(overrides)`, `themeStyle(overrides)`
 
 ### Core & forms
 

@@ -23,18 +23,18 @@ import {
 } from "coatx/command";
 
 export const Palette = () => (
-  <Command {...command()}>
-    <div {...commandInputWrapper()}>
+  <Command class={command()}>
+    <div class={commandInputWrapper()}>
       <CommandInput
         aria-label="Search"
         placeholder="Run a command..."
-        {...commandInput()}
+        class={commandInput()}
       />
     </div>
-    <CommandList {...commandList()}>
+    <CommandList class={commandList()}>
       <CommandItem
         value="theme"
-        class={(s) => commandItem({ highlighted: s.highlighted }).class}
+        class={(s) => commandItem({ highlighted: s.highlighted })}
       >
         Toggle theme
       </CommandItem>

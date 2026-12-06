@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type MenuPartOptions = CoatxExtraOptions;
@@ -312,11 +312,11 @@ export const menuStyles = stylex.create({
 });
 
 /** Popup panel for dropdown menus, context menus, and submenus. */
-export const menuContent = (options: MenuPartOptions = {}): CoatxAttrs =>
-  toAttrs([menuStyles.content], options);
+export const menuContent = (options: MenuPartOptions = {}): string =>
+  cx([menuStyles.content], options);
 
 /** Action item inside a menu. */
-export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
+export const menuItem = (options: MenuItemOptions = {}): string => {
   const {
     destructive = false,
     disabled = false,
@@ -328,7 +328,7 @@ export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
     ? menuStyles.itemDestructiveHighlighted
     : menuStyles.itemHighlighted;
 
-  return toAttrs(
+  return cx(
     [
       menuStyles.item,
       destructive && menuStyles.itemDestructive,
@@ -343,10 +343,10 @@ export const menuItem = (options: MenuItemOptions = {}): CoatxAttrs => {
 /** Checkbox item inside a menu (leaves left gutter for indicator). */
 export const menuCheckboxItem = (
   options: MenuCheckableItemOptions = {}
-): CoatxAttrs => {
+): string => {
   const { disabled = false, highlighted = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       menuStyles.checkableItem,
       highlighted && menuStyles.itemHighlighted,
@@ -357,29 +357,26 @@ export const menuCheckboxItem = (
 };
 
 /** Radio item inside a menu (leaves left gutter for indicator). */
-export const menuRadioItem = (
-  options: MenuCheckableItemOptions = {}
-): CoatxAttrs => menuCheckboxItem(options);
+export const menuRadioItem = (options: MenuCheckableItemOptions = {}): string =>
+  menuCheckboxItem(options);
 
 /** Menu section heading label. */
-export const menuLabel = (options: MenuLabelOptions = {}): CoatxAttrs => {
+export const menuLabel = (options: MenuLabelOptions = {}): string => {
   const { inset = false } = options;
 
-  return toAttrs([menuStyles.label, inset && menuStyles.inset], options);
+  return cx([menuStyles.label, inset && menuStyles.inset], options);
 };
 
 /** Horizontal menu divider. */
-export const menuSeparator = (options: MenuPartOptions = {}): CoatxAttrs =>
-  toAttrs([menuStyles.separator], options);
+export const menuSeparator = (options: MenuPartOptions = {}): string =>
+  cx([menuStyles.separator], options);
 
 /** Right-aligned keyboard shortcut hint inside a menu item. */
-export const menuShortcut = (options: MenuPartOptions = {}): CoatxAttrs =>
-  toAttrs([menuStyles.shortcut], options);
+export const menuShortcut = (options: MenuPartOptions = {}): string =>
+  cx([menuStyles.shortcut], options);
 
 /** Submenu trigger item inside a menu. */
-export const menuSubTrigger = (
-  options: MenuSubTriggerOptions = {}
-): CoatxAttrs => {
+export const menuSubTrigger = (options: MenuSubTriggerOptions = {}): string => {
   const {
     disabled = false,
     highlighted = false,
@@ -387,7 +384,7 @@ export const menuSubTrigger = (
     open = false,
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       menuStyles.item,
       (highlighted || open) && menuStyles.itemHighlighted,
@@ -399,16 +396,14 @@ export const menuSubTrigger = (
 };
 
 /** Horizontal desktop-style menubar container. */
-export const menubar = (options: MenuPartOptions = {}): CoatxAttrs =>
-  toAttrs([menuStyles.menubar], options);
+export const menubar = (options: MenuPartOptions = {}): string =>
+  cx([menuStyles.menubar], options);
 
 /** Top-level trigger button inside `menubar()`. */
-export const menubarTrigger = (
-  options: MenubarTriggerOptions = {}
-): CoatxAttrs => {
+export const menubarTrigger = (options: MenubarTriggerOptions = {}): string => {
   const { active = false } = options;
 
-  return toAttrs(
+  return cx(
     [menuStyles.menubarTrigger, active && menuStyles.menubarTriggerActive],
     options
   );

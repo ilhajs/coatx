@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
@@ -68,8 +68,8 @@ const variantMap = {
 } as const;
 
 /** shadcn/ui badge pill recipe returning `{ class, style }`. */
-export const badge = (options: BadgeRecipeOptions = {}): CoatxAttrs => {
+export const badge = (options: BadgeRecipeOptions = {}): string => {
   const { variant = "default" } = options;
 
-  return toAttrs([badgeStyles.base, variantMap[variant]], options);
+  return cx([badgeStyles.base, variantMap[variant]], options);
 };

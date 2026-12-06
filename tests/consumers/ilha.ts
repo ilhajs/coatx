@@ -3,6 +3,6 @@ import { h, renderToString } from "ilha";
 
 console.log(
   await renderToString(() =>
-    h("button", { ...button({ variant: "outline" }) }, "hi")
+    h("button", { class: button({ variant: "outline" }) }, "hi")
   )
 );

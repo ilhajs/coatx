@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface TextareaRecipeOptions extends CoatxExtraOptions {
@@ -91,10 +91,10 @@ export const textareaStyles = stylex.create({
 });
 
 /** shadcn/ui textarea recipe returning `{ class, style }`. */
-export const textarea = (options: TextareaRecipeOptions = {}): CoatxAttrs => {
+export const textarea = (options: TextareaRecipeOptions = {}): string => {
   const { disabled = false, invalid = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       textareaStyles.base,
       disabled && textareaStyles.disabled,

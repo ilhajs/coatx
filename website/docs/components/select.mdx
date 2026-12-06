@@ -25,10 +25,10 @@ import {
 
 export const ThemeSelect = () => (
   <Select defaultValue="vega">
-    <SelectTrigger aria-label="Theme" {...selectTrigger()}>
-      <SelectValue {...selectValue()} />
+    <SelectTrigger aria-label="Theme" class={selectTrigger()}>
+      <SelectValue class={selectValue()} />
     </SelectTrigger>
-    <SelectContent {...selectContent()}>
+    <SelectContent class={selectContent()}>
       <SelectList>
         <SelectItem
           value="vega"

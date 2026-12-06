@@ -49,8 +49,8 @@ export function AirplaneMode() {
   return (
     <label>
       Airplane mode
-      <ui-switch class={switchRoot().class} style={switchRoot().style}>
-        <ui-switch-thumb class={switchThumb().class} />
+      <ui-switch class={switchRoot()}>
+        <ui-switch-thumb class={switchThumb()} />
       </ui-switch>
     </label>
   );
@@ -63,8 +63,8 @@ Plain HTML works too — without JSX, no declaration is needed. Query the elemen
 import "@ui-sdk/web/switch";
 import { switchRoot, switchThumb } from "coatx/switch";
 
-document.querySelector("ui-switch").className = switchRoot().class;
-document.querySelector("ui-switch-thumb").className = switchThumb().class;
+document.querySelector("ui-switch").className = switchRoot();
+document.querySelector("ui-switch-thumb").className = switchThumb();
 ```
 
 ## Notes

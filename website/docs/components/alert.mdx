@@ -11,9 +11,9 @@ description: Callout banner for informational or destructive feedback.
 import { alert, alertDescription, alertTitle } from "coatx/alert";
 
 export const Notice = () => (
-  <div role="alert" {...alert({ variant: "destructive" })}>
-    <p {...alertTitle()}>Error</p>
-    <p {...alertDescription()}>Could not save settings.</p>
+  <div role="alert" class={alert({ variant: "destructive" })}>
+    <p class={alertTitle()}>Error</p>
+    <p class={alertDescription()}>Could not save settings.</p>
   </div>
 );
 ```

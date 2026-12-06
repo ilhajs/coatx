@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ComboboxPartOptions = CoatxExtraOptions;
@@ -249,52 +249,50 @@ export const comboboxStyles = stylex.create({
 });
 
 /** Root combobox wrapper. */
-export const combobox = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.root], options);
+export const combobox = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.root], options);
 
 /** Chips + inline search input container for single or multi-select comboboxes. */
-export const comboboxChips = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.chips], options);
+export const comboboxChips = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.chips], options);
 
 /** Selected value chip badge inside `comboboxChips()`. */
-export const comboboxChip = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.chip], options);
+export const comboboxChip = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.chip], options);
 
 /** Dismiss button inside `comboboxChip()`. */
-export const comboboxChipRemove = (
-  options: ComboboxPartOptions = {}
-): CoatxAttrs => toAttrs([comboboxStyles.chipRemove], options);
+export const comboboxChipRemove = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.chipRemove], options);
 
 /** Inline search input inside `comboboxChips()` or a combobox header. */
-export const comboboxInput = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.input], options);
+export const comboboxInput = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.input], options);
 
 /** Floating combobox popup surface (origin-aware). */
-export const comboboxContent = (
-  options: ComboboxPartOptions = {}
-): CoatxAttrs => toAttrs([comboboxStyles.content], options);
+export const comboboxContent = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.content], options);
 
 /** Listbox container inside `comboboxContent()`. */
-export const comboboxList = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.list], options);
+export const comboboxList = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.list], options);
 
 /** Empty state message inside `comboboxContent()`. */
-export const comboboxEmpty = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.empty], options);
+export const comboboxEmpty = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.empty], options);
 
 /** Grouped section inside `comboboxList()`. */
-export const comboboxGroup = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.group], options);
+export const comboboxGroup = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.group], options);
 
 /** Group heading inside `comboboxGroup()`. */
-export const comboboxLabel = (options: ComboboxPartOptions = {}): CoatxAttrs =>
-  toAttrs([comboboxStyles.label], options);
+export const comboboxLabel = (options: ComboboxPartOptions = {}): string =>
+  cx([comboboxStyles.label], options);
 
 /** Individual combobox option row. */
-export const comboboxItem = (options: ComboboxItemOptions = {}): CoatxAttrs => {
+export const comboboxItem = (options: ComboboxItemOptions = {}): string => {
   const { disabled = false, highlighted = false, selected = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       comboboxStyles.item,
       highlighted && comboboxStyles.itemHighlighted,

@@ -12,8 +12,8 @@ import { button } from "coatx/button";
 import { spinner } from "coatx/spinner";
 
 export const LoadingButton = () => (
-  <button type="button" disabled {...button({ disabled: true, size: "sm" })}>
-    <span role="status" aria-label="Loading" {...spinner({ size: "sm" })} />
+  <button type="button" disabled class={button({ disabled: true, size: "sm" })}>
+    <span role="status" aria-label="Loading" class={spinner({ size: "sm" })} />
     Saving...
   </button>
 );

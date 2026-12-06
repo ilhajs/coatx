@@ -18,11 +18,11 @@ import {
 import { slider, sliderRange, sliderThumb, sliderTrack } from "coatx/slider";
 
 export const VolumeSlider = () => (
-  <Slider defaultValue={50} {...slider()}>
+  <Slider defaultValue={50} class={slider()}>
     <SliderControl style="width:100%">
-      <SliderTrack {...sliderTrack()}>
-        <SliderIndicator {...sliderRange()} />
-        <SliderThumb aria-label="Volume" {...sliderThumb()} />
+      <SliderTrack class={sliderTrack()}>
+        <SliderIndicator class={sliderRange()} />
+        <SliderThumb aria-label="Volume" class={sliderThumb()} />
       </SliderTrack>
     </SliderControl>
   </Slider>

@@ -126,7 +126,7 @@ export function Filter(props: Props) {
 
   return (
     <section
-      class={[barTheme.class, barAttrs.class].filter(Boolean).join(" ")}
+      class={[barTheme, barAttrs.class].filter(Boolean).join(" ")}
       aria-label="Filters"
       data-open={open ? "" : undefined}
       inert={!open}
@@ -156,12 +156,12 @@ export function Filter(props: Props) {
           aria-label="Match"
           value={mode}
           onValueChange={(value) => value && onModeChange(value)}
-          {...segmentedControl()}
+          class={segmentedControl()}
         >
           <SegmentedControlItem
             value="any"
             class={(state) =>
-              segmentedControlItem({ checked: state.checked, size: "sm" }).class
+              segmentedControlItem({ checked: state.checked, size: "sm" })
             }
           >
             Any
@@ -169,7 +169,7 @@ export function Filter(props: Props) {
           <SegmentedControlItem
             value="all"
             class={(state) =>
-              segmentedControlItem({ checked: state.checked, size: "sm" }).class
+              segmentedControlItem({ checked: state.checked, size: "sm" })
             }
           >
             All
@@ -178,7 +178,7 @@ export function Filter(props: Props) {
       )}
       <button
         type="button"
-        {...button({ size: "xs", variant: "secondary" })}
+        class={button({ size: "xs", variant: "secondary" })}
         onclick={() => onSelectedChange([])}
       >
         Clear filters

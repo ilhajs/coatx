@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii } from "./tokens.stylex.js";
 
 export type ResizableDirection = "horizontal" | "vertical";
@@ -106,10 +106,10 @@ export const resizableStyles = stylex.create({
 /** Flex container for resizable split panels (`horizontal` or `vertical`). */
 export const resizablePanelGroup = (
   options: ResizablePanelGroupOptions = {}
-): CoatxAttrs => {
+): string => {
   const { direction = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       resizableStyles.group,
       direction === "vertical" && resizableStyles.groupVertical,
@@ -119,17 +119,16 @@ export const resizablePanelGroup = (
 };
 
 /** Individual resizable pane inside `resizablePanelGroup()`. */
-export const resizablePanel = (
-  options: ResizablePartOptions = {}
-): CoatxAttrs => toAttrs([resizableStyles.panel], options);
+export const resizablePanel = (options: ResizablePartOptions = {}): string =>
+  cx([resizableStyles.panel], options);
 
 /** Draggable divider handle between two resizable panels. */
 export const resizableHandle = (
   options: ResizableHandleOptions = {}
-): CoatxAttrs => {
+): string => {
   const { direction = "horizontal", dragging = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       resizableStyles.handle,
       direction === "vertical" && resizableStyles.handleVertical,
@@ -142,10 +141,10 @@ export const resizableHandle = (
 /** Optional visible grip pill centered inside `resizableHandle()`. */
 export const resizableHandleGrip = (
   options: ResizablePanelGroupOptions = {}
-): CoatxAttrs => {
+): string => {
   const { direction = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       resizableStyles.handleGrip,
       direction === "vertical" && resizableStyles.handleGripVertical,

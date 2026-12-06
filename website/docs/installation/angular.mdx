@@ -3,7 +3,7 @@ title: Angular
 description: Pair coatx with @ui-sdk/angular — directives on your own elements, classes bound with [class].
 ---
 
-Pair coatx with [`@ui-sdk/angular`](https://ui-sdk.dev/docs/angular) — it renders the headless behaviors, coatx styles the parts. Each part is a directive you put on your own elements. Requires **Angular 21 or newer** (works with or without Zone.js). Import the parts you need, add them to your component's `imports`, and bind the recipe classes with `[class]` / `[style]`.
+Pair coatx with [`@ui-sdk/angular`](https://ui-sdk.dev/docs/angular) — it renders the headless behaviors, coatx styles the parts. Each part is a directive you put on your own elements. Requires **Angular 21 or newer** (works with or without Zone.js). Import the parts you need, add them to your component's `imports`, and bind the recipe classes with `[class]`.
 
 ## 1. Install coatx with ui-sdk
 
@@ -35,16 +35,15 @@ import { switchRoot, switchThumb } from "coatx/switch";
   template: `
     <label>
       Airplane mode
-      <button uiSwitch [class]="switchClass" [style]="switchStyle">
+      <button uiSwitch [class]="switchClass">
         <span uiSwitchThumb [class]="thumbClass"></span>
       </button>
     </label>
   `,
 })
 export class AirplaneMode {
-  protected readonly switchClass = switchRoot().class;
-  protected readonly switchStyle = switchRoot().style;
-  protected readonly thumbClass = switchThumb().class;
+  protected readonly switchClass = switchRoot();
+  protected readonly thumbClass = switchThumb();
 }
 ```
 
@@ -98,12 +97,12 @@ import {
   `,
 })
 export class ShareDialog {
-  protected readonly triggerClass = button().class;
-  protected readonly backdropClass = dialogBackdrop().class;
-  protected readonly contentClass = dialogContent().class;
-  protected readonly titleClass = dialogTitle().class;
-  protected readonly descriptionClass = dialogDescription().class;
-  protected readonly closeClass = dialogClose().class;
+  protected readonly triggerClass = button();
+  protected readonly backdropClass = dialogBackdrop();
+  protected readonly contentClass = dialogContent();
+  protected readonly titleClass = dialogTitle();
+  protected readonly descriptionClass = dialogDescription();
+  protected readonly closeClass = dialogClose();
 }
 ```
 

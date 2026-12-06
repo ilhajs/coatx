@@ -23,8 +23,8 @@ Add the stylesheet first so your own CSS wins ties, then apply recipe classes at
 ```js
 import { checkbox } from "coatx/checkbox";
 
-// Spread once at render time; the browser handles state changes.
-input.className = checkbox().class;
+// Assign once at render time; the browser handles state changes.
+input.className = checkbox();
 ```
 
 ## 3. Use native elements
@@ -53,7 +53,7 @@ Accordion and collapsible styles respond to the `[open]` attribute, so `<details
 </details>
 ```
 
-Spread `accordionItem()` / `collapsible()` onto the `<details>` element and the open-state styles follow the native toggle.
+Set `accordionItem()` / `collapsible()` as the `<details>` element's class and the open-state styles follow the native toggle.
 
 ## Native dialog
 
@@ -91,7 +91,7 @@ Without a bundler, load the ui-sdk custom elements and the coatx stylesheet from
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.1/dist/styles.css"
+  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.2/dist/styles.css"
 />
 <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 ```

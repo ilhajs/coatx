@@ -14,9 +14,7 @@ import { toggle } from "coatx/toggle";
 export const BoldToggle = () => (
   <Toggle
     aria-label="Bold"
-    class={(state) =>
-      toggle({ pressed: state.pressed, variant: "outline" }).class
-    }
+    class={(state) => toggle({ pressed: state.pressed, variant: "outline" })}
   >
     B
   </Toggle>

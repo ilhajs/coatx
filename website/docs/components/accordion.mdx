@@ -24,16 +24,14 @@ import {
 } from "coatx/accordion";
 
 export const Faq = () => (
-  <Accordion defaultValue={["a"]} {...accordion()}>
-    <AccordionItem value="a" {...accordionItem()}>
-      <AccordionHeader {...accordionHeader()}>
-        <AccordionTrigger
-          class={(s) => accordionTrigger({ open: s.open }).class}
-        >
+  <Accordion defaultValue={["a"]} class={accordion()}>
+    <AccordionItem value="a" class={accordionItem()}>
+      <AccordionHeader class={accordionHeader()}>
+        <AccordionTrigger class={(s) => accordionTrigger({ open: s.open })}>
           Zero CSS reset?
         </AccordionTrigger>
       </AccordionHeader>
-      <AccordionPanel {...accordionContent()}>
+      <AccordionPanel class={accordionContent()}>
         Yes — every rule is atomic and scoped.
       </AccordionPanel>
     </AccordionItem>

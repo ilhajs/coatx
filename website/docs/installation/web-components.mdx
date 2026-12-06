@@ -29,8 +29,8 @@ Child parts (like `ui-switch-thumb`) carry the state attributes themselves, so s
   import "@ui-sdk/web/switch";
   import { switchRoot, switchThumb } from "coatx/switch";
 
-  document.querySelector("ui-switch").className = switchRoot().class;
-  document.querySelector("ui-switch-thumb").className = switchThumb().class;
+  document.querySelector("ui-switch").className = switchRoot();
+  document.querySelector("ui-switch-thumb").className = switchThumb();
 </script>
 
 <label>
@@ -57,16 +57,13 @@ The trigger wraps a native button — put the button recipe on that inner button
     dialogTitle,
   } from "coatx/dialog";
 
-  document.querySelector("ui-dialog-trigger > button").className =
-    button().class;
-  document.querySelector("ui-dialog-backdrop").className =
-    dialogBackdrop().class;
-  document.querySelector("ui-dialog-content").className = dialogContent().class;
-  document.querySelector("ui-dialog-title").className = dialogTitle().class;
+  document.querySelector("ui-dialog-trigger > button").className = button();
+  document.querySelector("ui-dialog-backdrop").className = dialogBackdrop();
+  document.querySelector("ui-dialog-content").className = dialogContent();
+  document.querySelector("ui-dialog-title").className = dialogTitle();
   document.querySelector("ui-dialog-description").className =
-    dialogDescription().class;
-  document.querySelector("ui-dialog-close > button").className =
-    dialogClose().class;
+    dialogDescription();
+  document.querySelector("ui-dialog-close > button").className = dialogClose();
 </script>
 
 <ui-dialog>
@@ -91,13 +88,13 @@ A plain HTML page can load both libraries from a CDN with no install. `web@0.js`
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.1/dist/styles.css"
+  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.2/dist/styles.css"
 />
 <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 <script type="importmap">
   {
     "imports": {
-      "coatx/": "https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.1/dist/",
+      "coatx/": "https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.2/dist/",
       "@stylexjs/stylex": "https://cdn.jsdelivr.net/npm/@stylexjs/stylex@0.19.2/+esm"
     }
   }
@@ -113,8 +110,8 @@ A plain HTML page can load both libraries from a CDN with no install. `web@0.js`
 <script type="module">
   import { switchRoot, switchThumb } from "coatx/switch";
 
-  document.querySelector("ui-switch").className = switchRoot().class;
-  document.querySelector("ui-switch-thumb").className = switchThumb().class;
+  document.querySelector("ui-switch").className = switchRoot();
+  document.querySelector("ui-switch-thumb").className = switchThumb();
 </script>
 ```
 

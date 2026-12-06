@@ -21,17 +21,17 @@ export const ViewMode = () => (
   <SegmentedControl
     aria-label="View"
     defaultValue="grid"
-    {...segmentedControl()}
+    class={segmentedControl()}
   >
     <SegmentedControlItem
       value="list"
-      class={(s) => segmentedControlItem({ checked: s.checked }).class}
+      class={(s) => segmentedControlItem({ checked: s.checked })}
     >
       List
     </SegmentedControlItem>
     <SegmentedControlItem
       value="grid"
-      class={(s) => segmentedControlItem({ checked: s.checked }).class}
+      class={(s) => segmentedControlItem({ checked: s.checked })}
     >
       Grid
     </SegmentedControlItem>

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type AlertVariant = "default" | "destructive";
@@ -56,10 +56,10 @@ export const alertStyles = stylex.create({
 });
 
 /** shadcn/ui callout alert box recipe. */
-export const alert = (options: AlertRecipeOptions = {}): CoatxAttrs => {
+export const alert = (options: AlertRecipeOptions = {}): string => {
   const { variant = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       alertStyles.base,
       variant === "destructive" && alertStyles.variantDestructive,
@@ -69,9 +69,9 @@ export const alert = (options: AlertRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Alert heading slot. */
-export const alertTitle = (options: AlertPartOptions = {}): CoatxAttrs =>
-  toAttrs([alertStyles.title], options);
+export const alertTitle = (options: AlertPartOptions = {}): string =>
+  cx([alertStyles.title], options);
 
 /** Alert body copy slot. */
-export const alertDescription = (options: AlertPartOptions = {}): CoatxAttrs =>
-  toAttrs([alertStyles.description], options);
+export const alertDescription = (options: AlertPartOptions = {}): string =>
+  cx([alertStyles.description], options);

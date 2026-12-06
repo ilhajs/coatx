@@ -18,18 +18,18 @@ import {
 } from "coatx/breadcrumb";
 
 export const Trail = () => (
-  <nav aria-label="Breadcrumb" {...breadcrumb()}>
-    <ol {...breadcrumbList()}>
-      <li {...breadcrumbItem()}>
-        <a href="/" {...breadcrumbLink()}>
+  <nav aria-label="Breadcrumb" class={breadcrumb()}>
+    <ol class={breadcrumbList()}>
+      <li class={breadcrumbItem()}>
+        <a href="/" class={breadcrumbLink()}>
           Docs
         </a>
       </li>
-      <li {...breadcrumbSeparator()} aria-hidden="true">
+      <li class={breadcrumbSeparator()} aria-hidden="true">
         /
       </li>
-      <li {...breadcrumbItem()}>
-        <span {...breadcrumbPage()} aria-current="page">
+      <li class={breadcrumbItem()}>
+        <span class={breadcrumbPage()} aria-current="page">
           Breadcrumb
         </span>
       </li>

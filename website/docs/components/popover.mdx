@@ -19,9 +19,9 @@ import { popoverContent, popoverTitle } from "coatx/popover";
 
 export const InfoPopover = () => (
   <Popover>
-    <PopoverTrigger {...button({ variant: "outline" })}>Info</PopoverTrigger>
-    <PopoverContent {...popoverContent()}>
-      <PopoverTitle {...popoverTitle()}>Details</PopoverTitle>
+    <PopoverTrigger class={button({ variant: "outline" })}>Info</PopoverTrigger>
+    <PopoverContent class={popoverContent()}>
+      <PopoverTitle class={popoverTitle()}>Details</PopoverTitle>
     </PopoverContent>
   </Popover>
 );

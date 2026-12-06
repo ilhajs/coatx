@@ -14,11 +14,9 @@ import { switchRoot, switchThumb } from "coatx/switch";
 export const AlertsSwitch = () => (
   <Switch
     aria-label="Alerts"
-    class={(state) => switchRoot({ checked: state.checked }).class}
+    class={(state) => switchRoot({ checked: state.checked })}
   >
-    <SwitchThumb
-      class={(state) => switchThumb({ checked: state.checked }).class}
-    />
+    <SwitchThumb class={(state) => switchThumb({ checked: state.checked })} />
   </Switch>
 );
 ```

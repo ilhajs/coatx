@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SliderOrientation = "horizontal" | "vertical";
@@ -130,10 +130,10 @@ export const sliderStyles = stylex.create({
 });
 
 /** Root slider container. */
-export const slider = (options: SliderOptions = {}): CoatxAttrs => {
+export const slider = (options: SliderOptions = {}): string => {
   const { disabled = false, orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       sliderStyles.root,
       orientation === "vertical" && sliderStyles.rootVertical,
@@ -144,10 +144,10 @@ export const slider = (options: SliderOptions = {}): CoatxAttrs => {
 };
 
 /** Slider background rail track. */
-export const sliderTrack = (options: SliderTrackOptions = {}): CoatxAttrs => {
+export const sliderTrack = (options: SliderTrackOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       sliderStyles.track,
       orientation === "vertical" && sliderStyles.trackVertical,
@@ -157,10 +157,10 @@ export const sliderTrack = (options: SliderTrackOptions = {}): CoatxAttrs => {
 };
 
 /** Filled range bar inside `sliderTrack()`. */
-export const sliderRange = (options: SliderTrackOptions = {}): CoatxAttrs => {
+export const sliderRange = (options: SliderTrackOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       sliderStyles.range,
       orientation === "vertical" && sliderStyles.rangeVertical,
@@ -170,11 +170,8 @@ export const sliderRange = (options: SliderTrackOptions = {}): CoatxAttrs => {
 };
 
 /** Draggable slider thumb handle. */
-export const sliderThumb = (options: SliderThumbOptions = {}): CoatxAttrs => {
+export const sliderThumb = (options: SliderThumbOptions = {}): string => {
   const { disabled = false } = options;
 
-  return toAttrs(
-    [sliderStyles.thumb, disabled && sliderStyles.disabled],
-    options
-  );
+  return cx([sliderStyles.thumb, disabled && sliderStyles.disabled], options);
 };

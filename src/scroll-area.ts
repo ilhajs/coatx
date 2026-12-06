@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, radii } from "./tokens.stylex.js";
 
 export type ScrollbarOrientation = "vertical" | "horizontal";
@@ -68,21 +68,21 @@ export const scrollAreaStyles = stylex.create({
 });
 
 /** Root scroll area container. */
-export const scrollArea = (options: ScrollAreaPartOptions = {}): CoatxAttrs =>
-  toAttrs([scrollAreaStyles.root], options);
+export const scrollArea = (options: ScrollAreaPartOptions = {}): string =>
+  cx([scrollAreaStyles.root], options);
 
 /** Scrollable viewport inside `scrollArea()`. */
 export const scrollAreaViewport = (
   options: ScrollAreaPartOptions = {}
-): CoatxAttrs => toAttrs([scrollAreaStyles.viewport], options);
+): string => cx([scrollAreaStyles.viewport], options);
 
 /** Custom scrollbar rail (vertical or horizontal). */
 export const scrollAreaScrollbar = (
   options: ScrollAreaScrollbarOptions = {}
-): CoatxAttrs => {
+): string => {
   const { orientation = "vertical" } = options;
 
-  return toAttrs(
+  return cx(
     [
       scrollAreaStyles.scrollbar,
       orientation === "horizontal"
@@ -94,11 +94,9 @@ export const scrollAreaScrollbar = (
 };
 
 /** Draggable scrollbar thumb handle. */
-export const scrollAreaThumb = (
-  options: ScrollAreaPartOptions = {}
-): CoatxAttrs => toAttrs([scrollAreaStyles.thumb], options);
+export const scrollAreaThumb = (options: ScrollAreaPartOptions = {}): string =>
+  cx([scrollAreaStyles.thumb], options);
 
 /** Corner where horizontal and vertical scrollbars meet. */
-export const scrollAreaCorner = (
-  options: ScrollAreaPartOptions = {}
-): CoatxAttrs => toAttrs([scrollAreaStyles.corner], options);
+export const scrollAreaCorner = (options: ScrollAreaPartOptions = {}): string =>
+  cx([scrollAreaStyles.corner], options);

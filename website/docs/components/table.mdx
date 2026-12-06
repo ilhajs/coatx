@@ -19,16 +19,16 @@ import {
 } from "coatx/table";
 
 export const SimpleTable = () => (
-  <div {...tableContainer()}>
-    <table {...table()}>
-      <thead {...tableHeader()}>
-        <tr {...tableRow()}>
-          <th {...tableHead()}>Name</th>
+  <div class={tableContainer()}>
+    <table class={table()}>
+      <thead class={tableHeader()}>
+        <tr class={tableRow()}>
+          <th class={tableHead()}>Name</th>
         </tr>
       </thead>
-      <tbody {...tableBody()}>
-        <tr {...tableRow({ selected: true })}>
-          <td {...tableCell()}>coatx</td>
+      <tbody class={tableBody()}>
+        <tr class={tableRow({ selected: true })}>
+          <td class={tableCell()}>coatx</td>
         </tr>
       </tbody>
     </table>

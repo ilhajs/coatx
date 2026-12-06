@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export interface CollapsibleTriggerOptions extends CoatxExtraOptions {
@@ -114,16 +114,16 @@ export const collapsibleStyles = stylex.create({
 });
 
 /** Root container for a standalone disclosure / collapsible section. */
-export const collapsible = (options: CollapsiblePartOptions = {}): CoatxAttrs =>
-  toAttrs([collapsibleStyles.root], options);
+export const collapsible = (options: CollapsiblePartOptions = {}): string =>
+  cx([collapsibleStyles.root], options);
 
 /** Disclosure button that toggles `collapsibleContent()`. */
 export const collapsibleTrigger = (
   options: CollapsibleTriggerOptions = {}
-): CoatxAttrs => {
+): string => {
   const { disabled = false, open = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       collapsibleStyles.trigger,
       open && collapsibleStyles.triggerOpen,
@@ -136,10 +136,10 @@ export const collapsibleTrigger = (
 /** Show/hide disclosure panel controlled by `collapsibleTrigger()`. */
 export const collapsibleContent = (
   options: CollapsibleContentOptions = {}
-): CoatxAttrs => {
+): string => {
   const { open = true } = options;
 
-  return toAttrs(
+  return cx(
     [collapsibleStyles.content, !open && collapsibleStyles.contentClosed],
     options
   );

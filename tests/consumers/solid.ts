@@ -7,6 +7,6 @@ await GlobalRegistrator.register();
 
 const host = document.createElement("div");
 
-render(h("button", { ...button({ variant: "outline" }) }, "hi"), host);
+render(h("button", { class: button({ variant: "outline" }) }, "hi"), host);
 
 console.log(host.innerHTML);

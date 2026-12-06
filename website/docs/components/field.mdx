@@ -12,15 +12,15 @@ import { field, fieldDescription, fieldError, fieldLabel } from "coatx/field";
 import { input } from "coatx/input";
 
 export const EmailField = ({ error }: { error?: string }) => (
-  <div {...field()}>
-    <label for="email" {...fieldLabel()}>
+  <div class={field()}>
+    <label for="email" class={fieldLabel()}>
       Email
     </label>
-    <input id="email" type="email" {...input({ invalid: Boolean(error) })} />
+    <input id="email" type="email" class={input({ invalid: Boolean(error) })} />
     {error ? (
-      <p {...fieldError()}>{error}</p>
+      <p class={fieldError()}>{error}</p>
     ) : (
-      <p {...fieldDescription()}>We never share your email.</p>
+      <p class={fieldDescription()}>We never share your email.</p>
     )}
   </div>
 );

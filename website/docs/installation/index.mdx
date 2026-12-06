@@ -32,7 +32,7 @@ bun add coatx
 
 `@stylexjs/stylex` is the only runtime dependency. `coatx` has zero dependency on React, Ilha, or `@ilha/ui-sdk`.
 
-Import the pre-compiled stylesheet once at your app entry, apply a scoped theme, and spread recipe attributes onto any element:
+Import the pre-compiled stylesheet once at your app entry, apply a scoped theme, and pass recipe class strings onto any element:
 
 ```tsx
 import "coatx/styles.css";
@@ -41,11 +41,11 @@ import { theme } from "coatx/themes.stylex";
 
 export function Actions() {
   return (
-    <div {...theme("dark")}>
-      <button type="button" {...button({ variant: "default" })}>
+    <div class={theme("dark")}>
+      <button type="button" class={button({ variant: "default" })}>
         Save
       </button>
-      <button type="button" {...button({ variant: "outline" })}>
+      <button type="button" class={button({ variant: "outline" })}>
         Cancel
       </button>
     </div>
@@ -55,7 +55,9 @@ export function Actions() {
 
 No Babel plugin, no Vite plugin, and no PostCSS configuration are required.
 
-Every recipe and `theme()` emits `{ class, style }`, which works natively in HTML, Ilha, Preact, Solid, Vue, Svelte, and Astro. For **React**, convert with `reactProps` from `coatx/react` — see [React](/installation/react).
+## Why strings?
+
+Every recipe and `theme()` returns a class string, so every framework uses its own class attribute (`className` in React, `class` in Solid/Preact/Ilha/Astro JSX/Svelte, `:class` in Vue, `[class]` in Angular, `class="…"` in HTML) — no adapters, no framework packages inside coatx.
 
 Apps that already compile StyleX can import `coatx/tokens.stylex` and any module's `*Styles` map directly instead — see [StyleX compiler mode](/stylex).
 
@@ -79,4 +81,4 @@ When pairing with ui-sdk, also import `@ui-sdk/core/layer.css` first (see any fr
 
 ## Subpath exports
 
-Import from individual subpaths (`coatx/button`, `coatx/dialog`, `coatx/themes`, `coatx/tokens.stylex`, `coatx/react`) or from the root barrel (`coatx`). All published files under `dist/` are strictly MIT licensed.
+Import from individual subpaths (`coatx/button`, `coatx/dialog`, `coatx/themes.stylex`, `coatx/tokens.stylex`) or from the root barrel (`coatx`). All published files under `dist/` are strictly MIT licensed.

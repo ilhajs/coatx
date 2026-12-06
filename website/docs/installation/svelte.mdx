@@ -1,9 +1,9 @@
 ---
 title: Svelte
-description: Pair coatx with @ui-sdk/svelte — spread { class, style } as component props, no adapter needed.
+description: Pair coatx with @ui-sdk/svelte — pass class strings as props, no adapter needed.
 ---
 
-Pair coatx with [`@ui-sdk/svelte`](https://ui-sdk.dev/docs/svelte) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns plain `{ class, style }` HTML attributes, so Svelte needs no adapter — spread the result as component props.
+Pair coatx with [`@ui-sdk/svelte`](https://ui-sdk.dev/docs/svelte) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns a class string, so Svelte needs no adapter — pass the result as the `class` prop.
 
 ## 1. Install coatx with ui-sdk
 
@@ -22,7 +22,7 @@ import "coatx/styles.css";
 
 ## 3. Style a Switch
 
-Pass one recipe per part via `class` / `style`. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
+Pass one recipe per part via `class`. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
 
 ```svelte
 <script lang="ts">
@@ -32,8 +32,8 @@ Pass one recipe per part via `class` / `style`. Child parts (like `SwitchThumb`)
 
 <label>
   Airplane mode
-  <Switch class={switchRoot().class} style={switchRoot().style}>
-    <SwitchThumb class={switchThumb().class} style={switchThumb().style} />
+  <Switch class={switchRoot()}>
+    <SwitchThumb class={switchThumb()} />
   </Switch>
 </label>
 ```
@@ -64,14 +64,14 @@ The trigger is a plain button, so style it with the button recipe:
 </script>
 
 <Dialog>
-  <DialogTrigger class={button().class}>Share</DialogTrigger>
-  <DialogBackdrop class={dialogBackdrop().class} />
-  <DialogContent class={dialogContent().class}>
-    <DialogTitle class={dialogTitle().class}>Share link</DialogTitle>
-    <DialogDescription class={dialogDescription().class}>
+  <DialogTrigger class={button()}>Share</DialogTrigger>
+  <DialogBackdrop class={dialogBackdrop()} />
+  <DialogContent class={dialogContent()}>
+    <DialogTitle class={dialogTitle()}>Share link</DialogTitle>
+    <DialogDescription class={dialogDescription()}>
       Anyone with this link can view.
     </DialogDescription>
-    <DialogClose class={dialogClose().class}>Done</DialogClose>
+    <DialogClose class={dialogClose()}>Done</DialogClose>
   </DialogContent>
 </Dialog>
 ```

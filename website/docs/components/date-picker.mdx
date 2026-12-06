@@ -41,26 +41,28 @@ import { popoverContent } from "coatx/popover";
 
 export const EventDatePicker = () => (
   <DatePicker locale="en-US" defaultValue="2026-12-15">
-    <DatePickerInput aria-label="Event date" {...input({ size: "sm" })} />
-    <DatePickerTrigger {...button({ size: "iconSm", variant: "outline" })}>
+    <DatePickerInput aria-label="Event date" class={input({ size: "sm" })} />
+    <DatePickerTrigger class={button({ size: "iconSm", variant: "outline" })}>
       📅
     </DatePickerTrigger>
-    <DatePickerContent {...popoverContent()}>
-      <div {...calendarHeader()}>
-        <CalendarPrevious {...calendarNavButton()}>‹</CalendarPrevious>
-        <CalendarHeading {...calendarHeading()} />
-        <CalendarNext {...calendarNavButton()}>›</CalendarNext>
+    <DatePickerContent class={popoverContent()}>
+      <div class={calendarHeader()}>
+        <CalendarPrevious class={calendarNavButton()}>‹</CalendarPrevious>
+        <CalendarHeading class={calendarHeading()} />
+        <CalendarNext class={calendarNavButton()}>›</CalendarNext>
       </div>
-      <CalendarGrid {...calendarGrid()}>
+      <CalendarGrid class={calendarGrid()}>
         <CalendarWeekdays>
-          {(i: number) => <CalendarWeekday index={i} {...calendarWeekday()} />}
+          {(i: number) => (
+            <CalendarWeekday index={i} class={calendarWeekday()} />
+          )}
         </CalendarWeekdays>
         <CalendarWeeks>
           {(cell: CalendarGridCell) => (
             <CalendarDay
               value={cell.date}
               class={(s) =>
-                calendarDay({ outside: s.outside, selected: s.selected }).class
+                calendarDay({ outside: s.outside, selected: s.selected })
               }
             />
           )}

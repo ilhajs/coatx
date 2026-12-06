@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { CoatxAttrs } from "../dist/attrs.js";
 import * as coatxIndex from "../dist/index.js";
 
 /**
@@ -62,6 +61,7 @@ const EXCEPTIONS = {} satisfies Record<string, string>;
 
 const NOT_RECIPES = {
   colors: true,
+  cx: true,
   darkTheme: true,
   fonts: true,
   lightTheme: true,
@@ -69,9 +69,8 @@ const NOT_RECIPES = {
   radii: true,
   shadows: true,
   theme: true,
-  toAttrs: true,
-  tokenOverrideVars: true,
-  tokenOverrides: true,
+  themeStyle: true,
+  themeVars: true,
 } satisfies Record<string, true>;
 
 interface AtomRule {
@@ -232,7 +231,7 @@ const hasStateDeclaration = (
   return false;
 };
 
-type ProbeRecipe = (options?: Record<string, boolean>) => CoatxAttrs;
+type ProbeRecipe = (options?: Record<string, boolean>) => string;
 
 describe("state parity between JS props and state attributes", () => {
   test("every state prop's styling also applies via its state attributes", () => {
@@ -247,12 +246,12 @@ describe("state parity between JS props and state attributes", () => {
       // SAFETY: non-excluded dist exports are recipes (asserted by recipes.test.ts).
       const recipe = value as ProbeRecipe;
 
-      const base = new Set((recipe({}).class ?? "").split(" ").filter(Boolean));
+      const base = new Set(recipe({}).split(" ").filter(Boolean));
 
       const baseDeclarations = plainDeclarations(base);
 
       for (const [prop, stateNames] of Object.entries(PROP_STATES)) {
-        const added = (recipe({ [prop]: true }).class ?? "")
+        const added = recipe({ [prop]: true })
           .split(" ")
           .filter((cls) => cls !== "" && !base.has(cls));
 

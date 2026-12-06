@@ -9,15 +9,16 @@ Every `coatx` component reads semantic `oklch` tokens from `coatx/tokens.stylex`
 
 ## Scoped light & dark themes
 
-Call `theme(mode, overrides?)` and spread the returned `{ class, style }` onto any container. You can even nest a dark card inside a light page (or vice versa):
+Call `theme(mode)` for the scoping class and set token overrides with `themeVars()` (frameworks whose `style` takes an object: React, Preact, Solid, Vue) or `themeStyle()` (frameworks whose `style` takes a string: Svelte, Astro, HTML, Angular). You can even nest a dark card inside a light page (or vice versa):
 
 ```tsx
-import { theme } from "coatx/themes.stylex";
+import { theme, themeVars } from "coatx/themes.stylex";
 
 export function BrandPanel() {
   return (
     <section
-      {...theme("dark", {
+      className={theme("dark")}
+      style={themeVars({
         colors: {
           primary: "oklch(0.62 0.21 255)",
           primaryForeground: "oklch(0.985 0 0)",
@@ -31,14 +32,30 @@ export function BrandPanel() {
 }
 ```
 
+Svelte, Astro, HTML, and Angular take the same overrides as a string via `themeStyle()`:
+
+```svelte
+<script lang="ts">
+  import { theme, themeStyle } from "coatx/themes.stylex";
+
+  const overrides = themeStyle({
+    colors: { primary: "oklch(0.62 0.21 255)" },
+  });
+</script>
+
+<section class={theme("dark")} style={overrides}>
+  <!-- Every coatx recipe inside inherits this scoped theme -->
+</section>
+```
+
 For switching between modes at runtime — toggling, persisting, and following the OS — see [Dark Mode](/dark-mode).
 
 ## Override groups
 
-`theme(mode, overrides?, extra?)` accepts grouped overrides — one group per token family:
+`themeVars(overrides)` / `themeStyle(overrides)` accept grouped overrides — one group per token family:
 
 ```ts
-theme("dark", {
+themeVars({
   colors: { primary: "oklch(0.62 0.21 255)" }, // semantic palette + chart1–chart5
   radii: { lg: "0.75rem" }, // xs, sm, md, lg, xl, full
   radius: "0.625rem", // shadcn-style base: derives xs–xl unless radii is explicit
@@ -50,20 +67,20 @@ theme("dark", {
 
 `radius` mirrors shadcn's `--radius`: `lg` equals the value, and `xs` / `sm` / `md` / `xl` derive from it (`calc(r - 6px)`, `calc(r - 4px)`, `calc(r - 2px)`, `calc(r + 4px)`). Explicit `radii` entries win over the derived values.
 
-The optional third argument merges extra `class` / `style` into the returned attributes, exactly like recipe options:
+`theme()` takes an optional second argument merging extra classes, exactly like recipe options:
 
 ```ts
-theme("dark", { colors: { primary: "brand" } }, { class: "my-panel" });
+theme("dark", { class: "my-panel" });
 ```
 
 ## Token overrides helper
 
-If you only want the inline CSS custom-property string without switching light/dark mode, call `tokenOverrides(overrides)` (or `tokenOverrideVars(overrides)` for the plain object):
+If you only want the token overrides without switching light/dark mode, call `themeVars(overrides)` for the custom-property object or `themeStyle(overrides)` for the inline style string:
 
 ```ts
-import { tokenOverrides } from "coatx/themes.stylex";
+import { themeStyle } from "coatx/themes.stylex";
 
-const style = tokenOverrides({
+const style = themeStyle({
   colors: {
     primary: "oklch(0.55 0.22 258)",
     ring: "oklch(0.62 0.2 258)",

@@ -3,13 +3,13 @@ title: Dark Mode
 description: Scope light and dark themes to any subtree with theme(), and switch modes at runtime.
 ---
 
-`theme(mode)` returns `{ class, style }` that scopes that mode's tokens to the element it's spread on. Dark mode in coatx is just the `"dark"` side of that call — spread `theme("dark")` onto `<html>`, `<body>`, or any container, and every recipe inside inherits the dark tokens. Nesting works too: a dark card inside a light page (or vice versa) is a second `theme()` call on the inner element.
+`theme(mode)` returns a class string that scopes that mode's tokens to the element it's set on. Dark mode in coatx is just the `"dark"` side of that call — set `theme("dark")` as the class of `<html>`, `<body>`, or any container, and every recipe inside inherits the dark tokens. Nesting works too: a dark card inside a light page (or vice versa) is a second `theme()` call on the inner element.
 
 There is no automatic `prefers-color-scheme` media-query mode and no `.dark` class. Choosing the mode is the app's job: switching means re-rendering the themed root with the other mode.
 
 ## Applying a mode to the page
 
-`theme()` returns only the attributes it needs (`style` is present only when you pass overrides), so swap its classes instead of overwriting `<html>`'s own:
+`theme()` returns just the scoping classes, so swap them instead of overwriting `<html>`'s own `class`:
 
 ```ts
 import { theme, type ThemeMode } from "coatx/themes.stylex";
@@ -20,14 +20,8 @@ let applied = theme("light");
 export function applyMode(mode: ThemeMode) {
   const next = theme(mode);
 
-  root.classList.remove(...(applied.class ?? "").split(" ").filter(Boolean));
-  root.classList.add(...(next.class ?? "").split(" ").filter(Boolean));
-
-  if (next.style) {
-    root.setAttribute("style", next.style);
-  } else {
-    root.removeAttribute("style");
-  }
+  root.classList.remove(...applied.split(" ").filter(Boolean));
+  root.classList.add(...next.split(" ").filter(Boolean));
 
   applied = next;
 }
@@ -62,7 +56,7 @@ query.addEventListener("change", sync);
 sync();
 ```
 
-Server-rendered apps avoid a flash of the wrong theme by spreading `theme(mode)` onto the root while rendering, with the mode read from a cookie.
+Server-rendered apps avoid a flash of the wrong theme by rendering the root with `class={theme(mode)}`, with the mode read from a cookie.
 
 ## StyleX-compiler users
 

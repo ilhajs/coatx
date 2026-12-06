@@ -12,11 +12,11 @@ import { Radio, RadioGroup, RadioIndicator } from "@ilha/ui-sdk/radio";
 import { radio, radioGroup, radioIndicator } from "coatx/radio";
 
 export const PlanRadios = () => (
-  <RadioGroup aria-label="Plan" defaultValue="free" {...radioGroup()}>
-    <Radio value="free" class={(s) => radio({ checked: s.checked }).class}>
+  <RadioGroup aria-label="Plan" defaultValue="free" class={radioGroup()}>
+    <Radio value="free" class={(s) => radio({ checked: s.checked })}>
       <RadioIndicator
         keepMounted
-        class={(s) => radioIndicator({ checked: s.checked }).class}
+        class={(s) => radioIndicator({ checked: s.checked })}
       />
     </Radio>
   </RadioGroup>

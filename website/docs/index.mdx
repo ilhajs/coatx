@@ -3,7 +3,7 @@ title: Introduction
 description: Framework-neutral shadcn/ui styling ported to StyleX — pre-compiled atomic CSS, zero-compiler recipes, and composable StyleX tokens.
 ---
 
-**coatx** brings shadcn/ui's Tailwind v4 `oklch` design language (inspired by [Basecoat](https://github.com/hunvreus/basecoat)) to [StyleX](https://stylexjs.com/). Every recipe returns plain HTML `{ class, style }` attributes via `stylex.attrs(...)`, with zero dependency on React, Ilha, or any UI runtime.
+**coatx** brings shadcn/ui's Tailwind v4 `oklch` design language (inspired by [Basecoat](https://github.com/hunvreus/basecoat)) to [StyleX](https://stylexjs.com/). Every recipe returns a class string via `stylex.attrs(...)`, with zero dependency on React, Ilha, or any UI runtime.
 
 **coatx is not a component library with its own behaviour — it styles your elements, or any headless library you pair it with.**
 
@@ -11,7 +11,7 @@ description: Framework-neutral shadcn/ui styling ported to StyleX — pre-compil
 
 ## Framework-neutral
 
-Recipes emit standard `class` + string `style` everywhere (Ilha, Astro, Solid, Vue, Svelte, plain HTML), and convert to `{ className, style: {...} }` for React via `reactProps` from `coatx/react`.
+Recipes return class strings everywhere — `className={recipe()}` in React, `class={recipe()}` in Ilha, Astro, Solid, Preact, and Svelte, `:class` in Vue, `[class]` in Angular, `class="…"` in plain HTML. No adapters.
 
 ## Headless-ready
 

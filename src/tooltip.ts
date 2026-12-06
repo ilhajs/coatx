@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type TooltipPartOptions = CoatxExtraOptions;
@@ -56,9 +56,9 @@ export const tooltipStyles = stylex.create({
 });
 
 /** Floating tooltip bubble recipe (origin-aware, 125ms ease-out). */
-export const tooltipContent = (options: TooltipPartOptions = {}): CoatxAttrs =>
-  toAttrs([tooltipStyles.content], options);
+export const tooltipContent = (options: TooltipPartOptions = {}): string =>
+  cx([tooltipStyles.content], options);
 
 /** Tooltip pointer diamond arrow. */
-export const tooltipArrow = (options: TooltipPartOptions = {}): CoatxAttrs =>
-  toAttrs([tooltipStyles.arrow], options);
+export const tooltipArrow = (options: TooltipPartOptions = {}): string =>
+  cx([tooltipStyles.arrow], options);

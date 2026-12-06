@@ -26,13 +26,13 @@ export const Pages = () => (
     aria-label="Pages"
     pageCount={5}
     defaultPage={1}
-    {...pagination()}
+    class={pagination()}
   >
-    <PaginationList {...paginationContent()}>
-      <PaginationItem {...paginationItem()}>
+    <PaginationList class={paginationContent()}>
+      <PaginationItem class={paginationItem()}>
         <PaginationLink
           page={1}
-          class={(s) => paginationLink({ active: s.current }).class}
+          class={(s) => paginationLink({ active: s.current })}
         />
       </PaginationItem>
     </PaginationList>

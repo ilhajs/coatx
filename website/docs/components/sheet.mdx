@@ -29,18 +29,18 @@ import {
 
 export const SideSheet = () => (
   <Drawer side="right">
-    <DrawerTrigger {...button({ variant: "outline" })}>
+    <DrawerTrigger class={button({ variant: "outline" })}>
       Open sheet
     </DrawerTrigger>
-    <DrawerBackdrop {...sheetBackdrop()} />
-    <DrawerContent {...sheetContent({ side: "right" })}>
-      <div {...sheetHeader()}>
-        <DrawerTitle {...sheetTitle()}>Inspector</DrawerTitle>
-        <DrawerDescription {...sheetDescription()}>
+    <DrawerBackdrop class={sheetBackdrop()} />
+    <DrawerContent class={sheetContent({ side: "right" })}>
+      <div class={sheetHeader()}>
+        <DrawerTitle class={sheetTitle()}>Inspector</DrawerTitle>
+        <DrawerDescription class={sheetDescription()}>
           Press Escape or click outside to close.
         </DrawerDescription>
       </div>
-      <DrawerClose aria-label="Close" {...sheetClose()}>
+      <DrawerClose aria-label="Close" class={sheetClose()}>
         ×
       </DrawerClose>
     </DrawerContent>

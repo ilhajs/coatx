@@ -3,7 +3,7 @@ title: Ilha
 description: Pair coatx recipes with @ilha/ui-sdk headless behaviors and hydrate islands in Astro with @ilha/astro.
 ---
 
-Pair coatx with [`@ilha/ui-sdk`](https://github.com/ilhajs/ilha) — our port of ui-sdk's headless behaviors to Ilha. It renders the same `data-*` state attributes as ui-sdk, so static recipe spreads style every state with no wiring; `class={(state) => …}` callbacks stay available when you want JS-driven variants.
+Pair coatx with [`@ilha/ui-sdk`](https://github.com/ilhajs/ilha) — our port of ui-sdk's headless behaviors to Ilha. It renders the same `data-*` state attributes as ui-sdk, so static recipe classes style every state with no wiring; `class={(state) => …}` callbacks stay available when you want JS-driven variants.
 
 ## 1. Install coatx with Ilha
 
@@ -20,9 +20,9 @@ import "@ui-sdk/core/layer.css";
 import "coatx/styles.css";
 ```
 
-## 3. Feed recipe classes from part state
+## 3. Style the parts
 
-Pass recipe `.class` values from part state callbacks so server HTML and hydrated DOM stay in sync with zero hydration mismatches. Child parts carry the state themselves, so style them directly:
+Pass one recipe class per part — static strings keep server HTML and hydrated DOM in sync with zero hydration mismatches. Child parts carry the state themselves, so style them directly (`class={(state) => …}` callbacks stay available when you want JS-driven variants):
 
 ```tsx
 import "coatx/styles.css";
@@ -48,22 +48,24 @@ import { switchRoot, switchThumb } from "coatx/switch";
 import { theme } from "coatx/themes.stylex";
 
 export const Settings = () => (
-  <div {...theme("dark")}>
+  <div class={theme("dark")}>
     <label>
       Airplane mode
-      <Switch aria-label="Airplane mode" {...switchRoot()}>
-        <SwitchThumb {...switchThumb()} />
+      <Switch aria-label="Airplane mode" class={switchRoot()}>
+        <SwitchThumb class={switchThumb()} />
       </Switch>
     </label>
     <Dialog>
-      <DialogTrigger {...button({ variant: "outline" })}>Share</DialogTrigger>
-      <DialogBackdrop {...dialogBackdrop()} />
-      <DialogContent {...dialogContent()}>
-        <DialogTitle {...dialogTitle()}>Share link</DialogTitle>
-        <DialogDescription {...dialogDescription()}>
+      <DialogTrigger class={button({ variant: "outline" })}>
+        Share
+      </DialogTrigger>
+      <DialogBackdrop class={dialogBackdrop()} />
+      <DialogContent class={dialogContent()}>
+        <DialogTitle class={dialogTitle()}>Share link</DialogTitle>
+        <DialogDescription class={dialogDescription()}>
           Anyone with this link can view.
         </DialogDescription>
-        <DialogClose {...dialogClose()}>Done</DialogClose>
+        <DialogClose class={dialogClose()}>Done</DialogClose>
       </DialogContent>
     </Dialog>
   </div>

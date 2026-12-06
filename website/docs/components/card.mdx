@@ -18,13 +18,13 @@ import {
 } from "coatx/card";
 
 export const SummaryCard = () => (
-  <div {...card()}>
-    <div {...cardHeader()}>
-      <h3 {...cardTitle()}>Release</h3>
-      <p {...cardDescription()}>Ready to deploy.</p>
+  <div class={card()}>
+    <div class={cardHeader()}>
+      <h3 class={cardTitle()}>Release</h3>
+      <p class={cardDescription()}>Ready to deploy.</p>
     </div>
-    <div {...cardContent()}>All checks passed.</div>
-    <div {...cardFooter()}>Updated just now</div>
+    <div class={cardContent()}>All checks passed.</div>
+    <div class={cardFooter()}>Updated just now</div>
   </div>
 );
 ```

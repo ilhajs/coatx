@@ -35,7 +35,7 @@ export const Notifications = () => (
   <>
     <button
       type="button"
-      {...button({ variant: "outline" })}
+      class={button({ variant: "outline" })}
       onclick={() =>
         toaster("Event created", {
           action: { label: "Undo", onAction: () => {} },
@@ -51,7 +51,7 @@ export const Notifications = () => (
       side="bottom"
       align="end"
       maxVisible={3}
-      class={(s) => toastRegion({ expanded: s.expanded, stacked: true }).class}
+      class={(s) => toastRegion({ expanded: s.expanded, stacked: true })}
     >
       {(_data, item) => (
         <Toast
@@ -62,15 +62,15 @@ export const Notifications = () => (
               leaving: s.leaving,
               stacked: true,
               variant: s.type,
-            }).class
+            })
           }
         >
           <div>
-            <ToastTitle {...toastTitle()} />
-            <ToastDescription {...toastDescription()} />
+            <ToastTitle class={toastTitle()} />
+            <ToastDescription class={toastDescription()} />
           </div>
-          {item.toast.action && <ToastAction {...toastAction()} />}
-          <ToastClose aria-label="Dismiss" {...toastClose()}>
+          {item.toast.action && <ToastAction class={toastAction()} />}
+          <ToastClose aria-label="Dismiss" class={toastClose()}>
             ×
           </ToastClose>
         </Toast>

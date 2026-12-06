@@ -1,7 +1,5 @@
 import { describe, expect, it } from "bun:test";
 
-import type { CSSProperties } from "react";
-
 import { alert } from "../dist/alert.js";
 import { aspectRatio } from "../dist/aspect-ratio.js";
 import { avatar } from "../dist/avatar.js";
@@ -17,7 +15,6 @@ import { item } from "../dist/item.js";
 import { nativeSelect } from "../dist/native-select.js";
 import { paginationLink } from "../dist/pagination.js";
 import { radio } from "../dist/radio.js";
-import { reactProps } from "../dist/react.js";
 import { resizablePanelGroup } from "../dist/resizable.js";
 import { scrollAreaScrollbar } from "../dist/scroll-area.js";
 import {
@@ -36,7 +33,7 @@ import { toast } from "../dist/toast.js";
 import { toggle } from "../dist/toggle.js";
 
 const TypeAnchors = () => {
-  const ok = [
+  const ok: string[] = [
     button({ size: "sm", variant: "outline" }),
     alert({ variant: "destructive" }),
     avatar({ size: "lg" }),
@@ -65,12 +62,8 @@ const TypeAnchors = () => {
     resizablePanelGroup({ direction: "vertical" }),
     sidebar({ side: "left", variant: "floating" }),
     spinner({ size: "lg" }),
-    theme("dark", {
-      colors: {
-        chart1: "oklch(0.65 0.2 40)",
-        primary: "oklch(0.6 0.2 250)",
-      },
-    }),
+    theme("dark"),
+    theme("dark", { class: "extra" }),
   ];
 
   // @ts-expect-error -- invalid button variant
@@ -118,22 +111,23 @@ const TypeAnchors = () => {
   // @ts-expect-error -- invalid theme mode
   theme("midnight");
 
-  // @ts-expect-error -- invalid color token key
-  theme("light", { colors: { notAToken: "red" } });
+  // @ts-expect-error -- theme takes no token overrides; use themeVars()
+  theme("light", { colors: { primary: "red" } });
 
   // @ts-expect-error -- invalid separator orientation
   separator({ orientation: "diagonal" });
 
-  // @ts-expect-error -- className is not a recipe option; use reactProps()
+  // @ts-expect-error -- class is the extra-class option, not className
   button({ className: "cta" });
 
-  const adapted: { className?: string; style?: CSSProperties } =
-    reactProps(button());
+  const cls: string = button();
+  const themed: string = theme("dark");
 
-  const btnStyle: string | undefined = button().style;
+  void cls;
+  void themed;
 
-  void adapted;
-  void btnStyle;
+  // @ts-expect-error -- recipes return a class string; there is no style to read
+  expect(button().style).toBeUndefined();
 
   // @ts-expect-error -- invalid resizable direction
   resizablePanelGroup({ direction: "diagonal" });
@@ -172,8 +166,12 @@ void TypeAnchors;
 
 describe("type anchors", () => {
   it("keeps compiled types aligned with runtime recipes", () => {
-    expect(button({ variant: "outline" }).class).toBeTruthy();
-    expect(switchRoot({ checked: true }).class).toBeTruthy();
-    expect(theme("dark").class).toBeTruthy();
+    const outline: string = button({ variant: "outline" });
+    const checked: string = switchRoot({ checked: true });
+    const dark: string = theme("dark");
+
+    expect(outline).toBeTruthy();
+    expect(checked).toBeTruthy();
+    expect(dark).toBeTruthy();
   });
 });

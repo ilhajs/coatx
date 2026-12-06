@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
 
 export type ChartIndicator = "dot" | "line" | "dashed";
@@ -142,46 +142,44 @@ const seriesMap = {
 } as const;
 
 /** Responsive 16:9 chart container with tabular numerals and semantic chart tokens. */
-export const chartContainer = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.container], options);
+export const chartContainer = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.container], options);
 
 /** Elevated tooltip surface for hovered chart data points. */
-export const chartTooltip = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.tooltip], options);
+export const chartTooltip = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.tooltip], options);
 
 /** Header label inside `chartTooltip()`. */
-export const chartTooltipLabel = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.tooltipLabel], options);
+export const chartTooltipLabel = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.tooltipLabel], options);
 
 /** Key/value series row inside `chartTooltip()`. */
-export const chartTooltipItem = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.tooltipItem], options);
+export const chartTooltipItem = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.tooltipItem], options);
 
 /** Colored series indicator (`dot`, `line`, or `dashed`) for chart tooltips. */
 export const chartTooltipIndicator = (
   options: ChartIndicatorOptions = {}
-): CoatxAttrs => {
+): string => {
   const { indicator = "dot", series = 1 } = options;
 
-  return toAttrs(
+  return cx(
     [chartStyles.indicator, seriesMap[series], indicatorMap[indicator]],
     options
   );
 };
 
 /** Horizontal wrapping legend container beneath a chart. */
-export const chartLegend = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.legend], options);
+export const chartLegend = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.legend], options);
 
 /** Individual legend entry pairing a swatch and label. */
-export const chartLegendItem = (options: ChartPartOptions = {}): CoatxAttrs =>
-  toAttrs([chartStyles.legendItem], options);
+export const chartLegendItem = (options: ChartPartOptions = {}): string =>
+  cx([chartStyles.legendItem], options);
 
 /** Colored square swatch mapped to `colors.chart1`..`colors.chart5`. */
-export const chartLegendSwatch = (
-  options: ChartSwatchOptions = {}
-): CoatxAttrs => {
+export const chartLegendSwatch = (options: ChartSwatchOptions = {}): string => {
   const { series = 1 } = options;
 
-  return toAttrs([chartStyles.legendSwatch, seriesMap[series]], options);
+  return cx([chartStyles.legendSwatch, seriesMap[series]], options);
 };

@@ -84,8 +84,8 @@ function Boundary(props: { id: string; children: JSX.Element }) {
   return (
     <ErrorBoundary
       fallback={({ error }) => (
-        <div {...alert({ variant: "destructive" })} role="alert">
-          <p {...alertDescription()}>
+        <div class={alert({ variant: "destructive" })} role="alert">
+          <p class={alertDescription()}>
             {props.id} failed: {(error as Error).message}
           </p>
         </div>

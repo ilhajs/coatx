@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type AccordionPartOptions = CoatxExtraOptions;
@@ -123,25 +123,24 @@ export const accordionStyles = stylex.create({
 });
 
 /** Root accordion / collapsible container. */
-export const accordion = (options: AccordionPartOptions = {}): CoatxAttrs =>
-  toAttrs([accordionStyles.root], options);
+export const accordion = (options: AccordionPartOptions = {}): string =>
+  cx([accordionStyles.root], options);
 
 /** Individual bordered accordion item wrapper. */
-export const accordionItem = (options: AccordionPartOptions = {}): CoatxAttrs =>
-  toAttrs([accordionStyles.item], options);
+export const accordionItem = (options: AccordionPartOptions = {}): string =>
+  cx([accordionStyles.item], options);
 
 /** Heading wrapper around `accordionTrigger()`. */
-export const accordionHeader = (
-  options: AccordionPartOptions = {}
-): CoatxAttrs => toAttrs([accordionStyles.header], options);
+export const accordionHeader = (options: AccordionPartOptions = {}): string =>
+  cx([accordionStyles.header], options);
 
 /** Expand / collapse trigger button recipe. */
 export const accordionTrigger = (
   options: AccordionTriggerOptions = {}
-): CoatxAttrs => {
+): string => {
   const { disabled = false, open = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       accordionStyles.trigger,
       open && accordionStyles.triggerOpen,
@@ -154,10 +153,10 @@ export const accordionTrigger = (
 /** Expandable content panel (also fits `Collapsible`). */
 export const accordionContent = (
   options: AccordionContentOptions = {}
-): CoatxAttrs => {
+): string => {
   const { open = true } = options;
 
-  return toAttrs(
+  return cx(
     [accordionStyles.content, !open && accordionStyles.contentClosed],
     options
   );

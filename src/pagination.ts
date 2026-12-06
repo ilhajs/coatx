@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type PaginationLinkSize = "default" | "icon";
@@ -138,26 +138,23 @@ export const paginationStyles = stylex.create({
 });
 
 /** Root `<nav>` pagination landmark. */
-export const pagination = (options: PaginationPartOptions = {}): CoatxAttrs =>
-  toAttrs([paginationStyles.root], options);
+export const pagination = (options: PaginationPartOptions = {}): string =>
+  cx([paginationStyles.root], options);
 
 /** Horizontal `<ul>` row of pagination entries. */
 export const paginationContent = (
   options: PaginationPartOptions = {}
-): CoatxAttrs => toAttrs([paginationStyles.content], options);
+): string => cx([paginationStyles.content], options);
 
 /** Individual `<li>` pagination slot. */
-export const paginationItem = (
-  options: PaginationPartOptions = {}
-): CoatxAttrs => toAttrs([paginationStyles.item], options);
+export const paginationItem = (options: PaginationPartOptions = {}): string =>
+  cx([paginationStyles.item], options);
 
 /** Page number or Previous/Next link button. */
-export const paginationLink = (
-  options: PaginationLinkOptions = {}
-): CoatxAttrs => {
+export const paginationLink = (options: PaginationLinkOptions = {}): string => {
   const { active = false, disabled = false, size = "icon" } = options;
 
-  return toAttrs(
+  return cx(
     [
       paginationStyles.link,
       size === "icon" && paginationStyles.linkIcon,
@@ -171,4 +168,4 @@ export const paginationLink = (
 /** Ellipsis gap indicator inside `paginationContent()`. */
 export const paginationEllipsis = (
   options: PaginationPartOptions = {}
-): CoatxAttrs => toAttrs([paginationStyles.ellipsis], options);
+): string => cx([paginationStyles.ellipsis], options);

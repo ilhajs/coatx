@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type ButtonGroupOrientation = "horizontal" | "vertical";
@@ -62,10 +62,10 @@ export const buttonGroupStyles = stylex.create({
 });
 
 /** Joined group container for buttons and addons. */
-export const buttonGroup = (options: ButtonGroupOptions = {}): CoatxAttrs => {
+export const buttonGroup = (options: ButtonGroupOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       buttonGroupStyles.root,
       orientation === "vertical" && buttonGroupStyles.rootVertical,
@@ -77,10 +77,10 @@ export const buttonGroup = (options: ButtonGroupOptions = {}): CoatxAttrs => {
 /** Divider between controls inside `buttonGroup()`. */
 export const buttonGroupSeparator = (
   options: ButtonGroupOptions = {}
-): CoatxAttrs => {
+): string => {
   const { orientation = "vertical" } = options;
 
-  return toAttrs(
+  return cx(
     [
       buttonGroupStyles.separator,
       orientation === "horizontal" && buttonGroupStyles.separatorHorizontal,
@@ -90,6 +90,5 @@ export const buttonGroupSeparator = (
 };
 
 /** Static text addon inside `buttonGroup()`. */
-export const buttonGroupText = (
-  options: ButtonGroupPartOptions = {}
-): CoatxAttrs => toAttrs([buttonGroupStyles.text], options);
+export const buttonGroupText = (options: ButtonGroupPartOptions = {}): string =>
+  cx([buttonGroupStyles.text], options);

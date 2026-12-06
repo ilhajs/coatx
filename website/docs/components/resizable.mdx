@@ -21,17 +21,17 @@ import {
 } from "coatx/resizable";
 
 export const SplitWorkspace = () => (
-  <Resizable orientation="horizontal" {...resizablePanelGroup()}>
-    <ResizablePanel defaultSize={35} {...resizablePanel()}>
+  <Resizable orientation="horizontal" class={resizablePanelGroup()}>
+    <ResizablePanel defaultSize={35} class={resizablePanel()}>
       Sidebar
     </ResizablePanel>
     <ResizableHandle
       aria-label="Resize panels"
-      class={(s) => resizableHandle({ dragging: s.dragging }).class}
+      class={(s) => resizableHandle({ dragging: s.dragging })}
     >
-      <div {...resizableHandleGrip()} />
+      <div class={resizableHandleGrip()} />
     </ResizableHandle>
-    <ResizablePanel defaultSize={65} {...resizablePanel()}>
+    <ResizablePanel defaultSize={65} class={resizablePanel()}>
       Main pane
     </ResizablePanel>
   </Resizable>

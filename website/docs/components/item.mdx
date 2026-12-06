@@ -20,16 +20,18 @@ import {
 } from "coatx/item";
 
 export const SettingsRow = () => (
-  <div {...itemGroup()}>
-    <div {...item({ variant: "outline", interactive: true })}>
-      <div {...itemMedia({ variant: "icon" })}>◈</div>
-      <div {...itemContent()}>
-        <div {...itemTitle()}>Design tokens</div>
-        <p {...itemDescription()}>Semantic oklch colors and motion curves.</p>
+  <div class={itemGroup()}>
+    <div class={item({ variant: "outline", interactive: true })}>
+      <div class={itemMedia({ variant: "icon" })}>◈</div>
+      <div class={itemContent()}>
+        <div class={itemTitle()}>Design tokens</div>
+        <p class={itemDescription()}>
+          Semantic oklch colors and motion curves.
+        </p>
       </div>
-      <div {...itemActions()}>Edit</div>
+      <div class={itemActions()}>Edit</div>
     </div>
-    <hr {...itemSeparator()} />
+    <hr class={itemSeparator()} />
   </div>
 );
 ```

@@ -1,9 +1,9 @@
 ---
 title: Vue
-description: Pair coatx with @ui-sdk/vue — bind { class, style } with v-bind, no adapter needed.
+description: Pair coatx with @ui-sdk/vue — bind class strings with :class, no adapter needed.
 ---
 
-Pair coatx with [`@ui-sdk/vue`](https://ui-sdk.dev/docs/vue) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns plain `{ class, style }` HTML attributes, so Vue needs no adapter — bind the result with `v-bind`.
+Pair coatx with [`@ui-sdk/vue`](https://ui-sdk.dev/docs/vue) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns a class string, so Vue needs no adapter — bind the result with `:class`.
 
 ## 1. Install coatx with ui-sdk
 
@@ -22,7 +22,7 @@ import "coatx/styles.css";
 
 ## 3. Style a Switch
 
-Bind one recipe per part with `:class` / `:style`. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
+Bind one recipe per part with `:class`. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
 
 ```vue
 <script setup lang="ts">
@@ -33,8 +33,8 @@ import { switchRoot, switchThumb } from "coatx/switch";
 <template>
   <label>
     Airplane mode
-    <Switch :class="switchRoot().class" :style="switchRoot().style">
-      <SwitchThumb :class="switchThumb().class" :style="switchThumb().style" />
+    <Switch :class="switchRoot()">
+      <SwitchThumb :class="switchThumb()" />
     </Switch>
   </label>
 </template>
@@ -67,14 +67,14 @@ import {
 
 <template>
   <Dialog>
-    <DialogTrigger :class="button().class">Share</DialogTrigger>
-    <DialogBackdrop :class="dialogBackdrop().class" />
-    <DialogContent :class="dialogContent().class">
-      <DialogTitle :class="dialogTitle().class">Share link</DialogTitle>
-      <DialogDescription :class="dialogDescription().class">
+    <DialogTrigger :class="button()">Share</DialogTrigger>
+    <DialogBackdrop :class="dialogBackdrop()" />
+    <DialogContent :class="dialogContent()">
+      <DialogTitle :class="dialogTitle()">Share link</DialogTitle>
+      <DialogDescription :class="dialogDescription()">
         Anyone with this link can view.
       </DialogDescription>
-      <DialogClose :class="dialogClose().class">Done</DialogClose>
+      <DialogClose :class="dialogClose()">Done</DialogClose>
     </DialogContent>
   </Dialog>
 </template>
@@ -85,4 +85,4 @@ Open/closed visuals follow `data-open` / `data-closed` automatically — no extr
 ## Notes
 
 - Vue's `class` / `style` bindings are not functions of part state — style state with the `data-*` attributes instead (see [Headless UI & state](/headless-ui)), or read `state` in a `#render` slot. Stateful recipes also take plain JS booleans (`switchRoot({ checked: true })`) — pass refs or computed values straight into the recipe call.
-- Classes and styles you pass merge with the part's own; your listeners run first and `event.preventDefault()` skips the built-in behavior.
+- Extra classes merge via the recipe's `class` option (`button({ class: "mine" })`); your listeners run first and `event.preventDefault()` skips the built-in behavior.

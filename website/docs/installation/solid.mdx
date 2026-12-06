@@ -1,9 +1,9 @@
 ---
 title: Solid
-description: Pair coatx with @ui-sdk/solid — spread { class, style } directly, no adapter needed.
+description: Pair coatx with @ui-sdk/solid — pass class strings directly, no adapter needed.
 ---
 
-Pair coatx with [`@ui-sdk/solid`](https://ui-sdk.dev/docs/solid) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns plain `{ class, style }` HTML attributes, so Solid needs no adapter — spread the result onto any element. Requires **Solid 2** (`solid-js` and `@solidjs/web` 2.0.0 or newer; Solid 1 is not supported).
+Pair coatx with [`@ui-sdk/solid`](https://ui-sdk.dev/docs/solid) — it renders the headless behaviors, coatx styles the parts. Every coatx recipe returns a class string, so Solid needs no adapter — pass the result as `class`. Requires **Solid 2** (`solid-js` and `@solidjs/web` 2.0.0 or newer; Solid 1 is not supported).
 
 ## 1. Install coatx with ui-sdk
 
@@ -31,7 +31,7 @@ import "coatx/styles.css";
 
 ## 3. Style a Switch
 
-Pass one recipe per part via `class` / `style` — both also accept functions of the part's state. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
+Pass one recipe per part via `class` — it also accepts functions of the part's state. Child parts (like `SwitchThumb`) carry the state attributes themselves, so style them directly:
 
 ```tsx
 import { Switch, SwitchThumb } from "@ui-sdk/solid/switch";
@@ -41,8 +41,8 @@ export function AirplaneMode() {
   return (
     <label>
       Airplane mode
-      <Switch class={switchRoot().class} style={switchRoot().style}>
-        <SwitchThumb class={switchThumb().class} style={switchThumb().style} />
+      <Switch class={switchRoot()}>
+        <SwitchThumb class={switchThumb()} />
       </Switch>
     </label>
   );
@@ -75,14 +75,14 @@ import {
 export function ShareDialog() {
   return (
     <Dialog>
-      <DialogTrigger class={button().class}>Share</DialogTrigger>
-      <DialogBackdrop class={dialogBackdrop().class} />
-      <DialogContent class={dialogContent().class}>
-        <DialogTitle class={dialogTitle().class}>Share link</DialogTitle>
-        <DialogDescription class={dialogDescription().class}>
+      <DialogTrigger class={button()}>Share</DialogTrigger>
+      <DialogBackdrop class={dialogBackdrop()} />
+      <DialogContent class={dialogContent()}>
+        <DialogTitle class={dialogTitle()}>Share link</DialogTitle>
+        <DialogDescription class={dialogDescription()}>
           Anyone with this link can view.
         </DialogDescription>
-        <DialogClose class={dialogClose().class}>Done</DialogClose>
+        <DialogClose class={dialogClose()}>Done</DialogClose>
       </DialogContent>
     </Dialog>
   );

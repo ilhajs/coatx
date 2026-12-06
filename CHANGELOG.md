@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.2 (2026-12-06)
 
+Recipes return class strings, so every framework uses its own class attribute with no adapter: `className={button()}` in React, `class={button()}` in Solid, Preact, Svelte, Astro and Ilha, `:class="button()"` in Vue, `[class]="button()"` in Angular.
+
+- **Breaking:** every recipe and `theme(mode)` returns a `string` instead of `{ class, style }`. Migrate `{...button()}` → the framework's class attribute and `button().class` → `button()`. The `style` option is gone; set `style` on the element. `class` still appends: `button({ class: "w-full" })`.
+- **Breaking:** removed `coatx/react` (`reactProps`), the `CoatxAttrs` type and the optional `@types/react` peer.
+- **Breaking:** token overrides moved out of `theme()`: `themeVars(overrides)` returns a custom-property object for `style` props that take objects (React, Preact, Solid, Vue), `themeStyle(overrides)` a string for the rest. They replace `tokenOverrideVars` / `tokenOverrides`.
+- **Breaking:** `toAttrs(styles, extra)` is now `cx(styles, extra)` and returns a class string.
 - Static recipes now style every state that ui-sdk (`@ui-sdk/react`, `vue`, `svelte`, `solid`, `angular`, `web`) and `@ilha/ui-sdk` put on their parts, child parts included: a `switchThumb()` slides on `data-checked`, calendar days follow `data-today`, `data-range-start|middle|end` and `data-outside`, resizable handles follow `data-dragging`, the front toast follows `data-front`, and disabled parts block pointer events under `data-disabled`. Every JS state prop now has an attribute equivalent.
 - Docs pair each framework with its ui-sdk package (React, Vue, Svelte, Solid, Angular, Web Components, Astro, Preact, Ilha).
 

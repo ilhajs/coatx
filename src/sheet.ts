@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
@@ -220,32 +220,32 @@ const sideMap = {
 } as const;
 
 /** Dimmed backdrop behind a sheet or drawer. */
-export const sheetBackdrop = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.backdrop], options);
+export const sheetBackdrop = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.backdrop], options);
 
 /** Edge-anchored sheet / drawer surface (`top` | `right` | `bottom` | `left`). Sides are physical screen edges (stay put in RTL). */
-export const sheetContent = (options: SheetContentOptions = {}): CoatxAttrs => {
+export const sheetContent = (options: SheetContentOptions = {}): string => {
   const { side = "right" } = options;
 
-  return toAttrs([sheetStyles.content, sideMap[side]], options);
+  return cx([sheetStyles.content, sideMap[side]], options);
 };
 
 /** Sheet header stack. */
-export const sheetHeader = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.header], options);
+export const sheetHeader = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.header], options);
 
 /** Sheet footer action area pushed to the bottom. */
-export const sheetFooter = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.footer], options);
+export const sheetFooter = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.footer], options);
 
 /** Sheet heading slot. */
-export const sheetTitle = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.title], options);
+export const sheetTitle = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.title], options);
 
 /** Sheet description slot. */
-export const sheetDescription = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.description], options);
+export const sheetDescription = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.description], options);
 
 /** Top-right dismiss button inside `sheetContent()`. */
-export const sheetClose = (options: SheetPartOptions = {}): CoatxAttrs =>
-  toAttrs([sheetStyles.close], options);
+export const sheetClose = (options: SheetPartOptions = {}): string =>
+  cx([sheetStyles.close], options);

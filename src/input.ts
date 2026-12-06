@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type InputSize = "default" | "sm" | "lg";
@@ -144,10 +144,10 @@ const sizeMap = {
 } as const;
 
 /** shadcn/ui text input recipe returning `{ class, style }`. */
-export const input = (options: InputRecipeOptions = {}): CoatxAttrs => {
+export const input = (options: InputRecipeOptions = {}): string => {
   const { disabled = false, invalid = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       inputStyles.base,
       sizeMap[size],
@@ -159,9 +159,9 @@ export const input = (options: InputRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Input group wrapper for inputs paired with leading/trailing addons or clear buttons. */
-export const inputGroup = (extra?: CoatxExtraOptions): CoatxAttrs =>
-  toAttrs([inputStyles.group], extra);
+export const inputGroup = (extra?: CoatxExtraOptions): string =>
+  cx([inputStyles.group], extra);
 
 /** Leading or trailing addon inside an `inputGroup()`. */
-export const inputAddon = (extra?: CoatxExtraOptions): CoatxAttrs =>
-  toAttrs([inputStyles.addon], extra);
+export const inputAddon = (extra?: CoatxExtraOptions): string =>
+  cx([inputStyles.addon], extra);

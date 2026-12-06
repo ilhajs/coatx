@@ -15,13 +15,13 @@ import {
 } from "coatx/native-select";
 
 export const RuntimeSelect = () => (
-  <div {...nativeSelectWrapper()}>
-    <select aria-label="Runtime" {...nativeSelect()}>
+  <div class={nativeSelectWrapper()}>
+    <select aria-label="Runtime" class={nativeSelect()}>
       <option value="bun">Bun</option>
       <option value="node">Node.js</option>
       <option value="deno">Deno</option>
     </select>
-    <span {...nativeSelectIcon()}>▾</span>
+    <span class={nativeSelectIcon()}>▾</span>
   </div>
 );
 ```

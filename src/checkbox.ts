@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface CheckboxRecipeOptions extends CoatxExtraOptions {
@@ -143,7 +143,7 @@ export const checkboxStyles = stylex.create({
 });
 
 /** shadcn/ui checkbox button recipe. */
-export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
+export const checkbox = (options: CheckboxRecipeOptions = {}): string => {
   const {
     checked = false,
     disabled = false,
@@ -151,7 +151,7 @@ export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
     invalid = false,
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       checkboxStyles.base,
       (checked || indeterminate) && checkboxStyles.checked,
@@ -165,22 +165,20 @@ export const checkbox = (options: CheckboxRecipeOptions = {}): CoatxAttrs => {
 /** Checkmark / dash indicator inside a checkbox. */
 export const checkboxIndicator = (
   options: CheckboxIndicatorOptions = {}
-): CoatxAttrs => {
+): string => {
   const { checked = true } = options;
 
-  return toAttrs(
+  return cx(
     [checkboxStyles.indicator, !checked && checkboxStyles.indicatorHidden],
     options
   );
 };
 
 /** Container for a group of checkboxes. */
-export const checkboxGroup = (
-  options: CheckboxGroupOptions = {}
-): CoatxAttrs => {
+export const checkboxGroup = (options: CheckboxGroupOptions = {}): string => {
   const { orientation = "vertical" } = options;
 
-  return toAttrs(
+  return cx(
     [
       checkboxStyles.group,
       orientation === "horizontal" && checkboxStyles.groupHorizontal,

@@ -1,6 +1,6 @@
 {
   "name": "coatx",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Framework-neutral shadcn/ui styling ported to StyleX — ships pre-compiled atomic CSS, zero-compiler recipes, and composable StyleX tokens",
   "keywords": [
     "basecoat",
@@ -41,10 +41,6 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./react": {
-      "types": "./dist/react.d.ts",
-      "import": "./dist/react.js"
-    },
     "./tokens.stylex": {
       "types": "./dist/tokens.stylex.d.ts",
       "import": "./dist/tokens.stylex.js"
@@ -303,13 +299,5 @@
     "rimraf": "^6.1.4",
     "typescript": "^7.0.2",
     "ultracite": "8.3.1"
-  },
-  "peerDependencies": {
-    "@types/react": ">=18"
-  },
-  "peerDependenciesMeta": {
-    "@types/react": {
-      "optional": true
-    }
   }
 }

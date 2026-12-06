@@ -207,29 +207,31 @@ function ButtonsAndBadges() {
     <div {...stylex.attrs(layout.stack)}>
       <div {...stylex.attrs(layout.row)}>
         <Button
-          {...button({ size: "sm", variant: "default" })}
+          class={button({ size: "sm", variant: "default" })}
           onclick={() => clicks.update((n) => n + 1)}
         >
           Primary {clicks() > 0 ? `(${clicks()})` : ""}
         </Button>
-        <Button {...button({ size: "sm", variant: "secondary" })}>
+        <Button class={button({ size: "sm", variant: "secondary" })}>
           Secondary
         </Button>
-        <Button {...button({ size: "sm", variant: "outline" })}>Outline</Button>
-        <Button {...button({ size: "sm", variant: "ghost" })}>Ghost</Button>
-        <Button {...button({ size: "sm", variant: "destructive" })}>
+        <Button class={button({ size: "sm", variant: "outline" })}>
+          Outline
+        </Button>
+        <Button class={button({ size: "sm", variant: "ghost" })}>Ghost</Button>
+        <Button class={button({ size: "sm", variant: "destructive" })}>
           Delete
         </Button>
       </div>
-      <div {...separator()} />
+      <div class={separator()} />
       <div {...stylex.attrs(layout.row)}>
-        <span {...badge()}>Default</span>
-        <span {...badge({ variant: "secondary" })}>Secondary</span>
-        <span {...badge({ variant: "outline" })}>Outline</span>
-        <span {...badge({ variant: "destructive" })}>Alert</span>
-        <span {...kbdGroup()}>
-          <kbd {...kbd()}>⌘</kbd>
-          <kbd {...kbd()}>K</kbd>
+        <span class={badge()}>Default</span>
+        <span class={badge({ variant: "secondary" })}>Secondary</span>
+        <span class={badge({ variant: "outline" })}>Outline</span>
+        <span class={badge({ variant: "destructive" })}>Alert</span>
+        <span class={kbdGroup()}>
+          <kbd class={kbd()}>⌘</kbd>
+          <kbd class={kbd()}>K</kbd>
         </span>
       </div>
     </div>
@@ -244,26 +246,26 @@ function FormsAndFields() {
   return (
     <div {...stylex.attrs(layout.twoCol)}>
       <div {...stylex.attrs(layout.stack)}>
-        <div {...field()}>
-          <label {...fieldLabel()} for="coatx-email">
+        <div class={field()}>
+          <label class={fieldLabel()} for="coatx-email">
             Workspace email
           </label>
           <input
             id="coatx-email"
             type="email"
             placeholder="you@ilha.build"
-            {...input({ size: "sm" })}
+            class={input({ size: "sm" })}
           />
         </div>
         <div {...stylex.attrs(layout.row)}>
           <Select defaultValue="stylex">
             <SelectTrigger
               aria-label="Engine"
-              {...selectTrigger({ size: "sm" })}
+              class={selectTrigger({ size: "sm" })}
             >
-              <SelectValue {...selectValue()} />
+              <SelectValue class={selectValue()} />
             </SelectTrigger>
-            <SelectContent {...selectContent()}>
+            <SelectContent class={selectContent()}>
               <SelectList>
                 <SelectItem
                   value="stylex"
@@ -271,7 +273,7 @@ function FormsAndFields() {
                     selectItem({
                       highlighted: state.highlighted,
                       selected: state.selected,
-                    }).class
+                    })
                   }
                 >
                   StyleX atomic
@@ -282,7 +284,7 @@ function FormsAndFields() {
                     selectItem({
                       highlighted: state.highlighted,
                       selected: state.selected,
-                    }).class
+                    })
                   }
                 >
                   Zero-compiler CSS
@@ -295,12 +297,12 @@ function FormsAndFields() {
               checked={notify()}
               onCheckedChange={(next) => notify.set(next)}
               class={(state) =>
-                switchRoot({ checked: state.checked, size: "sm" }).class
+                switchRoot({ checked: state.checked, size: "sm" })
               }
             >
               <SwitchThumb
                 class={(state) =>
-                  switchThumb({ checked: state.checked, size: "sm" }).class
+                  switchThumb({ checked: state.checked, size: "sm" })
                 }
               />
             </Switch>
@@ -317,14 +319,12 @@ function FormsAndFields() {
               checkbox({
                 checked: state.checked,
                 indeterminate: state.indeterminate,
-              }).class
+              })
             }
           >
             <CheckboxIndicator
               keepMounted
-              class={(state) =>
-                checkboxIndicator({ checked: state.checked }).class
-              }
+              class={(state) => checkboxIndicator({ checked: state.checked })}
             >
               ✓
             </CheckboxIndicator>
@@ -335,19 +335,17 @@ function FormsAndFields() {
           aria-label="Tier"
           value={plan()}
           onValueChange={(next) => next && plan.set(next)}
-          {...radioGroup({ orientation: "horizontal" })}
+          class={radioGroup({ orientation: "horizontal" })}
         >
           {(["free", "pro"] as const).map((tier) => (
             <label key={tier} {...stylex.attrs(layout.inlineLabel)}>
               <Radio
                 value={tier}
-                class={(state) => radio({ checked: state.checked }).class}
+                class={(state) => radio({ checked: state.checked })}
               >
                 <RadioIndicator
                   keepMounted
-                  class={(state) =>
-                    radioIndicator({ checked: state.checked }).class
-                  }
+                  class={(state) => radioIndicator({ checked: state.checked })}
                 />
               </Radio>
               {tier === "free" ? "Starter" : "Studio"}
@@ -362,39 +360,39 @@ function FormsAndFields() {
 function TabsShowcase() {
   return (
     <div {...stylex.attrs(layout.stack)}>
-      <Tabs defaultValue="zero" {...tabs()}>
-        <TabsList {...tabsList()}>
+      <Tabs defaultValue="zero" class={tabs()}>
+        <TabsList class={tabsList()}>
           <TabsTab
             value="zero"
-            class={(state) => tabsTab({ selected: state.selected }).class}
+            class={(state) => tabsTab({ selected: state.selected })}
           >
             Zero-compiler
           </TabsTab>
           <TabsTab
             value="stylex"
-            class={(state) => tabsTab({ selected: state.selected }).class}
+            class={(state) => tabsTab({ selected: state.selected })}
           >
             StyleX
           </TabsTab>
         </TabsList>
-        <TabsPanel value="zero" {...tabsPanel()}>
+        <TabsPanel value="zero" class={tabsPanel()}>
           <p {...stylex.attrs(layout.mutedText)}>
-            Import <code>coatx/styles.css</code> and spread recipe attributes.
+            Import <code>coatx/styles.css</code> and pass recipe class strings.
           </p>
         </TabsPanel>
-        <TabsPanel value="stylex" {...tabsPanel()}>
+        <TabsPanel value="stylex" class={tabsPanel()}>
           <p {...stylex.attrs(layout.mutedText)}>
-            Compose <code>buttonStyles</code> and{" "}
-            <code>createTheme(colors)</code>.
+            Compose <code>buttonStyles</code> with <code>cx()</code> and{" "}
+            <code>themeStyle(overrides)</code>.
           </p>
         </TabsPanel>
       </Tabs>
-      <Tabs defaultValue="tokens" {...tabs()}>
-        <TabsList {...tabsList({ variant: "line" })}>
+      <Tabs defaultValue="tokens" class={tabs()}>
+        <TabsList class={tabsList({ variant: "line" })}>
           <TabsTab
             value="tokens"
             class={(state) =>
-              tabsTab({ selected: state.selected, variant: "line" }).class
+              tabsTab({ selected: state.selected, variant: "line" })
             }
           >
             Tokens
@@ -402,18 +400,18 @@ function TabsShowcase() {
           <TabsTab
             value="themes"
             class={(state) =>
-              tabsTab({ selected: state.selected, variant: "line" }).class
+              tabsTab({ selected: state.selected, variant: "line" })
             }
           >
             Themes
           </TabsTab>
         </TabsList>
-        <TabsPanel value="tokens" {...tabsPanel()}>
+        <TabsPanel value="tokens" class={tabsPanel()}>
           <p {...stylex.attrs(layout.mutedText)}>
             Tailwind v4 Neutral / Vega oklch semantic variables.
           </p>
         </TabsPanel>
-        <TabsPanel value="themes" {...tabsPanel()}>
+        <TabsPanel value="themes" class={tabsPanel()}>
           <p {...stylex.attrs(layout.mutedText)}>
             Switch Light, Dark, or any accent live in the header.
           </p>
@@ -428,31 +426,31 @@ function DisplayAndTable() {
   const rows = [
     { file: "styles.css", size: "38.1 kB", mode: "Atomic CSS" },
     { file: "tokens.stylex", size: "1.9 kB", mode: "VarGroup" },
-    { file: "themes.stylex", size: "3.6 kB", mode: "Light / Dark" },
+    { file: "themes.stylex", size: "3.5 kB", mode: "Light / Dark" },
   ];
 
   return (
     <div {...stylex.attrs(layout.twoCol)}>
       <div {...stylex.attrs(layout.stack)}>
-        <div {...alert()}>
-          <p {...alertTitle()}>Dual-mode build</p>
-          <p {...alertDescription()}>
+        <div class={alert()}>
+          <p class={alertTitle()}>Dual-mode build</p>
+          <p class={alertDescription()}>
             Same atomic classes with or without a StyleX plugin.
           </p>
         </div>
         <div {...stylex.attrs(layout.row)}>
-          <span {...avatar({ size: "sm" })}>
-            <span {...avatarFallback()}>CX</span>
+          <span class={avatar({ size: "sm" })}>
+            <span class={avatarFallback()}>CX</span>
           </span>
-          <Avatar {...avatar({ size: "default" })}>
-            <AvatarFallback {...avatarFallback()}>SX</AvatarFallback>
+          <Avatar class={avatar({ size: "default" })}>
+            <AvatarFallback class={avatarFallback()}>SX</AvatarFallback>
           </Avatar>
           <div {...stylex.attrs(layout.stack)} style="flex:1;gap:5px">
             <div
-              {...skeleton({ class: stylex.attrs(layout.skelLine).class })}
+              class={skeleton({ class: stylex.attrs(layout.skelLine).class })}
             />
             <div
-              {...skeleton({ class: stylex.attrs(layout.skelShort).class })}
+              class={skeleton({ class: stylex.attrs(layout.skelShort).class })}
             />
           </div>
         </div>
@@ -460,31 +458,31 @@ function DisplayAndTable() {
           aria-label="Build progress"
           value={76}
           max={100}
-          {...progress()}
+          class={progress()}
         >
-          <ProgressTrack {...progressTrack()}>
-            <ProgressIndicator {...progressIndicator()} />
+          <ProgressTrack class={progressTrack()}>
+            <ProgressIndicator class={progressIndicator()} />
           </ProgressTrack>
         </Progress>
       </div>
-      <div {...tableContainer()}>
-        <table {...table()}>
-          <thead {...tableHeader()}>
-            <tr {...tableRow()}>
-              <th {...tableHead()}>Artifact</th>
-              <th {...tableHead()}>Size</th>
+      <div class={tableContainer()}>
+        <table class={table()}>
+          <thead class={tableHeader()}>
+            <tr class={tableRow()}>
+              <th class={tableHead()}>Artifact</th>
+              <th class={tableHead()}>Size</th>
             </tr>
           </thead>
-          <tbody {...tableBody()}>
+          <tbody class={tableBody()}>
             {rows.map((row) => (
               <tr
                 key={row.file}
-                {...tableRow({ selected: selectedRow() === row.file })}
+                class={tableRow({ selected: selectedRow() === row.file })}
                 style="cursor:pointer"
                 onclick={() => selectedRow.set(row.file)}
               >
-                <td {...tableCell()}>{row.file}</td>
-                <td {...tableCell()}>{row.size}</td>
+                <td class={tableCell()}>{row.file}</td>
+                <td class={tableCell()}>{row.size}</td>
               </tr>
             ))}
           </tbody>
@@ -501,51 +499,51 @@ function OverlaysAndToasts() {
     <div {...stylex.attrs(layout.stack)}>
       <div {...stylex.attrs(layout.row)}>
         <Dialog>
-          <DialogTrigger {...button({ size: "sm", variant: "outline" })}>
+          <DialogTrigger class={button({ size: "sm", variant: "outline" })}>
             Dialog
           </DialogTrigger>
-          <DialogBackdrop {...dialogBackdrop()} />
-          <DialogContent {...dialogContent({ size: "sm" })}>
-            <div {...dialogHeader()}>
-              <DialogTitle {...dialogTitle()}>CoatX Dialog</DialogTitle>
-              <DialogDescription {...dialogDescription()}>
+          <DialogBackdrop class={dialogBackdrop()} />
+          <DialogContent class={dialogContent({ size: "sm" })}>
+            <div class={dialogHeader()}>
+              <DialogTitle class={dialogTitle()}>CoatX Dialog</DialogTitle>
+              <DialogDescription class={dialogDescription()}>
                 Styled with coatx/dialog and inherits the active theme scope.
               </DialogDescription>
             </div>
-            <div {...dialogFooter()}>
-              <DialogClose {...button({ size: "sm", variant: "default" })}>
+            <div class={dialogFooter()}>
+              <DialogClose class={button({ size: "sm", variant: "default" })}>
                 Done
               </DialogClose>
             </div>
-            <DialogClose aria-label="Close" {...dialogClose()}>
+            <DialogClose aria-label="Close" class={dialogClose()}>
               ×
             </DialogClose>
           </DialogContent>
         </Dialog>
 
         <Popover>
-          <PopoverTrigger {...button({ size: "sm", variant: "secondary" })}>
+          <PopoverTrigger class={button({ size: "sm", variant: "secondary" })}>
             Popover
           </PopoverTrigger>
-          <PopoverContent {...popoverContent()}>
-            <PopoverTitle {...popoverTitle()}>Scoped tokens</PopoverTitle>
-            <PopoverDescription {...popoverDescription()}>
+          <PopoverContent class={popoverContent()}>
+            <PopoverTitle class={popoverTitle()}>Scoped tokens</PopoverTitle>
+            <PopoverDescription class={popoverDescription()}>
               Popover panels read colors.popover and shadows.md automatically.
             </PopoverDescription>
           </PopoverContent>
         </Popover>
 
         <Tooltip>
-          <TooltipTrigger {...button({ size: "sm", variant: "ghost" })}>
+          <TooltipTrigger class={button({ size: "sm", variant: "ghost" })}>
             Hover tip
           </TooltipTrigger>
-          <TooltipContent {...tooltipContent()}>
+          <TooltipContent class={tooltipContent()}>
             Zero global CSS reset
           </TooltipContent>
         </Tooltip>
       </div>
       <div
-        {...toast({ variant: notice() })}
+        class={toast({ variant: notice() })}
         style="cursor:pointer"
         onclick={() =>
           notice.set(
@@ -558,14 +556,14 @@ function OverlaysAndToasts() {
         }
       >
         <div>
-          <p {...toastTitle()}>
+          <p class={toastTitle()}>
             {notice() === "success"
               ? "Published preview"
               : notice() === "destructive"
                 ? "Token conflict"
                 : "Build complete"}
           </p>
-          <p {...toastDescription()}>Click to cycle coatx toast variants.</p>
+          <p class={toastDescription()}>Click to cycle coatx toast variants.</p>
         </div>
       </div>
     </div>
@@ -578,72 +576,70 @@ function NavigationAndMenus() {
   return (
     <div {...stylex.attrs(layout.twoCol)}>
       <div {...stylex.attrs(layout.stack)}>
-        <nav aria-label="Breadcrumb" {...breadcrumb()}>
-          <ol {...breadcrumbList()}>
-            <li {...breadcrumbItem()}>
+        <nav aria-label="Breadcrumb" class={breadcrumb()}>
+          <ol class={breadcrumbList()}>
+            <li class={breadcrumbItem()}>
               <a
                 href="#coatx-navigation"
-                {...breadcrumbLink()}
+                class={breadcrumbLink()}
                 onclick={(e) => e.preventDefault()}
               >
                 ilha
               </a>
             </li>
-            <li {...breadcrumbSeparator()} aria-hidden="true">
+            <li class={breadcrumbSeparator()} aria-hidden="true">
               /
             </li>
-            <li {...breadcrumbItem()}>
-              <span {...breadcrumbPage()}>coatx</span>
+            <li class={breadcrumbItem()}>
+              <span class={breadcrumbPage()}>coatx</span>
             </li>
           </ol>
         </nav>
 
         <div {...stylex.attrs(layout.row)}>
           <Menu>
-            <MenuTrigger {...button({ size: "sm", variant: "outline" })}>
+            <MenuTrigger class={button({ size: "sm", variant: "outline" })}>
               Menu · {picked()}
             </MenuTrigger>
-            <MenuContent {...menuContent()}>
+            <MenuContent class={menuContent()}>
               <MenuItem
                 onSelect={() => picked.set("Duplicate")}
-                class={(state) =>
-                  menuItem({ highlighted: state.highlighted }).class
-                }
+                class={(state) => menuItem({ highlighted: state.highlighted })}
               >
-                Duplicate <MenuShortcut {...menuShortcut()}>⌘D</MenuShortcut>
+                Duplicate <MenuShortcut class={menuShortcut()}>⌘D</MenuShortcut>
               </MenuItem>
-              <MenuSeparator {...menuSeparator()} />
+              <MenuSeparator class={menuSeparator()} />
               <MenuItem
                 onSelect={() => picked.set("Delete")}
                 class={(state) =>
                   menuItem({
                     destructive: true,
                     highlighted: state.highlighted,
-                  }).class
+                  })
                 }
               >
-                Delete <MenuShortcut {...menuShortcut()}>⌫</MenuShortcut>
+                Delete <MenuShortcut class={menuShortcut()}>⌫</MenuShortcut>
               </MenuItem>
             </MenuContent>
           </Menu>
         </div>
 
-        <Accordion defaultValue={["a"]} {...accordion()}>
-          <AccordionItem value="a" {...accordionItem()}>
-            <AccordionHeader {...accordionHeader()}>
+        <Accordion defaultValue={["a"]} class={accordion()}>
+          <AccordionItem value="a" class={accordionItem()}>
+            <AccordionHeader class={accordionHeader()}>
               <AccordionTrigger
                 class={(state) =>
                   accordionTrigger({
                     class: stylex.attrs(layout.compactTrigger).class,
                     open: state.open,
-                  }).class
+                  })
                 }
               >
                 Framework neutral?
               </AccordionTrigger>
             </AccordionHeader>
             <AccordionPanel
-              {...accordionContent({
+              class={accordionContent({
                 class: stylex.attrs(layout.compactContent).class,
               })}
             >
@@ -654,27 +650,27 @@ function NavigationAndMenus() {
       </div>
 
       <div {...stylex.attrs(layout.stack)}>
-        <Command {...command()}>
-          <div {...commandInputWrapper()}>
+        <Command class={command()}>
+          <div class={commandInputWrapper()}>
             <CommandInput
               aria-label="Filter coatx commands"
               placeholder="Search recipes..."
-              {...commandInput()}
+              class={commandInput()}
             />
           </div>
           <CommandList
-            {...commandList({
+            class={commandList({
               class: stylex.attrs(layout.compactList).class,
             })}
           >
-            <CommandGroup {...commandGroup()}>
-              <CommandGroupLabel {...commandGroupHeading()}>
+            <CommandGroup class={commandGroup()}>
+              <CommandGroupLabel class={commandGroupHeading()}>
                 Recipes
               </CommandGroupLabel>
               <CommandItem
                 value="button"
                 class={(state) =>
-                  commandItem({ highlighted: state.highlighted }).class
+                  commandItem({ highlighted: state.highlighted })
                 }
               >
                 coatx/button
@@ -682,30 +678,28 @@ function NavigationAndMenus() {
               <CommandItem
                 value="dialog"
                 class={(state) =>
-                  commandItem({ highlighted: state.highlighted }).class
+                  commandItem({ highlighted: state.highlighted })
                 }
               >
                 coatx/dialog
               </CommandItem>
             </CommandGroup>
           </CommandList>
-          <CommandEmpty {...commandEmpty()}>No recipe found.</CommandEmpty>
+          <CommandEmpty class={commandEmpty()}>No recipe found.</CommandEmpty>
         </Command>
 
         <Pagination
           aria-label="CoatX pages"
           pageCount={3}
           defaultPage={1}
-          {...pagination()}
+          class={pagination()}
         >
-          <PaginationList {...paginationContent()}>
+          <PaginationList class={paginationContent()}>
             {[1, 2, 3].map((p) => (
-              <PaginationItem key={p} {...paginationItem()}>
+              <PaginationItem key={p} class={paginationItem()}>
                 <PaginationLink
                   page={p}
-                  class={(state) =>
-                    paginationLink({ active: state.current }).class
-                  }
+                  class={(state) => paginationLink({ active: state.current })}
                 />
               </PaginationItem>
             ))}

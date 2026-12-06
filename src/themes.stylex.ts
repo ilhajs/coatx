@@ -1,7 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { formatAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 /** Explicit light theme — resets tokens even when nested inside a dark scope. */
@@ -110,8 +109,6 @@ export interface ThemeOverrides {
 
 export type ThemeMode = "light" | "dark";
 
-export type ThemeAttrs = CoatxAttrs;
-
 const CSS_VAR_PATTERN = /^var\((?<name>--[^,)]+)/u;
 
 const isNonEmptyString = (value: unknown): value is string =>
@@ -192,9 +189,11 @@ const collectGroupVars = (
 };
 
 /**
- * Turn token overrides into a CSS custom-property map (`{ "--x...": value }`).
+ * Token overrides as a custom-property object (`{ "--x…": value }`) for
+ * frameworks whose `style` takes an object (React, Preact, Solid, Vue).
+ * Scoped to the element it is set on; works without a StyleX bundler plugin.
  */
-export const tokenOverrideVars = (
+export const themeVars = (
   overrides: ThemeOverrides
 ): Record<string, string> | undefined => {
   const vars: Record<string, string> = {};
@@ -215,13 +214,11 @@ export const tokenOverrideVars = (
 };
 
 /**
- * Turn token overrides into an inline CSS custom-property string scoped to
- * the element you spread it on. Works with zero StyleX bundler plugin.
+ * Token overrides as an inline style string (`--x…:value;…`) for frameworks
+ * and templates whose `style` takes a string (Svelte, Astro, HTML, Angular).
  */
-export const tokenOverrides = (
-  overrides: ThemeOverrides
-): string | undefined => {
-  const vars = tokenOverrideVars(overrides);
+export const themeStyle = (overrides: ThemeOverrides): string | undefined => {
+  const vars = themeVars(overrides);
 
   if (!vars) {
     return undefined;
@@ -233,18 +230,15 @@ export const tokenOverrides = (
 };
 
 /**
- * Scoped theme attributes for a light or dark subtree, with optional runtime
- * token overrides grouped by token (`colors`, `radii`, `radius`, `fonts`,
- * `shadows`, `motion`). Returns framework-neutral `{ class, style }`;
- * adapt to React with `reactProps()` from `coatx/react`.
+ * Class string scoping the light or dark theme to a subtree. Pair with
+ * `themeVars()` / `themeStyle()` on the same element for token overrides.
  */
 export const theme = (
   mode: ThemeMode = "light",
-  overrides?: ThemeOverrides,
   extra?: CoatxExtraOptions
-): ThemeAttrs => {
-  const inline = overrides ? tokenOverrides(overrides) : undefined;
-  const base = stylex.attrs(mode === "dark" ? darkTheme : lightTheme);
+): string => {
+  const resolved =
+    stylex.attrs(mode === "dark" ? darkTheme : lightTheme).class ?? "";
 
-  return formatAttrs(base.class, inline ?? base.style, extra);
+  return extra?.class ? `${resolved} ${extra.class}` : resolved;
 };

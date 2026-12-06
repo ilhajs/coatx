@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { label } from "./label.js";
 import type { LabelRecipeOptions } from "./label.js";
 import { colors, fonts } from "./tokens.stylex.js";
@@ -33,17 +33,17 @@ export const fieldStyles = stylex.create({
 });
 
 /** Form field container stacking label, control, description, and validation error. */
-export const field = (options: FieldPartOptions = {}): CoatxAttrs =>
-  toAttrs([fieldStyles.root], options);
+export const field = (options: FieldPartOptions = {}): string =>
+  cx([fieldStyles.root], options);
 
 /** Field label recipe (delegates to `label()`). */
-export const fieldLabel = (options: LabelRecipeOptions = {}): CoatxAttrs =>
+export const fieldLabel = (options: LabelRecipeOptions = {}): string =>
   label(options);
 
 /** Helper text beneath a form control. */
-export const fieldDescription = (options: FieldPartOptions = {}): CoatxAttrs =>
-  toAttrs([fieldStyles.description], options);
+export const fieldDescription = (options: FieldPartOptions = {}): string =>
+  cx([fieldStyles.description], options);
 
 /** Validation error message beneath a form control. */
-export const fieldError = (options: FieldPartOptions = {}): CoatxAttrs =>
-  toAttrs([fieldStyles.error], options);
+export const fieldError = (options: FieldPartOptions = {}): string =>
+  cx([fieldStyles.error], options);

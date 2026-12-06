@@ -11,9 +11,13 @@ description: Single-line text input, grouped container, and prefix/suffix addons
 import { input, inputAddon, inputGroup } from "coatx/input";
 
 export const DomainInput = () => (
-  <div {...inputGroup()}>
-    <span {...inputAddon()}>https://</span>
-    <input type="text" placeholder="example.com" {...input({ size: "sm" })} />
+  <div class={inputGroup()}>
+    <span class={inputAddon()}>https://</span>
+    <input
+      type="text"
+      placeholder="example.com"
+      class={input({ size: "sm" })}
+    />
   </div>
 );
 ```

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { radii } from "./tokens.stylex.js";
 
 export type SpinnerSize = "sm" | "default" | "lg";
@@ -61,8 +61,8 @@ const sizeMap = {
 } as const;
 
 /** Crisp fast-spinning loading indicator (gentle cadence under reduced motion). */
-export const spinner = (options: SpinnerOptions = {}): CoatxAttrs => {
+export const spinner = (options: SpinnerOptions = {}): string => {
   const { size = "default" } = options;
 
-  return toAttrs([spinnerStyles.base, sizeMap[size]], options);
+  return cx([spinnerStyles.base, sizeMap[size]], options);
 };

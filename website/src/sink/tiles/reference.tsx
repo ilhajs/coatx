@@ -226,10 +226,10 @@ function Radios() {
           </span>
           <Switch
             defaultChecked={on}
-            class={(state) => switchRoot({ checked: state.checked }).class}
+            class={(state) => switchRoot({ checked: state.checked })}
           >
             <SwitchThumb
-              class={(state) => switchThumb({ checked: state.checked }).class}
+              class={(state) => switchThumb({ checked: state.checked })}
             />
           </Switch>
         </label>
@@ -250,8 +250,8 @@ function Storage() {
         aria-label="Storage used"
         {...stylex.attrs(styles.meter)}
       >
-        <MeterTrack {...progressTrack()}>
-          <MeterIndicator {...progressIndicator()} />
+        <MeterTrack class={progressTrack()}>
+          <MeterIndicator class={progressIndicator()} />
         </MeterTrack>
       </Meter>
       <p {...stylex.attrs(styles.storageOf)}>of 20 GB on your plan</p>
@@ -271,8 +271,8 @@ function Volume() {
       >
         <SpeakerLowIcon weight="fill" size={16} aria-hidden />
         <SliderControl {...stylex.attrs(styles.sliderControl)}>
-          <SliderTrack {...sliderTrack()}>
-            <SliderIndicator {...sliderRange()} />
+          <SliderTrack class={sliderTrack()}>
+            <SliderIndicator class={sliderRange()} />
             <SliderThumb
               aria-label="Volume"
               class={(state) =>
@@ -280,7 +280,7 @@ function Volume() {
                   class: state.dragging
                     ? stylex.attrs(styles.sliderThumbDragging).class
                     : undefined,
-                }).class
+                })
               }
             />
           </SliderTrack>
@@ -308,38 +308,32 @@ function Formatting() {
           aria-label="Text style"
           value={marks()}
           onValueChange={(value) => marks.set(value)}
-          {...toggleGroup()}
+          class={toggleGroup()}
         >
           <Toggle
             value="bold"
             aria-label="Bold"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextBIcon weight="bold" size={16} />
           </Toggle>
           <Toggle
             value="italic"
             aria-label="Italic"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextItalicIcon weight="bold" size={16} />
           </Toggle>
           <Toggle
             value="underline"
             aria-label="Underline"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextUnderlineIcon weight="bold" size={16} />
           </Toggle>
         </ToggleGroup>
         <ToolbarSeparator
-          {...separator({
+          class={separator({
             class: stylex.attrs(styles.toolbarSep).class,
             orientation: "vertical",
           })}
@@ -349,32 +343,26 @@ function Formatting() {
           value={align()}
           deselectable={false}
           onValueChange={(value) => align.set(value)}
-          {...toggleGroup()}
+          class={toggleGroup()}
         >
           <Toggle
             value="left"
             aria-label="Align left"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextAlignLeftIcon weight="bold" size={16} />
           </Toggle>
           <Toggle
             value="center"
             aria-label="Align center"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextAlignCenterIcon weight="bold" size={16} />
           </Toggle>
           <Toggle
             value="right"
             aria-label="Align right"
-            class={(state) =>
-              toggle({ pressed: state.pressed, size: "sm" }).class
-            }
+            class={(state) => toggle({ pressed: state.pressed, size: "sm" })}
           >
             <TextAlignRightIcon weight="bold" size={16} />
           </Toggle>

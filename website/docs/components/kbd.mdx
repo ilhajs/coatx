@@ -11,9 +11,9 @@ description: Monospace keyboard keycap badge and inline keycap group.
 import { kbd, kbdGroup } from "coatx/kbd";
 
 export const ShortcutHint = () => (
-  <span {...kbdGroup()}>
-    <kbd {...kbd()}>⌘</kbd>
-    <kbd {...kbd()}>K</kbd>
+  <span class={kbdGroup()}>
+    <kbd class={kbd()}>⌘</kbd>
+    <kbd class={kbd()}>K</kbd>
   </span>
 );
 ```

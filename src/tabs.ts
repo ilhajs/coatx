@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type TabsOrientation = "horizontal" | "vertical";
@@ -186,33 +186,33 @@ export const tabsStyles = stylex.create({
 });
 
 /** Root tabs layout container. */
-export const tabs = (options: TabsOptions = {}): CoatxAttrs => {
+export const tabs = (options: TabsOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [tabsStyles.root, orientation === "vertical" && tabsStyles.rootVertical],
     options
   );
 };
 
 /** Tablist track (`default` pill tray or `line` underline bar). */
-export const tabsList = (options: TabsListOptions = {}): CoatxAttrs => {
+export const tabsList = (options: TabsListOptions = {}): string => {
   const { variant = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [variant === "line" ? tabsStyles.listLine : tabsStyles.listDefault],
     options
   );
 };
 
 /** Tab trigger button; pass `selected: state.selected` from `@ilha/ui-sdk`. */
-export const tabsTab = (options: TabsTabOptions = {}): CoatxAttrs => {
+export const tabsTab = (options: TabsTabOptions = {}): string => {
   const { disabled = false, selected = false, variant = "default" } = options;
 
   const selectedStyle =
     variant === "line" ? tabsStyles.tabLineSelected : tabsStyles.tabSelected;
 
-  return toAttrs(
+  return cx(
     [
       tabsStyles.tab,
       variant === "line" && tabsStyles.tabLine,
@@ -224,5 +224,5 @@ export const tabsTab = (options: TabsTabOptions = {}): CoatxAttrs => {
 };
 
 /** Tab panel container. */
-export const tabsPanel = (options: TabsPanelOptions = {}): CoatxAttrs =>
-  toAttrs([tabsStyles.panel], options);
+export const tabsPanel = (options: TabsPanelOptions = {}): string =>
+  cx([tabsStyles.panel], options);

@@ -419,7 +419,7 @@ const readTarballContext = async (
     [
       "bun",
       "-e",
-      'import { button } from "coatx/button"; console.log(button({ variant: "outline" }).class);',
+      'import { button } from "coatx/button"; console.log(button({ variant: "outline" }));',
     ],
     dir
   );
@@ -450,6 +450,7 @@ const verifyStylexConsumer = async (
     'import * as stylex from "@stylexjs/stylex";',
     'import { colors } from "coatx/tokens.stylex";',
     'import { buttonStyles } from "coatx/button";',
+    'import { cx } from "coatx";',
     "",
     "export const brandTheme = stylex.createTheme(colors, {",
     '  primary: "oklch(0.62 0.21 255)",',
@@ -462,8 +463,8 @@ const verifyStylexConsumer = async (
     "  },",
     "});",
     "",
-    "export const squareButton = () =>",
-    "  stylex.attrs(buttonStyles.base, buttonStyles.variantDefault, custom.square);",
+    "export const squareButton = (): string =>",
+    "  cx([buttonStyles.base, buttonStyles.variantDefault, custom.square]);",
     "",
   ].join("\n");
 
@@ -537,7 +538,7 @@ const verifyStylexConsumer = async (
   const probePath = path.join(dir, "probe-compiled.mjs");
   await writeFile(
     probePath,
-    `${transformed.code}\nconst probeOut = squareButton();\nconsole.log(typeof probeOut === "string" ? probeOut : probeOut.class);\n`
+    `${transformed.code}\nconst probeOut = squareButton();\nif (typeof probeOut !== "string") { throw new Error("squareButton() must return a class string"); }\nconsole.log(probeOut);\n`
   );
 
   const probeRun = run(["bun", probePath], dir);
@@ -700,7 +701,7 @@ const matrix = async (): Promise<void> => {
     consumers,
     (html) => ({
       ok: html.includes('class="') && !html.includes("className="),
-      detail: "className adapted, no class leakage",
+      detail: "direct className prop, no leakage",
     })
   );
   checkTarget(

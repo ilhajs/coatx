@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface NavigationMenuTriggerOptions extends CoatxExtraOptions {
@@ -246,25 +246,25 @@ export const navigationMenuStyles = stylex.create({
 /** Root `<nav>` wrapper for a horizontal navigation menu. */
 export const navigationMenu = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.root], options);
+): string => cx([navigationMenuStyles.root], options);
 
 /** Horizontal `<ul>` list of top-level navigation items. */
 export const navigationMenuList = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.list], options);
+): string => cx([navigationMenuStyles.list], options);
 
 /** Individual `<li>` item inside `navigationMenuList()`. */
 export const navigationMenuItem = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.item], options);
+): string => cx([navigationMenuStyles.item], options);
 
 /** Top-level trigger button that opens a navigation menu panel. */
 export const navigationMenuTrigger = (
   options: NavigationMenuTriggerOptions = {}
-): CoatxAttrs => {
+): string => {
   const { disabled = false, open = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       navigationMenuStyles.trigger,
       open && navigationMenuStyles.triggerOpen,
@@ -277,15 +277,15 @@ export const navigationMenuTrigger = (
 /** Dropdown content panel revealed beneath a navigation trigger. */
 export const navigationMenuContent = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.content], options);
+): string => cx([navigationMenuStyles.content], options);
 
 /** Anchor link slot inside a navigation menu bar or dropdown panel. */
 export const navigationMenuLink = (
   options: NavigationMenuLinkOptions = {}
-): CoatxAttrs => {
+): string => {
   const { active = false } = options;
 
-  return toAttrs(
+  return cx(
     [navigationMenuStyles.link, active && navigationMenuStyles.linkActive],
     options
   );
@@ -294,9 +294,9 @@ export const navigationMenuLink = (
 /** Shared animated viewport container for navigation menu panels. */
 export const navigationMenuViewport = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.viewport], options);
+): string => cx([navigationMenuStyles.viewport], options);
 
 /** Optional pointer indicator positioned below the active trigger. */
 export const navigationMenuIndicator = (
   options: NavigationMenuPartOptions = {}
-): CoatxAttrs => toAttrs([navigationMenuStyles.indicator], options);
+): string => cx([navigationMenuStyles.indicator], options);

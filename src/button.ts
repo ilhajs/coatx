@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type ButtonVariant =
@@ -264,7 +264,7 @@ const sizeMap = {
 /**
  * shadcn/ui button recipe returning `{ class, style }` attributes.
  */
-export const button = (options: ButtonRecipeOptions = {}): CoatxAttrs => {
+export const button = (options: ButtonRecipeOptions = {}): string => {
   const {
     disabled = false,
     invalid = false,
@@ -272,7 +272,7 @@ export const button = (options: ButtonRecipeOptions = {}): CoatxAttrs => {
     variant = "default",
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       buttonStyles.base,
       variantMap[variant],

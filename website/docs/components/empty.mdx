@@ -19,14 +19,16 @@ import {
 } from "coatx/empty";
 
 export const EmptyProjects = () => (
-  <div {...empty()}>
-    <div {...emptyHeader()}>
-      <div {...emptyMedia({ variant: "icon" })}>✦</div>
-      <h3 {...emptyTitle()}>No projects yet</h3>
-      <p {...emptyDescription()}>Create your first workspace to get started.</p>
+  <div class={empty()}>
+    <div class={emptyHeader()}>
+      <div class={emptyMedia({ variant: "icon" })}>✦</div>
+      <h3 class={emptyTitle()}>No projects yet</h3>
+      <p class={emptyDescription()}>
+        Create your first workspace to get started.
+      </p>
     </div>
-    <div {...emptyContent()}>
-      <button type="button" {...button({ size: "sm" })}>
+    <div class={emptyContent()}>
+      <button type="button" class={button({ size: "sm" })}>
         Create project
       </button>
     </div>

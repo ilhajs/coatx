@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type KbdOptions = CoatxExtraOptions;
@@ -38,9 +38,9 @@ export const kbdStyles = stylex.create({
 });
 
 /** Keyboard keycap badge recipe. */
-export const kbd = (options: KbdOptions = {}): CoatxAttrs =>
-  toAttrs([kbdStyles.base], options);
+export const kbd = (options: KbdOptions = {}): string =>
+  cx([kbdStyles.base], options);
 
 /** Inline group of keyboard keycaps. */
-export const kbdGroup = (options: KbdOptions = {}): CoatxAttrs =>
-  toAttrs([kbdStyles.group], options);
+export const kbdGroup = (options: KbdOptions = {}): string =>
+  cx([kbdStyles.group], options);

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii } from "./tokens.stylex.js";
 
 export type EmptyMediaVariant = "default" | "icon";
@@ -80,31 +80,31 @@ export const emptyStyles = stylex.create({
 });
 
 /** Dashed empty-state container for zero-data screens and search misses. */
-export const empty = (options: EmptyPartOptions = {}): CoatxAttrs =>
-  toAttrs([emptyStyles.root], options);
+export const empty = (options: EmptyPartOptions = {}): string =>
+  cx([emptyStyles.root], options);
 
 /** Centered header stack inside `empty()`. */
-export const emptyHeader = (options: EmptyPartOptions = {}): CoatxAttrs =>
-  toAttrs([emptyStyles.header], options);
+export const emptyHeader = (options: EmptyPartOptions = {}): string =>
+  cx([emptyStyles.header], options);
 
 /** Icon or illustration badge slot (`default` or rounded `icon` tile). */
-export const emptyMedia = (options: EmptyMediaOptions = {}): CoatxAttrs => {
+export const emptyMedia = (options: EmptyMediaOptions = {}): string => {
   const { variant = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [emptyStyles.media, variant === "icon" && emptyStyles.mediaIcon],
     options
   );
 };
 
 /** Empty-state headline slot. */
-export const emptyTitle = (options: EmptyPartOptions = {}): CoatxAttrs =>
-  toAttrs([emptyStyles.title], options);
+export const emptyTitle = (options: EmptyPartOptions = {}): string =>
+  cx([emptyStyles.title], options);
 
 /** Muted supporting description for `empty()`. */
-export const emptyDescription = (options: EmptyPartOptions = {}): CoatxAttrs =>
-  toAttrs([emptyStyles.description], options);
+export const emptyDescription = (options: EmptyPartOptions = {}): string =>
+  cx([emptyStyles.description], options);
 
 /** Action area beneath `emptyHeader()` (buttons, links, or quick forms). */
-export const emptyContent = (options: EmptyPartOptions = {}): CoatxAttrs =>
-  toAttrs([emptyStyles.content], options);
+export const emptyContent = (options: EmptyPartOptions = {}): string =>
+  cx([emptyStyles.content], options);

@@ -22,10 +22,10 @@ import {
 } from "coatx/scroll-area";
 
 export const LogPane = () => (
-  <ScrollArea {...scrollArea()} style="height:200px">
-    <ScrollAreaViewport {...scrollAreaViewport()}>...</ScrollAreaViewport>
-    <ScrollAreaScrollbar orientation="vertical" {...scrollAreaScrollbar()}>
-      <ScrollAreaThumb {...scrollAreaThumb()} />
+  <ScrollArea class={scrollArea()} style="height:200px">
+    <ScrollAreaViewport class={scrollAreaViewport()}>...</ScrollAreaViewport>
+    <ScrollAreaScrollbar orientation="vertical" class={scrollAreaScrollbar()}>
+      <ScrollAreaThumb class={scrollAreaThumb()} />
     </ScrollAreaScrollbar>
   </ScrollArea>
 );

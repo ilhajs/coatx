@@ -20,13 +20,11 @@ import {
 } from "coatx/collapsible";
 
 export const Details = () => (
-  <Collapsible defaultOpen={false} {...collapsible()}>
-    <CollapsibleTrigger
-      class={(s) => collapsibleTrigger({ open: s.open }).class}
-    >
+  <Collapsible defaultOpen={false} class={collapsible()}>
+    <CollapsibleTrigger class={(s) => collapsibleTrigger({ open: s.open })}>
       Toggle details
     </CollapsibleTrigger>
-    <CollapsiblePanel {...collapsibleContent()}>
+    <CollapsiblePanel class={collapsibleContent()}>
       Expanded panel content
     </CollapsiblePanel>
   </Collapsible>

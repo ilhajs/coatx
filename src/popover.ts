@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type PopoverPartOptions = CoatxExtraOptions;
@@ -73,18 +73,17 @@ export const popoverStyles = stylex.create({
 });
 
 /** Floating popover panel recipe (origin-aware via `--transform-origin`). */
-export const popoverContent = (options: PopoverPartOptions = {}): CoatxAttrs =>
-  toAttrs([popoverStyles.content], options);
+export const popoverContent = (options: PopoverPartOptions = {}): string =>
+  cx([popoverStyles.content], options);
 
 /** Popover directional arrow tip. */
-export const popoverArrow = (options: PopoverPartOptions = {}): CoatxAttrs =>
-  toAttrs([popoverStyles.arrow], options);
+export const popoverArrow = (options: PopoverPartOptions = {}): string =>
+  cx([popoverStyles.arrow], options);
 
 /** Popover heading slot. */
-export const popoverTitle = (options: PopoverPartOptions = {}): CoatxAttrs =>
-  toAttrs([popoverStyles.title], options);
+export const popoverTitle = (options: PopoverPartOptions = {}): string =>
+  cx([popoverStyles.title], options);
 
 /** Popover description slot. */
-export const popoverDescription = (
-  options: PopoverPartOptions = {}
-): CoatxAttrs => toAttrs([popoverStyles.description], options);
+export const popoverDescription = (options: PopoverPartOptions = {}): string =>
+  cx([popoverStyles.description], options);

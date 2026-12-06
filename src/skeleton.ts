@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, radii } from "./tokens.stylex.js";
 
 export type SkeletonOptions = CoatxExtraOptions;
@@ -30,5 +30,5 @@ export const skeletonStyles = stylex.create({
 });
 
 /** Pulsing loading placeholder recipe. */
-export const skeleton = (options: SkeletonOptions = {}): CoatxAttrs =>
-  toAttrs([skeletonStyles.base], options);
+export const skeleton = (options: SkeletonOptions = {}): string =>
+  cx([skeletonStyles.base], options);

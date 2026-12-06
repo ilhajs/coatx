@@ -11,7 +11,7 @@ import {
   segmentedControl,
   segmentedControlItem,
 } from "coatx/segmented-control";
-import { theme } from "coatx/themes.stylex";
+import { theme, themeStyle } from "coatx/themes.stylex";
 import type { ColorTokenOverrides, ThemeMode } from "coatx/themes.stylex";
 import { colors as coatxColors, radii } from "coatx/tokens.stylex";
 import { atom, watch } from "ilha";
@@ -229,7 +229,10 @@ const resolveShellTheme = (mode: ThemeMode, accentId: string) => {
   const activeAccent =
     ACCENTS.find((preset) => preset.id === accentId) ?? ACCENTS[0];
   const overrides = mode === "dark" ? activeAccent.dark : activeAccent.light;
-  const rootTheme = theme(mode, overrides ? { colors: overrides } : undefined);
+  const rootTheme = theme(mode);
+  const rootThemeStyle = overrides
+    ? themeStyle({ colors: overrides })
+    : undefined;
   const shellAttrs = stylex.attrs(styles.shell);
   const accentCssVar =
     activeAccent.id === "neutral"
@@ -238,8 +241,8 @@ const resolveShellTheme = (mode: ThemeMode, accentId: string) => {
 
   return {
     activeAccent,
-    className: joinClass(rootTheme.class, shellAttrs.class),
-    style: [rootTheme.style, accentCssVar].filter(Boolean).join(";"),
+    className: joinClass(rootTheme, shellAttrs.class),
+    style: [rootThemeStyle, accentCssVar].filter(Boolean).join(";"),
   };
 };
 
@@ -309,12 +312,12 @@ function ThemeControls() {
             mode.set(next);
           }
         }}
-        {...segmentedControl()}
+        class={segmentedControl()}
       >
         <SegmentedControlItem
           value="light"
           class={(state) =>
-            segmentedControlItem({ checked: state.checked, size: "sm" }).class
+            segmentedControlItem({ checked: state.checked, size: "sm" })
           }
         >
           Light
@@ -322,7 +325,7 @@ function ThemeControls() {
         <SegmentedControlItem
           value="dark"
           class={(state) =>
-            segmentedControlItem({ checked: state.checked, size: "sm" }).class
+            segmentedControlItem({ checked: state.checked, size: "sm" })
           }
         >
           Dark
@@ -348,13 +351,16 @@ export function SinkApp() {
         <div {...stylex.attrs(styles.barInner)}>
           <div {...stylex.attrs(styles.titleGroup)}>
             <span {...stylex.attrs(styles.titleText)}>Interactive Sink</span>
-            <span {...badge({ variant: "secondary" })}>151 tiles</span>
+            <span class={badge({ variant: "secondary" })}>151 tiles</span>
           </div>
           <div {...stylex.attrs(styles.links)}>
-            <a href="./" {...button({ size: "xs", variant: "outline" })}>
+            <a href="./" class={button({ size: "xs", variant: "outline" })}>
               All tiles
             </a>
-            <a href="?only=coatx" {...button({ size: "xs", variant: "ghost" })}>
+            <a
+              href="?only=coatx"
+              class={button({ size: "xs", variant: "ghost" })}
+            >
               CoatX only
             </a>
           </div>

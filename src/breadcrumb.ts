@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
 export type BreadcrumbPartOptions = CoatxExtraOptions;
@@ -73,35 +73,31 @@ export const breadcrumbStyles = stylex.create({
 });
 
 /** Root `<nav aria-label="breadcrumb">` wrapper. */
-export const breadcrumb = (options: BreadcrumbPartOptions = {}): CoatxAttrs =>
-  toAttrs([breadcrumbStyles.root], options);
+export const breadcrumb = (options: BreadcrumbPartOptions = {}): string =>
+  cx([breadcrumbStyles.root], options);
 
 /** Ordered `<ol>` list of breadcrumb crumbs. */
-export const breadcrumbList = (
-  options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.list], options);
+export const breadcrumbList = (options: BreadcrumbPartOptions = {}): string =>
+  cx([breadcrumbStyles.list], options);
 
 /** Individual `<li>` crumb wrapper. */
-export const breadcrumbItem = (
-  options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.item], options);
+export const breadcrumbItem = (options: BreadcrumbPartOptions = {}): string =>
+  cx([breadcrumbStyles.item], options);
 
 /** Ancestor navigation link inside `breadcrumbItem()`. */
-export const breadcrumbLink = (
-  options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.link], options);
+export const breadcrumbLink = (options: BreadcrumbPartOptions = {}): string =>
+  cx([breadcrumbStyles.link], options);
 
 /** Current page crumb label (`aria-current="page"`). */
-export const breadcrumbPage = (
-  options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.page], options);
+export const breadcrumbPage = (options: BreadcrumbPartOptions = {}): string =>
+  cx([breadcrumbStyles.page], options);
 
 /** Separator chevron / slash between crumbs. */
 export const breadcrumbSeparator = (
   options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.separator], options);
+): string => cx([breadcrumbStyles.separator], options);
 
 /** Collapsed breadcrumb ellipsis indicator. */
 export const breadcrumbEllipsis = (
   options: BreadcrumbPartOptions = {}
-): CoatxAttrs => toAttrs([breadcrumbStyles.ellipsis], options);
+): string => cx([breadcrumbStyles.ellipsis], options);

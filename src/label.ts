@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts } from "./tokens.stylex.js";
 
 export interface LabelRecipeOptions extends CoatxExtraOptions {
@@ -50,10 +50,10 @@ export const labelStyles = stylex.create({
 });
 
 /** shadcn/ui form label recipe returning `{ class, style }`. */
-export const label = (options: LabelRecipeOptions = {}): CoatxAttrs => {
+export const label = (options: LabelRecipeOptions = {}): string => {
   const { disabled = false, invalid = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       labelStyles.base,
       disabled && labelStyles.disabled,

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type CarouselOrientation = "horizontal" | "vertical";
@@ -177,16 +177,16 @@ export const carouselStyles = stylex.create({
 });
 
 /** Root carousel region wrapper (`role="region"`). */
-export const carousel = (options: CarouselPartOptions = {}): CoatxAttrs =>
-  toAttrs([carouselStyles.root], options);
+export const carousel = (options: CarouselPartOptions = {}): string =>
+  cx([carouselStyles.root], options);
 
 /** Scroll-snap viewport clipping the carousel track. */
 export const carouselViewport = (
   options: CarouselOrientationOptions = {}
-): CoatxAttrs => {
+): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       carouselStyles.viewport,
       orientation === "vertical" && carouselStyles.viewportVertical,
@@ -198,10 +198,10 @@ export const carouselViewport = (
 /** Flex track holding individual `carouselItem()` slides. */
 export const carouselContent = (
   options: CarouselOrientationOptions = {}
-): CoatxAttrs => {
+): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       carouselStyles.content,
       orientation === "vertical" && carouselStyles.contentVertical,
@@ -213,10 +213,10 @@ export const carouselContent = (
 /** Individual snap-aligned slide inside `carouselContent()`. */
 export const carouselItem = (
   options: CarouselOrientationOptions = {}
-): CoatxAttrs => {
+): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       carouselStyles.item,
       orientation === "vertical" && carouselStyles.itemVertical,
@@ -226,25 +226,20 @@ export const carouselItem = (
 };
 
 /** Previous-slide floating circular control button. */
-export const carouselPrevious = (
-  options: CarouselPartOptions = {}
-): CoatxAttrs =>
-  toAttrs([carouselStyles.navButton, carouselStyles.previous], options);
+export const carouselPrevious = (options: CarouselPartOptions = {}): string =>
+  cx([carouselStyles.navButton, carouselStyles.previous], options);
 
 /** Next-slide floating circular control button. */
-export const carouselNext = (options: CarouselPartOptions = {}): CoatxAttrs =>
-  toAttrs([carouselStyles.navButton, carouselStyles.next], options);
+export const carouselNext = (options: CarouselPartOptions = {}): string =>
+  cx([carouselStyles.navButton, carouselStyles.next], options);
 
 /** Row of pagination indicator dots beneath a carousel. */
-export const carouselDots = (options: CarouselPartOptions = {}): CoatxAttrs =>
-  toAttrs([carouselStyles.dots], options);
+export const carouselDots = (options: CarouselPartOptions = {}): string =>
+  cx([carouselStyles.dots], options);
 
 /** Individual pagination dot inside `carouselDots()`. */
-export const carouselDot = (options: CarouselDotOptions = {}): CoatxAttrs => {
+export const carouselDot = (options: CarouselDotOptions = {}): string => {
   const { active = false } = options;
 
-  return toAttrs(
-    [carouselStyles.dot, active && carouselStyles.dotActive],
-    options
-  );
+  return cx([carouselStyles.dot, active && carouselStyles.dotActive], options);
 };

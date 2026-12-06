@@ -227,7 +227,7 @@ import {
   selectValue,
 } from "../dist/select.js";
 import { switchRoot, switchThumb } from "../dist/switch.js";
-import { theme } from "../dist/themes.stylex.js";
+import { theme, themeStyle } from "../dist/themes.stylex.js";
 import {
   toast,
   toastAction,
@@ -245,7 +245,8 @@ if (typeof document === "undefined") {
 
 const StyledAppearance = () => (
   <section
-    {...theme("dark", {
+    class={theme("dark")}
+    style={themeStyle({
       colors: {
         primary: "oklch(0.62 0.21 255)",
         ring: "oklch(0.62 0.21 255)",
@@ -255,31 +256,27 @@ const StyledAppearance = () => (
     <SegmentedControl
       aria-label="Appearance"
       defaultValue="system"
-      {...segmentedControl()}
+      class={segmentedControl()}
     >
       <SegmentedControlItem
         value="system"
-        class={(state) =>
-          segmentedControlItem({ checked: state.checked }).class
-        }
+        class={(state) => segmentedControlItem({ checked: state.checked })}
       >
         System
       </SegmentedControlItem>
       <SegmentedControlItem
         value="dark"
-        class={(state) =>
-          segmentedControlItem({ checked: state.checked }).class
-        }
+        class={(state) => segmentedControlItem({ checked: state.checked })}
       >
         Dark
       </SegmentedControlItem>
     </SegmentedControl>
-    <Button {...button({ size: "sm", variant: "outline" })}>Reset</Button>
+    <Button class={button({ size: "sm", variant: "outline" })}>Reset</Button>
   </section>
 );
 
 const StyledFormControls = () => (
-  <div {...theme("light")}>
+  <div class={theme("light")}>
     <Checkbox
       aria-label="Accept terms"
       defaultChecked={false}
@@ -287,12 +284,12 @@ const StyledFormControls = () => (
         checkbox({
           checked: state.checked,
           indeterminate: state.indeterminate,
-        }).class
+        })
       }
     >
       <CheckboxIndicator
         keepMounted
-        class={(state) => checkboxIndicator({ checked: state.checked }).class}
+        class={(state) => checkboxIndicator({ checked: state.checked })}
       >
         ✓
       </CheckboxIndicator>
@@ -301,32 +298,30 @@ const StyledFormControls = () => (
     <Switch
       aria-label="Dark mode"
       defaultChecked={false}
-      class={(state) => switchRoot({ checked: state.checked }).class}
+      class={(state) => switchRoot({ checked: state.checked })}
     >
-      <SwitchThumb
-        class={(state) => switchThumb({ checked: state.checked }).class}
-      />
+      <SwitchThumb class={(state) => switchThumb({ checked: state.checked })} />
     </Switch>
 
-    <RadioGroup aria-label="Plan" defaultValue="free" {...radioGroup()}>
+    <RadioGroup aria-label="Plan" defaultValue="free" class={radioGroup()}>
       <Radio
         aria-label="Free"
         value="free"
-        class={(state) => radio({ checked: state.checked }).class}
+        class={(state) => radio({ checked: state.checked })}
       >
         <RadioIndicator
           keepMounted
-          class={(state) => radioIndicator({ checked: state.checked }).class}
+          class={(state) => radioIndicator({ checked: state.checked })}
         />
       </Radio>
       <Radio
         aria-label="Pro"
         value="pro"
-        class={(state) => radio({ checked: state.checked }).class}
+        class={(state) => radio({ checked: state.checked })}
       >
         <RadioIndicator
           keepMounted
-          class={(state) => radioIndicator({ checked: state.checked }).class}
+          class={(state) => radioIndicator({ checked: state.checked })}
         />
       </Radio>
     </RadioGroup>
@@ -334,18 +329,16 @@ const StyledFormControls = () => (
     <Toggle
       aria-label="Bold"
       defaultPressed={false}
-      class={(state) =>
-        toggle({ pressed: state.pressed, variant: "outline" }).class
-      }
+      class={(state) => toggle({ pressed: state.pressed, variant: "outline" })}
     >
       B
     </Toggle>
 
     <Select defaultValue="ts">
-      <SelectTrigger aria-label="Language" {...selectTrigger()}>
-        <SelectValue {...selectValue()} />
+      <SelectTrigger aria-label="Language" class={selectTrigger()}>
+        <SelectValue class={selectValue()} />
       </SelectTrigger>
-      <SelectContent {...selectContent()}>
+      <SelectContent class={selectContent()}>
         <SelectList>
           <SelectItem
             value="ts"
@@ -353,7 +346,7 @@ const StyledFormControls = () => (
               selectItem({
                 highlighted: state.highlighted,
                 selected: state.selected,
-              }).class
+              })
             }
           >
             TypeScript
@@ -364,7 +357,7 @@ const StyledFormControls = () => (
               selectItem({
                 highlighted: state.highlighted,
                 selected: state.selected,
-              }).class
+              })
             }
           >
             Rust
@@ -376,114 +369,113 @@ const StyledFormControls = () => (
 );
 
 const StyledDisplayControls = () => (
-  <div {...theme("dark")}>
-    <Progress value={60} max={100} {...progress()}>
-      <ProgressLabel {...progressLabel()}>Uploading</ProgressLabel>
-      <ProgressValue {...progressValue()} />
-      <ProgressTrack {...progressTrack()}>
-        <ProgressIndicator {...progressIndicator()} />
+  <div class={theme("dark")}>
+    <Progress value={60} max={100} class={progress()}>
+      <ProgressLabel class={progressLabel()}>Uploading</ProgressLabel>
+      <ProgressValue class={progressValue()} />
+      <ProgressTrack class={progressTrack()}>
+        <ProgressIndicator class={progressIndicator()} />
       </ProgressTrack>
     </Progress>
 
-    <Avatar {...avatar({ size: "lg" })}>
-      <AvatarFallback {...avatarFallback()}>CX</AvatarFallback>
+    <Avatar class={avatar({ size: "lg" })}>
+      <AvatarFallback class={avatarFallback()}>CX</AvatarFallback>
     </Avatar>
 
-    <ScrollArea {...scrollArea()}>
-      <ScrollAreaViewport {...scrollAreaViewport()}>
+    <ScrollArea class={scrollArea()}>
+      <ScrollAreaViewport class={scrollAreaViewport()}>
         <div>Scrollable item</div>
       </ScrollAreaViewport>
       <ScrollAreaScrollbar
         orientation="vertical"
-        {...scrollAreaScrollbar({ orientation: "vertical" })}
+        class={scrollAreaScrollbar({ orientation: "vertical" })}
       >
-        <ScrollAreaThumb {...scrollAreaThumb()} />
+        <ScrollAreaThumb class={scrollAreaThumb()} />
       </ScrollAreaScrollbar>
     </ScrollArea>
   </div>
 );
 
 const StyledOverlays = () => (
-  <div {...theme("light")}>
+  <div class={theme("light")}>
     <Dialog defaultOpen={false}>
-      <DialogTrigger {...button({ variant: "outline" })}>
+      <DialogTrigger class={button({ variant: "outline" })}>
         Open Dialog
       </DialogTrigger>
-      <DialogBackdrop {...dialogBackdrop()} />
-      <DialogContent {...dialogContent({ size: "sm" })}>
-        <div {...dialogHeader()}>
-          <DialogTitle {...dialogTitle()}>Confirm action</DialogTitle>
-          <DialogDescription {...dialogDescription()}>
+      <DialogBackdrop class={dialogBackdrop()} />
+      <DialogContent class={dialogContent({ size: "sm" })}>
+        <div class={dialogHeader()}>
+          <DialogTitle class={dialogTitle()}>Confirm action</DialogTitle>
+          <DialogDescription class={dialogDescription()}>
             This action cannot be undone.
           </DialogDescription>
         </div>
-        <div {...dialogFooter()}>
-          <DialogClose {...dialogClose()}>×</DialogClose>
+        <div class={dialogFooter()}>
+          <DialogClose class={dialogClose()}>×</DialogClose>
         </div>
       </DialogContent>
     </Dialog>
 
     <Popover defaultOpen={true}>
-      <PopoverTrigger {...button({ size: "sm", variant: "ghost" })}>
+      <PopoverTrigger class={button({ size: "sm", variant: "ghost" })}>
         Details
       </PopoverTrigger>
-      <PopoverContent {...popoverContent()}>
-        <PopoverTitle {...popoverTitle()}>Popover heading</PopoverTitle>
-        <PopoverDescription {...popoverDescription()}>
+      <PopoverContent class={popoverContent()}>
+        <PopoverTitle class={popoverTitle()}>Popover heading</PopoverTitle>
+        <PopoverDescription class={popoverDescription()}>
           Popover body copy.
         </PopoverDescription>
       </PopoverContent>
     </Popover>
 
     <Tooltip defaultOpen={true}>
-      <TooltipTrigger {...button({ size: "sm" })}>Hover me</TooltipTrigger>
-      <TooltipContent {...tooltipContent()}>Helpful tip</TooltipContent>
+      <TooltipTrigger class={button({ size: "sm" })}>Hover me</TooltipTrigger>
+      <TooltipContent class={tooltipContent()}>Helpful tip</TooltipContent>
     </Tooltip>
   </div>
 );
 
 const StyledNavigation = () => (
-  <div {...theme("dark")}>
-    <Accordion defaultValue={["faq-1"]} {...accordion()}>
-      <AccordionItem value="faq-1" {...accordionItem()}>
-        <AccordionHeader {...accordionHeader()}>
+  <div class={theme("dark")}>
+    <Accordion defaultValue={["faq-1"]} class={accordion()}>
+      <AccordionItem value="faq-1" class={accordionItem()}>
+        <AccordionHeader class={accordionHeader()}>
           <AccordionTrigger
-            class={(state) => accordionTrigger({ open: state.open }).class}
+            class={(state) => accordionTrigger({ open: state.open })}
           >
             What is coatx?
           </AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel {...accordionContent()}>
+        <AccordionPanel class={accordionContent()}>
           shadcn/ui ported to StyleX.
         </AccordionPanel>
       </AccordionItem>
-      <AccordionItem value="faq-2" {...accordionItem()}>
-        <AccordionHeader {...accordionHeader()}>
+      <AccordionItem value="faq-2" class={accordionItem()}>
+        <AccordionHeader class={accordionHeader()}>
           <AccordionTrigger
-            class={(state) => accordionTrigger({ open: state.open }).class}
+            class={(state) => accordionTrigger({ open: state.open })}
           >
             Zero compiler?
           </AccordionTrigger>
         </AccordionHeader>
-        <AccordionPanel {...accordionContent()}>
+        <AccordionPanel class={accordionContent()}>
           Yes, via coatx/styles.css.
         </AccordionPanel>
       </AccordionItem>
     </Accordion>
 
     <Menu defaultOpen={true}>
-      <MenuTrigger {...button({ variant: "outline" })}>Actions</MenuTrigger>
-      <MenuContent {...menuContent()}>
+      <MenuTrigger class={button({ variant: "outline" })}>Actions</MenuTrigger>
+      <MenuContent class={menuContent()}>
         <MenuItem
-          class={(state) => menuItem({ highlighted: state.highlighted }).class}
+          class={(state) => menuItem({ highlighted: state.highlighted })}
         >
           Duplicate
         </MenuItem>
-        <MenuSeparator {...menuSeparator()} />
+        <MenuSeparator class={menuSeparator()} />
         <MenuItem
           class={(state) =>
             menuItem({ destructive: true, highlighted: state.highlighted })
-              .class
           }
         >
           Delete
@@ -491,45 +483,43 @@ const StyledNavigation = () => (
       </MenuContent>
     </Menu>
 
-    <Command {...command()}>
-      <div {...commandInputWrapper()}>
-        <CommandInput aria-label="Search commands" {...commandInput()} />
+    <Command class={command()}>
+      <div class={commandInputWrapper()}>
+        <CommandInput aria-label="Search commands" class={commandInput()} />
       </div>
-      <CommandList {...commandList()}>
-        <CommandGroup {...commandGroup()}>
-          <CommandGroupLabel {...commandGroupHeading()}>
+      <CommandList class={commandList()}>
+        <CommandGroup class={commandGroup()}>
+          <CommandGroupLabel class={commandGroupHeading()}>
             Actions
           </CommandGroupLabel>
           <CommandItem
             value="theme"
-            class={(state) =>
-              commandItem({ highlighted: state.highlighted }).class
-            }
+            class={(state) => commandItem({ highlighted: state.highlighted })}
           >
             Toggle theme
           </CommandItem>
         </CommandGroup>
       </CommandList>
-      <CommandEmpty {...commandEmpty()}>No results.</CommandEmpty>
+      <CommandEmpty class={commandEmpty()}>No results.</CommandEmpty>
     </Command>
 
     <Pagination
       aria-label="Pages"
       pageCount={3}
       defaultPage={1}
-      {...pagination()}
+      class={pagination()}
     >
-      <PaginationList {...paginationContent()}>
-        <PaginationItem {...paginationItem()}>
+      <PaginationList class={paginationContent()}>
+        <PaginationItem class={paginationItem()}>
           <PaginationLink
             page={1}
-            class={(state) => paginationLink({ active: state.current }).class}
+            class={(state) => paginationLink({ active: state.current })}
           />
         </PaginationItem>
-        <PaginationItem {...paginationItem()}>
+        <PaginationItem class={paginationItem()}>
           <PaginationLink
             page={2}
-            class={(state) => paginationLink({ active: state.current }).class}
+            class={(state) => paginationLink({ active: state.current })}
           />
         </PaginationItem>
       </PaginationList>
@@ -538,29 +528,29 @@ const StyledNavigation = () => (
 );
 
 const StyledExpandedPrimitives = () => (
-  <div {...theme("light")}>
-    <Collapsible defaultOpen={false} {...collapsible()}>
+  <div class={theme("light")}>
+    <Collapsible defaultOpen={false} class={collapsible()}>
       <CollapsibleTrigger
-        class={(state) => collapsibleTrigger({ open: state.open }).class}
+        class={(state) => collapsibleTrigger({ open: state.open })}
       >
         Toggle details
       </CollapsibleTrigger>
-      <CollapsiblePanel {...collapsibleContent()}>
+      <CollapsiblePanel class={collapsibleContent()}>
         Hidden disclosure body
       </CollapsiblePanel>
     </Collapsible>
 
-    <Resizable orientation="horizontal" {...resizablePanelGroup()}>
-      <ResizablePanel defaultSize={50} {...resizablePanel()}>
+    <Resizable orientation="horizontal" class={resizablePanelGroup()}>
+      <ResizablePanel defaultSize={50} class={resizablePanel()}>
         Pane A
       </ResizablePanel>
       <ResizableHandle
         aria-label="Resize panes"
-        class={(state) => resizableHandle({ dragging: state.dragging }).class}
+        class={(state) => resizableHandle({ dragging: state.dragging })}
       >
-        <div {...resizableHandleGrip()} />
+        <div class={resizableHandleGrip()} />
       </ResizableHandle>
-      <ResizablePanel defaultSize={50} {...resizablePanel()}>
+      <ResizablePanel defaultSize={50} class={resizablePanel()}>
         Pane B
       </ResizablePanel>
     </Resizable>
@@ -569,41 +559,41 @@ const StyledExpandedPrimitives = () => (
       maxLength={4}
       defaultValue="42"
       aria-label="Passcode"
-      {...inputOtp()}
+      class={inputOtp()}
     >
-      <OTPInputGroup {...inputOtpGroup()}>
+      <OTPInputGroup class={inputOtpGroup()}>
         <OTPInputSlot
           index={0}
-          class={(state) => inputOtpSlot({ active: state.active }).class}
+          class={(state) => inputOtpSlot({ active: state.active })}
         />
         <OTPInputSlot
           index={1}
-          class={(state) => inputOtpSlot({ active: state.active }).class}
+          class={(state) => inputOtpSlot({ active: state.active })}
         />
       </OTPInputGroup>
-      <OTPInputSeparator {...inputOtpSeparator()}>-</OTPInputSeparator>
-      <OTPInputGroup {...inputOtpGroup()}>
+      <OTPInputSeparator class={inputOtpSeparator()}>-</OTPInputSeparator>
+      <OTPInputGroup class={inputOtpGroup()}>
         <OTPInputSlot
           index={2}
-          class={(state) => inputOtpSlot({ active: state.active }).class}
+          class={(state) => inputOtpSlot({ active: state.active })}
         />
         <OTPInputSlot
           index={3}
-          class={(state) => inputOtpSlot({ active: state.active }).class}
+          class={(state) => inputOtpSlot({ active: state.active })}
         />
       </OTPInputGroup>
     </OTPInput>
 
     <Drawer defaultOpen={true} side="bottom">
-      <DrawerTrigger {...button({ size: "sm", variant: "outline" })}>
+      <DrawerTrigger class={button({ size: "sm", variant: "outline" })}>
         Open drawer
       </DrawerTrigger>
-      <DrawerBackdrop {...drawerBackdrop()} />
-      <DrawerContent {...drawerContent({ direction: "bottom" })}>
-        <DrawerHandle aria-label="Drag handle" {...drawerHandle()} />
-        <div {...drawerHeader()}>
-          <DrawerTitle {...drawerTitle()}>Sheet title</DrawerTitle>
-          <DrawerDescription {...drawerDescription()}>
+      <DrawerBackdrop class={drawerBackdrop()} />
+      <DrawerContent class={drawerContent({ direction: "bottom" })}>
+        <DrawerHandle aria-label="Drag handle" class={drawerHandle()} />
+        <div class={drawerHeader()}>
+          <DrawerTitle class={drawerTitle()}>Sheet title</DrawerTitle>
+          <DrawerDescription class={drawerDescription()}>
             Mobile bottom drawer copy.
           </DrawerDescription>
         </div>
@@ -614,21 +604,21 @@ const StyledExpandedPrimitives = () => (
       mode="single"
       defaultMonth="2026-12"
       defaultValue="2026-12-12"
-      {...calendar()}
+      class={calendar()}
     >
-      <div {...calendarHeader()}>
-        <CalendarPrevious aria-label="Previous" {...calendarNavButton()}>
+      <div class={calendarHeader()}>
+        <CalendarPrevious aria-label="Previous" class={calendarNavButton()}>
           ‹
         </CalendarPrevious>
-        <CalendarHeading {...calendarHeading()} />
-        <CalendarNext aria-label="Next" {...calendarNavButton()}>
+        <CalendarHeading class={calendarHeading()} />
+        <CalendarNext aria-label="Next" class={calendarNavButton()}>
           ›
         </CalendarNext>
       </div>
-      <CalendarGrid {...calendarGrid()}>
+      <CalendarGrid class={calendarGrid()}>
         <CalendarWeekdays>
           {(index: number) => (
-            <CalendarWeekday index={index} {...calendarWeekday()} />
+            <CalendarWeekday index={index} class={calendarWeekday()} />
           )}
         </CalendarWeekdays>
         <CalendarWeeks>
@@ -640,7 +630,7 @@ const StyledExpandedPrimitives = () => (
                   outside: s.outside,
                   selected: s.selected,
                   today: s.today,
-                }).class
+                })
               }
             />
           )}
@@ -654,9 +644,9 @@ const StyledLiveToast = () => {
   const toaster = createToaster({ duration: 5000 });
 
   return (
-    <div {...theme("light")}>
+    <div class={theme("light")}>
       <Button
-        {...button({ variant: "outline" })}
+        class={button({ variant: "outline" })}
         onclick={() =>
           toaster.success("Event created", {
             action: { label: "Undo" },
@@ -670,9 +660,7 @@ const StyledLiveToast = () => {
         toaster={toaster}
         side="bottom"
         align="end"
-        class={(s) =>
-          toastRegion({ expanded: s.expanded, stacked: true }).class
-        }
+        class={(s) => toastRegion({ expanded: s.expanded, stacked: true })}
       >
         {() => (
           <Toast
@@ -683,13 +671,13 @@ const StyledLiveToast = () => {
                 leaving: s.leaving,
                 stacked: true,
                 variant: s.type,
-              }).class
+              })
             }
           >
-            <ToastTitle {...toastTitle()} />
-            <ToastDescription {...toastDescription()} />
-            <ToastAction {...toastAction()} />
-            <ToastClose {...toastClose()}>×</ToastClose>
+            <ToastTitle class={toastTitle()} />
+            <ToastDescription class={toastDescription()} />
+            <ToastAction class={toastAction()} />
+            <ToastClose class={toastClose()}>×</ToastClose>
           </Toast>
         )}
       </ToastRegion>
@@ -701,7 +689,7 @@ describe("coatx + @ilha/ui-sdk integration", () => {
   test("renders on server and hydrates with state-driven coatx classes", async () => {
     const html = await renderToString(StyledAppearance);
     const darkThemeAttrs = theme("dark");
-    expect(html).toContain(darkThemeAttrs.class ?? "");
+    expect(html).toContain(darkThemeAttrs);
     expect(html).toContain("oklch(0.62 0.21 255)");
 
     const ui = render(StyledAppearance, { ssr: true });
@@ -710,8 +698,8 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     const radios = ui.queryAll<HTMLButtonElement>('[role="radio"]');
     expect(radios.length).toBe(2);
 
-    const checkedClass = segmentedControlItem({ checked: true }).class ?? "";
-    const uncheckedClass = segmentedControlItem({ checked: false }).class ?? "";
+    const checkedClass = segmentedControlItem({ checked: true });
+    const uncheckedClass = segmentedControlItem({ checked: false });
     expect(radios[0]?.getAttribute("class")).toBe(checkedClass);
     expect(radios[1]?.getAttribute("class")).toBe(uncheckedClass);
 
@@ -725,28 +713,26 @@ describe("coatx + @ilha/ui-sdk integration", () => {
 
   test("hydrates checkbox, switch, radio, toggle, and select with reactive coatx state classes", async () => {
     const html = await renderToString(StyledFormControls);
-    expect(html).toContain(checkbox({ checked: false }).class ?? "");
-    expect(html).toContain(switchRoot({ checked: false }).class ?? "");
+    expect(html).toContain(checkbox({ checked: false }));
+    expect(html).toContain(switchRoot({ checked: false }));
 
     const ui = render(StyledFormControls, { ssr: true });
     await ui.settled();
 
     const cb = ui.query<HTMLButtonElement>('[role="checkbox"]');
-    expect(cb?.getAttribute("class")).toBe(checkbox({ checked: false }).class);
+    expect(cb?.getAttribute("class")).toBe(checkbox({ checked: false }));
     cb?.click();
     await ui.settled();
-    expect(cb?.getAttribute("class")).toBe(checkbox({ checked: true }).class);
+    expect(cb?.getAttribute("class")).toBe(checkbox({ checked: true }));
 
     const sw = ui.query<HTMLButtonElement>('[role="switch"]');
-    expect(sw?.getAttribute("class")).toBe(
-      switchRoot({ checked: false }).class
-    );
+    expect(sw?.getAttribute("class")).toBe(switchRoot({ checked: false }));
     sw?.click();
     await ui.settled();
-    expect(sw?.getAttribute("class")).toBe(switchRoot({ checked: true }).class);
+    expect(sw?.getAttribute("class")).toBe(switchRoot({ checked: true }));
 
     const radios = ui.queryAll<HTMLButtonElement>('[role="radio"]');
-    const checkedRadioClass = radio({ checked: true }).class ?? "";
+    const checkedRadioClass = radio({ checked: true });
     expect(radios[0]?.getAttribute("class")).toBe(checkedRadioClass);
     radios[1]?.click();
     await ui.settled();
@@ -754,43 +740,43 @@ describe("coatx + @ilha/ui-sdk integration", () => {
 
     const boldToggle = ui.query<HTMLButtonElement>('button[aria-label="Bold"]');
     expect(boldToggle?.getAttribute("class")).toBe(
-      toggle({ pressed: false, variant: "outline" }).class
+      toggle({ pressed: false, variant: "outline" })
     );
     boldToggle?.click();
     await ui.settled();
     expect(boldToggle?.getAttribute("class")).toBe(
-      toggle({ pressed: true, variant: "outline" }).class
+      toggle({ pressed: true, variant: "outline" })
     );
 
     const trigger = ui.query<HTMLButtonElement>(
       'button[aria-label="Language"]'
     );
 
-    expect(trigger?.getAttribute("class")).toBe(selectTrigger().class);
+    expect(trigger?.getAttribute("class")).toBe(selectTrigger());
 
     ui.unmount();
   });
 
   test("renders and hydrates progress, avatar, and scroll-area with coatx classes", async () => {
     const html = await renderToString(StyledDisplayControls);
-    expect(html).toContain(progressTrack().class ?? "");
-    expect(html).toContain(avatar({ size: "lg" }).class ?? "");
-    expect(html).toContain(scrollAreaViewport().class ?? "");
+    expect(html).toContain(progressTrack());
+    expect(html).toContain(avatar({ size: "lg" }));
+    expect(html).toContain(scrollAreaViewport());
 
     const ui = render(StyledDisplayControls, { ssr: true });
     await ui.settled();
 
     const bar = ui.query<HTMLDivElement>('[role="progressbar"]');
     expect(bar?.getAttribute("aria-valuenow")).toBe("60");
-    expect(bar?.getAttribute("class")).toBe(progress().class ?? "");
+    expect(bar?.getAttribute("class")).toBe(progress());
 
     ui.unmount();
   });
 
   test("renders and hydrates dialog, popover, and tooltip with coatx overlay classes", async () => {
     const html = await renderToString(StyledOverlays);
-    expect(html).toContain(popoverContent().class ?? "");
-    expect(html).toContain(tooltipContent().class ?? "");
+    expect(html).toContain(popoverContent());
+    expect(html).toContain(tooltipContent());
 
     const ui = render(StyledOverlays, { ssr: true });
     await ui.settled();
@@ -800,35 +786,33 @@ describe("coatx + @ilha/ui-sdk integration", () => {
     await ui.settled();
 
     const dialogEl = ui.query<HTMLDivElement>('[role="dialog"]');
-    expect(dialogEl?.getAttribute("class")).toBe(
-      dialogContent({ size: "sm" }).class ?? ""
-    );
+    expect(dialogEl?.getAttribute("class")).toBe(dialogContent({ size: "sm" }));
 
     ui.unmount();
   });
 
   test("renders and hydrates accordion, menu, command, and pagination with coatx classes", async () => {
     const html = await renderToString(StyledNavigation);
-    expect(html).toContain(accordion().class ?? "");
-    expect(html).toContain(menuContent().class ?? "");
-    expect(html).toContain(command().class ?? "");
-    expect(html).toContain(pagination().class ?? "");
+    expect(html).toContain(accordion());
+    expect(html).toContain(menuContent());
+    expect(html).toContain(command());
+    expect(html).toContain(pagination());
 
     const ui = render(StyledNavigation, { ssr: true });
     await ui.settled();
 
     const pageLinks = ui.queryAll<HTMLButtonElement>("nav button");
     expect(pageLinks[0]?.getAttribute("class")).toBe(
-      paginationLink({ active: true }).class ?? ""
+      paginationLink({ active: true })
     );
     expect(pageLinks[1]?.getAttribute("class")).toBe(
-      paginationLink({ active: false }).class ?? ""
+      paginationLink({ active: false })
     );
 
     pageLinks[1]?.click();
     await ui.settled();
     expect(pageLinks[1]?.getAttribute("class")).toBe(
-      paginationLink({ active: true }).class ?? ""
+      paginationLink({ active: true })
     );
 
     ui.unmount();
@@ -836,23 +820,23 @@ describe("coatx + @ilha/ui-sdk integration", () => {
 
   test("renders and hydrates collapsible, resizable, otp-input, and drawer with coatx classes", async () => {
     const html = await renderToString(StyledExpandedPrimitives);
-    expect(html).toContain(collapsible().class ?? "");
-    expect(html).toContain(resizablePanelGroup().class ?? "");
-    expect(html).toContain(inputOtp().class ?? "");
-    expect(html).toContain(drawerContent({ direction: "bottom" }).class ?? "");
+    expect(html).toContain(collapsible());
+    expect(html).toContain(resizablePanelGroup());
+    expect(html).toContain(inputOtp());
+    expect(html).toContain(drawerContent({ direction: "bottom" }));
 
     const ui = render(StyledExpandedPrimitives, { ssr: true });
     await ui.settled();
 
     const disclosureBtn = ui.query<HTMLButtonElement>("button");
     expect(disclosureBtn?.getAttribute("class")).toBe(
-      collapsibleTrigger({ open: false }).class ?? ""
+      collapsibleTrigger({ open: false })
     );
 
     disclosureBtn?.click();
     await ui.settled();
     expect(disclosureBtn?.getAttribute("class")).toBe(
-      collapsibleTrigger({ open: true }).class ?? ""
+      collapsibleTrigger({ open: true })
     );
 
     ui.unmount();

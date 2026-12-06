@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, motion, radii, shadows } from "./tokens.stylex.js";
 
 export interface RadioGroupOptions extends CoatxExtraOptions {
@@ -142,10 +142,10 @@ export const radioStyles = stylex.create({
 });
 
 /** Container for a radio group. */
-export const radioGroup = (options: RadioGroupOptions = {}): CoatxAttrs => {
+export const radioGroup = (options: RadioGroupOptions = {}): string => {
   const { orientation = "vertical" } = options;
 
-  return toAttrs(
+  return cx(
     [
       radioStyles.group,
       orientation === "horizontal" && radioStyles.groupHorizontal,
@@ -155,10 +155,10 @@ export const radioGroup = (options: RadioGroupOptions = {}): CoatxAttrs => {
 };
 
 /** shadcn/ui circular radio button recipe. */
-export const radio = (options: RadioRecipeOptions = {}): CoatxAttrs => {
+export const radio = (options: RadioRecipeOptions = {}): string => {
   const { checked = false, disabled = false, invalid = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       radioStyles.base,
       checked && radioStyles.checked,
@@ -170,12 +170,10 @@ export const radio = (options: RadioRecipeOptions = {}): CoatxAttrs => {
 };
 
 /** Inner dot indicator for a checked radio item. */
-export const radioIndicator = (
-  options: RadioIndicatorOptions = {}
-): CoatxAttrs => {
+export const radioIndicator = (options: RadioIndicatorOptions = {}): string => {
   const { checked = true } = options;
 
-  return toAttrs(
+  return cx(
     [radioStyles.indicator, !checked && radioStyles.indicatorHidden],
     options
   );

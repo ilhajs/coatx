@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type ProgressPartOptions = CoatxExtraOptions;
@@ -53,22 +53,21 @@ export const progressStyles = stylex.create({
 });
 
 /** Root progress wrapper (for label + value + track). */
-export const progress = (options: ProgressPartOptions = {}): CoatxAttrs =>
-  toAttrs([progressStyles.root], options);
+export const progress = (options: ProgressPartOptions = {}): string =>
+  cx([progressStyles.root], options);
 
 /** Progress bar rail track. */
-export const progressTrack = (options: ProgressPartOptions = {}): CoatxAttrs =>
-  toAttrs([progressStyles.track], options);
+export const progressTrack = (options: ProgressPartOptions = {}): string =>
+  cx([progressStyles.track], options);
 
 /** Filled progress indicator inside `progressTrack()`. */
-export const progressIndicator = (
-  options: ProgressPartOptions = {}
-): CoatxAttrs => toAttrs([progressStyles.indicator], options);
+export const progressIndicator = (options: ProgressPartOptions = {}): string =>
+  cx([progressStyles.indicator], options);
 
 /** Progress bar label slot. */
-export const progressLabel = (options: ProgressPartOptions = {}): CoatxAttrs =>
-  toAttrs([progressStyles.label], options);
+export const progressLabel = (options: ProgressPartOptions = {}): string =>
+  cx([progressStyles.label], options);
 
 /** Progress bar formatted value slot. */
-export const progressValue = (options: ProgressPartOptions = {}): CoatxAttrs =>
-  toAttrs([progressStyles.value], options);
+export const progressValue = (options: ProgressPartOptions = {}): string =>
+  cx([progressStyles.value], options);

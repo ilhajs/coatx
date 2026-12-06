@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SegmentedOrientation = "horizontal" | "vertical";
@@ -196,14 +196,14 @@ export const segmentedControlStyles = stylex.create({
 /** Root track for a segmented control (e.g. Appearance switcher). */
 export const segmentedControl = (
   options: SegmentedControlOptions = {}
-): CoatxAttrs => {
+): string => {
   const {
     disabled = false,
     fullWidth = false,
     orientation = "horizontal",
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       segmentedControlStyles.root,
       orientation === "vertical" && segmentedControlStyles.vertical,
@@ -217,10 +217,10 @@ export const segmentedControl = (
 /** Individual segment button; pass `checked: state.checked` from `@ilha/ui-sdk`. */
 export const segmentedControlItem = (
   options: SegmentedControlItemOptions = {}
-): CoatxAttrs => {
+): string => {
   const { checked = false, disabled = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       segmentedControlStyles.item,
       size === "sm" && segmentedControlStyles.itemSm,
@@ -232,6 +232,5 @@ export const segmentedControlItem = (
 };
 
 /** Optional sliding indicator backing element. */
-export const segmentedControlIndicator = (
-  extra?: CoatxExtraOptions
-): CoatxAttrs => toAttrs([segmentedControlStyles.indicator], extra);
+export const segmentedControlIndicator = (extra?: CoatxExtraOptions): string =>
+  cx([segmentedControlStyles.indicator], extra);

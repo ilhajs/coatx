@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type InputOtpPartOptions = CoatxExtraOptions;
@@ -133,18 +133,18 @@ export const inputOtpStyles = stylex.create({
 });
 
 /** Root OTP input container. */
-export const inputOtp = (options: InputOtpPartOptions = {}): CoatxAttrs =>
-  toAttrs([inputOtpStyles.root], options);
+export const inputOtp = (options: InputOtpPartOptions = {}): string =>
+  cx([inputOtpStyles.root], options);
 
 /** Group of OTP character slots. */
-export const inputOtpGroup = (options: InputOtpPartOptions = {}): CoatxAttrs =>
-  toAttrs([inputOtpStyles.group], options);
+export const inputOtpGroup = (options: InputOtpPartOptions = {}): string =>
+  cx([inputOtpStyles.group], options);
 
 /** Individual OTP character slot box. */
-export const inputOtpSlot = (options: InputOtpSlotOptions = {}): CoatxAttrs => {
+export const inputOtpSlot = (options: InputOtpSlotOptions = {}): string => {
   const { active = false, disabled = false, invalid = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       inputOtpStyles.slot,
       active && inputOtpStyles.slotActive,
@@ -156,10 +156,9 @@ export const inputOtpSlot = (options: InputOtpSlotOptions = {}): CoatxAttrs => {
 };
 
 /** Visual separator between OTP slot groups (e.g. `—`). */
-export const inputOtpSeparator = (
-  options: InputOtpPartOptions = {}
-): CoatxAttrs => toAttrs([inputOtpStyles.separator], options);
+export const inputOtpSeparator = (options: InputOtpPartOptions = {}): string =>
+  cx([inputOtpStyles.separator], options);
 
 /** Blinking fake caret inside an active empty `inputOtpSlot()`. */
-export const inputOtpCaret = (options: InputOtpPartOptions = {}): CoatxAttrs =>
-  toAttrs([inputOtpStyles.caret], options);
+export const inputOtpCaret = (options: InputOtpPartOptions = {}): string =>
+  cx([inputOtpStyles.caret], options);

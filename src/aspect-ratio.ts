@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { radii } from "./tokens.stylex.js";
 
 export type AspectRatioPreset =
@@ -62,13 +62,13 @@ const ratioMap = {
 } as const;
 
 /** Fixed-ratio media wrapper (`16/9`, `4/3`, `1/1`, `21/9`, `3/2`, `9/16`). */
-export const aspectRatio = (options: AspectRatioOptions = {}): CoatxAttrs => {
+export const aspectRatio = (options: AspectRatioOptions = {}): string => {
   const { ratio = "16/9" } = options;
 
-  return toAttrs([aspectRatioStyles.root, ratioMap[ratio]], options);
+  return cx([aspectRatioStyles.root, ratioMap[ratio]], options);
 };
 
 /** Stretched inner media slot (`<img>`, `<video>`, or `<iframe>`) inside `aspectRatio()`. */
 export const aspectRatioContent = (
   options: AspectRatioPartOptions = {}
-): CoatxAttrs => toAttrs([aspectRatioStyles.content], options);
+): string => cx([aspectRatioStyles.content], options);

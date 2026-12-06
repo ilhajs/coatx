@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors } from "./tokens.stylex.js";
 
 export type SeparatorOrientation = "horizontal" | "vertical";
@@ -31,10 +31,10 @@ export const separatorStyles = stylex.create({
 });
 
 /** shadcn/ui horizontal or vertical divider recipe returning `{ class, style }`. */
-export const separator = (options: SeparatorRecipeOptions = {}): CoatxAttrs => {
+export const separator = (options: SeparatorRecipeOptions = {}): string => {
   const { orientation = "horizontal" } = options;
 
-  return toAttrs(
+  return cx(
     [
       separatorStyles.base,
       orientation === "vertical"

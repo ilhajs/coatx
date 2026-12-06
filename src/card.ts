@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, radii, shadows } from "./tokens.stylex.js";
 
 export type CardPartOptions = CoatxExtraOptions;
@@ -64,29 +64,29 @@ export const cardStyles = stylex.create({
 });
 
 /** shadcn/ui card surface container. */
-export const card = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.root], options);
+export const card = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.root], options);
 
 /** Card header grid holding title, description, and optional action slot. */
-export const cardHeader = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.header], options);
+export const cardHeader = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.header], options);
 
 /** Card heading typography. */
-export const cardTitle = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.title], options);
+export const cardTitle = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.title], options);
 
 /** Card subtitle / muted description text. */
-export const cardDescription = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.description], options);
+export const cardDescription = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.description], options);
 
 /** Optional top-right action slot inside `cardHeader()`. */
-export const cardAction = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.action], options);
+export const cardAction = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.action], options);
 
 /** Card body padding wrapper. */
-export const cardContent = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.content], options);
+export const cardContent = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.content], options);
 
 /** Card footer flex row. */
-export const cardFooter = (options: CardPartOptions = {}): CoatxAttrs =>
-  toAttrs([cardStyles.footer], options);
+export const cardFooter = (options: CardPartOptions = {}): string =>
+  cx([cardStyles.footer], options);

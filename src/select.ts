@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type SelectSize = "default" | "sm";
@@ -247,12 +247,10 @@ export const selectStyles = stylex.create({
 });
 
 /** Select trigger button recipe. */
-export const selectTrigger = (
-  options: SelectTriggerOptions = {}
-): CoatxAttrs => {
+export const selectTrigger = (options: SelectTriggerOptions = {}): string => {
   const { disabled = false, invalid = false, size = "default" } = options;
 
-  return toAttrs(
+  return cx(
     [
       selectStyles.trigger,
       size === "sm" && selectStyles.triggerSm,
@@ -264,14 +262,14 @@ export const selectTrigger = (
 };
 
 /** Select popup listbox panel recipe. */
-export const selectContent = (options: SelectPartOptions = {}): CoatxAttrs =>
-  toAttrs([selectStyles.content], options);
+export const selectContent = (options: SelectPartOptions = {}): string =>
+  cx([selectStyles.content], options);
 
 /** Individual select option recipe. */
-export const selectItem = (options: SelectItemOptions = {}): CoatxAttrs => {
+export const selectItem = (options: SelectItemOptions = {}): string => {
   const { disabled = false, highlighted = false, selected = false } = options;
 
-  return toAttrs(
+  return cx(
     [
       selectStyles.item,
       highlighted && selectStyles.itemHighlighted,
@@ -283,22 +281,22 @@ export const selectItem = (options: SelectItemOptions = {}): CoatxAttrs => {
 };
 
 /** Select option group wrapper. */
-export const selectGroup = (options: SelectPartOptions = {}): CoatxAttrs =>
-  toAttrs([selectStyles.group], options);
+export const selectGroup = (options: SelectPartOptions = {}): string =>
+  cx([selectStyles.group], options);
 
 /** Select group heading label. */
-export const selectLabel = (options: SelectPartOptions = {}): CoatxAttrs =>
-  toAttrs([selectStyles.label], options);
+export const selectLabel = (options: SelectPartOptions = {}): string =>
+  cx([selectStyles.label], options);
 
 /** Select divider line. */
-export const selectSeparator = (options: SelectPartOptions = {}): CoatxAttrs =>
-  toAttrs([selectStyles.separator], options);
+export const selectSeparator = (options: SelectPartOptions = {}): string =>
+  cx([selectStyles.separator], options);
 
 /** Selected value / placeholder text slot inside `selectTrigger()`. */
-export const selectValue = (options: SelectValueOptions = {}): CoatxAttrs => {
+export const selectValue = (options: SelectValueOptions = {}): string => {
   const { placeholder = false } = options;
 
-  return toAttrs(
+  return cx(
     [selectStyles.value, placeholder && selectStyles.placeholder],
     options
   );

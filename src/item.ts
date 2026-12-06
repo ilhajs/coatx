@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { toAttrs } from "./attrs.js";
-import type { CoatxAttrs, CoatxExtraOptions } from "./attrs.js";
+import { cx } from "./attrs.js";
+import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export type ItemVariant = "default" | "outline" | "muted";
@@ -193,7 +193,7 @@ const mediaVariantMap = {
 } as const;
 
 /** Versatile list / media / action row (`default`, `outline`, or `muted`). */
-export const item = (options: ItemOptions = {}): CoatxAttrs => {
+export const item = (options: ItemOptions = {}): string => {
   const {
     disabled = false,
     interactive = false,
@@ -202,7 +202,7 @@ export const item = (options: ItemOptions = {}): CoatxAttrs => {
     variant = "default",
   } = options;
 
-  return toAttrs(
+  return cx(
     [
       itemStyles.root,
       variantMap[variant],
@@ -216,32 +216,32 @@ export const item = (options: ItemOptions = {}): CoatxAttrs => {
 };
 
 /** Vertical stack grouping multiple `item()` rows. */
-export const itemGroup = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.group], options);
+export const itemGroup = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.group], options);
 
 /** Leading media slot (`default`, bordered `icon`, or rounded `image`). */
-export const itemMedia = (options: ItemMediaOptions = {}): CoatxAttrs => {
+export const itemMedia = (options: ItemMediaOptions = {}): string => {
   const { variant = "default" } = options;
 
-  return toAttrs([itemStyles.media, mediaVariantMap[variant]], options);
+  return cx([itemStyles.media, mediaVariantMap[variant]], options);
 };
 
 /** Flexible text body column inside `item()`. */
-export const itemContent = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.content], options);
+export const itemContent = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.content], options);
 
 /** Primary title line inside `itemContent()`. */
-export const itemTitle = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.title], options);
+export const itemTitle = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.title], options);
 
 /** Muted secondary description inside `itemContent()`. */
-export const itemDescription = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.description], options);
+export const itemDescription = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.description], options);
 
 /** Trailing action container inside `item()`. */
-export const itemActions = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.actions], options);
+export const itemActions = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.actions], options);
 
 /** Horizontal hairline separator between items inside `itemGroup()`. */
-export const itemSeparator = (options: ItemPartOptions = {}): CoatxAttrs =>
-  toAttrs([itemStyles.separator], options);
+export const itemSeparator = (options: ItemPartOptions = {}): string =>
+  cx([itemStyles.separator], options);

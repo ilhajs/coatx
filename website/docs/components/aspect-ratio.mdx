@@ -11,8 +11,8 @@ description: Fixed-ratio media frame recipes for images, video, and embeds.
 import { aspectRatio, aspectRatioContent } from "coatx/aspect-ratio";
 
 export const VideoFrame = () => (
-  <div {...aspectRatio({ ratio: "16/9" })}>
-    <img src="/cover.jpg" alt="Preview" {...aspectRatioContent()} />
+  <div class={aspectRatio({ ratio: "16/9" })}>
+    <img src="/cover.jpg" alt="Preview" class={aspectRatioContent()} />
   </div>
 );
 ```
