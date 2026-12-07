@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@ilha/astro": "^0.4.5",
-    "@ilha/ui-sdk": "0.1.0-beta.1",
+    "@ilha/ui-sdk": "0.1.0-beta.2",
     "@stylexjs/stylex": "^0.19.2",
-    "@ui-sdk/core": "0.1.0-beta.23",
+    "@ui-sdk/core": "0.1.0-beta.24",
     "astro": "^7.4.13",
     "coatx": "file:..",
     "effect": "^4.1.6",

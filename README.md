@@ -142,7 +142,7 @@ import { button } from "coatx/button";
 `coatx` has zero runtime coupling to `@ilha/ui-sdk`, yet every recipe maps onto its state callbacks (`state.checked`, `state.selected`, `state.highlighted`, `state.pressed`, `state.open`):
 
 ```bash
-bun add coatx ilha @ilha/ui-sdk @ui-sdk/core@0.1.0-beta.23 effect
+bun add coatx ilha @ilha/ui-sdk @ui-sdk/core@0.1.0-beta.24 effect
 ```
 
 ```tsx
