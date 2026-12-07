@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+## 0.1.0-beta.3 (2026-12-07)
+
+- `collapsible()` now works on a native `<details>` element with no state wiring: the root carries a file-scoped marker so the panel hides while the details stay closed and shows on `[open]`, and a new `collapsibleChevron()` slot rotates 180° with the ancestor state. Panels also hide behind `data-closed` / `data-state=closed` (ui-sdk `keepMounted`), and the trigger suppresses the native summary marker.
+- New `success`, `warning`, and `info` variants for `badge()` and `alert()`, backed by six new `colors` tokens (`success`, `successForeground`, `warning`, `warningForeground`, `info`, `infoForeground`) in light and dark themes. `alertTitle()` inherits the variant color; `alertDescription()` stays muted.
+- Docs: compiler-mode apps keep `@layer coatx` plus `@import "coatx/styles.css" layer(coatx)` so app layers sit above all of coatx (the layering fix already on main).
+
 ## 0.1.0-beta.2 (2026-12-06)
 
 Recipes return class strings, so every framework uses its own class attribute with no adapter: `className={button()}` in React, `class={button()}` in Solid, Preact, Svelte, Astro and Ilha, `:class="button()"` in Vue, `[class]="button()"` in Angular.

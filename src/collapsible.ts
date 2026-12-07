@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { cx } from "./attrs.js";
 import type { CoatxExtraOptions } from "./attrs.js";
+import { collapsibleMarker } from "./collapsible.stylex.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
 export interface CollapsibleTriggerOptions extends CoatxExtraOptions {
@@ -10,6 +11,10 @@ export interface CollapsibleTriggerOptions extends CoatxExtraOptions {
 }
 
 export interface CollapsibleContentOptions extends CoatxExtraOptions {
+  open?: boolean;
+}
+
+export interface CollapsibleChevronOptions extends CoatxExtraOptions {
   open?: boolean;
 }
 
@@ -22,6 +27,7 @@ const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 const OPEN = ":is([open], [data-state=open], [data-open])";
 const EXPANDED = ":is([aria-expanded=true], [data-state=open], [data-open])";
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+const CLOSED = ":is([data-state=closed], [data-closed])";
 
 export const collapsibleStyles = stylex.create({
   content: {
@@ -29,6 +35,9 @@ export const collapsibleStyles = stylex.create({
     display: {
       default: "flex",
       [OPEN]: "flex",
+      [CLOSED]: "none",
+      [stylex.when.ancestor(":is(details):not([open])", collapsibleMarker)]:
+        "none",
     },
     flexDirection: "column",
     fontFamily: fonts.sans,
@@ -39,6 +48,24 @@ export const collapsibleStyles = stylex.create({
   },
   contentClosed: {
     display: "none",
+  },
+  chevron: {
+    alignItems: "center",
+    display: "inline-flex",
+    flexShrink: 0,
+    justifyContent: "center",
+    transform: {
+      default: "none",
+      [EXPANDED]: "rotate(180deg)",
+      [stylex.when.ancestor(":is([open])", collapsibleMarker)]:
+        "rotate(180deg)",
+    },
+    transitionDuration: "140ms",
+    transitionProperty: "transform",
+    transitionTimingFunction: motion.easeOut,
+  },
+  chevronOpen: {
+    transform: "rotate(180deg)",
   },
   disabled: {
     cursor: "not-allowed",
@@ -83,6 +110,7 @@ export const collapsibleStyles = stylex.create({
     gap: "0.5rem",
     justifyContent: "space-between",
     lineHeight: 1.4,
+    listStyleType: "none",
     opacity: {
       default: 1,
       [DISABLED]: 0.5,
@@ -113,9 +141,11 @@ export const collapsibleStyles = stylex.create({
   },
 });
 
-/** Root container for a standalone disclosure / collapsible section. */
+/** Root container for a standalone disclosure / collapsible section.
+ * Apply to a ui-sdk `Collapsible` or a native `<details>`; the marker class
+ * lets panel and chevron styles follow an ancestor `<details[open]>`. */
 export const collapsible = (options: CollapsiblePartOptions = {}): string =>
-  cx([collapsibleStyles.root], options);
+  cx([collapsibleStyles.root, collapsibleMarker], options);
 
 /** Disclosure button that toggles `collapsibleContent()`. */
 export const collapsibleTrigger = (
@@ -141,6 +171,18 @@ export const collapsibleContent = (
 
   return cx(
     [collapsibleStyles.content, !open && collapsibleStyles.contentClosed],
+    options
+  );
+};
+
+/** Chevron icon slot inside `collapsibleTrigger()`. Rotates 180° when open. */
+export const collapsibleChevron = (
+  options: CollapsibleChevronOptions = {}
+): string => {
+  const { open = false } = options;
+
+  return cx(
+    [collapsibleStyles.chevron, open && collapsibleStyles.chevronOpen],
     options
   );
 };

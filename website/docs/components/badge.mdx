@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: Compact pill label in four semantic variants.
+description: Compact pill label in seven variants.
 ---
 
 <Demo name="badge" />
@@ -15,6 +15,9 @@ export const StatusBadges = () => (
     <span class={badge()}>Default</span>
     <span class={badge({ variant: "secondary" })}>Beta</span>
     <span class={badge({ variant: "outline" })}>MIT</span>
+    <span class={badge({ variant: "success" })}>Stable</span>
+    <span class={badge({ variant: "warning" })}>Beta</span>
+    <span class={badge({ variant: "info" })}>New</span>
   </>
 );
 ```
@@ -30,4 +33,4 @@ export const StatusBadges = () => (
 
 | Option | Type | Default |
 | --- | --- | --- |
-| `variant` | `"default"`, `"secondary"`, `"destructive"`, `"outline"` | `"default"` |
+| `variant` | `"default"`, `"secondary"`, `"destructive"`, `"outline"`, `"success"`, `"warning"`, `"info"` | `"default"` |

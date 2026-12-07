@@ -229,6 +229,9 @@ function ButtonsAndBadges() {
         <span class={badge({ variant: "secondary" })}>Secondary</span>
         <span class={badge({ variant: "outline" })}>Outline</span>
         <span class={badge({ variant: "destructive" })}>Alert</span>
+        <span class={badge({ variant: "success" })}>Stable</span>
+        <span class={badge({ variant: "warning" })}>Beta</span>
+        <span class={badge({ variant: "info" })}>New</span>
         <span class={kbdGroup()}>
           <kbd class={kbd()}>⌘</kbd>
           <kbd class={kbd()}>K</kbd>
@@ -424,9 +427,9 @@ function TabsShowcase() {
 function DisplayAndTable() {
   const selectedRow = atom("styles.css");
   const rows = [
-    { file: "styles.css", size: "38.1 kB", mode: "Atomic CSS" },
-    { file: "tokens.stylex", size: "1.9 kB", mode: "VarGroup" },
-    { file: "themes.stylex", size: "3.5 kB", mode: "Light / Dark" },
+    { file: "styles.css", size: "38.6 kB", mode: "Atomic CSS" },
+    { file: "tokens.stylex", size: "2.1 kB", mode: "VarGroup" },
+    { file: "themes.stylex", size: "3.4 kB", mode: "Light / Dark" },
   ];
 
   return (

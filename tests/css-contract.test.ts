@@ -7,6 +7,9 @@ const CSS_PATH = path.join(import.meta.dirname, "..", "dist", "styles.css");
 // Canonical native/headless state conditions shared by every recipe.
 const STATE_SELECTORS = [
   ":is([open], [data-state=open], [data-open])",
+  ":is([data-state=closed], [data-closed])",
+  ":is(details):not([open])",
+  ":is([open])",
   ":is([aria-expanded=true], [data-state=open], [data-open])",
   ":is(:checked, [aria-checked=true], [data-state=checked], [data-checked])",
   ":is(:indeterminate, [aria-checked=mixed], [data-state=indeterminate], [data-indeterminate])",

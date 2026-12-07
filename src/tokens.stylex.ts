@@ -19,6 +19,8 @@ export const colors = stylex.defineVars({
   destructive: "oklch(0.577 0.245 27.325)",
   destructiveForeground: "oklch(0.985 0 0)",
   foreground: "oklch(0.145 0 0)",
+  info: "oklch(0.546 0.245 262.881)",
+  infoForeground: "oklch(0.985 0 0)",
   input: "oklch(0.922 0 0)",
   inputBackground: "transparent",
   muted: "oklch(0.97 0 0)",
@@ -30,6 +32,10 @@ export const colors = stylex.defineVars({
   ring: "oklch(0.708 0 0)",
   secondary: "oklch(0.97 0 0)",
   secondaryForeground: "oklch(0.205 0 0)",
+  success: "oklch(0.596 0.145 163.225)",
+  successForeground: "oklch(0.985 0 0)",
+  warning: "oklch(0.555 0.163 48.998)",
+  warningForeground: "oklch(0.985 0 0)",
 });
 
 /** Border radius scale derived from shadcn/ui `--radius: 0.625rem`. */

@@ -4,7 +4,14 @@ import { cx } from "./attrs.js";
 import type { CoatxExtraOptions } from "./attrs.js";
 import { colors, fonts, motion, radii } from "./tokens.stylex.js";
 
-export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
+export type BadgeVariant =
+  | "default"
+  | "secondary"
+  | "destructive"
+  | "outline"
+  | "success"
+  | "warning"
+  | "info";
 
 export interface BadgeRecipeOptions extends CoatxExtraOptions {
   variant?: BadgeVariant;
@@ -49,6 +56,10 @@ export const badgeStyles = stylex.create({
     backgroundColor: colors.destructive,
     color: colors.destructiveForeground,
   },
+  variantInfo: {
+    backgroundColor: colors.info,
+    color: colors.infoForeground,
+  },
   variantOutline: {
     backgroundColor: "transparent",
     borderColor: colors.border,
@@ -58,16 +69,27 @@ export const badgeStyles = stylex.create({
     backgroundColor: colors.secondary,
     color: colors.secondaryForeground,
   },
+  variantSuccess: {
+    backgroundColor: colors.success,
+    color: colors.successForeground,
+  },
+  variantWarning: {
+    backgroundColor: colors.warning,
+    color: colors.warningForeground,
+  },
 });
 
 const variantMap = {
   default: badgeStyles.variantDefault,
   destructive: badgeStyles.variantDestructive,
+  info: badgeStyles.variantInfo,
   outline: badgeStyles.variantOutline,
   secondary: badgeStyles.variantSecondary,
+  success: badgeStyles.variantSuccess,
+  warning: badgeStyles.variantWarning,
 } as const;
 
-/** shadcn/ui badge pill recipe returning `{ class, style }`. */
+/** shadcn/ui badge pill recipe returning a class string. */
 export const badge = (options: BadgeRecipeOptions = {}): string => {
   const { variant = "default" } = options;
 

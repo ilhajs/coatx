@@ -816,7 +816,7 @@ function CardDemo() {
         </div>
         <div class={cardContent()}>
           <p style="margin:0;font-size:0.875rem">
-            dist/styles.css is 38.1 kB uncompressed across all 51 modules.
+            dist/styles.css is 38.6 kB uncompressed across all 51 modules.
           </p>
         </div>
         <div class={cardFooter()} style="justify-content:flex-end;gap:8px">
@@ -837,6 +837,9 @@ function BadgeDemo() {
       <span class={badge({ variant: "secondary" })}>Secondary</span>
       <span class={badge({ variant: "outline" })}>Outline</span>
       <span class={badge({ variant: "destructive" })}>Destructive</span>
+      <span class={badge({ variant: "success" })}>Stable</span>
+      <span class={badge({ variant: "warning" })}>Beta</span>
+      <span class={badge({ variant: "info" })}>New</span>
     </div>
   );
 }
@@ -874,6 +877,22 @@ function AlertDemo() {
         <p class={alertTitle()}>Missing stylesheet</p>
         <p class={alertDescription()}>
           Include coatx/styles.css once at your application root.
+        </p>
+      </div>
+      <div class={alert({ variant: "success" })}>
+        <p class={alertTitle()}>Deployed</p>
+        <p class={alertDescription()}>
+          Your tokens are live on the preview URL.
+        </p>
+      </div>
+      <div class={alert({ variant: "warning" })}>
+        <p class={alertTitle()}>Heads up</p>
+        <p class={alertDescription()}>This deploy uses cached layer output.</p>
+      </div>
+      <div class={alert({ variant: "info" })}>
+        <p class={alertTitle()}>Did you know</p>
+        <p class={alertDescription()}>
+          Token overrides compose with the same shape.
         </p>
       </div>
     </div>
@@ -991,9 +1010,9 @@ function SkeletonDemo() {
 function TableDemo() {
   const selected = atom("styles.css");
   const rows = [
-    { file: "styles.css", kind: "Atomic CSS", size: "38.1 kB" },
-    { file: "tokens.stylex", kind: "VarGroup", size: "1.9 kB" },
-    { file: "themes.stylex", kind: "Light / Dark", size: "3.5 kB" },
+    { file: "styles.css", kind: "Atomic CSS", size: "38.6 kB" },
+    { file: "tokens.stylex", kind: "VarGroup", size: "2.1 kB" },
+    { file: "themes.stylex", kind: "Light / Dark", size: "3.4 kB" },
   ];
 
   return (

@@ -88,7 +88,7 @@ const TypeAnchors = () => {
   toggle({ size: "xs" });
 
   // @ts-expect-error -- invalid alert variant
-  alert({ variant: "info" });
+  alert({ variant: "outline" });
 
   // @ts-expect-error -- invalid avatar size
   avatar({ size: "xl" });

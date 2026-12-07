@@ -15,6 +15,7 @@ import * as coatxIndex from "../dist/index.js";
 const SELECTORS = {
   CHECKED:
     ":is(:checked, [aria-checked=true], [data-state=checked], [data-checked])",
+  CLOSED: ":is([data-state=closed], [data-closed])",
   CURRENT: ":is([aria-current=page], [aria-current=true], [data-active])",
   DISABLED: ":is(:disabled, [aria-disabled=true], [data-disabled])",
   DRAGGING: ":is([data-dragging])",

@@ -121,6 +121,7 @@ import {
 } from "coatx/chart";
 import {
   collapsible,
+  collapsibleChevron,
   collapsibleContent,
   collapsibleTrigger,
 } from "coatx/collapsible";
@@ -237,7 +238,7 @@ const CAROUSEL_SLIDES = [
     title: "Scoped Tokens",
   },
   {
-    desc: "Deduplicated atomic StyleX rules in 38.1 kB uncompressed.",
+    desc: "Deduplicated atomic StyleX rules in 38.6 kB uncompressed.",
     title: "Compact CSS",
   },
   {
@@ -522,6 +523,31 @@ export function CollapsibleDemo() {
           </div>
         </CollapsiblePanel>
       </Collapsible>
+      <details class={collapsible()}>
+        <summary class={collapsibleTrigger()}>
+          <span>Native details element</span>
+          <span class={collapsibleChevron()}>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </summary>
+        <div class={collapsibleContent()}>
+          <div style="border:1px solid oklch(0.5 0 0 / 0.16);border-radius:8px;padding:8px 12px;font-size:0.875rem">
+            No state wiring: the panel follows the details open state.
+          </div>
+        </div>
+      </details>
     </div>
   );
 }

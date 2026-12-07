@@ -78,6 +78,7 @@ import {
 } from "../dist/checkbox.js";
 import {
   collapsible,
+  collapsibleChevron,
   collapsibleContent,
   collapsibleTrigger,
 } from "../dist/collapsible.js";
@@ -402,6 +403,9 @@ describe("coatx compiled CSS & recipes", () => {
       badge({ variant: "secondary" }),
       badge({ variant: "destructive" }),
       badge({ variant: "outline" }),
+      badge({ variant: "success" }),
+      badge({ variant: "warning" }),
+      badge({ variant: "info" }),
       separator(),
       separator({ orientation: "vertical" }),
       checkbox(),
@@ -449,6 +453,9 @@ describe("coatx compiled CSS & recipes", () => {
       toggleGroup({ orientation: "vertical" }),
       alert(),
       alert({ variant: "destructive" }),
+      alert({ variant: "success" }),
+      alert({ variant: "warning" }),
+      alert({ variant: "info" }),
       alertTitle(),
       alertDescription(),
       avatar(),
@@ -745,6 +752,8 @@ describe("coatx compiled CSS & recipes", () => {
       collapsibleTrigger(),
       collapsibleTrigger({ disabled: true, open: true }),
       collapsibleContent(),
+      collapsibleChevron(),
+      collapsibleChevron({ open: true }),
       collapsibleContent({ open: false }),
       theme("light"),
       theme("dark"),

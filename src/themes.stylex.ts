@@ -19,6 +19,8 @@ export const lightTheme = stylex.createTheme(colors, {
   destructive: "oklch(0.577 0.245 27.325)",
   destructiveForeground: "oklch(0.985 0 0)",
   foreground: "oklch(0.145 0 0)",
+  info: "oklch(0.546 0.245 262.881)",
+  infoForeground: "oklch(0.985 0 0)",
   input: "oklch(0.922 0 0)",
   inputBackground: "transparent",
   muted: "oklch(0.97 0 0)",
@@ -30,6 +32,10 @@ export const lightTheme = stylex.createTheme(colors, {
   ring: "oklch(0.708 0 0)",
   secondary: "oklch(0.97 0 0)",
   secondaryForeground: "oklch(0.205 0 0)",
+  success: "oklch(0.596 0.145 163.225)",
+  successForeground: "oklch(0.985 0 0)",
+  warning: "oklch(0.555 0.163 48.998)",
+  warningForeground: "oklch(0.985 0 0)",
 });
 
 /** Dark theme matching shadcn/ui Tailwind v4 Neutral / Vega dark oklch tokens. */
@@ -48,6 +54,8 @@ export const darkTheme = stylex.createTheme(colors, {
   destructive: "oklch(0.704 0.191 22.216)",
   destructiveForeground: "oklch(0.985 0 0)",
   foreground: "oklch(0.985 0 0)",
+  info: "oklch(0.707 0.165 254.624)",
+  infoForeground: "oklch(0.205 0 0)",
   input: "oklch(1 0 0 / 15%)",
   inputBackground: "oklch(1 0 0 / 4.5%)",
   muted: "oklch(0.269 0 0)",
@@ -59,6 +67,10 @@ export const darkTheme = stylex.createTheme(colors, {
   ring: "oklch(0.556 0 0)",
   secondary: "oklch(0.269 0 0)",
   secondaryForeground: "oklch(0.985 0 0)",
+  success: "oklch(0.765 0.177 163.225)",
+  successForeground: "oklch(0.205 0 0)",
+  warning: "oklch(0.828 0.189 84.429)",
+  warningForeground: "oklch(0.205 0 0)",
 });
 
 export type ColorTokenName = {

@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Callout banner for informational or destructive feedback.
+description: Callout banner with semantic color variants.
 ---
 
 <Demo name="alert" />
@@ -27,8 +27,10 @@ export const Notice = () => (
 | `alertDescription(options?)` | Alert copy slot           |
 | `alertStyles`                | Compiled StyleX style map |
 
+`alertTitle()` inherits the variant color; `alertDescription()` stays muted in every variant.
+
 ## Options
 
-| Option    | Type                         | Default     |
-| --------- | ---------------------------- | ----------- |
-| `variant` | `"default"`, `"destructive"` | `"default"` |
+| Option | Type | Default |
+| --- | --- | --- |
+| `variant` | `"default"`, `"destructive"`, `"success"`, `"warning"`, `"info"` | `"default"` |
