@@ -34,8 +34,7 @@ const styles = stylex.create({
     marginBottom: 0,
     marginInline: -4,
     marginTop: 7,
-    maskImage:
-      "linear-gradient(to right, black calc(100% - 28px), transparent)",
+    maskImage: "linear-gradient(to right, black calc(100% - 28px), transparent)",
     overflowX: "auto",
     paddingBlock: 3,
     paddingInline: 4,
@@ -130,13 +129,10 @@ export function Tile(props: Props) {
       <Stage id={tile.id} Demo={tile.Demo} />
       <footer {...stylex.attrs(styles.copy)}>
         <p {...stylex.attrs(styles.title)}>
-          <strong {...stylex.attrs(styles.titleStrong)}>{tile.title}</strong>{" "}
-          {tile.blurb}
+          <strong {...stylex.attrs(styles.titleStrong)}>{tile.title}</strong> {tile.blurb}
         </p>
         <div
-          class={["tile-uses", stylex.attrs(styles.uses).class]
-            .filter(Boolean)
-            .join(" ")}
+          class={["tile-uses", stylex.attrs(styles.uses).class].filter(Boolean).join(" ")}
           aria-label="Uses"
         >
           {tile.uses.map((name) => {
@@ -145,10 +141,7 @@ export function Tile(props: Props) {
             return (
               <Toggle
                 key={name}
-                class={[
-                  "tile-use",
-                  stylex.attrs(styles.use, pressed && styles.usePressed).class,
-                ]
+                class={["tile-use", stylex.attrs(styles.use, pressed && styles.usePressed).class]
                   .filter(Boolean)
                   .join(" ")}
                 pressed={pressed}

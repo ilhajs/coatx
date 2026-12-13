@@ -8,14 +8,7 @@ description: Structured surface container with header, title, description, actio
 ## Usage
 
 ```tsx
-import {
-  card,
-  cardContent,
-  cardDescription,
-  cardFooter,
-  cardHeader,
-  cardTitle,
-} from "coatx/card";
+import { card, cardContent, cardDescription, cardFooter, cardHeader, cardTitle } from "coatx/card";
 
 export const SummaryCard = () => (
   <div class={card()}>
@@ -31,13 +24,13 @@ export const SummaryCard = () => (
 
 ## Exports (`coatx/card`)
 
-| Export | Description |
-| --- | --- |
-| `card(options?)` | Card surface container |
-| `cardHeader(options?)` | Header grid (title, description, optional action) |
-| `cardTitle(options?)` | Heading slot |
-| `cardDescription(options?)` | Muted subtitle slot |
-| `cardAction(options?)` | Top-right action slot |
-| `cardContent(options?)` | Body content wrapper |
-| `cardFooter(options?)` | Footer row |
-| `cardStyles` | Compiled StyleX style map |
+| Export                      | Description                                       |
+| --------------------------- | ------------------------------------------------- |
+| `card(options?)`            | Card surface container                            |
+| `cardHeader(options?)`      | Header grid (title, description, optional action) |
+| `cardTitle(options?)`       | Heading slot                                      |
+| `cardDescription(options?)` | Muted subtitle slot                               |
+| `cardAction(options?)`      | Top-right action slot                             |
+| `cardContent(options?)`     | Body content wrapper                              |
+| `cardFooter(options?)`      | Footer row                                        |
+| `cardStyles`                | Compiled StyleX style map                         |

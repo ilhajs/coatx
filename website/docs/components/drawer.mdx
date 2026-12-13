@@ -35,9 +35,7 @@ export const MobileDrawer = () => (
       <DrawerHandle aria-label="Drag handle" class={drawerHandle()} />
       <div class={drawerHeader()}>
         <DrawerTitle class={drawerTitle()}>Move goal</DrawerTitle>
-        <DrawerDescription class={drawerDescription()}>
-          Set your daily target.
-        </DrawerDescription>
+        <DrawerDescription class={drawerDescription()}>Set your daily target.</DrawerDescription>
       </div>
     </DrawerContent>
   </Drawer>
@@ -46,13 +44,13 @@ export const MobileDrawer = () => (
 
 ## Exports (`coatx/drawer`)
 
-| Export | Description |
-| --- | --- |
-| `drawerBackdrop(options?)` | Dimmed fixed overlay backdrop |
-| `drawerContent(options?)` | Sliding drawer panel (`direction`: `"bottom"`, `"top"`, `"left"`, `"right"`) |
-| `drawerHandle(options?)` | Centered pill drag handle |
-| `drawerHeader(options?)` | Centered title & description stack |
-| `drawerFooter(options?)` | Bottom-aligned action stack |
-| `drawerTitle(options?)` | Drawer heading |
-| `drawerDescription(options?)` | Muted supporting description |
-| `drawerStyles` | Compiled StyleX style map |
+| Export                        | Description                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `drawerBackdrop(options?)`    | Dimmed fixed overlay backdrop                                                |
+| `drawerContent(options?)`     | Sliding drawer panel (`direction`: `"bottom"`, `"top"`, `"left"`, `"right"`) |
+| `drawerHandle(options?)`      | Centered pill drag handle                                                    |
+| `drawerHeader(options?)`      | Centered title & description stack                                           |
+| `drawerFooter(options?)`      | Bottom-aligned action stack                                                  |
+| `drawerTitle(options?)`       | Drawer heading                                                               |
+| `drawerDescription(options?)` | Muted supporting description                                                 |
+| `drawerStyles`                | Compiled StyleX style map                                                    |

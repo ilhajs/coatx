@@ -349,8 +349,7 @@
 
 .mo-node-row[data-moving]:not([data-drag-preview]) {
   background: color-mix(in oklab, var(--tile-accent) 12%, transparent);
-  box-shadow: inset 0 0 0 1px
-    color-mix(in oklab, var(--tile-accent) 50%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tile-accent) 50%, transparent);
 }
 
 .mo-node-row[data-drag-preview] {
@@ -1022,11 +1021,7 @@
   margin-right: 8px;
   border-radius: 8px;
   background-color: var(--tile-surface-2);
-  background-image: linear-gradient(
-    90deg,
-    var(--tile-rule) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(90deg, var(--tile-rule) 1px, transparent 1px);
   background-size: calc(100% / 8) 100%;
   cursor: crosshair;
   touch-action: none;
@@ -1716,8 +1711,7 @@
   background: var(--tile-surface);
   color: oklch(0.25 0.03 40);
   box-shadow: 0 12px 30px -14px oklch(0.25 0.1 40 / 0.6);
-  transform: translateY(calc(var(--depth) * -10px))
-    scale(calc(1 - var(--depth) * 0.06));
+  transform: translateY(calc(var(--depth) * -10px)) scale(calc(1 - var(--depth) * 0.06));
   transform-origin: 50% 0;
   transition:
     transform 260ms var(--ease-out),
@@ -1766,15 +1760,8 @@
   height: 64px;
   border-radius: 12px;
   background:
-    linear-gradient(
-      115deg,
-      transparent 46%,
-      white 46%,
-      white 52%,
-      transparent 52%
-    ),
-    linear-gradient(20deg, transparent 60%, oklch(0.86 0.05 225) 60%),
-    oklch(0.93 0.03 110);
+    linear-gradient(115deg, transparent 46%, white 46%, white 52%, transparent 52%),
+    linear-gradient(20deg, transparent 60%, oklch(0.86 0.05 225) 60%), oklch(0.93 0.03 110);
   color: oklch(0.6 0.19 38);
 }
 

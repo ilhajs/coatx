@@ -78,8 +78,7 @@ Dialog content styles respond to `[open]`, matching the native `<dialog>` elemen
 Inputs, textareas, selects, and checkboxes style `:user-invalid` and `[aria-invalid="true"]`:
 
 ```html
-<label for="email">Email</label>
-<input id="email" type="email" required aria-invalid="true" />
+<label for="email">Email</label> <input id="email" type="email" required aria-invalid="true" />
 ```
 
 Mark the field `aria-invalid="true"` from server-rendered validation errors (or let the browser apply `:user-invalid` after interaction) and the error ring appears — no JS state required.
@@ -89,10 +88,7 @@ Mark the field `aria-invalid="true"` from server-rendered validation errors (or 
 Without a bundler, load the ui-sdk custom elements and the coatx stylesheet from a CDN, then apply recipe classes through an import map — full setup in [Web Components](/installation/web-components#5-without-a-build-step):
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.3/dist/styles.css"
-/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.3/dist/styles.css" />
 <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 ```
 

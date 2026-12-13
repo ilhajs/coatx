@@ -208,29 +208,16 @@ function Radios() {
   return (
     <div {...stylex.attrs(styles.radios)}>
       {rows.map(({ label, detail, icon: Icon, on }, index) => (
-        <label
-          key={label}
-          {...stylex.attrs(styles.radio, index > 0 && styles.radioDivider)}
-        >
-          <span
-            {...stylex.attrs(
-              styles.radioIcon,
-              index > 0 && styles.radioIconAlt
-            )}
-          >
+        <label key={label} {...stylex.attrs(styles.radio, index > 0 && styles.radioDivider)}>
+          <span {...stylex.attrs(styles.radioIcon, index > 0 && styles.radioIconAlt)}>
             <Icon weight="fill" size={16} />
           </span>
           <span {...stylex.attrs(styles.radioText)}>
             <span>{label}</span>
             <span {...stylex.attrs(styles.radioDetail)}>{detail}</span>
           </span>
-          <Switch
-            defaultChecked={on}
-            class={(state) => switchRoot({ checked: state.checked })}
-          >
-            <SwitchThumb
-              class={(state) => switchThumb({ checked: state.checked })}
-            />
+          <Switch defaultChecked={on} class={(state) => switchRoot({ checked: state.checked })}>
+            <SwitchThumb class={(state) => switchThumb({ checked: state.checked })} />
           </Switch>
         </label>
       ))}
@@ -245,11 +232,7 @@ function Storage() {
       <p {...stylex.attrs(styles.storageNumber)}>
         14.2<span {...stylex.attrs(styles.storageUnit)}> GB</span>
       </p>
-      <Meter
-        value={71}
-        aria-label="Storage used"
-        {...stylex.attrs(styles.meter)}
-      >
+      <Meter value={71} aria-label="Storage used" {...stylex.attrs(styles.meter)}>
         <MeterTrack class={progressTrack()}>
           <MeterIndicator class={progressIndicator()} />
         </MeterTrack>
@@ -376,7 +359,7 @@ function Formatting() {
           isUnderline && styles.sampleUnderline,
           alignment === "left" && styles.alignLeft,
           alignment === "center" && styles.alignCenter,
-          alignment === "right" && styles.alignRight
+          alignment === "right" && styles.alignRight,
         )}
       >
         The quick brown fox

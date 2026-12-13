@@ -1,9 +1,5 @@
 import { createParts } from "@ilha/ui-sdk/primitive";
-import {
-  Resizable,
-  ResizableHandle,
-  ResizablePanel,
-} from "@ilha/ui-sdk/resizable";
+import { Resizable, ResizableHandle, ResizablePanel } from "@ilha/ui-sdk/resizable";
 import {
   bindDrag,
   bindDragPreview,
@@ -112,8 +108,7 @@ type DivKey = Omit<KeyboardEvent, "currentTarget"> & {
 /* Shared helpers */
 
 const reduced = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Animates elements marked `data-flip` from where they were to where they are, so the others make room. */
 function useFlip(get: () => HTMLElement | null) {
@@ -138,13 +133,10 @@ function useFlip(get: () => HTMLElement | null) {
       const dx = was.x - at.x;
       const dy = was.y - at.y;
       if (dx || dy) {
-        el.animate(
-          [{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }],
-          {
-            duration: 220,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          }
-        );
+        el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }], {
+          duration: 220,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        });
       }
     }
     last.set(next);
@@ -158,13 +150,8 @@ function useFlip(get: () => HTMLElement | null) {
 }
 
 /** Measures a root element into the store's `size`, for bounds that follow the tile. */
-function observeSize(
-  el: HTMLElement,
-  write: (size: { w: number; h: number }) => void
-) {
-  const observer = new ResizeObserver(() =>
-    write({ w: el.clientWidth, h: el.clientHeight })
-  );
+function observeSize(el: HTMLElement, write: (size: { w: number; h: number }) => void) {
+  const observer = new ResizeObserver(() => write({ w: el.clientWidth, h: el.clientHeight }));
   observer.observe(el);
   write({ w: el.clientWidth, h: el.clientHeight });
   return () => observer.disconnect();
@@ -177,7 +164,7 @@ function runSpring(
   velocity: MovePoint,
   paint: (point: MovePoint) => void,
   done?: () => void,
-  { response = 0.42, damping = 0.7, tolerance = 0.4 } = {}
+  { response = 0.42, damping = 0.7, tolerance = 0.4 } = {},
 ) {
   if (reduced()) {
     paint(to);
@@ -254,12 +241,8 @@ const layerList = definePrimitive({
         "aria-selected": String(part.api.reorder.moving(state, part.key)),
         tabindex: part.api.roving.tabIndex(state, part),
         "data-flip": part.key,
-        "data-grabbed": part.api.reorder.dragging(state, part.key)
-          ? ""
-          : undefined,
-        "data-moving": part.api.reorder.moving(state, part.key)
-          ? ""
-          : undefined,
+        "data-grabbed": part.api.reorder.dragging(state, part.key) ? "" : undefined,
+        "data-moving": part.api.reorder.moving(state, part.key) ? "" : undefined,
       }),
       on: {
         keydown: (event, { el, api, key }) => {
@@ -267,14 +250,10 @@ const layerList = definePrimitive({
             api.roving.keydown(event, el);
           }
         },
-        pointerdown: (event, { api, key }) =>
-          api.reorder.pointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.reorder.pointerdown(event, key),
       },
       bind: (el, part) => {
-        const cleanups = [
-          part.api.roving.bind(el, part),
-          part.api.reorder.bind(el, part),
-        ];
+        const cleanups = [part.api.roving.bind(el, part), part.api.reorder.bind(el, part)];
         return () => cleanups.forEach((cleanup) => cleanup());
       },
     }),
@@ -283,24 +262,13 @@ const layerList = definePrimitive({
 
 const LayerParts = createParts(layerList, { root: "ul", item: "li" });
 
-function LayerRows({
-  order,
-  flip,
-}: {
-  order: string[];
-  flip: () => HTMLUListElement | null;
-}) {
+function LayerRows({ order, flip }: { order: string[]; flip: () => HTMLUListElement | null }) {
   useFlip(flip);
   return order.map((key) => {
     const { name, icon: LayerIcon } = POSTER[key];
     return (
       <LayerParts.Item key={key} value={key} class="mo-layer">
-        <DotsSixVerticalIcon
-          class="mo-grip"
-          size={16}
-          weight="bold"
-          aria-hidden
-        />
+        <DotsSixVerticalIcon class="mo-grip" size={16} weight="bold" aria-hidden />
         <span class="mo-layer-icon">
           <LayerIcon size={16} weight="fill" aria-hidden />
         </span>
@@ -411,9 +379,7 @@ const swatchGrid = definePrimitive({
         tabindex: part.api.roving.tabIndex(state, part),
         "data-flip": part.key,
         "data-selected": state.selected.includes(part.key) ? "" : undefined,
-        "data-moving": part.api.reorder.moving(state, part.key)
-          ? ""
-          : undefined,
+        "data-moving": part.api.reorder.moving(state, part.key) ? "" : undefined,
         style: css({ "background-color": SWATCHES[part.key] }),
       }),
       on: {
@@ -445,10 +411,7 @@ const swatchGrid = definePrimitive({
         },
       },
       bind: (el, part) => {
-        const cleanups = [
-          part.api.roving.bind(el, part),
-          part.api.reorder.bind(el, part),
-        ];
+        const cleanups = [part.api.roving.bind(el, part), part.api.reorder.bind(el, part)];
         return () => cleanups.forEach((cleanup) => cleanup());
       },
     }),
@@ -457,17 +420,9 @@ const swatchGrid = definePrimitive({
 
 const SwatchParts = createParts(swatchGrid, { root: "div", swatch: "div" });
 
-function SwatchCells({
-  order,
-  flip,
-}: {
-  order: string[];
-  flip: () => HTMLDivElement | null;
-}) {
+function SwatchCells({ order, flip }: { order: string[]; flip: () => HTMLDivElement | null }) {
   useFlip(flip);
-  return order.map((key) => (
-    <SwatchParts.Swatch key={key} value={key} class="mo-swatch" />
-  ));
+  return order.map((key) => <SwatchParts.Swatch key={key} value={key} class="mo-swatch" />);
 }
 
 function SwatchGrid() {
@@ -549,17 +504,12 @@ const board = definePrimitive({
         tabindex: "0",
         "aria-roledescription": "draggable card",
         "data-flip": part.key,
-        "data-moving": part.api.transfer.moving(state, part.key)
-          ? ""
-          : undefined,
-        "data-dragging": part.api.transfer.dragging(state, part.key)
-          ? ""
-          : undefined,
+        "data-moving": part.api.transfer.moving(state, part.key) ? "" : undefined,
+        "data-dragging": part.api.transfer.dragging(state, part.key) ? "" : undefined,
       }),
       on: {
         keydown: (event, { api, key }) => void api.transfer.keydown(event, key),
-        pointerdown: (event, { api, key }) =>
-          api.transfer.pointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.transfer.pointerdown(event, key),
       },
       bind: (el, part) => part.api.transfer.bindItem(el, part.key),
     }),
@@ -589,12 +539,7 @@ function BoardColumns({
       <BoardParts.Column value={list} class="mo-col-list">
         {(lists[list] ?? []).map((key) => (
           <BoardParts.Card key={key} value={key} class="mo-card">
-            <DotsSixVerticalIcon
-              class="mo-grip"
-              size={14}
-              weight="bold"
-              aria-hidden
-            />
+            <DotsSixVerticalIcon class="mo-grip" size={14} weight="bold" aria-hidden />
             <span class="mo-card-title">{CARDS[key].title}</span>
             <span class="mo-card-tag">{CARDS[key].tag}</span>
           </BoardParts.Card>
@@ -688,10 +633,7 @@ const outline = definePrimitive({
         pointerdown: (event, { api, key }) => api.tree.pointerdown(event, key),
       },
       bind: (el, part) => {
-        const cleanups = [
-          part.api.roving.bind(el, part),
-          part.api.tree.bind(el, part.key),
-        ];
+        const cleanups = [part.api.roving.bind(el, part), part.api.tree.bind(el, part.key)];
         return () => cleanups.forEach((cleanup) => cleanup());
       },
     }),
@@ -713,12 +655,7 @@ function OutlineRows({
     const RowIcon = parent ? FolderSimpleIcon : RectangleIcon;
     return (
       <OutlineParts.Row key={key} value={key} class="mo-node-row">
-        <DotsSixVerticalIcon
-          class="mo-grip"
-          size={14}
-          weight="bold"
-          aria-hidden
-        />
+        <DotsSixVerticalIcon class="mo-grip" size={14} weight="bold" aria-hidden />
         <RowIcon class="mo-node-icon" size={14} weight="fill" aria-hidden />
         <span>{OUTLINE[key]}</span>
       </OutlineParts.Row>
@@ -746,20 +683,15 @@ const LABELS = ["Urgent", "Research", "Copy"];
 function TagDrop() {
   const tags = atom<string[]>(["Web"]);
   let cardEl: HTMLDivElement | null = null;
-  const stop = atom.lazy(
-    () => ({ fn: undefined as (() => void) | undefined }),
-    {
-      snapshot: false,
-    }
-  );
+  const stop = atom.lazy(() => ({ fn: undefined as (() => void) | undefined }), {
+    snapshot: false,
+  });
   watch.once(() => () => {
     stop().fn?.();
   });
 
   const add = (tag: string) =>
-    tags.update((current) =>
-      current.includes(tag) ? current : [...current, tag]
-    );
+    tags.update((current) => (current.includes(tag) ? current : [...current, tag]));
 
   const down = (event: ButtonPointer, tag: string) => {
     if (event.button !== 0 || tags().includes(tag)) {
@@ -786,12 +718,7 @@ function TagDrop() {
       onMove: ({ x, y }) => {
         preview?.move(x, y);
         const rect = cardEl?.getBoundingClientRect();
-        over =
-          !!rect &&
-          x >= rect.left &&
-          x <= rect.right &&
-          y >= rect.top &&
-          y <= rect.bottom;
+        over = !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
         cardEl?.toggleAttribute("data-over", over);
         preview?.el.toggleAttribute("data-over", over);
       },
@@ -848,9 +775,7 @@ function TagDrop() {
               <button
                 type="button"
                 aria-label={`Remove ${tag}`}
-                onclick={() =>
-                  tags.update((current) => current.filter((t) => t !== tag))
-                }
+                onclick={() => tags.update((current) => current.filter((t) => t !== tag))}
               >
                 <XIcon size={14} weight="bold" />
               </button>
@@ -872,12 +797,9 @@ const DAYS = Array.from({ length: 14 }, (_, i) => {
 function DropOnDate() {
   const day = atom<string | null>(null);
   let listEl: HTMLDivElement | null = null;
-  const stop = atom.lazy(
-    () => ({ fn: undefined as (() => void) | undefined }),
-    {
-      snapshot: false,
-    }
-  );
+  const stop = atom.lazy(() => ({ fn: undefined as (() => void) | undefined }), {
+    snapshot: false,
+  });
   watch.once(() => () => {
     stop().fn?.();
   });
@@ -891,9 +813,7 @@ function DropOnDate() {
     let target: string | null = null;
     let last = { x: event.clientX, y: event.clientY };
     const find = () => {
-      const hit = document
-        .elementFromPoint(last.x, last.y)
-        ?.closest<HTMLElement>("[data-day]");
+      const hit = document.elementFromPoint(last.x, last.y)?.closest<HTMLElement>("[data-day]");
       const next = hit && listEl?.contains(hit) ? hit.dataset.day! : null;
       if (next === target) {
         return;
@@ -1043,8 +963,7 @@ const stickies = definePrimitive({
         role: "button",
         tabindex: "0",
         "aria-roledescription": "movable note",
-        "aria-keyshortcuts":
-          "Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight",
+        "aria-keyshortcuts": "Alt+ArrowUp Alt+ArrowDown Alt+ArrowLeft Alt+ArrowRight",
         style: css({
           left: `${state.positions[key].x}px`,
           top: `${state.positions[key].y}px`,
@@ -1056,8 +975,7 @@ const stickies = definePrimitive({
       })),
       on: {
         keydown: (event, { api, key }) => void api.move.keydown(event, key),
-        pointerdown: (event, { el, api, key }) =>
-          api.move.pointerdown(event, key, el!),
+        pointerdown: (event, { el, api, key }) => api.move.pointerdown(event, key, el!),
       },
     }),
   }),
@@ -1070,12 +988,7 @@ function Stickies() {
     <div class="mo-fill">
       <StickyParts.Root class="mo-board-surface">
         {Object.entries(NOTES).map(([key, text]) => (
-          <StickyParts.Note
-            key={key}
-            value={key}
-            class="mo-sticky"
-            data-note={key}
-          >
+          <StickyParts.Note key={key} value={key} class="mo-sticky" data-note={key}>
             {text}
           </StickyParts.Note>
         ))}
@@ -1100,10 +1013,7 @@ const HANDLES: Record<Exclude<ResizeHandle, "move">, string> = {
 const artboard = definePrimitive({
   name: "mo-artboard",
   state: () => ({
-    boxes: { frame: { x: 40, y: 34, width: 176, height: 108 } } as Record<
-      string,
-      ResizeBox
-    >,
+    boxes: { frame: { x: 40, y: 34, width: 176, height: 108 } } as Record<string, ResizeBox>,
     draft: null as ResizeDraft | null,
     size: { w: 260, h: 180 },
   }),
@@ -1225,7 +1135,7 @@ const swipeList = definePrimitive({
       change(
         "rows",
         context.store.get().rows.filter((row) => row !== key),
-        { reason: "item-press" }
+        { reason: "item-press" },
       );
       context.store.set({ open: null });
     };
@@ -1241,8 +1151,7 @@ const swipeList = definePrimitive({
     return {
       swipe,
       remove,
-      restore: () =>
-        change("rows", Object.keys(INBOX), { reason: "item-press" }),
+      restore: () => change("rows", Object.keys(INBOX), { reason: "item-press" }),
     };
   },
   slots: (slot) => ({
@@ -1258,8 +1167,7 @@ const swipeList = definePrimitive({
         "aria-label": INBOX[key]?.title,
       }),
       on: {
-        pointerdown: (event, { el, api, key }) =>
-          api.swipe.pointerdown(event, key, el!),
+        pointerdown: (event, { el, api, key }) => api.swipe.pointerdown(event, key, el!),
         keydown: (event, { api, key }) => void api.swipe.keydown(event, key),
       },
       bind: (el, part) => part.api.swipe.bindRow(el, part.key),
@@ -1311,19 +1219,11 @@ function SwipeRows() {
           rows.map((key) => (
             <SwipeParts.Row key={key} value={key} class="mo-swipe-row">
               <SwipeParts.Actions value={key} class="mo-swipe-actions">
-                <SwipeParts.Archive
-                  value={key}
-                  class="mo-swipe-btn"
-                  data-kind="archive"
-                >
+                <SwipeParts.Archive value={key} class="mo-swipe-btn" data-kind="archive">
                   <ArchiveIcon size={16} weight="fill" aria-hidden />
                   Archive
                 </SwipeParts.Archive>
-                <SwipeParts.Remove
-                  value={key}
-                  class="mo-swipe-btn"
-                  data-kind="delete"
-                >
+                <SwipeParts.Remove value={key} class="mo-swipe-btn" data-kind="delete">
                   <TrashIcon size={16} weight="fill" aria-hidden />
                   Delete
                 </SwipeParts.Remove>
@@ -1333,12 +1233,7 @@ function SwipeRows() {
                   <span class="mo-swipe-title">{INBOX[key].title}</span>
                   <span class="mo-swipe-meta">{INBOX[key].meta}</span>
                 </span>
-                <CaretLeftIcon
-                  class="mo-swipe-cue"
-                  size={16}
-                  weight="bold"
-                  aria-hidden
-                />
+                <CaretLeftIcon class="mo-swipe-cue" size={16} weight="bold" aria-hidden />
               </SwipeParts.Content>
             </SwipeParts.Row>
           ))
@@ -1365,7 +1260,7 @@ function hsvToHex(h: number, s: number, v: number) {
     .map((c) =>
       Math.round(c * 255)
         .toString(16)
-        .padStart(2, "0")
+        .padStart(2, "0"),
     )
     .join("")}`.toUpperCase();
 }
@@ -1377,8 +1272,7 @@ const colorPad = definePrimitive({
     const change = createChange(context);
     const area = createArea(context, {
       value: (state) => ({ x: state.color.s, y: state.color.v }),
-      set: (value, details) =>
-        change("color", { s: value.x, v: value.y }, details),
+      set: (value, details) => change("color", { s: value.x, v: value.y }, details),
       x: () => ({ min: 0, max: 100, step: 1, label: "Saturation" }),
       y: () => ({ min: 0, max: 100, step: 1, label: "Brightness" }),
       valueText: ({ x, y }) => `${x}% saturation, ${y}% brightness`,
@@ -1498,8 +1392,7 @@ const timeline = definePrimitive({
       overlap: false,
       tracks: () => Object.keys(ROOMS),
       create: (span) => ({ ...span, id: `hold-${++made}`, title: "Hold" }),
-      label: (b) =>
-        `${b.title}, ${ROOMS[b.track]} ${clock(b.start)} to ${clock(b.end)}`,
+      label: (b) => `${b.title}, ${ROOMS[b.track]} ${clock(b.start)} to ${clock(b.end)}`,
       createAutoScroll: false,
     });
     const freeSlot = (bookings: Booking[]) => {
@@ -1520,11 +1413,9 @@ const timeline = definePrimitive({
         const { bookings } = context.store.get();
         const slot = freeSlot(bookings);
         if (slot) {
-          change(
-            "bookings",
-            [...bookings, { ...slot, id: `hold-${++made}`, title: "Hold" }],
-            { reason: "imperative" }
-          );
+          change("bookings", [...bookings, { ...slot, id: `hold-${++made}`, title: "Hold" }], {
+            reason: "imperative",
+          });
         }
       },
     };
@@ -1568,8 +1459,7 @@ const timeline = definePrimitive({
         };
       },
       on: {
-        pointerdown: (event, { api, key }) =>
-          api.spans.spanPointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.spans.spanPointerdown(event, key),
         keydown: (event, { api, key }) => void api.spans.keydown(event, key),
       },
       bind: (el, part) => part.api.spans.bindSpan(el, part.key),
@@ -1592,20 +1482,14 @@ const TimelineParts = createParts(timeline, {
 });
 
 function Timeline() {
-  const hours = Array.from(
-    { length: (CLOSE - OPEN) / 60 + 1 },
-    (_, i) => 9 + i
-  );
+  const hours = Array.from({ length: (CLOSE - OPEN) / 60 + 1 }, (_, i) => 9 + i);
   return (
     <TimelineParts.Root class="mo-timeline">
       {({ spans, free }) => (
         <>
           <div class="mo-tl-hours" aria-hidden>
             {hours.map((hour, i) => (
-              <span
-                key={hour}
-                style={{ left: `${(i / (hours.length - 1)) * 100}%` }}
-              >
+              <span key={hour} style={{ left: `${(i / (hours.length - 1)) * 100}%` }}>
                 {hour}
               </span>
             ))}
@@ -1632,9 +1516,7 @@ function Timeline() {
             </div>
           ))}
           <div class="mo-tl-foot">
-            <span class="mo-tl-free">
-              {free ? `Next free hour: ${free}` : "Fully booked"}
-            </span>
+            <span class="mo-tl-free">{free ? `Next free hour: ${free}` : "Fully booked"}</span>
             <TimelineParts.Add class="b-btn" data-size="sm">
               <PlusIcon size={14} weight="bold" aria-hidden />
               Add hold
@@ -1750,8 +1632,7 @@ const dayPlan = definePrimitive({
         };
       },
       on: {
-        pointerdown: (event, { api, key }) =>
-          api.spans.spanPointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.spans.spanPointerdown(event, key),
         keydown: (event, { api, key }) => void api.spans.keydown(event, key),
       },
       bind: (el, part) => part.api.spans.bindSpan(el, part.key),
@@ -1766,10 +1647,7 @@ const DayParts = createParts(dayPlan, {
 });
 
 function DayCalendar() {
-  const hours = Array.from(
-    { length: (DAY_END - DAY_START) / 60 },
-    (_, i) => 8 + i
-  );
+  const hours = Array.from({ length: (DAY_END - DAY_START) / 60 }, (_, i) => 8 + i);
   return (
     <DayParts.Root class="mo-day-cal">
       {({ plans }) => (
@@ -1859,10 +1737,7 @@ const themePicker = definePrimitive({
       }),
       on: {
         focusout: (event, { el, api }) => {
-          if (
-            api.preview.dragging() ||
-            el?.contains(event.relatedTarget as Node)
-          ) {
+          if (api.preview.dragging() || el?.contains(event.relatedTarget as Node)) {
             return;
           }
           api.preview.clear({ reason: "focus-out", event });
@@ -1885,8 +1760,7 @@ const themePicker = definePrimitive({
       on: {
         pointerenter: (event, { api, key }) =>
           void api.preview.show(key, { reason: "item-hover", event }),
-        pointerleave: (event, { api }) =>
-          void api.preview.clear({ reason: "item-hover", event }),
+        pointerleave: (event, { api }) => void api.preview.clear({ reason: "item-hover", event }),
         click: (event, { api, key }) => void api.preview.choose(key, { event }),
         keydown: (event, { el, api, key }) => {
           if (api.preview.keydown(event, key) || !el) {
@@ -1923,17 +1797,11 @@ function ThemePreview() {
           </div>
           <ThemeParts.Group class="mo-theme-swatches">
             {Object.keys(THEMES).map((key) => (
-              <ThemeParts.Swatch
-                key={key}
-                value={key}
-                class="mo-theme-swatch"
-              />
+              <ThemeParts.Swatch key={key} value={key} class="mo-theme-swatch" />
             ))}
           </ThemeParts.Group>
           <p class="mo-theme-status" aria-live="polite">
-            {previewing
-              ? `Trying ${themeName(shown)}`
-              : `${themeName(shown)}, saved`}
+            {previewing ? `Trying ${themeName(shown)}` : `${themeName(shown)}, saved`}
           </p>
         </>
       )}
@@ -2040,9 +1908,7 @@ function PinLasso() {
             ))}
             <PinParts.Rect class="mo-lasso" />
             <p class="mo-map-status" aria-live="polite">
-              {count
-                ? `${count} ${count === 1 ? "pin" : "pins"} selected`
-                : "Drag across the map"}
+              {count ? `${count} ${count === 1 ? "pin" : "pins"} selected` : "Drag across the map"}
             </p>
           </>
         )}
@@ -2090,15 +1956,10 @@ const portPoint = (port: string, at: Record<string, MovePoint>) => {
   return { x: p.x + (side === "out" ? NODE.w : 0), y: p.y + NODE.h / 2 };
 };
 /** Positions with the drag offset applied to the nodes being moved. */
-const placed = (
-  positions: Record<string, MovePoint>,
-  moving: MoveDraft | null
-) => {
+const placed = (positions: Record<string, MovePoint>, moving: MoveDraft | null) => {
   const at: Record<string, MovePoint> = {};
   for (const [key, p] of Object.entries(positions)) {
-    at[key] = moving?.keys.includes(key)
-      ? { x: p.x + moving.dx, y: p.y + moving.dy }
-      : p;
+    at[key] = moving?.keys.includes(key) ? { x: p.x + moving.dx, y: p.y + moving.dy } : p;
   }
   return at;
 };
@@ -2147,17 +2008,13 @@ const flow = definePrimitive({
       slot: "port",
       draft: "connecting",
       canConnect: (from, to) =>
-        from.endsWith(":out") &&
-        to.endsWith(":in") &&
-        from.split(":")[0] !== to.split(":")[0],
+        from.endsWith(":out") && to.endsWith(":in") && from.split(":")[0] !== to.split(":")[0],
       point: (x, y) => viewport.toCanvas(x, y),
       label: (key) =>
         `${NODES[key.split(":")[0]]?.title} ${key.endsWith(":out") ? "output" : "input"}`,
       connect: (from, to, details) => {
         const { edges } = context.store.get();
-        const exists = edges.some(
-          (edge) => edge.from === from && edge.to === to
-        );
+        const exists = edges.some((edge) => edge.from === from && edge.to === to);
         const next = exists
           ? edges.filter((edge) => edge.from !== from || edge.to !== to)
           : [...edges, { from, to }];
@@ -2174,7 +2031,7 @@ const flow = definePrimitive({
           right: Math.max(...all.map((p) => p.x)) + NODE.w,
           bottom: Math.max(...all.map((p) => p.y)) + NODE.h,
         },
-        { padding: 28, maxZoom: 1 }
+        { padding: 28, maxZoom: 1 },
       );
       // On a phone, keep nodes readable and let the canvas pan instead.
       if (viewport.get().zoom < 0.7) {
@@ -2229,8 +2086,7 @@ const flow = definePrimitive({
         const x = p.x + (drag ? state.moving!.dx : 0);
         const y = p.y + (drag ? state.moving!.dy : 0);
         const links = state.edges.filter(
-          (edge) =>
-            edge.from.startsWith(`${key}:`) || edge.to.startsWith(`${key}:`)
+          (edge) => edge.from.startsWith(`${key}:`) || edge.to.startsWith(`${key}:`),
         ).length;
         return {
           tabindex: "0",
@@ -2260,10 +2116,7 @@ const flow = definePrimitive({
           if (api.connect.active()) {
             return void api.connect.keydown(event);
           }
-          if (
-            event.key.toLowerCase() === "c" &&
-            NODES[key].ports.includes("out")
-          ) {
+          if (event.key.toLowerCase() === "c" && NODES[key].ports.includes("out")) {
             event.preventDefault();
             api.connect.start(`${key}:out`);
             return;
@@ -2298,12 +2151,7 @@ const flow = definePrimitive({
       props: { value: "string" },
       attrs: (_state, { key }) => ({
         type: "button",
-        "aria-label":
-          key === "in"
-            ? "Zoom in"
-            : key === "out"
-              ? "Zoom out"
-              : "Fit to screen",
+        "aria-label": key === "in" ? "Zoom in" : key === "out" ? "Zoom out" : "Fit to screen",
       }),
       press: ({ api, key }) => {
         if (key === "in") {
@@ -2344,10 +2192,7 @@ function FlowCanvas() {
                     {edges.map((edge) => (
                       <path
                         key={`${edge.from}-${edge.to}`}
-                        d={curve(
-                          portPoint(edge.from, at),
-                          portPoint(edge.to, at)
-                        )}
+                        d={curve(portPoint(edge.from, at), portPoint(edge.to, at))}
                       />
                     ))}
                     {connecting && (
@@ -2357,7 +2202,7 @@ function FlowCanvas() {
                           portPoint(connecting.from, at),
                           connecting.to
                             ? portPoint(connecting.to, at)
-                            : { x: connecting.x, y: connecting.y }
+                            : { x: connecting.x, y: connecting.y },
                         )}
                       />
                     )}
@@ -2372,18 +2217,12 @@ function FlowCanvas() {
                         <span class="mo-flow-kind">{node.kind}</span>
                       </span>
                       {node.ports.map((side) => (
-                        <FlowParts.Port
-                          key={side}
-                          value={`${key}:${side}`}
-                          class="mo-port"
-                        />
+                        <FlowParts.Port key={side} value={`${key}:${side}`} class="mo-port" />
                       ))}
                     </FlowParts.Node>
                   ))}
                 </FlowParts.World>
-                <p class="mo-flow-hint">
-                  Drag from a port to connect · C on a node
-                </p>
+                <p class="mo-flow-hint">Drag from a port to connect · C on a node</p>
                 <div class="mo-flow-tools">
                   <FlowParts.Zoom value="out" class="mo-tool">
                     <MagnifyingGlassMinusIcon size={16} weight="bold" />
@@ -2423,7 +2262,7 @@ function ThrowCard() {
       cancel: () => {},
       stop: undefined as (() => void) | undefined,
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   watch.once(() => () => {
     const r = refs();
@@ -2472,7 +2311,7 @@ function ThrowCard() {
         r.pos = { x: 0, y: 0 };
         deck.update((current) => [...current.slice(1), current[0]]);
       },
-      { response: 0.42, damping: 1, tolerance: 12 }
+      { response: 0.42, damping: 1, tolerance: 12 },
     );
   };
 
@@ -2590,7 +2429,7 @@ function PullToRefresh() {
       timer: 0,
       fresh: 0,
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   watch.once(() => () => {
     const r = refs();
@@ -2621,7 +2460,7 @@ function PullToRefresh() {
       {
         response: 0.35,
         damping: 0.9,
-      }
+      },
     );
   };
   const refresh = () => {
@@ -2633,7 +2472,7 @@ function PullToRefresh() {
       const next = FRESH[r.fresh % FRESH.length];
       r.fresh += 1;
       rows.update((current) =>
-        [next, ...current.filter((row) => row.name !== next.name)].slice(0, 3)
+        [next, ...current.filter((row) => row.name !== next.name)].slice(0, 3),
       );
       updated.set("Updated just now");
       phase.set("idle");
@@ -2748,7 +2587,7 @@ function RadialMenu() {
       rootEl: null as HTMLDivElement | null,
       stop: undefined as (() => void) | undefined,
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   watch.once(() => () => {
     refs().stop?.();
@@ -2917,11 +2756,7 @@ function SplitPanes() {
       <ResizableHandle aria-label="Resize layers" class="mo-split-handle">
         <span class="mo-split-grip" />
       </ResizableHandle>
-      <ResizablePanel
-        defaultSize={30}
-        minSize={20}
-        class="mo-split-panel mo-split-canvas"
-      >
+      <ResizablePanel defaultSize={30} minSize={20} class="mo-split-panel mo-split-canvas">
         <span class="mo-split-board" />
       </ResizablePanel>
       <ResizableHandle aria-label="Resize inspector" class="mo-split-handle">

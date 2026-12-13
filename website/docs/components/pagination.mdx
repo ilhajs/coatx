@@ -14,26 +14,13 @@ import {
   PaginationLink,
   PaginationList,
 } from "@ilha/ui-sdk/pagination";
-import {
-  pagination,
-  paginationContent,
-  paginationItem,
-  paginationLink,
-} from "coatx/pagination";
+import { pagination, paginationContent, paginationItem, paginationLink } from "coatx/pagination";
 
 export const Pages = () => (
-  <Pagination
-    aria-label="Pages"
-    pageCount={5}
-    defaultPage={1}
-    class={pagination()}
-  >
+  <Pagination aria-label="Pages" pageCount={5} defaultPage={1} class={pagination()}>
     <PaginationList class={paginationContent()}>
       <PaginationItem class={paginationItem()}>
-        <PaginationLink
-          page={1}
-          class={(s) => paginationLink({ active: s.current })}
-        />
+        <PaginationLink page={1} class={(s) => paginationLink({ active: s.current })} />
       </PaginationItem>
     </PaginationList>
   </Pagination>

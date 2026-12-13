@@ -1,9 +1,5 @@
 import { Button } from "@ilha/ui-sdk/button";
-import {
-  Checkbox,
-  CheckboxGroup,
-  CheckboxIndicator,
-} from "@ilha/ui-sdk/checkbox";
+import { Checkbox, CheckboxGroup, CheckboxIndicator } from "@ilha/ui-sdk/checkbox";
 import {
   Combobox,
   ComboboxChip,
@@ -20,12 +16,7 @@ import {
   ComboboxValue,
   createComboboxController,
 } from "@ilha/ui-sdk/combobox";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@ilha/ui-sdk/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@ilha/ui-sdk/field";
 import {
   FileInput,
   FileInputDropzone,
@@ -43,12 +34,7 @@ import {
   NumberInputGroup,
   NumberInputIncrement,
 } from "@ilha/ui-sdk/number-input";
-import {
-  OTPInput,
-  OTPInputGroup,
-  OTPInputSeparator,
-  OTPInputSlot,
-} from "@ilha/ui-sdk/otp-input";
+import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from "@ilha/ui-sdk/otp-input";
 import {
   PasswordInput,
   PasswordInputControl,
@@ -122,14 +108,10 @@ import {
 } from "../icons";
 import type { Tile } from "../types";
 
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /** A press handler for a submit Button: pending only when the form is valid, so invalid forms still show their errors. */
-const submitWhenValid = (
-  event: { currentTarget: EventTarget },
-  work: () => Promise<void>
-) => {
+const submitWhenValid = (event: { currentTarget: EventTarget }, work: () => Promise<void>) => {
   const form = (event.currentTarget as HTMLElement).closest("form");
   if (form && !form.checkValidity()) {
     return;
@@ -138,9 +120,7 @@ const submitWhenValid = (
 };
 
 function Spinner({ size = 16 }: { size?: number }) {
-  return (
-    <CircleNotchIcon class="fm-spin" size={size} weight="bold" aria-hidden />
-  );
+  return <CircleNotchIcon class="fm-spin" size={size} weight="bold" aria-hidden />;
 }
 
 /* 1. Checkout card form */
@@ -175,12 +155,7 @@ function Checkout() {
             Required
           </FieldError>
         </div>
-        <Input
-          class="b-input fm-input"
-          autocomplete="cc-name"
-          placeholder="Maya Okafor"
-          required
-        />
+        <Input class="b-input fm-input" autocomplete="cc-name" placeholder="Maya Okafor" required />
       </Field>
 
       <Field name="card" class="fm-field">
@@ -258,11 +233,7 @@ function Checkout() {
             </SelectTrigger>
             <SelectContent class="b-pop fm-pop" sideOffset={6}>
               {countries.map((country) => (
-                <SelectItem
-                  key={country.value}
-                  value={country.value}
-                  class="b-item fm-option"
-                >
+                <SelectItem key={country.value} value={country.value} class="b-item fm-option">
                   {country.label}
                   <SelectItemIndicator class="fm-option-check">
                     <CheckIcon size={14} weight="bold" />
@@ -384,12 +355,7 @@ function AirportField({
           <ComboboxInput class="fm-ap-input" placeholder="City or airport" />
         </div>
       </div>
-      <ComboboxContent
-        anchor={box()}
-        sideOffset={6}
-        align="start"
-        class="b-pop fm-ap-pop"
-      >
+      <ComboboxContent anchor={box()} sideOffset={6} align="start" class="b-pop fm-ap-pop">
         <ComboboxEmpty class="fm-empty">No airports match.</ComboboxEmpty>
         <ComboboxList class="fm-list">
           {airports.map((airport) => (
@@ -499,17 +465,11 @@ function FlightSearch() {
             await wait(1000);
             const seed = [...origin, ...destination].reduce(
               (sum, char) => sum + char.charCodeAt(0),
-              0
+              0,
             );
             const way =
-              trip() === "oneway"
-                ? "one-way"
-                : trip() === "multi"
-                  ? "multi-city"
-                  : "round-trip";
-            result.set(
-              `${(seed % 40) + 14} ${way} fares from $${300 + ((seed * 7) % 520)}`
-            );
+              trip() === "oneway" ? "one-way" : trip() === "multi" ? "multi-city" : "round-trip";
+            result.set(`${(seed % 40) + 14} ${way} fares from $${300 + ((seed * 7) % 520)}`);
           }}
         >
           {(state) =>
@@ -519,8 +479,7 @@ function FlightSearch() {
               </>
             ) : (
               <>
-                <MagnifyingGlassIcon size={16} weight="bold" aria-hidden />{" "}
-                Search
+                <MagnifyingGlassIcon size={16} weight="bold" aria-hidden /> Search
               </>
             )
           }
@@ -539,18 +498,14 @@ const seatRows = Array.from({ length: 14 }, (_, index) => index + 11);
 const seatLetters = ["A", "B", "C", "D", "E", "F"];
 const takenSeats = new Set(
   "11A 11B 12C 12D 13B 13F 14A 14B 15E 16F 17C 17D 17E 18A 18F 19B 19F 20A 20C 21D 21E 22A 22F 23B 23C 24D 24E".split(
-    " "
-  )
+    " ",
+  ),
 );
 const legroomRows = new Set([11, 16]);
 const seatInfo = (id: string) => {
   const row = Number(id.slice(0, -1));
   const letter = id.slice(-1);
-  const kind = "AF".includes(letter)
-    ? "Window"
-    : "CD".includes(letter)
-      ? "Aisle"
-      : "Middle";
+  const kind = "AF".includes(letter) ? "Window" : "CD".includes(letter) ? "Aisle" : "Middle";
   const price = legroomRows.has(row) ? 46 : kind === "Middle" ? 18 : 24;
   return { kind, price, legroom: legroomRows.has(row) };
 };
@@ -612,16 +567,14 @@ function SeatMap() {
                   }}
                 />
               );
-            })
+            }),
           )}
         </ToggleGroup>
       </div>
       <div class="fm-seat-panel">
         <p class="fm-seat-id">{chosen ?? "—"}</p>
         <p class="fm-seat-kind">
-          {info
-            ? `${info.kind}${info.legroom ? " · extra legroom" : ""}`
-            : "Pick an open seat"}
+          {info ? `${info.kind}${info.legroom ? " · extra legroom" : ""}` : "Pick an open seat"}
         </p>
         <p class="fm-seat-price">{info ? `$${info.price}` : ""}</p>
         <Button
@@ -770,8 +723,7 @@ function Alerts() {
             </>
           ) : saved() ? (
             <>
-              <CheckIcon size={14} weight="bold" aria-hidden /> Preferences
-              saved
+              <CheckIcon size={14} weight="bold" aria-hidden /> Preferences saved
             </>
           ) : (
             "Save preferences"
@@ -824,11 +776,8 @@ function Verify() {
         onValueCommit={() => {
           status.set("checking");
           setTimeout(
-            () =>
-              status.update((current) =>
-                current === "checking" ? "ok" : current
-              ),
-            900
+            () => status.update((current) => (current === "checking" ? "ok" : current)),
+            900,
           );
         }}
       >
@@ -858,11 +807,7 @@ function Verify() {
             "Didn’t get it?"
           )}
         </p>
-        <Button
-          class="b-btn fm-otp-resend"
-          data-variant="ghost"
-          onclick={() => wait(900)}
-        >
+        <Button class="b-btn fm-otp-resend" data-variant="ghost" onclick={() => wait(900)}>
           {(state) =>
             state.pending ? (
               <>
@@ -890,9 +835,7 @@ const strengthWords = ["Too short", "Weak", "Fair", "Good", "Strong"];
 function NewPassword() {
   const password = atom("lagos2026");
   const passed = passwordRules.filter((rule) => rule.test(password())).length;
-  const score = password()
-    ? Math.min(4, passed + (password().length >= 12 ? 1 : 0))
-    : 0;
+  const score = password() ? Math.min(4, passed + (password().length >= 12 ? 1 : 0)) : 0;
   return (
     <Field name="new-password" class="fm-pw">
       <div class="fm-field-head">
@@ -973,9 +916,7 @@ function Nights() {
           </NumberInputDecrement>
           <span class="fm-nights-num">
             <NumberInputControl aria-label="Nights" class="fm-nights-input" />
-            <span class="fm-nights-unit">
-              {nights() === 1 ? "night" : "nights"}
-            </span>
+            <span class="fm-nights-unit">{nights() === 1 ? "night" : "nights"}</span>
           </span>
           <NumberInputIncrement aria-label="One more night" class="fm-round">
             <PlusIcon size={16} weight="bold" />
@@ -992,8 +933,7 @@ function Nights() {
 /* 9. Fare range: a two-thumb slider over a histogram */
 
 const fareBuckets = [
-  3, 6, 11, 18, 26, 31, 28, 34, 30, 24, 21, 17, 19, 14, 11, 9, 8, 6, 7, 5, 4, 3,
-  4, 2, 2, 1, 1, 1,
+  3, 6, 11, 18, 26, 31, 28, 34, 30, 24, 21, 17, 19, 14, 11, 9, 8, 6, 7, 5, 4, 3, 4, 2, 2, 1, 1, 1,
 ];
 const fareMin = 100;
 const fareStep = 50;
@@ -1004,10 +944,7 @@ function FareRange() {
     const price = fareMin + index * fareStep;
     return price >= range()[0] && price < range()[1];
   };
-  const shown = fareBuckets.reduce(
-    (sum, count, index) => sum + (inRange(index) ? count : 0),
-    0
-  );
+  const shown = fareBuckets.reduce((sum, count, index) => sum + (inRange(index) ? count : 0), 0);
   const total = fareBuckets.reduce((sum, count) => sum + count, 0);
   const peak = Math.max(...fareBuckets);
   return (
@@ -1043,16 +980,8 @@ function FareRange() {
         <SliderControl class="fm-fare-control">
           <SliderTrack class="fm-fare-track">
             <SliderIndicator class="fm-fare-fill" />
-            <SliderThumb
-              index={0}
-              aria-label="Lowest fare"
-              class="fm-fare-thumb"
-            />
-            <SliderThumb
-              index={1}
-              aria-label="Highest fare"
-              class="fm-fare-thumb"
-            />
+            <SliderThumb index={0} aria-label="Lowest fare" class="fm-fare-thumb" />
+            <SliderThumb index={1} aria-label="Highest fare" class="fm-fare-thumb" />
           </SliderTrack>
         </SliderControl>
       </Slider>
@@ -1073,10 +1002,7 @@ function Requests() {
     <Field name="requests" class="fm-req">
       <div class="fm-field-head">
         <FieldLabel class="b-label">Special requests</FieldLabel>
-        <FieldDescription
-          class="fm-req-count"
-          data-full={note().length >= 180 || undefined}
-        >
+        <FieldDescription class="fm-req-count" data-full={note().length >= 180 || undefined}>
           {note().length}/200
         </FieldDescription>
       </div>
@@ -1098,9 +1024,7 @@ function Requests() {
               class="fm-chip"
               disabled={added}
               onclick={() =>
-                note.update((current) =>
-                  `${current.trim()} ${chip}.`.trim().slice(0, 200)
-                )
+                note.update((current) => `${current.trim()} ${chip}.`.trim().slice(0, 200))
               }
             >
               {added ? (
@@ -1155,16 +1079,12 @@ function Passport() {
                 <IdentificationCardIcon size={16} weight="fill" aria-hidden />
               </span>
               <span class="fm-doc-hint">Drop a scan here</span>
-              <FileInputTrigger class="b-btn fm-doc-browse">
-                Browse
-              </FileInputTrigger>
+              <FileInputTrigger class="b-btn fm-doc-browse">Browse</FileInputTrigger>
             </FileInputDropzone>
           )
         }
       </FileInput>
-      <FieldDescription class="fm-doc-desc">
-        JPG, PNG or PDF, up to 10 MB.
-      </FieldDescription>
+      <FieldDescription class="fm-doc-desc">JPG, PNG or PDF, up to 10 MB.</FieldDescription>
     </Field>
   );
 }
@@ -1188,10 +1108,9 @@ function Amenities() {
   const value = atom<string[]>(["breakfast", "pool"]);
   const count = Math.round(
     amenities.reduce(
-      (total, item) =>
-        value().includes(item.value) ? total * item.share : total,
-      640
-    )
+      (total, item) => (value().includes(item.value) ? total * item.share : total),
+      640,
+    ),
   );
   return (
     <div class="fm-am">
@@ -1246,8 +1165,7 @@ function SaveHotel() {
         <div>
           <p class="fm-hotel-name">Casa Albergaria Dona Sofia</p>
           <p class="fm-hotel-place">
-            Porto, Ribeira · <StarIcon size={16} weight="fill" aria-hidden />{" "}
-            4.8
+            Porto, Ribeira · <StarIcon size={16} weight="fill" aria-hidden /> 4.8
           </p>
         </div>
         <Toggle
@@ -1377,11 +1295,7 @@ function Promo() {
                 if (code() === "WANDER15") {
                   applied.set(true);
                 } else {
-                  error.set(
-                    code() === "SPRING10"
-                      ? "Expired Apr 30"
-                      : "Not a valid code"
-                  );
+                  error.set(code() === "SPRING10" ? "Expired Apr 30" : "Not a valid code");
                 }
               })
             }
@@ -1393,8 +1307,7 @@ function Promo() {
       <p class="fm-promo-result" data-applied={applied() || undefined}>
         {applied() ? (
           <>
-            <CheckCircleIcon size={16} weight="fill" aria-hidden /> 15% off ·
-            −$63.30
+            <CheckCircleIcon size={16} weight="fill" aria-hidden /> 15% off · −$63.30
           </>
         ) : (
           <>
@@ -1420,11 +1333,7 @@ function AutoCheckIn() {
             : "You’ll check in yourself at the desk."}
         </FieldDescription>
       </div>
-      <Switch
-        checked={on()}
-        onCheckedChange={(next) => on.set(next)}
-        class="fm-big-switch"
-      >
+      <Switch checked={on()} onCheckedChange={(next) => on.set(next)} class="fm-big-switch">
         <SwitchThumb class="fm-big-thumb">
           {on() ? (
             <CheckIcon size={16} weight="bold" aria-hidden />
@@ -1466,9 +1375,7 @@ function RoomType() {
         >
           <SelectTrigger class="b-input fm-trigger fm-room-trigger">
             <SelectValue class="fm-trigger-value" />
-            <span class="fm-room-price">
-              {chosen ? `$${chosen.price}` : ""}
-            </span>
+            <span class="fm-room-price">{chosen ? `$${chosen.price}` : ""}</span>
             <CaretDownIcon size={16} weight="bold" aria-hidden />
           </SelectTrigger>
           <SelectContent class="b-pop fm-pop fm-room-pop" sideOffset={6}>
@@ -1525,10 +1432,7 @@ function Bags() {
             <NumberInputDecrement aria-label="Remove a bag" class="fm-mini-btn">
               <MinusIcon size={16} weight="bold" />
             </NumberInputDecrement>
-            <NumberInputControl
-              aria-label="Checked bags"
-              class="fm-mini-input"
-            />
+            <NumberInputControl aria-label="Checked bags" class="fm-mini-input" />
             <NumberInputIncrement aria-label="Add a bag" class="fm-mini-btn">
               <PlusIcon size={16} weight="bold" />
             </NumberInputIncrement>
@@ -1580,11 +1484,7 @@ function PaymentMethod() {
     <form class="fm-pm" onsubmit={(event) => event.preventDefault()}>
       <Field name="method" class="fm-field">
         <FieldLabel class="b-label">Pay with</FieldLabel>
-        <RadioGroup
-          required
-          onValueChange={() => done.set(false)}
-          class="fm-pm-list"
-        >
+        <RadioGroup required onValueChange={() => done.set(false)} class="fm-pm-list">
           {methods.map(({ value, label, detail, icon: Icon }) => (
             <label key={value} class="fm-pm-row">
               <Icon size={14} weight="fill" aria-hidden />
@@ -1682,9 +1582,7 @@ function Airlines() {
           />
         </ComboboxChips>
         <ComboboxContent class="b-pop fm-pop" sideOffset={6}>
-          <ComboboxEmpty class="fm-empty">
-            No airline by that name.
-          </ComboboxEmpty>
+          <ComboboxEmpty class="fm-empty">No airline by that name.</ComboboxEmpty>
           <ComboboxList class="fm-list">
             {airlines.map((airline) => (
               <ComboboxItem

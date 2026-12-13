@@ -8,3 +8,4 @@ website/dist/
 website/node_modules/
 website/public/sink-fonts/
 .DS_Store
+.vite-hooks/_

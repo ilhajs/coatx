@@ -58,8 +58,7 @@ import type { Tile } from "../types";
 /* Shared helpers */
 
 const reduced = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A shortcut's label comes wrapped in direction isolates; keycaps want the bare glyphs. */
 const keycaps = (label: string) => {
@@ -176,8 +175,7 @@ const notes = definePrimitive({
         value: state.text,
       }),
       on: {
-        input: (event, { api }) =>
-          api.type((event.target as HTMLTextAreaElement).value),
+        input: (event, { api }) => api.type((event.target as HTMLTextAreaElement).value),
         keydown: (event, { api }) => api.keydown(event),
         pointerup: (_event, { api }) => api.seal(),
       },
@@ -243,12 +241,7 @@ function NoteHistory() {
             </NotesParts.Redo>
             <span class="st-notes-trail" aria-hidden="true">
               {Array.from({ length: back + 1 + ahead }, (_, index) => (
-                <i
-                  key={index}
-                  data-at={
-                    index < back ? "past" : index === back ? "now" : "ahead"
-                  }
-                />
+                <i key={index} data-at={index < back ? "past" : index === back ? "now" : "ahead"} />
               ))}
             </span>
           </footer>
@@ -265,7 +258,7 @@ type ConfirmOptions = {
   onConfirm?: () => void;
   onArmedChange?: (
     armed: boolean,
-    details: ChangeDetails<"press" | "timeout" | "escape-key">
+    details: ChangeDetails<"press" | "timeout" | "escape-key">,
   ) => void;
   timeout?: number;
 };
@@ -295,7 +288,7 @@ const confirmButton = definePrimitive({
         } else if (change("armed", true, { reason: "press", event })) {
           timer = setTimeout(
             () => change("armed", false, { reason: "timeout" }),
-            options().timeout ?? 3000
+            options().timeout ?? 3000,
           );
         }
       },
@@ -356,9 +349,7 @@ function EmptyTrash() {
           </span>
           <span class="st-trash-text">
             <span class="st-trash-name">Trash</span>
-            <span class="st-trash-meta">
-              {emptied() ? "Nothing in here" : "38 items · 1.2 GB"}
-            </span>
+            <span class="st-trash-meta">{emptied() ? "Nothing in here" : "38 items · 1.2 GB"}</span>
           </span>
         </div>
         <div class="st-trash-files" aria-hidden={emptied() || undefined}>
@@ -405,11 +396,7 @@ function EmptyTrash() {
                 <span class="st-confirm-label" aria-hidden={armed || undefined}>
                   Empty trash
                 </span>
-                <span
-                  class="st-confirm-label"
-                  data-second=""
-                  aria-hidden={!armed || undefined}
-                >
+                <span class="st-confirm-label" data-second="" aria-hidden={!armed || undefined}>
                   Press again to empty
                 </span>
               </span>
@@ -434,10 +421,7 @@ const createTimerController = () => createController<TimerController>();
 type TimerOptions = {
   controller?: TimerController;
   duration?: number;
-  onRunningChange?: (
-    running: boolean,
-    details: ChangeDetails<"imperative" | "timeout">
-  ) => void;
+  onRunningChange?: (running: boolean, details: ChangeDetails<"imperative" | "timeout">) => void;
 };
 
 const brewTimer = definePrimitive({
@@ -552,20 +536,14 @@ function BrewTimer() {
               <p class="st-timer-readout" data-done={done || undefined}>
                 <span class="st-timer-digits st-timer-ghost" aria-hidden="true">
                   {[..."88:88"].map((char, index) => (
-                    <span
-                      key={`ghost-${index}`}
-                      data-colon={char === ":" || undefined}
-                    >
+                    <span key={`ghost-${index}`} data-colon={char === ":" || undefined}>
                       {char}
                     </span>
                   ))}
                 </span>
                 <span class="st-timer-digits">
                   {[...readout].map((char, index) => (
-                    <span
-                      key={`digit-${index}`}
-                      data-colon={char === ":" || undefined}
-                    >
+                    <span key={`digit-${index}`} data-colon={char === ":" || undefined}>
                       {char}
                     </span>
                   ))}
@@ -573,10 +551,7 @@ function BrewTimer() {
               </p>
               <div class="st-timer-bar" aria-hidden="true">
                 {Array.from({ length: TIMER_CELLS }, (_, index) => (
-                  <i
-                    key={`cell-${index}`}
-                    data-lit={index < lit || undefined}
-                  />
+                  <i key={`cell-${index}`} data-lit={index < lit || undefined} />
                 ))}
               </div>
             </>
@@ -597,11 +572,7 @@ function BrewTimer() {
           )}
           {running() ? "Pause" : "Start"}
         </button>
-        <button
-          type="button"
-          class="b-btn st-timer-reset"
-          onclick={() => controller.reset()}
-        >
+        <button type="button" class="b-btn st-timer-reset" onclick={() => controller.reset()}>
           <ArrowCounterClockwiseIcon size={16} weight="bold" aria-hidden />
           Reset
         </button>
@@ -662,16 +633,13 @@ const EMOJI: [string, string, string][] = [
 ];
 const EMOJI_COLS = 7;
 
-const HIDDEN_EMOJI: [string, string, string][] = [
-  ["▲", "vercel", "triangle deploy ship"],
-];
+const HIDDEN_EMOJI: [string, string, string][] = [["▲", "vercel", "triangle deploy ship"]];
 
 const findsHidden = (query: string) => {
   const typed = query.trim().toLowerCase();
   return HIDDEN_EMOJI.filter(
     ([, name, keywords]) =>
-      typed.length >= 3 &&
-      `${name} ${keywords}`.split(" ").some((word) => word.startsWith(typed))
+      typed.length >= 3 && `${name} ${keywords}`.split(" ").some((word) => word.startsWith(typed)),
   );
 };
 
@@ -682,10 +650,7 @@ const rankEmoji = (query: string) => {
   return [...findsHidden(query), ...EMOJI]
     .map((entry) => ({
       entry,
-      score: Math.max(
-        fuzzyScore(entry[1], query),
-        fuzzyScore(entry[2], query) * 0.9
-      ),
+      score: Math.max(fuzzyScore(entry[1], query), fuzzyScore(entry[2], query) * 0.9),
     }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
@@ -761,10 +726,7 @@ const emojiPicker = definePrimitive({
     return api;
   },
   slots: (slot) => ({
-    root: slot<
-      object,
-      { query: string; preview: number | null; picked: string | null }
-    >({
+    root: slot<object, { query: string; preview: number | null; picked: string | null }>({
       state: (state) => ({
         query: state.query,
         preview: state.hovered ?? state.focused,
@@ -778,8 +740,7 @@ const emojiPicker = definePrimitive({
         autocomplete: "off",
       }),
       on: {
-        input: (event, { api }) =>
-          api.search((event.target as HTMLInputElement).value),
+        input: (event, { api }) => api.search((event.target as HTMLInputElement).value),
         keydown: (event, { api }) => api.searchKeydown(event),
       },
     }),
@@ -801,8 +762,7 @@ const emojiPicker = definePrimitive({
         keydown: (event, { api }) => api.cellKeydown(event),
         pointerenter: (_event, { api, props }) =>
           api.setHovered(props.row * EMOJI_COLS + props.col),
-        focus: (_event, { api, props }) =>
-          api.setFocused(props.row * EMOJI_COLS + props.col),
+        focus: (_event, { api, props }) => api.setFocused(props.row * EMOJI_COLS + props.col),
         blur: (_event, { api }) => api.setFocused(null),
       },
       bind: (el, { api, props }) => api.grid.bind(el, props),
@@ -822,15 +782,11 @@ function EmojiPicker() {
     <EmojiParts.Root class="st-emoji">
       {({ query, preview, picked }) => {
         const results = rankEmoji(query);
-        const rows = Array.from(
-          { length: Math.ceil(results.length / EMOJI_COLS) },
-          (_, row) =>
-            results.slice(row * EMOJI_COLS, row * EMOJI_COLS + EMOJI_COLS)
+        const rows = Array.from({ length: Math.ceil(results.length / EMOJI_COLS) }, (_, row) =>
+          results.slice(row * EMOJI_COLS, row * EMOJI_COLS + EMOJI_COLS),
         );
         const shown = preview !== null ? results[preview] : undefined;
-        const pickedName = [...EMOJI, ...HIDDEN_EMOJI].find(
-          (entry) => entry[0] === picked
-        )?.[1];
+        const pickedName = [...EMOJI, ...HIDDEN_EMOJI].find((entry) => entry[0] === picked)?.[1];
         return (
           <>
             <label class="st-emoji-search">
@@ -858,9 +814,7 @@ function EmojiPicker() {
                   ))}
                 </div>
               ))}
-              {results.length === 0 && (
-                <p class="st-emoji-none">No emoji for “{query}”</p>
-              )}
+              {results.length === 0 && <p class="st-emoji-none">No emoji for “{query}”</p>}
             </EmojiParts.Grid>
             <div class="st-emoji-foot" aria-live="off">
               {shown ? (
@@ -1029,11 +983,7 @@ const sightMap = definePrimitive({
       on: {
         wheel: (event, { el, api }) => {
           // Plain wheel scrolls the page past the tile until the map has focus.
-          if (
-            event.ctrlKey ||
-            event.metaKey ||
-            el?.contains(document.activeElement)
-          ) {
+          if (event.ctrlKey || event.metaKey || el?.contains(document.activeElement)) {
             api.viewport.wheel(event);
           }
         },
@@ -1042,8 +992,7 @@ const sightMap = definePrimitive({
             api.viewport.pointerdown(event);
           }
         },
-        keydown: (event, { el, api }) =>
-          api.keydown(event, event.target === el),
+        keydown: (event, { el, api }) => api.keydown(event, event.target === el),
       },
       bind: (el, { api }) => {
         let width = 0;
@@ -1086,8 +1035,7 @@ const sightMap = definePrimitive({
       props: { value: "string" },
       attrs: (state, { key }) => ({
         type: "button",
-        disabled:
-          key === "selection" && !state.selected.length ? "" : undefined,
+        disabled: key === "selection" && !state.selected.length ? "" : undefined,
       }),
       press: ({ api, key }) => api.act(key),
     }),
@@ -1120,7 +1068,7 @@ function MapArt() {
       aria-hidden="true"
     >
       {unsafe(
-        '<defs><pattern id="st-map-blocks" width="40" height="40" patternUnits="userSpaceOnUse" x="296" y="112"><rect x="3" y="3" width="34" height="34" rx="2" class="st-map-block"/></pattern></defs>'
+        '<defs><pattern id="st-map-blocks" width="40" height="40" patternUnits="userSpaceOnUse" x="296" y="112"><rect x="3" y="3" width="34" height="34" rx="2" class="st-map-block"/></pattern></defs>',
       )}
       <rect x={-850} y={-650} width={2600} height={2000} class="st-map-land" />
       <path
@@ -1135,42 +1083,21 @@ function MapArt() {
         class="st-map-hill"
         d="M1750 60C1100 100 840 160 846 300S800 460 842 560 860 760 1000 1350H1750Z"
       />
-      <rect
-        x={296}
-        y={112}
-        width={484}
-        height={540}
-        fill="url(#st-map-blocks)"
-      />
+      <rect x={296} y={112} width={484} height={540} fill="url(#st-map-blocks)" />
       <g class="st-map-avenues">
         <line x1={296} y1={352} x2={780} y2={352} />
         <line x1={516} y1={112} x2={516} y2={652} />
         <line x1={436} y1={112} x2={436} y2={652} />
         <line x1={296} y1={192} x2={780} y2={192} />
       </g>
-      <rect
-        class="st-map-park"
-        x={482}
-        y={150}
-        width={84}
-        height={104}
-        {...{ rx: 6 }}
-      />
-      <path
-        class="st-map-river"
-        d="M612 -650C600 120 628 210 616 320S640 520 628 1350"
-      />
+      <rect class="st-map-park" x={482} y={150} width={84} height={104} {...{ rx: 6 }} />
+      <path class="st-map-river" d="M612 -650C600 120 628 210 616 320S640 520 628 1350" />
       <path
         class="st-map-river"
         data-wide=""
         d="M-400 -100C0 100 90 230 150 380S220 560 300 1350"
       />
-      <text
-        class="st-map-label"
-        x={600}
-        y={560}
-        transform="rotate(-86 600 560)"
-      >
+      <text class="st-map-label" x={600} y={560} transform="rotate(-86 600 560)">
         Kamo River
       </text>
       <text class="st-map-label" x={10} y={430}>
@@ -1191,16 +1118,8 @@ function SightMap() {
           <MapParts.World class="st-map-world">
             <MapArt />
             {SIGHTS.map((sight) => (
-              <div
-                key={sight.key}
-                class="st-pin-anchor"
-                style={{ left: sight.x, top: sight.y }}
-              >
-                <MapParts.Sight
-                  value={sight.key}
-                  class="st-pin"
-                  data-kind={sight.kind}
-                >
+              <div key={sight.key} class="st-pin-anchor" style={{ left: sight.x, top: sight.y }}>
+                <MapParts.Sight value={sight.key} class="st-pin" data-kind={sight.kind}>
                   <span class="st-pin-dot" aria-hidden="true" />
                   <span class="st-pin-name">{sight.name}</span>
                 </MapParts.Sight>
@@ -1213,11 +1132,7 @@ function SightMap() {
             <span class="st-map-sub">{SIGHTS.length} sights</span>
           </div>
           <div class="st-map-tools" role="toolbar" aria-label="View">
-            <MapParts.Action
-              value="fit"
-              class="st-map-tool"
-              title="Fit all (Shift+1)"
-            >
+            <MapParts.Action value="fit" class="st-map-tool" title="Fit all (Shift+1)">
               <CornersOutIcon size={16} weight="bold" aria-hidden />
               Fit all
             </MapParts.Action>
@@ -1228,9 +1143,7 @@ function SightMap() {
             >
               <CrosshairSimpleIcon size={16} weight="bold" aria-hidden />
               Selection
-              {selected.length > 0 && (
-                <span class="st-map-badge">{selected.length}</span>
-              )}
+              {selected.length > 0 && <span class="st-map-badge">{selected.length}</span>}
             </MapParts.Action>
           </div>
           <p class="st-map-status">
@@ -1244,19 +1157,11 @@ function SightMap() {
             )}
           </p>
           <div class="st-map-zoom" role="group" aria-label="Zoom">
-            <MapParts.Action
-              value="out"
-              class="st-map-tool"
-              aria-label="Zoom out"
-            >
+            <MapParts.Action value="out" class="st-map-tool" aria-label="Zoom out">
               <MagnifyingGlassMinusIcon size={16} weight="bold" aria-hidden />
             </MapParts.Action>
             <MapParts.Zoom class="st-map-percent" />
-            <MapParts.Action
-              value="in"
-              class="st-map-tool"
-              aria-label="Zoom in"
-            >
+            <MapParts.Action value="in" class="st-map-tool" aria-label="Zoom in">
               <MagnifyingGlassPlusIcon size={16} weight="bold" aria-hidden />
             </MapParts.Action>
           </div>
@@ -1280,8 +1185,7 @@ const WEEK = [
 const W_START = 8 * 60;
 const W_END = 18 * 60;
 const HOUR_PX = 36;
-const dayLong = (key: string) =>
-  WEEK.find((day) => day.key === key)?.long ?? key;
+const dayLong = (key: string) => WEEK.find((day) => day.key === key)?.long ?? key;
 
 const weekPlan = definePrimitive({
   name: "st-week",
@@ -1370,18 +1274,14 @@ const weekPlan = definePrimitive({
       spans,
       hover(track: string | null, event?: PointerEvent) {
         const { hover, draft } = store.get();
-        const onSpan =
-          event && (event.target as Element).closest("[data-span-id]");
+        const onSpan = event && (event.target as Element).closest("[data-span-id]");
         if (!track || !event || onSpan || draft) {
           if (hover) {
             store.set({ hover: null });
           }
           return;
         }
-        const at = Math.min(
-          spans.valueAt(track, event.clientX, event.clientY),
-          W_END - 60
-        );
+        const at = Math.min(spans.valueAt(track, event.clientX, event.clientY), W_END - 60);
         if (hover?.track !== track || hover.at !== at) {
           store.set({ hover: { track, at } });
         }
@@ -1423,8 +1323,7 @@ const weekPlan = definePrimitive({
         }),
       }),
       on: {
-        pointerdown: (event, { api, key }) =>
-          api.spans.trackPointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.spans.trackPointerdown(event, key),
         pointermove: (event, { api, key }) => api.hover(key, event),
         pointerleave: (_event, { api }) => api.hover(null),
       },
@@ -1438,9 +1337,7 @@ const weekPlan = definePrimitive({
         if (!plan) {
           return {};
         }
-        const lanes = stackSpans(
-          all.filter((other) => other.track === plan.track)
-        );
+        const lanes = stackSpans(all.filter((other) => other.track === plan.track));
         return {
           ...api.spans.spanAttrs(state, key),
           tabindex: "0",
@@ -1452,8 +1349,7 @@ const weekPlan = definePrimitive({
         };
       },
       on: {
-        pointerdown: (event, { api, key }) =>
-          api.spans.spanPointerdown(event, key),
+        pointerdown: (event, { api, key }) => api.spans.spanPointerdown(event, key),
         keydown: (event, { api, key }) => void api.spans.keydown(event, key),
       },
       bind: (el, { api, key }) => api.spans.bindSpan(el, key),
@@ -1474,10 +1370,7 @@ function WeekSpans() {
       scroller.scrollTop = HOUR_PX - 12;
     }
   });
-  const hours = Array.from(
-    { length: (W_END - W_START) / 60 - 1 },
-    (_, i) => 9 + i
-  );
+  const hours = Array.from({ length: (W_END - W_START) / 60 - 1 }, (_, i) => 9 + i);
   return (
     <WeekParts.Root class="st-week">
       {({ plans, hover, days }) => {
@@ -1492,9 +1385,7 @@ function WeekSpans() {
                 November <span>2 – {shown[shown.length - 1].date}</span>
               </span>
               <span class="st-week-hint">
-                {hover
-                  ? `${dayLong(hover.track)} ${clock(hover.at)}`
-                  : "Drag on a day to add"}
+                {hover ? `${dayLong(hover.track)} ${clock(hover.at)}` : "Drag on a day to add"}
               </span>
             </header>
             <div
@@ -1514,20 +1405,13 @@ function WeekSpans() {
               <div class="st-week-body" style={columns}>
                 <div class="st-week-hours" aria-hidden="true">
                   {hours.map((hour) => (
-                    <span
-                      key={hour}
-                      style={{ top: (hour * 60 - W_START) * (HOUR_PX / 60) }}
-                    >
+                    <span key={hour} style={{ top: (hour * 60 - W_START) * (HOUR_PX / 60) }}>
                       {hour}:00
                     </span>
                   ))}
                 </div>
                 {shown.map((day) => (
-                  <WeekParts.Day
-                    key={day.key}
-                    value={day.key}
-                    class="st-week-track"
-                  >
+                  <WeekParts.Day key={day.key} value={day.key} class="st-week-track">
                     {hover?.track === day.key && (
                       <span
                         class="st-week-ghost"
@@ -1543,25 +1427,13 @@ function WeekSpans() {
                     {plans
                       .filter((plan) => plan.track === day.key)
                       .map((plan) => (
-                        <WeekParts.Plan
-                          key={plan.id}
-                          value={plan.id}
-                          class="st-plan"
-                        >
-                          <span
-                            data-span-edge="start"
-                            class="st-plan-edge"
-                            data-edge="start"
-                          />
+                        <WeekParts.Plan key={plan.id} value={plan.id} class="st-plan">
+                          <span data-span-edge="start" class="st-plan-edge" data-edge="start" />
                           <span class="st-plan-title">{plan.title}</span>
                           <span class="st-plan-time">
                             {clock(plan.start)}–{clock(plan.end)}
                           </span>
-                          <span
-                            data-span-edge="end"
-                            class="st-plan-edge"
-                            data-edge="end"
-                          />
+                          <span data-span-edge="end" class="st-plan-edge" data-edge="end" />
                         </WeekParts.Plan>
                       ))}
                   </WeekParts.Day>
@@ -1664,16 +1536,13 @@ const thread = definePrimitive({
           ...next,
           newBelow: next.following ? 0 : store.get().newBelow,
         });
-      })
+      }),
     );
     let id = CHAT.length;
     const add = (from: Message["from"], text: string) => {
       const { messages, newBelow } = store.get();
       store.set({
-        messages: [
-          ...messages,
-          { id: ++id, from, text, time: time(), fresh: true },
-        ],
+        messages: [...messages, { id: ++id, from, text, time: time(), fresh: true }],
         newBelow: stick.get().following ? 0 : newBelow + 1,
       });
     };
@@ -1694,8 +1563,7 @@ const thread = definePrimitive({
         store.set({ replies: replies + 1 });
         add("them", REPLIES[replies % REPLIES.length]);
       },
-      jump: () =>
-        stick.scrollToBottom({ behavior: reduced() ? "auto" : "smooth" }),
+      jump: () => stick.scrollToBottom({ behavior: reduced() ? "auto" : "smooth" }),
     };
   },
   slots: (slot) => ({
@@ -1726,8 +1594,7 @@ const thread = definePrimitive({
     input: slot({
       attrs: (state) => ({ value: state.draft, autocomplete: "off" }),
       on: {
-        input: (event, { api }) =>
-          api.type((event.target as HTMLInputElement).value),
+        input: (event, { api }) => api.type((event.target as HTMLInputElement).value),
         keydown: (event, { api }) => {
           if (event.key !== "Enter" || event.isComposing) {
             return;
@@ -1784,10 +1651,7 @@ function StickyChat() {
             </span>
           </header>
           <div class="st-chat-wrap">
-            <ThreadParts.Log
-              aria-label="Messages with Inês"
-              class="st-chat-log"
-            >
+            <ThreadParts.Log aria-label="Messages with Inês" class="st-chat-log">
               {messages.map((message, index) => {
                 const next = messages[index + 1];
                 const last = !next || next.from !== message.from;
@@ -1821,10 +1685,7 @@ function StickyChat() {
             </ThreadParts.Send>
           </div>
           <div class="st-chat-foot">
-            <span
-              class="st-chat-follow"
-              data-following={following || undefined}
-            >
+            <span class="st-chat-follow" data-following={following || undefined}>
               {following ? "Following" : "Paused"}
             </span>
             <ThreadParts.Reply class="b-btn st-chat-reply" data-variant="ghost">
@@ -1840,10 +1701,7 @@ function StickyChat() {
 /* 8. Move: a group of layers that travel together */
 
 const SLIDE = { w: 246, h: 138 };
-const LAYERS: Record<
-  string,
-  { label: string; w: number; h: number; locked?: boolean }
-> = {
+const LAYERS: Record<string, { label: string; w: number; h: number; locked?: boolean }> = {
   title: { label: "Title, Q4 revenue", w: 116, h: 24 },
   chart: { label: "Bar chart", w: 96, h: 62 },
   callout: { label: "Callout, up 18 percent", w: 78, h: 24 },
@@ -1899,8 +1757,7 @@ const slide = definePrimitive({
       key: "positions",
       draft: "moving",
       set: (value, details) => change("positions", value, details),
-      group: (key) =>
-        store.get().selected.includes(key) ? store.get().selected : [key],
+      group: (key) => (store.get().selected.includes(key) ? store.get().selected : [key]),
       step: () => 2,
       bounds: (key) => ({
         minX: 0,
@@ -1911,9 +1768,7 @@ const slide = definePrimitive({
       disabled: (key) => !!LAYERS[key].locked,
       label: (key) => LAYERS[key].label,
       message: ({ keys, label, at }) =>
-        keys.length > 1
-          ? `Moved ${keys.length} layers.`
-          : `${label} is at ${at.x}, ${at.y}.`,
+        keys.length > 1 ? `Moved ${keys.length} layers.` : `${label} is at ${at.x}, ${at.y}.`,
     });
     return {
       move,
@@ -2093,11 +1948,7 @@ function SlideGroup() {
             </SlideParts.Bounds>
           </SlideParts.Board>
           <p class="st-slide-foot">
-            <span>
-              {selected.length
-                ? `${selected.length} selected`
-                : "Shift-click to group"}
-            </span>
+            <span>{selected.length ? `${selected.length} selected` : "Shift-click to group"}</span>
             <SlideParts.Readout class="st-slide-xy" />
           </p>
         </>
@@ -2123,9 +1974,7 @@ function frameLook(index: number) {
     const noise = Math.sin(index * 12.9898 + seed * 78.233) * 43758.5453;
     return noise - Math.floor(noise);
   };
-  const ground =
-    [215, 135, 95, 45][Math.floor(((index + 20) % 365) / 91.25)] +
-    random(1) * 24;
+  const ground = [215, 135, 95, 45][Math.floor(((index + 20) % 365) / 91.25)] + random(1) * 24;
   const dusk = random(2) > 0.72;
   const sky = dusk ? 40 + random(3) * 30 : 225 + random(3) * 25;
   const light = 0.62 + random(4) * 0.22;
@@ -2152,9 +2001,7 @@ const filmStrip = definePrimitive({
       overscan: 3,
     });
     context.onDestroy(
-      virtual.subscribe(() =>
-        context.store.set({ items: virtual.items(), size: virtual.size() })
-      )
+      virtual.subscribe(() => context.store.set({ items: virtual.items(), size: virtual.size() })),
     );
     return {
       virtual,
@@ -2209,7 +2056,7 @@ const filmStrip = definePrimitive({
       bind: (el, { api }) => {
         const disconnect = api.virtual.connect(el);
         const frame = requestAnimationFrame(() =>
-          api.virtual.scrollToIndex(LATEST, { align: "center" })
+          api.virtual.scrollToIndex(LATEST, { align: "center" }),
         );
         return () => {
           cancelAnimationFrame(frame);
@@ -2266,35 +2113,22 @@ function FilmStrip() {
               <b>{items.length}</b> of {DAYS} rendered
             </span>
             <span class="st-film-nav">
-              <StripParts.Nav
-                value="prev"
-                class="st-film-btn"
-                aria-label="Earlier frames"
-              >
+              <StripParts.Nav value="prev" class="st-film-btn" aria-label="Earlier frames">
                 <CaretLeftIcon size={16} weight="bold" aria-hidden />
               </StripParts.Nav>
               <StripParts.Nav value="latest" class="st-film-btn" data-wide="">
                 Latest
               </StripParts.Nav>
-              <StripParts.Nav
-                value="next"
-                class="st-film-btn"
-                aria-label="Later frames"
-              >
+              <StripParts.Nav value="next" class="st-film-btn" aria-label="Later frames">
                 <CaretRightIcon size={16} weight="bold" aria-hidden />
               </StripParts.Nav>
             </span>
           </header>
-          <StripParts.Reel
-            aria-label="Frames, January to December"
-            class="st-film-reel"
-          >
+          <StripParts.Reel aria-label="Frames, January to December" class="st-film-reel">
             <StripParts.Body aria-label="Frames" class="st-film-body">
               {items.map((item) => {
                 const blank = item.index > LATEST;
-                const date = frameDate.format(
-                  Date.UTC(2026, 0, item.index + 1)
-                );
+                const date = frameDate.format(Date.UTC(2026, 0, item.index + 1));
                 return (
                   <StripParts.Frame
                     key={item.key}

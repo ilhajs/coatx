@@ -151,9 +151,7 @@ const latestRelease = "3.5";
 function ReleaseHistory() {
   const controller = atom.lazy(() => createTimelineController());
   const selected = atom(latestRelease);
-  const release =
-    releases.find((candidate) => candidate.version === selected()) ??
-    releases[0];
+  const release = releases.find((candidate) => candidate.version === selected()) ?? releases[0];
 
   const scrub = (event: PointerEvent) => {
     if (!event.buttons) {
@@ -292,13 +290,9 @@ const requestsOfType = (type: string) =>
   type === "all"
     ? requests
     : requests.flatMap((item) => {
-        const children = item.children?.filter(
-          (child) => requestInfo[child.value].type === type
-        );
+        const children = item.children?.filter((child) => requestInfo[child.value].type === type);
         const kept = requestInfo[item.value].type === type || children?.length;
-        return kept
-          ? [{ ...item, children: children?.length ? children : undefined }]
-          : [];
+        return kept ? [{ ...item, children: children?.length ? children : undefined }] : [];
       });
 
 function RequestWaterfall() {
@@ -322,11 +316,7 @@ function RequestWaterfall() {
         >
           <SegmentedControlIndicator class="rc-seg-indicator" />
           {requestFilters.map((option) => (
-            <SegmentedControlItem
-              key={option.value}
-              value={option.value}
-              class="rc-seg-item"
-            >
+            <SegmentedControlItem key={option.value} value={option.value} class="rc-seg-item">
               {option.label}
             </SegmentedControlItem>
           ))}
@@ -376,9 +366,7 @@ function RequestWaterfall() {
               <span class="rc-wf-type" aria-hidden />
               <span class="rc-wf-label">{item.label}</span>
             </WaterfallRowHeader>
-            <WaterfallCell class="rc-wf-size">
-              {requestInfo[item.value].size}
-            </WaterfallCell>
+            <WaterfallCell class="rc-wf-size">{requestInfo[item.value].size}</WaterfallCell>
             <WaterfallBar class="rc-wf-bar" />
           </WaterfallRow>
         ))}
@@ -397,10 +385,7 @@ function RequestWaterfall() {
         )}
       </p>
       <p class="rc-wf-summary">
-        <span>
-          {shown.flatMap((item) => [item, ...(item.children ?? [])]).length}{" "}
-          requests
-        </span>
+        <span>{shown.flatMap((item) => [item, ...(item.children ?? [])]).length} requests</span>
         <span data-kind="dcl">DOMContentLoaded 572 ms</span>
         <span data-kind="load">Load 1.03 s</span>
       </p>
@@ -432,18 +417,15 @@ const invoiceStatuses = ["Paid", "Paid", "Paid", "Due", "Overdue"] as const;
 
 function invoicesOn(page: number) {
   const first = (page - 1) * PER_PAGE;
-  return Array.from(
-    { length: Math.min(PER_PAGE, INVOICES - first) },
-    (_, offset) => {
-      const index = first + offset;
-      return {
-        number: `INV-${String(24180 - index).padStart(5, "0")}`,
-        customer: customers[(index * 7) % customers.length],
-        amount: 120 + ((index * 937) % 4800),
-        status: invoiceStatuses[(index * 3 + page) % invoiceStatuses.length],
-      };
-    }
-  );
+  return Array.from({ length: Math.min(PER_PAGE, INVOICES - first) }, (_, offset) => {
+    const index = first + offset;
+    return {
+      number: `INV-${String(24180 - index).padStart(5, "0")}`,
+      customer: customers[(index * 7) % customers.length],
+      amount: 120 + ((index * 937) % 4800),
+      status: invoiceStatuses[(index * 3 + page) % invoiceStatuses.length],
+    };
+  });
 }
 
 const currency = new Intl.NumberFormat("en-US", {
@@ -466,15 +448,10 @@ function Invoices() {
       <div class="rc-inv-head">
         <span class="rc-inv-title">Invoices</span>
         <span class="rc-inv-count">
-          {first}–{Math.min(first + PER_PAGE - 1, INVOICES)} of{" "}
-          {INVOICES.toLocaleString("en-US")}
+          {first}–{Math.min(first + PER_PAGE - 1, INVOICES)} of {INVOICES.toLocaleString("en-US")}
         </span>
       </div>
-      <ul
-        class="rc-inv-list"
-        key={page()}
-        aria-label={`Invoices, page ${page()}`}
-      >
+      <ul class="rc-inv-list" key={page()} aria-label={`Invoices, page ${page()}`}>
         {invoicesOn(page()).map((invoice) => (
           <li key={invoice.number} class="rc-inv-row">
             <span class="rc-inv-who">
@@ -482,9 +459,7 @@ function Invoices() {
               <span class="rc-inv-number">{invoice.number}</span>
             </span>
             <span class="rc-inv-right">
-              <span class="rc-inv-amount">
-                {currency.format(invoice.amount)}
-              </span>
+              <span class="rc-inv-amount">{currency.format(invoice.amount)}</span>
               <span class="rc-inv-status" data-status={invoice.status}>
                 {invoice.status}
               </span>
@@ -562,7 +537,7 @@ function BoardHistory() {
       ? "⌘Z"
       : /Mac|iPhone|iPad/.test(navigator.platform)
         ? "⌘Z"
-        : "Ctrl+Z"
+        : "Ctrl+Z",
   );
   watch.once(() => subscribeNever());
   const stagedAt = atom<number | undefined>(undefined);
@@ -573,7 +548,7 @@ function BoardHistory() {
     });
     historyRef.set(history);
     const stop = history.subscribe(() =>
-      log.set({ entries: history.entries(), position: history.position() })
+      log.set({ entries: history.entries(), position: history.position() }),
     );
     return () => {
       stop();
@@ -604,11 +579,7 @@ function BoardHistory() {
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (
-      event.key.toLowerCase() !== "z" ||
-      !(event.metaKey || event.ctrlKey) ||
-      event.altKey
-    ) {
+    if (event.key.toLowerCase() !== "z" || !(event.metaKey || event.ctrlKey) || event.altKey) {
       return;
     }
     event.preventDefault();
@@ -625,11 +596,7 @@ function BoardHistory() {
     >
       <div class="rc-columns" aria-hidden>
         {columns.map((column) => (
-          <div
-            key={column}
-            class="rc-column"
-            data-current={column === status() || undefined}
-          >
+          <div key={column} class="rc-column" data-current={column === status() || undefined}>
             <span class="rc-column-name">{column}</span>
             <span class="rc-card rc-card-quiet">{otherCards[column]}</span>
             {column === status() && (
@@ -658,11 +625,7 @@ function BoardHistory() {
         >
           <SegmentedControlIndicator class="rc-seg-indicator" />
           {columns.map((column) => (
-            <SegmentedControlItem
-              key={column}
-              value={column}
-              class="rc-seg-item"
-            >
+            <SegmentedControlItem key={column} value={column} class="rc-seg-item">
               {column}
             </SegmentedControlItem>
           ))}
@@ -717,9 +680,7 @@ function BoardHistory() {
         </div>
         <ol class="rc-entries" aria-label="Changes">
           {!entries.length && (
-            <li class="rc-entries-hint">
-              Change the card, then press {undoKeys()}.
-            </li>
+            <li class="rc-entries-hint">Change the card, then press {undoKeys()}.</li>
           )}
           <li>
             <button
@@ -748,21 +709,11 @@ function BoardHistory() {
           ))}
         </ol>
         <div class="rc-suggest" data-staged={isStaged || undefined}>
-          <SparkleIcon
-            size={14}
-            weight="fill"
-            aria-hidden
-            class="rc-suggest-icon"
-          />
+          <SparkleIcon size={14} weight="fill" aria-hidden class="rc-suggest-icon" />
           {isStaged ? (
             <>
               <span class="rc-suggest-text">Agent moved it to Done.</span>
-              <button
-                type="button"
-                class="b-btn"
-                data-variant="ghost"
-                onclick={discard}
-              >
+              <button type="button" class="b-btn" data-variant="ghost" onclick={discard}>
                 Discard
               </button>
               <button
@@ -795,11 +746,7 @@ function BoardHistory() {
 
 /* Command line */
 
-const seededCommands = [
-  "git status",
-  "pnpm test --filter core",
-  "deploy --env preview",
-];
+const seededCommands = ["git status", "pnpm test --filter core", "deploy --env preview"];
 
 function respond(command: string) {
   const [name] = command.split(/\s+/);
@@ -841,7 +788,7 @@ function CommandLine() {
           inputEl.value = value;
         }
       },
-    })
+    }),
   );
 
   const run = () => {
@@ -857,10 +804,7 @@ function CommandLine() {
       return;
     }
     lines.update((current) =>
-      [
-        ...current,
-        { id: commandsRef().length, command, output: respond(command) },
-      ].slice(-3)
+      [...current, { id: commandsRef().length, command, output: respond(command) }].slice(-3),
     );
   };
 
@@ -932,8 +876,7 @@ const shownValue = (change: ObservedChange, value: unknown) =>
       ? quietTime(value)
       : String(value);
 
-const quietTime = (hour: number) =>
-  `${Math.floor(hour) % 24}:${hour % 1 ? "30" : "00"}`;
+const quietTime = (hour: number) => `${Math.floor(hour) % 24}:${hour % 1 ? "30" : "00"}`;
 
 function ActivityFeed() {
   let rootEl: HTMLDivElement | null = null;
@@ -945,9 +888,7 @@ function ActivityFeed() {
     const timers = new Set<number>();
     const stop = observe(
       (change) => {
-        changes.update((current) =>
-          [{ ...change, at: ++count }, ...current].slice(0, 5)
-        );
+        changes.update((current) => [{ ...change, at: ++count }, ...current].slice(0, 5));
         const element = elementOf(change.ref);
         if (!element) {
           return;
@@ -959,7 +900,7 @@ function ActivityFeed() {
         }, 700);
         timers.add(timer);
       },
-      { within: () => rootEl }
+      { within: () => rootEl },
     );
     return () => {
       stop();
@@ -979,21 +920,13 @@ function ActivityFeed() {
           <span class="rc-pref-name" id={digestLabel}>
             Email digest
           </span>
-          <Switch
-            aria-labelledby={digestLabel}
-            defaultChecked
-            class="rc-switch"
-          >
+          <Switch aria-labelledby={digestLabel} defaultChecked class="rc-switch">
             <SwitchThumb class="rc-switch-thumb" />
           </Switch>
         </div>
         <div class="rc-pref">
           <span class="rc-pref-name">Send</span>
-          <SegmentedControl
-            aria-label="Send"
-            defaultValue="Daily"
-            class="rc-seg"
-          >
+          <SegmentedControl aria-label="Send" defaultValue="Daily" class="rc-seg">
             <SegmentedControlIndicator class="rc-seg-indicator" />
             <SegmentedControlItem value="Daily" class="rc-seg-item">
               Daily
@@ -1003,14 +936,7 @@ function ActivityFeed() {
             </SegmentedControlItem>
           </SegmentedControl>
         </div>
-        <Slider
-          defaultValue={21}
-          min={18}
-          max={24}
-          step={0.5}
-          format={quietTime}
-          class="rc-quiet"
-        >
+        <Slider defaultValue={21} min={18} max={24} step={0.5} format={quietTime} class="rc-quiet">
           <div class="rc-pref">
             <span class="rc-pref-name">Quiet after</span>
             <SliderValue class="rc-quiet-value" />
@@ -1064,8 +990,7 @@ export const tiles: Tile[] = [
   {
     id: "collections-request-waterfall",
     title: "Read the request waterfall.",
-    blurb:
-      "Every request on one clock, with the ones it started tucked inside.",
+    blurb: "Every request on one clock, with the ones it started tucked inside.",
     size: "large",
     tone: "white",
     Demo: RequestWaterfall,
@@ -1073,8 +998,7 @@ export const tiles: Tile[] = [
   {
     id: "collections-invoice-pages",
     title: "Page 4 of 212.",
-    blurb:
-      "The page list keeps its length, so nothing shifts under the pointer.",
+    blurb: "The page list keeps its length, so nothing shifts under the pointer.",
     size: "tall",
     tone: "sky",
     Demo: Invoices,
@@ -1082,8 +1006,7 @@ export const tiles: Tile[] = [
   {
     id: "collections-board-history",
     title: "Undo 'Moved card to Done'.",
-    blurb:
-      "Every change in words, from you or an agent, one step back at a time.",
+    blurb: "Every change in words, from you or an agent, one step back at a time.",
     size: "large",
     tone: "butter",
     Demo: BoardHistory,

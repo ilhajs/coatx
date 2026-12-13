@@ -161,9 +161,7 @@ function Amount() {
             aria-describedby={`${id}-out`}
             onchange={(event) => {
               const next = (event.target as HTMLInputElement).value;
-              if (
-                isPartialNumber(next, locale(), {}, { allowNegative: false })
-              ) {
+              if (isPartialNumber(next, locale(), {}, { allowNegative: false })) {
                 text.set(next);
                 rejected.set(null);
               } else {
@@ -173,9 +171,7 @@ function Amount() {
             onblur={() => {
               const current = parseNumber(text(), locale());
               if (current !== null) {
-                text.set(
-                  formatNumber(current, locale(), { maximumFractionDigits: 2 })
-                );
+                text.set(formatNumber(current, locale(), { maximumFractionDigits: 2 }));
               }
             }}
           />
@@ -229,10 +225,7 @@ function Price() {
       />
       <div class="lc-price-card">
         <p class="lc-price-room">Ocean suite</p>
-        <p
-          class="lc-price-amount"
-          aria-label={formatNumber(price.night, locale(), format)}
-        >
+        <p class="lc-price-amount" aria-label={formatNumber(price.night, locale(), format)}>
           {parts.map((part, index) => {
             afterDecimal ||= part.type === "decimal";
             return (
@@ -240,9 +233,7 @@ function Price() {
                 key={index}
                 aria-hidden
                 data-part={part.type}
-                data-small={
-                  afterDecimal || part.type === "currency" ? "" : undefined
-                }
+                data-small={afterDecimal || part.type === "currency" ? "" : undefined}
               >
                 {part.value}
               </span>
@@ -268,10 +259,7 @@ function Price() {
 
 const HOURS = { min: 0, max: 8, step: 0.25, largeStep: 1 };
 const SWEEP = 270;
-const TICKS = Array.from(
-  { length: HOURS.max / HOURS.step + 1 },
-  (_, index) => index * HOURS.step
-);
+const TICKS = Array.from({ length: HOURS.max / HOURS.step + 1 }, (_, index) => index * HOURS.step);
 
 function Hours() {
   const value = atom(6.75);
@@ -324,17 +312,11 @@ function Hours() {
           }
         }}
         onpointerdown={(event) => {
-          (event.currentTarget as HTMLDivElement).setPointerCapture(
-            event.pointerId
-          );
+          (event.currentTarget as HTMLDivElement).setPointerCapture(event.pointerId);
           moveTo(event);
         }}
         onpointermove={(event) => {
-          if (
-            (event.currentTarget as HTMLDivElement).hasPointerCapture(
-              event.pointerId
-            )
-          ) {
+          if ((event.currentTarget as HTMLDivElement).hasPointerCapture(event.pointerId)) {
             moveTo(event);
           }
         }}
@@ -360,9 +342,7 @@ function Hours() {
           </span>
         </span>
       </div>
-      <p class="lc-hours-note">
-        {value().toFixed(decimalsOf(HOURS.step))} of 8.00 h
-      </p>
+      <p class="lc-hours-note">{value().toFixed(decimalsOf(HOURS.step))} of 8.00 h</p>
     </div>
   );
 }
@@ -392,10 +372,7 @@ const PRESETS = [
   },
   {
     label: "Next month",
-    range: (today: string) => [
-      startOfMonth(addMonths(today, 1)),
-      endOfMonth(addMonths(today, 1)),
-    ],
+    range: (today: string) => [startOfMonth(addMonths(today, 1)), endOfMonth(addMonths(today, 1))],
   },
   {
     label: "A year out",
@@ -420,12 +397,9 @@ function Ranges() {
   const today = useToday();
   const first = firstDayOfWeek(locale());
   const rtl = locale().startsWith("ar");
-  const chosen =
-    PRESETS.find((entry) => entry.label === preset()) ?? PRESETS[0];
+  const chosen = PRESETS.find((entry) => entry.label === preset()) ?? PRESETS[0];
   const [start, end] = today() ? chosen.range(today()!, first) : [null, null];
-  const weeks = start
-    ? monthGrid(start, { weekStartsOn: first, fixedWeeks: true })
-    : [];
+  const weeks = start ? monthGrid(start, { weekStartsOn: first, fixedWeeks: true }) : [];
 
   return (
     <div class="lc-ranges">
@@ -482,9 +456,7 @@ function Ranges() {
             key={day}
             class="lc-month-day"
             data-outside={start && !isSameMonth(day, start) ? "" : undefined}
-            data-in={
-              start && end && day >= start && day <= end ? "" : undefined
-            }
+            data-in={start && end && day >= start && day <= end ? "" : undefined}
             data-edge={day === start || day === end ? "" : undefined}
             data-today={day === today() ? "" : undefined}
           >
@@ -502,9 +474,7 @@ const EMAIL = /^(?:"?([^"<]*?)"?\s*<)?([^\s<>@,;]+@[^\s<>@,;]+\.[a-z]{2,})>?$/i;
 
 const emailCodec: TokenCodec = {
   format: (token) =>
-    token.label === token.value
-      ? token.value
-      : `${token.label} <${token.value}>`,
+    token.label === token.value ? token.value : `${token.label} <${token.value}>`,
   escape: (text, next) => (text.trim() ? text : next ? ", " : ""),
   parse(text) {
     const value: TokenInputValue = [];
@@ -513,10 +483,7 @@ const emailCodec: TokenCodec = {
       const match = EMAIL.exec(trimmed);
       if (match) {
         const [, name, address] = match;
-        value.push(
-          { type: "email", value: address, label: name?.trim() || address },
-          " "
-        );
+        value.push({ type: "email", value: address, label: name?.trim() || address }, " ");
       } else if (trimmed) {
         value.push(`${trimmed} `);
       }
@@ -531,9 +498,7 @@ not-an-email; margaret@apollo.org`;
 
 function Recipients() {
   const recipients = createTokenInputController();
-  const value = atom<TokenInputValue>(
-    fromText("Ada Lovelace <ada@engine.org>", emailCodec)
-  );
+  const value = atom<TokenInputValue>(fromText("Ada Lovelace <ada@engine.org>", emailCodec));
   const tokens = value().filter((part) => typeof part !== "string");
   const stray = value()
     .filter((part) => typeof part === "string")
@@ -550,9 +515,7 @@ function Recipients() {
           type="button"
           class="b-btn lc-mail-paste"
           onmousedown={(event) => event.preventDefault()}
-          onclick={() =>
-            recipients.insert(fromText(SHEET, emailCodec), { at: "end" })
-          }
+          onclick={() => recipients.insert(fromText(SHEET, emailCodec), { at: "end" })}
         >
           <ClipboardTextIcon size={14} weight="bold" aria-hidden />
           Paste these
@@ -637,8 +600,7 @@ type LogLine = {
 let pageAgent: ReturnType<typeof createAgent> | undefined;
 const agentOf = () => (pageAgent ??= createAgent());
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const quoted = (value: unknown) =>
-  typeof value === "string" ? `"${value}"` : String(value);
+const quoted = (value: unknown) => (typeof value === "string" ? `"${value}"` : String(value));
 
 function snapshotLine(component: AgentComponent) {
   const state =
@@ -734,9 +696,7 @@ function AgentFill() {
       say({
         kind: "seen",
         text: changes.length
-          ? changes
-              .map((change) => `${change.key} → ${quoted(change.value)}`)
-              .join(", ")
+          ? changes.map((change) => `${change.key} → ${quoted(change.value)}`).join(", ")
           : "pressed",
       });
     }
@@ -771,17 +731,9 @@ function AgentFill() {
           data-target={target() === "Teammate email" ? "" : undefined}
         >
           <FieldLabel class="b-label">Teammate email</FieldLabel>
-          <Input
-            class="b-input"
-            type="email"
-            placeholder="name@company.com"
-            autocomplete="off"
-          />
+          <Input class="b-input" type="email" placeholder="name@company.com" autocomplete="off" />
         </Field>
-        <div
-          class="lc-agent-field"
-          data-target={target() === "Team" ? "" : undefined}
-        >
+        <div class="lc-agent-field" data-target={target() === "Team" ? "" : undefined}>
           <Select name="team" items={TEAMS} placeholder="Choose a team">
             <SelectLabel class="b-label">Team</SelectLabel>
             <SelectTrigger class="b-input lc-agent-trigger">
@@ -790,11 +742,7 @@ function AgentFill() {
             </SelectTrigger>
             <SelectContent class="b-pop lc-agent-pop" sideOffset={6}>
               {TEAMS.map((team) => (
-                <SelectItem
-                  key={team.value}
-                  value={team.value}
-                  class="b-item lc-agent-option"
-                >
+                <SelectItem key={team.value} value={team.value} class="b-item lc-agent-option">
                   {team.label}
                   <SelectItemIndicator class="lc-agent-check">
                     <CheckIcon size={14} weight="bold" />
@@ -804,10 +752,7 @@ function AgentFill() {
             </SelectContent>
           </Select>
         </div>
-        <div
-          class="lc-agent-field"
-          data-target={target() === "Role" ? "" : undefined}
-        >
+        <div class="lc-agent-field" data-target={target() === "Role" ? "" : undefined}>
           <span class="b-label" id={`${id}-role`}>
             Role
           </span>
@@ -836,10 +781,7 @@ function AgentFill() {
             <SwitchThumb class="lc-agent-thumb" />
           </Switch>
         </label>
-        <div
-          class="lc-agent-submit"
-          data-target={target() === "Send invite" ? "" : undefined}
-        >
+        <div class="lc-agent-submit" data-target={target() === "Send invite" ? "" : undefined}>
           <Button
             class="b-btn"
             data-variant="primary"
@@ -860,12 +802,7 @@ function AgentFill() {
         <header class="lc-agent-head">
           <RobotIcon size={16} weight="fill" aria-hidden />
           <span>Scripted agent</span>
-          <button
-            type="button"
-            class="lc-agent-run"
-            onclick={start}
-            disabled={running()}
-          >
+          <button type="button" class="lc-agent-run" onclick={start} disabled={running()}>
             {log().length ? (
               <ArrowCounterClockwiseIcon size={13} weight="bold" aria-hidden />
             ) : (
@@ -892,9 +829,7 @@ function AgentFill() {
               </li>
             ))
           ) : (
-            <li data-kind="hint">
-              Run reads the form with snapshot(), then fills it with act().
-            </li>
+            <li data-kind="hint">Run reads the form with snapshot(), then fills it with act().</li>
           )}
         </ol>
       </section>

@@ -25,9 +25,7 @@ export const SettingsRow = () => (
       <div class={itemMedia({ variant: "icon" })}>◈</div>
       <div class={itemContent()}>
         <div class={itemTitle()}>Design tokens</div>
-        <p class={itemDescription()}>
-          Semantic oklch colors and motion curves.
-        </p>
+        <p class={itemDescription()}>Semantic oklch colors and motion curves.</p>
       </div>
       <div class={itemActions()}>Edit</div>
     </div>
@@ -38,14 +36,14 @@ export const SettingsRow = () => (
 
 ## Exports (`coatx/item`)
 
-| Export | Description |
-| --- | --- |
-| `item(options?)` | Row container (`variant`: `"default"`, `"outline"`, `"muted"`; `size`: `"default"`, `"sm"`; `interactive`, `selected`, `disabled`) |
-| `itemGroup(options?)` | Vertical stack of items |
-| `itemMedia(options?)` | Leading media slot (`variant`: `"default"`, `"icon"`, `"image"`) |
-| `itemContent(options?)` | Flexible title & description column |
-| `itemTitle(options?)` | Primary item heading |
-| `itemDescription(options?)` | Muted supporting description |
-| `itemActions(options?)` | Right-aligned trailing actions container |
-| `itemSeparator(options?)` | Horizontal divider between items |
-| `itemStyles` | Compiled StyleX style map |
+| Export                      | Description                                                                                                                        |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `item(options?)`            | Row container (`variant`: `"default"`, `"outline"`, `"muted"`; `size`: `"default"`, `"sm"`; `interactive`, `selected`, `disabled`) |
+| `itemGroup(options?)`       | Vertical stack of items                                                                                                            |
+| `itemMedia(options?)`       | Leading media slot (`variant`: `"default"`, `"icon"`, `"image"`)                                                                   |
+| `itemContent(options?)`     | Flexible title & description column                                                                                                |
+| `itemTitle(options?)`       | Primary item heading                                                                                                               |
+| `itemDescription(options?)` | Muted supporting description                                                                                                       |
+| `itemActions(options?)`     | Right-aligned trailing actions container                                                                                           |
+| `itemSeparator(options?)`   | Horizontal divider between items                                                                                                   |
+| `itemStyles`                | Compiled StyleX style map                                                                                                          |

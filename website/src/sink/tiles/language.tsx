@@ -72,11 +72,7 @@ import {
   weekdayNames,
 } from "@ui-sdk/core/date";
 import { formatNumber, numberFormatter } from "@ui-sdk/core/number";
-import {
-  fuzzyScore,
-  matchRanges,
-  matchSegments,
-} from "@ui-sdk/core/text-match";
+import { fuzzyScore, matchRanges, matchSegments } from "@ui-sdk/core/text-match";
 import { atom, watch } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
@@ -128,9 +124,7 @@ function useUserLocale() {
 }
 
 function useMedia(query: string) {
-  const matches = atom(
-    typeof matchMedia === "undefined" ? false : matchMedia(query).matches
-  );
+  const matches = atom(typeof matchMedia === "undefined" ? false : matchMedia(query).matches);
   watch.once(() => {
     const list = matchMedia(query);
     const onChange = () => matches.set(list.matches);
@@ -197,9 +191,7 @@ const HQ = {
 };
 const citiesFor = (query: string) => {
   const typed = query.trim().toLowerCase();
-  return typed.length >= 3 && "vercel".startsWith(typed)
-    ? [HQ, ...CITIES]
-    : CITIES;
+  return typed.length >= 3 && "vercel".startsWith(typed) ? [HQ, ...CITIES] : CITIES;
 };
 
 type MatchMode = "fuzzy" | "startsWith" | "contains";
@@ -225,23 +217,19 @@ function CitySearch() {
       ranges: matchRanges(city.name, query(), mode()),
     }))
     .filter(({ score, ranges }) =>
-      !query() ? true : mode() === "fuzzy" ? score > 0 : ranges.length > 0
+      !query() ? true : mode() === "fuzzy" ? score > 0 : ranges.length > 0,
     )
     .sort((a, b) => b.score - a.score)
     .slice(0, 7);
 
   const pickedCity = [HQ, ...CITIES].find((city) => city.name === picked());
-  const pickedClock = pickedCity
-    ? clockIn(pickedCity.zone, now(), locale())
-    : null;
+  const pickedClock = pickedCity ? clockIn(pickedCity.zone, now(), locale()) : null;
 
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const by = event.key === "ArrowDown" ? 1 : -1;
-      active.update((index) =>
-        Math.max(0, Math.min(results.length - 1, index + by))
-      );
+      active.update((index) => Math.max(0, Math.min(results.length - 1, index + by)));
     } else if (event.key === "Enter" && results[active()]) {
       event.preventDefault();
       picked.set(results[active()].city.name);
@@ -269,8 +257,7 @@ function CitySearch() {
         </div>
         {pickedClock && (
           <p class="lg-find-picked" aria-live="polite">
-            Next stop <strong>{picked()}</strong>{" "}
-            <span>{pickedClock.time}</span>
+            Next stop <strong>{picked()}</strong> <span>{pickedClock.time}</span>
           </p>
         )}
       </div>
@@ -283,9 +270,7 @@ function CitySearch() {
           aria-expanded="true"
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
-          aria-activedescendant={
-            results[active()] ? `${id}-${active()}` : undefined
-          }
+          aria-activedescendant={results[active()] ? `${id}-${active()}` : undefined}
           value={query()}
           spellcheck={false}
           oninput={(event) => {
@@ -298,12 +283,7 @@ function CitySearch() {
           {results.length} of {CITIES.length}
         </span>
       </label>
-      <ul
-        class="lg-find-list"
-        role="listbox"
-        id={`${id}-list`}
-        aria-label="Cities"
-      >
+      <ul class="lg-find-list" role="listbox" id={`${id}-list`} aria-label="Cities">
         {results.map(({ city, score, ranges }, index) => {
           const clock = clockIn(city.zone, now(), locale());
           return (
@@ -323,15 +303,11 @@ function CitySearch() {
                     <mark key={key}>{segment.text}</mark>
                   ) : (
                     <span key={key}>{segment.text}</span>
-                  )
+                  ),
                 )}
                 <span class="lg-find-country">{city.country}</span>
               </span>
-              <span
-                class="lg-find-score"
-                aria-hidden
-                style={{ "--score": score }}
-              />
+              <span class="lg-find-score" aria-hidden style={{ "--score": score }} />
               <span class="lg-find-time">
                 {clock.time}
                 <small>{clock.offset}</small>
@@ -339,9 +315,7 @@ function CitySearch() {
             </li>
           );
         })}
-        {!results.length && (
-          <li class="lg-find-empty">No city matches “{query()}”.</li>
-        )}
+        {!results.length && <li class="lg-find-empty">No city matches “{query()}”.</li>}
       </ul>
     </div>
   );
@@ -362,11 +336,7 @@ const currencyList = definePrimitive({
       roving,
       choose: (code: string) => context.store.set({ chosen: code }),
       keydown(event: KeyboardEvent, el: HTMLElement) {
-        if (
-          event.defaultPrevented ||
-          roving.keydown(event, el) ||
-          !isTypeaheadKey(event)
-        ) {
+        if (event.defaultPrevented || roving.keydown(event, el) || !isTypeaheadKey(event)) {
           return;
         }
         if (event.key === " " && typeahead.active()) {
@@ -376,7 +346,7 @@ const currencyList = definePrimitive({
         const index = typeahead(
           event.key,
           items.map((item) => labelOf(item.el)),
-          items.findIndex((item) => item.el === el)
+          items.findIndex((item) => item.el === el),
         );
         if (index !== -1) {
           roving.focus(items[index].key);
@@ -556,8 +526,7 @@ function NumberFormats() {
   return (
     <FormatRoot class="lg-nf">
       {({ format }) => {
-        const current =
-          FORMATS.find((item) => item.value === format) ?? FORMATS[0];
+        const current = FORMATS.find((item) => item.value === format) ?? FORMATS[0];
         const amount = formatNumber(1234567.89, current.value, {
           style: "currency",
           currency: current.currency,
@@ -613,14 +582,9 @@ const TAKEN = new Set([
   "11:0",
   "11:4",
 ]);
-const seatName = (row: number, col: number) =>
-  `${row + FIRST_ROW}${SEAT_LETTERS[col]}`;
+const seatName = (row: number, col: number) => `${row + FIRST_ROW}${SEAT_LETTERS[col]}`;
 const seatKind = (col: number) =>
-  col === 0 || col === 5
-    ? "Window"
-    : col === 2 || col === 3
-      ? "Aisle"
-      : "Middle";
+  col === 0 || col === 5 ? "Window" : col === 2 || col === 3 ? "Aisle" : "Middle";
 
 const seatMap = definePrimitive({
   name: "lg-seat-map",
@@ -655,8 +619,7 @@ const seatMap = definePrimitive({
       props: { id: "string", row: "number", col: "number" },
       attrs: (state, { props, api }) => {
         const taken = TAKEN.has(`${props.row}:${props.col}`);
-        const mine =
-          state.seat?.row === props.row && state.seat?.col === props.col;
+        const mine = state.seat?.row === props.row && state.seat?.col === props.col;
         return {
           type: "button",
           role: "gridcell",
@@ -726,8 +689,7 @@ function Seats() {
             <p class="lg-seats-pick">
               {seat ? (
                 <>
-                  <strong>{seatName(seat.row, seat.col)}</strong>{" "}
-                  {seatKind(seat.col)}
+                  <strong>{seatName(seat.row, seat.col)}</strong> {seatKind(seat.col)}
                 </>
               ) : (
                 "Choose a seat"
@@ -811,9 +773,7 @@ const sheet = definePrimitive({
         context.store.set({ note: `Copied ${text.split("\n").length} rows` });
       },
       paste(event: ClipboardEvent) {
-        const rowsIn = textToCells(
-          event.clipboardData?.getData("text/plain") ?? ""
-        );
+        const rowsIn = textToCells(event.clipboardData?.getData("text/plain") ?? "");
         const state = context.store.get();
         const bounds = range.bounds(state);
         if (!rowsIn.length || !bounds) {
@@ -833,7 +793,7 @@ const sheet = definePrimitive({
             cells[r][c] = value;
             bottom = Math.max(bottom, r);
             right = Math.max(right, c);
-          })
+          }),
         );
         context.store.set({ cells, note: "Pasted into the sheet" });
         range.select({
@@ -855,10 +815,7 @@ const sheet = definePrimitive({
     };
   },
   slots: (slot) => ({
-    root: slot<
-      object,
-      { label: string; sum: number; count: number; note: string }
-    >({
+    root: slot<object, { label: string; sum: number; count: number; note: string }>({
       state: (state) => {
         const b = sheetBounds(state);
         if (!b) {
@@ -913,8 +870,7 @@ const sheet = definePrimitive({
         keydown: (event, { api }) => {
           api.range.keydown(event);
         },
-        pointerdown: (event, { api, props }) =>
-          api.range.pointerdown(event, props),
+        pointerdown: (event, { api, props }) => api.range.pointerdown(event, props),
       },
       bind: (el, { api, props }) => api.range.bind(el, props),
     }),
@@ -991,24 +947,14 @@ function Sheet() {
                 <dd>{count}</dd>
               </div>
             </dl>
-            <p class="lg-sheet-note">
-              {note || "Tab-separated, like any sheet"}
-            </p>
+            <p class="lg-sheet-note">{note || "Tab-separated, like any sheet"}</p>
             <div class="lg-sheet-actions">
               <SheetCopy class="b-btn lg-sheet-btn">
                 <CopyIcon size={14} weight="bold" aria-hidden />
                 Copy all
               </SheetCopy>
-              <SheetReset
-                class="b-btn lg-sheet-btn"
-                data-variant="ghost"
-                aria-label="Reset sheet"
-              >
-                <ArrowCounterClockwiseIcon
-                  size={14}
-                  weight="bold"
-                  aria-hidden
-                />
+              <SheetReset class="b-btn lg-sheet-btn" data-variant="ghost" aria-label="Reset sheet">
+                <ArrowCounterClockwiseIcon size={14} weight="bold" aria-hidden />
               </SheetReset>
             </div>
           </aside>
@@ -1049,11 +995,7 @@ function Stay() {
         defaultMonth="2026-11"
         value={range()}
         onValueChange={(value) =>
-          range.set(
-            Array.isArray(value) && value.length === 2
-              ? [value[0], value[1]]
-              : null
-          )
+          range.set(Array.isArray(value) && value.length === 2 ? [value[0], value[1]] : null)
         }
         class="lg-cal"
       >
@@ -1118,9 +1060,7 @@ function Departure() {
         </div>
         <PickerGrid class="lg-cal-grid">
           <PickerWeekdays>
-            {(index: number) => (
-              <PickerWeekday index={index} class="lg-cal-weekday" />
-            )}
+            {(index: number) => <PickerWeekday index={index} class="lg-cal-weekday" />}
           </PickerWeekdays>
           <PickerWeeks>
             {(cell: CalendarGridCell) => (
@@ -1235,9 +1175,7 @@ function Weeks() {
         <div class="lg-weeks-top">
           <p class="lg-weeks-month">
             {monthNames(locale)[11]}{" "}
-            {new Intl.DateTimeFormat(locale, { year: "numeric" }).format(
-              new Date(2026, 11, 1)
-            )}
+            {new Intl.DateTimeFormat(locale, { year: "numeric" }).format(new Date(2026, 11, 1))}
           </p>
           <p class="lg-weeks-start" lang="en" dir="ltr">
             Starts {weekdayNames("en-US", "long")[first]}
@@ -1257,10 +1195,7 @@ function Weeks() {
             {weeks.map((week) => (
               <tr key={week[0]}>
                 {week.map((date) => (
-                  <td
-                    key={date}
-                    data-outside={date.slice(5, 7) !== "12" ? "" : undefined}
-                  >
+                  <td key={date} data-outside={date.slice(5, 7) !== "12" ? "" : undefined}>
                     {digits.format(Number(date.slice(8)))}
                   </td>
                 ))}
@@ -1281,10 +1216,7 @@ type StepperOptions = {
   defaultValue?: number;
   min?: number;
   max?: number;
-  onValueChange?: (
-    value: number,
-    details: ChangeDetails<StepperReason>
-  ) => void;
+  onValueChange?: (value: number, details: ChangeDetails<StepperReason>) => void;
 };
 
 const stepper = definePrimitive({
@@ -1317,11 +1249,7 @@ const stepper = definePrimitive({
     return {
       set,
       step: (by: number, event?: Event) =>
-        set(
-          context.store.get().value + by,
-          by > 0 ? "increment-press" : "decrement-press",
-          event
-        ),
+        set(context.store.get().value + by, by > 0 ? "increment-press" : "decrement-press", event),
       keydown(event: KeyboardEvent) {
         const { value, min, max } = context.store.get();
         const next = (
@@ -1414,11 +1342,7 @@ function Nights() {
         <StepperDecrement class="lg-stepper-btn" aria-label="One day fewer">
           <MinusIcon size={16} weight="bold" aria-hidden />
         </StepperDecrement>
-        <StepperCount
-          class="lg-stepper-count"
-          aria-label="Days"
-          aria-valuetext={`${days()} days`}
-        >
+        <StepperCount class="lg-stepper-count" aria-label="Days" aria-valuetext={`${days()} days`}>
           {({ value }) => value}
         </StepperCount>
         <StepperIncrement class="lg-stepper-btn" aria-label="One day more">
@@ -1454,8 +1378,7 @@ const rating = definePrimitive({
     preview: null as string | null,
     focused: null as string | null,
   }),
-  sync: (options) =>
-    options.value === undefined ? {} : { value: options.value },
+  sync: (options) => (options.value === undefined ? {} : { value: options.value }),
   api: (context) => {
     const change = createChange(context);
     const rate = (value: number, event?: Event) =>
@@ -1465,8 +1388,7 @@ const rating = definePrimitive({
       key: "focused",
       remember: false,
       preferred: (item) => Number(item.key) === context.store.get().value,
-      claims: (state, item) =>
-        state.value ? Number(item.key) === state.value : item.key === "1",
+      claims: (state, item) => (state.value ? Number(item.key) === state.value : item.key === "1"),
       move(event, { from, items, rtl }) {
         if (event.ctrlKey || event.metaKey || event.altKey) {
           return;
@@ -1477,12 +1399,8 @@ const rating = definePrimitive({
         if (event.key === "End") {
           return items[items.length - 1]?.key;
         }
-        const up =
-          event.key === "ArrowUp" ||
-          event.key === (rtl ? "ArrowLeft" : "ArrowRight");
-        const down =
-          event.key === "ArrowDown" ||
-          event.key === (rtl ? "ArrowRight" : "ArrowLeft");
+        const up = event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight");
+        const down = event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft");
         if (!up && !down) {
           return;
         }
@@ -1522,8 +1440,7 @@ const rating = definePrimitive({
       props: { value: "string" },
       attrs: (state, part) => {
         const index = Number(part.key);
-        const shown =
-          state.preview === null ? state.value : Number(state.preview);
+        const shown = state.preview === null ? state.value : Number(state.preview);
         return {
           type: "button",
           role: "radio",
@@ -1562,14 +1479,7 @@ const { Root: RatingRoot, Star: RatingStar } = createParts(rating, {
   star: "button",
 });
 
-const VERDICTS = [
-  "Not rated yet",
-  "Poor",
-  "Fair",
-  "Good",
-  "Great",
-  "Wonderful",
-];
+const VERDICTS = ["Not rated yet", "Poor", "Fair", "Good", "Great", "Wonderful"];
 
 function Rating() {
   const value = atom(4);
@@ -1645,7 +1555,7 @@ function CityMap() {
         key: item.name,
         rect: rect(item),
       })),
-      direction
+      direction,
     );
     if (next) {
       current.set(next);
@@ -1768,12 +1678,7 @@ function Keyboard() {
                   </Key>
                 ))}
                 {index === 2 && (
-                  <Key
-                    value="back"
-                    class="lg-key"
-                    data-wide=""
-                    aria-label="Backspace"
-                  >
+                  <Key value="back" class="lg-key" data-wide="" aria-label="Backspace">
                     <BackspaceIcon size={14} weight="fill" aria-hidden />
                   </Key>
                 )}
@@ -1871,19 +1776,10 @@ function Stops() {
     <div class="lg-stops">
       <StopsRoot class="lg-stops-list" aria-label="Itinerary" onRemove={remove}>
         {stops().map((stop, index) => (
-          <Stop
-            key={stop.name}
-            value={stop.name}
-            index={index}
-            class="lg-stops-item"
-          >
+          <Stop key={stop.name} value={stop.name} index={index} class="lg-stops-item">
             <span class="lg-stops-day">{stop.day}</span>
             <span class="lg-stops-name">{stop.name}</span>
-            <span
-              class="lg-stops-x"
-              aria-hidden="true"
-              onclick={() => remove(stop.name)}
-            >
+            <span class="lg-stops-x" aria-hidden="true" onclick={() => remove(stop.name)}>
               <XIcon size={14} weight="bold" />
             </span>
           </Stop>
@@ -1894,21 +1790,13 @@ function Stops() {
           Focus a stop, press <Kbd>Delete</Kbd>
         </p>
       ) : (
-        <button
-          type="button"
-          class="b-btn lg-stops-reset"
-          onclick={() => stops.set(STOPS)}
-        >
+        <button type="button" class="b-btn lg-stops-reset" onclick={() => stops.set(STOPS)}>
           <ArrowCounterClockwiseIcon size={14} weight="bold" aria-hidden />
           Restore the route
         </button>
       )}
       {!!stops().length && stops().length < STOPS.length && (
-        <button
-          type="button"
-          class="lg-stops-undo"
-          onclick={() => stops.set(STOPS)}
-        >
+        <button type="button" class="lg-stops-undo" onclick={() => stops.set(STOPS)}>
           Restore
         </button>
       )}
@@ -1933,9 +1821,7 @@ function Words() {
 
   function move(word: string) {
     known.update((list) =>
-      list.includes(word)
-        ? list.filter((item) => item !== word)
-        : [...list, word]
+      list.includes(word) ? list.filter((item) => item !== word) : [...list, word],
     );
     keepFocus(() => document.getElementById(idOf(word)) ?? undefined);
   }
@@ -1969,11 +1855,11 @@ function Words() {
       <div class="lg-words-cols">
         {column(
           "Learning",
-          WORDS.filter(({ word }) => !known().includes(word))
+          WORDS.filter(({ word }) => !known().includes(word)),
         )}
         {column(
           "Known",
-          WORDS.filter(({ word }) => known().includes(word))
+          WORDS.filter(({ word }) => known().includes(word)),
         )}
       </div>
       <p class="lg-hint">
@@ -1993,18 +1879,13 @@ const SHORTCUTS = [
 
 function capsOf(shortcut: string, apple: boolean) {
   // The label is wrapped in direction isolates so it reads left to right; keycaps don't need them.
-  const label = formatShortcut(shortcut, apple).replace(
-    /[\u200e\u200f\u2066-\u2069]/g,
-    ""
-  );
+  const label = formatShortcut(shortcut, apple).replace(/[\u200e\u200f\u2066-\u2069]/g, "");
   return (apple ? [...label] : label.split("+")).filter(Boolean);
 }
 
 function Shortcuts() {
   const chosen = atom<boolean | null>(null);
-  const detected = useShortcutHint("mod+k")
-    .ariaKeyshortcuts()
-    .startsWith("Meta");
+  const detected = useShortcutHint("mod+k").ariaKeyshortcuts().startsWith("Meta");
   const apple = chosen() ?? detected;
   const hit = atom<{ label: string; at: number } | null>(null);
   const timer = atom<ReturnType<typeof setTimeout> | undefined>(undefined, {
@@ -2019,9 +1900,7 @@ function Shortcuts() {
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    const match = SHORTCUTS.find((item) =>
-      matchesShortcut(event, item.keys, apple)
-    );
+    const match = SHORTCUTS.find((item) => matchesShortcut(event, item.keys, apple));
     if (!match) {
       return;
     }
@@ -2111,8 +1990,7 @@ function Announce() {
       currency,
       maximumFractionDigits: 0,
     });
-  const converted = (value: number, pounds: boolean) =>
-    pounds ? value * RATE : value / RATE;
+  const converted = (value: number, pounds: boolean) => (pounds ? value * RATE : value / RATE);
 
   function say(value: number, pounds: boolean) {
     const text = `${money(value, pounds ? "GBP" : "HKD")} is about ${money(converted(value, pounds), pounds ? "HKD" : "GBP")}`;
@@ -2187,9 +2065,7 @@ function Announce() {
           {log().map((line) => (
             <LogLine key={line.id} text={line.text} />
           ))}
-          {!log().length && (
-            <li class="lg-say-empty">Press an amount to hear it</li>
-          )}
+          {!log().length && <li class="lg-say-empty">Press an amount to hear it</li>}
         </ul>
       </div>
     </div>
@@ -2273,9 +2149,7 @@ function Phrasebook() {
       return;
     }
     event.preventDefault();
-    const forward = isRTL(event.currentTarget as HTMLElement)
-      ? "ArrowLeft"
-      : "ArrowRight";
+    const forward = isRTL(event.currentTarget as HTMLElement) ? "ArrowLeft" : "ArrowRight";
     go(event.key === forward ? 1 : -1);
   }
 
@@ -2311,18 +2185,10 @@ function Phrasebook() {
           <CaretLeftIcon size={14} weight="bold" aria-hidden />
         </button>
         <p class="lg-phrase-tag">
-          <code>{phrase.tag}</code> <span aria-hidden="true">→</span>{" "}
-          <code>{locale}</code>
-          <span class="lg-phrase-dir">
-            {phrase.dir === "rtl" ? "RTL" : "LTR"}
-          </span>
+          <code>{phrase.tag}</code> <span aria-hidden="true">→</span> <code>{locale}</code>
+          <span class="lg-phrase-dir">{phrase.dir === "rtl" ? "RTL" : "LTR"}</span>
         </p>
-        <button
-          type="button"
-          class="lg-phrase-btn"
-          aria-label="Next phrase"
-          onclick={() => go(1)}
-        >
+        <button type="button" class="lg-phrase-btn" aria-label="Next phrase" onclick={() => go(1)}>
           <CaretRightIcon size={14} weight="bold" aria-hidden />
         </button>
       </div>
@@ -2346,16 +2212,12 @@ const schemePicker = definePrimitive({
   state: (options: {
     value?: string;
     defaultValue?: string;
-    onValueChange?: (
-      value: string,
-      details: ChangeDetails<SchemeReason>
-    ) => void;
+    onValueChange?: (value: string, details: ChangeDetails<SchemeReason>) => void;
   }) => ({
     value: options.value ?? options.defaultValue ?? "system",
     focused: null as string | null,
   }),
-  sync: (options) =>
-    options.value === undefined ? {} : { value: options.value },
+  sync: (options) => (options.value === undefined ? {} : { value: options.value }),
   api: (context) => {
     const change = createChange(context);
     const roving = createRovingFocus(context, {
@@ -2420,9 +2282,7 @@ const SCHEMES = [
 function readScheme(): Scheme {
   try {
     const saved = localStorage.getItem(SCHEME_KEY);
-    return saved === "light" || saved === "dark" || saved === "system"
-      ? saved
-      : "dark";
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "dark";
   } catch {
     return "dark";
   }
@@ -2431,8 +2291,7 @@ function readScheme(): Scheme {
 function SchemeScope() {
   const scheme = atom<Scheme>(readScheme());
   const systemDark = useMedia("(prefers-color-scheme: dark)");
-  const resolved =
-    scheme() === "system" ? (systemDark() ? "dark" : "light") : scheme();
+  const resolved = scheme() === "system" ? (systemDark() ? "dark" : "light") : scheme();
 
   function choose(next: string) {
     scheme.set(next as Scheme);

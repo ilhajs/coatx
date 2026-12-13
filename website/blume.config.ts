@@ -27,7 +27,7 @@ interface StylexMetadata {
 
 const transformStylexFile = async (
   code: string,
-  filename: string
+  filename: string,
 ): Promise<{ code: string; rules: unknown[] }> => {
   const isTsx = filename.endsWith(".tsx");
 
@@ -96,9 +96,7 @@ const sinkStylexIntegration = (): AstroIntegration => ({
                   }
                 }
 
-                const allRules = SINK_STYLEX_FILES.flatMap(
-                  (file) => rulesByFile.get(file) ?? []
-                );
+                const allRules = SINK_STYLEX_FILES.flatMap((file) => rulesByFile.get(file) ?? []);
 
                 return allRules.length > 0
                   ? stylexBabelPlugin.processStylexRules(allRules, {
@@ -117,10 +115,7 @@ const sinkStylexIntegration = (): AstroIntegration => ({
                   return undefined;
                 }
 
-                const { code: nextCode, rules } = await transformStylexFile(
-                  code,
-                  cleanId
-                );
+                const { code: nextCode, rules } = await transformStylexFile(code, cleanId);
 
                 rulesByFile.set(cleanId, rules);
 

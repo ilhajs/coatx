@@ -645,11 +645,7 @@
   height: 44px;
   padding: 0 16px;
   border-top: 1px solid var(--tile-rule);
-  background: color-mix(
-    in oklch,
-    var(--tile-surface-2) 45%,
-    var(--tile-surface)
-  );
+  background: color-mix(in oklch, var(--tile-surface-2) 45%, var(--tile-surface));
   font-size: 12.5px;
   color: var(--tile-ink-3);
 }
@@ -2267,8 +2263,7 @@
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--tile-ink) 9%, transparent),
     0 14px 36px -14px oklch(0.2 0.02 60 / 0.4);
-  translate: var(--toast-swipe-x, 0px)
-    calc(var(--y) + var(--toast-swipe-y, 0px));
+  translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
   scale: calc(1 - var(--toast-index) * 0.05);
   transition:
     translate 280ms var(--ease-out),
@@ -2522,8 +2517,7 @@
 }
 
 .ov-line:hover {
-  box-shadow: inset 0 0 0 999px
-    color-mix(in oklab, var(--tile-ink) 4%, transparent);
+  box-shadow: inset 0 0 0 999px color-mix(in oklab, var(--tile-ink) 4%, transparent);
 }
 
 .ov-line[data-open] {

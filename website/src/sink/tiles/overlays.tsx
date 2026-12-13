@@ -161,16 +161,9 @@ import {
 import type { IconComponent } from "../icons";
 import type { Tile } from "../types";
 
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-function Avatar({
-  initials,
-  size = "md",
-}: {
-  initials: string;
-  size?: "sm" | "md" | "lg";
-}) {
+function Avatar({ initials, size = "md" }: { initials: string; size?: "sm" | "md" | "lg" }) {
   return (
     <span class="ov-avatar" data-size={size} aria-hidden>
       {initials}
@@ -268,27 +261,14 @@ const pageTitles: Record<string, string> = {
 function PaletteItem({ entry }: { entry: PaletteEntry }) {
   const { value, label, icon: ItemIcon, page, shortcut, hint } = entry;
   return (
-    <CommandItem
-      value={value}
-      page={page}
-      shortcut={shortcut}
-      label={label}
-      class="ov-cmd-item"
-    >
+    <CommandItem value={value} page={page} shortcut={shortcut} label={label} class="ov-cmd-item">
       <CommandItemIcon class="ov-cmd-icon">
         <ItemIcon size={16} weight="bold" />
       </CommandItemIcon>
       <CommandItemText class="ov-cmd-text">{label}</CommandItemText>
       {hint && <span class="ov-cmd-hint">{hint}</span>}
       {shortcut && <CommandShortcut class="ov-cmd-shortcut" />}
-      {page && (
-        <CaretRightIcon
-          size={16}
-          weight="bold"
-          class="ov-cmd-caret"
-          aria-hidden
-        />
-      )}
+      {page && <CaretRightIcon size={16} weight="bold" class="ov-cmd-caret" aria-hidden />}
     </CommandItem>
   );
 }
@@ -349,9 +329,7 @@ function Palette() {
       <CommandList class="ov-cmd-list">
         <CommandPage>
           <CommandGroup class="ov-cmd-group">
-            <CommandGroupLabel class="ov-cmd-label">
-              Suggested
-            </CommandGroupLabel>
+            <CommandGroupLabel class="ov-cmd-label">Suggested</CommandGroupLabel>
             {paletteSuggested.map((entry) => (
               <PaletteItem key={entry.value} entry={entry} />
             ))}
@@ -362,52 +340,33 @@ function Palette() {
               <PaletteItem key={entry.value} entry={entry} />
             ))}
           </CommandGroup>
-          {query().trim().length >= 3 &&
-            "vercel".startsWith(query().trim().toLowerCase()) && (
-              <CommandItem
-                value="vercel"
-                label="vercel --prod"
-                class="ov-cmd-item"
-              >
-                <CommandItemIcon class="ov-cmd-icon">
-                  <span class="ov-cmd-vercel" aria-hidden>
-                    ▲
-                  </span>
-                </CommandItemIcon>
-                <CommandItemText class="ov-cmd-text ov-cmd-mono">
-                  vercel --prod
-                </CommandItemText>
-              </CommandItem>
-            )}
+          {query().trim().length >= 3 && "vercel".startsWith(query().trim().toLowerCase()) && (
+            <CommandItem value="vercel" label="vercel --prod" class="ov-cmd-item">
+              <CommandItemIcon class="ov-cmd-icon">
+                <span class="ov-cmd-vercel" aria-hidden>
+                  ▲
+                </span>
+              </CommandItemIcon>
+              <CommandItemText class="ov-cmd-text ov-cmd-mono">vercel --prod</CommandItemText>
+            </CommandItem>
+          )}
         </CommandPage>
         <CommandPage value="projects">
           {paletteProjects.map((project) => (
-            <CommandItem
-              key={project.value}
-              value={project.value}
-              class="ov-cmd-item"
-            >
+            <CommandItem key={project.value} value={project.value} class="ov-cmd-item">
               <CommandItemIcon class="ov-cmd-icon">
                 <FolderIcon size={16} weight="bold" />
               </CommandItemIcon>
-              <CommandItemText class="ov-cmd-text ov-cmd-mono">
-                {project.value}
-              </CommandItemText>
+              <CommandItemText class="ov-cmd-text ov-cmd-mono">{project.value}</CommandItemText>
               <span class="ov-cmd-hint">{project.detail}</span>
             </CommandItem>
           ))}
         </CommandPage>
         <CommandPage value="people">
           {palettePeople.map((person) => (
-            <CommandItem
-              key={person.value}
-              value={person.value}
-              class="ov-cmd-item"
-            >
+            <CommandItem key={person.value} value={person.value} class="ov-cmd-item">
               <Avatar initials={person.initials} size="sm" />
-              <CommandItemText class="ov-cmd-text">
-                {person.value}
-              </CommandItemText>
+              <CommandItemText class="ov-cmd-text">{person.value}</CommandItemText>
               <span class="ov-cmd-hint">{person.detail}</span>
             </CommandItem>
           ))}
@@ -477,9 +436,7 @@ function Invite() {
       </div>
       <p class="ov-team-name">Helix team</p>
       <p class="ov-team-meta">
-        {sent().length
-          ? `Invite sent to ${sent().at(-1)}`
-          : "7 members · 2 admins"}
+        {sent().length ? `Invite sent to ${sent().at(-1)}` : "7 members · 2 admins"}
       </p>
       <Dialog
         onOpenChange={(open, details) => {
@@ -583,20 +540,13 @@ function DeleteProject() {
           <span class="ov-alert-icon">
             <WarningIcon size={16} weight="fill" aria-hidden />
           </span>
-          <AlertDialogTitle class="ov-dialog-title">
-            Delete legacy-cron?
-          </AlertDialogTitle>
+          <AlertDialogTitle class="ov-dialog-title">Delete legacy-cron?</AlertDialogTitle>
           <AlertDialogDescription class="ov-dialog-desc">
-            Its 12 deployments and both domains go with it. This can’t be
-            undone.
+            Its 12 deployments and both domains go with it. This can’t be undone.
           </AlertDialogDescription>
           <div class="ov-actions">
             <AlertDialogClose class="b-btn">Cancel</AlertDialogClose>
-            <AlertDialogClose
-              value="confirm"
-              class="b-btn ov-destroy"
-              action={() => wait(1100)}
-            >
+            <AlertDialogClose value="confirm" class="b-btn ov-destroy" action={() => wait(1100)}>
               {(state) => (state.pending ? "Deleting…" : "Delete project")}
             </AlertDialogClose>
           </div>
@@ -615,10 +565,9 @@ const tokenSeed = [
 ];
 
 function Tokens() {
-  const confirmBox = atom.lazy(
-    () => ({ confirm: createConfirm<{ name: string }>() }),
-    { snapshot: false }
-  );
+  const confirmBox = atom.lazy(() => ({ confirm: createConfirm<{ name: string }>() }), {
+    snapshot: false,
+  });
   const tokens = atom(tokenSeed);
   let resetEl: HTMLButtonElement | null = null;
 
@@ -627,9 +576,7 @@ function Tokens() {
       return;
     }
     const row = button.closest("li");
-    const next = (
-      row?.nextElementSibling ?? row?.previousElementSibling
-    )?.querySelector("button");
+    const next = (row?.nextElementSibling ?? row?.previousElementSibling)?.querySelector("button");
     (next ?? resetEl)?.focus();
     tokens.update((list) => list.filter((token) => token.name !== name));
   }
@@ -684,12 +631,9 @@ function Tokens() {
                 <span class="ov-alert-icon">
                   <KeyIcon size={14} weight="fill" aria-hidden />
                 </span>
-                <AlertDialogTitle class="ov-dialog-title">
-                  Revoke {name}?
-                </AlertDialogTitle>
+                <AlertDialogTitle class="ov-dialog-title">Revoke {name}?</AlertDialogTitle>
                 <AlertDialogDescription class="ov-dialog-desc">
-                  Anything still using this token starts getting 401s right
-                  away.
+                  Anything still using this token starts getting 401s right away.
                 </AlertDialogDescription>
                 <div class="ov-actions">
                   <AlertDialogClose class="b-btn">Keep it</AlertDialogClose>
@@ -743,9 +687,7 @@ function Region() {
       </p>
       <p class="ov-region-city">{moving() ? "Migrating…" : current.city}</p>
       <p class="ov-region-meta">
-        {moving()
-          ? `Copying to ${moving()}, writes paused`
-          : `${current.id} · primary · 2.4 GB`}
+        {moving() ? `Copying to ${moving()}, writes paused` : `${current.id} · primary · 2.4 GB`}
       </p>
       <button
         type="button"
@@ -780,12 +722,7 @@ function Region() {
                       <span class="ov-region-id">{r.id}</span>
                       <span class="ov-region-name">{r.city}</span>
                       <span class="ov-region-ms">{r.ms}</span>
-                      <CheckIcon
-                        size={16}
-                        weight="bold"
-                        class="ov-region-check"
-                        aria-hidden
-                      />
+                      <CheckIcon size={16} weight="bold" class="ov-region-check" aria-hidden />
                     </DialogClose>
                   ))}
                 </div>
@@ -819,9 +756,7 @@ function BuildLog() {
     status.set("queued");
     setTimeout(() => status.set("ready"), 2200);
   }
-  const label = { failed: "Build failed", queued: "Rebuilding", ready: "Live" }[
-    status()
-  ];
+  const label = { failed: "Build failed", queued: "Rebuilding", ready: "Live" }[status()];
   return (
     <div class="ov-build">
       <p class="ov-build-status" data-status={status()}>
@@ -856,10 +791,7 @@ function BuildLog() {
           </header>
           <ol class="ov-log">
             {logLines.map(([time, text], index) => (
-              <li
-                key={index}
-                data-error={/error|failed|assignable/i.test(text) || undefined}
-              >
+              <li key={index} data-error={/error|failed|assignable/i.test(text) || undefined}>
                 <span class="ov-log-time">{time}</span>
                 <span>{text}</span>
               </li>
@@ -900,17 +832,10 @@ function Schedule() {
           <CalendarBlankIcon size={16} weight="bold" aria-hidden />
           {chosen ? "Reschedule" : "Schedule"}
         </PopoverTrigger>
-        <PopoverContent
-          class="b-pop ov-pop"
-          side="bottom"
-          sideOffset={10}
-          collisionPadding={12}
-        >
+        <PopoverContent class="b-pop ov-pop" side="bottom" sideOffset={10} collisionPadding={12}>
           <PopoverArrow class="ov-arrow" />
           <PopoverTitle class="ov-pop-title">Ship v2.14.0</PopoverTitle>
-          <PopoverDescription class="ov-pop-desc">
-            Rolls out to all regions.
-          </PopoverDescription>
+          <PopoverDescription class="ov-pop-desc">Rolls out to all regions.</PopoverDescription>
           <div class="ov-slots" role="radiogroup" aria-label="Release time">
             {releaseSlots.map((slot) => (
               <button
@@ -963,12 +888,7 @@ function ToolButton({
 }) {
   return (
     <Tooltip shortcut={keys} delay={300}>
-      <TooltipTrigger
-        class="ov-tool"
-        aria-label={label}
-        aria-pressed={pressed}
-        onclick={onPress}
-      >
+      <TooltipTrigger class="ov-tool" aria-label={label} aria-pressed={pressed} onclick={onPress}>
         {children}
       </TooltipTrigger>
       <TooltipContent class="ov-tip" sideOffset={8}>
@@ -989,9 +909,7 @@ function DiffToolbar() {
   const next = () => index.update((i) => Math.min(diffFiles.length - 1, i + 1));
   const toggle = () =>
     viewed.update((list) =>
-      list.includes(index())
-        ? list.filter((i) => i !== index())
-        : [...list, index()]
+      list.includes(index()) ? list.filter((i) => i !== index()) : [...list, index()],
     );
   const when = () => inside();
 
@@ -1142,11 +1060,7 @@ function Mention() {
           >
             @lena
           </HoverCardTrigger>
-          <HoverCardContent
-            class="b-pop ov-card"
-            sideOffset={10}
-            collisionPadding={12}
-          >
+          <HoverCardContent class="b-pop ov-card" sideOffset={10} collisionPadding={12}>
             <HoverCardArrow class="ov-arrow" />
             <div class="ov-card-head">
               <Avatar initials="LF" size="lg" />
@@ -1221,10 +1135,7 @@ function Deploys() {
       <ul class="ov-deploys-list">
         {deployRows.map((row) => (
           <li key={row.sha} class="ov-deploy">
-            <span
-              class="ov-deploy-status"
-              data-status={row.status.toLowerCase()}
-            >
+            <span class="ov-deploy-status" data-status={row.status.toLowerCase()}>
               <span class="ov-dot" aria-hidden />
               {row.status}
             </span>
@@ -1237,11 +1148,7 @@ function Deploys() {
               {row.branch}
             </span>
             <span class="ov-deploy-age">{row.age}</span>
-            <Menu
-              onAction={(value) =>
-                note.set(deployActions[value]?.(row.sha) ?? "")
-              }
-            >
+            <Menu onAction={(value) => note.set(deployActions[value]?.(row.sha) ?? "")}>
               <Tooltip delay={400}>
                 <MenuTrigger
                   render={(props) => (
@@ -1258,12 +1165,7 @@ function Deploys() {
                   More actions
                 </TooltipContent>
               </Tooltip>
-              <MenuContent
-                class="b-pop ov-menu"
-                align="end"
-                sideOffset={6}
-                collisionPadding={12}
-              >
+              <MenuContent class="b-pop ov-menu" align="end" sideOffset={6} collisionPadding={12}>
                 <MenuItem value="visit" class="b-item ov-menu-item">
                   <MenuItemIcon class="ov-menu-icon">
                     <ArrowSquareOutIcon size={14} weight="bold" />
@@ -1276,11 +1178,7 @@ function Deploys() {
                   </MenuItemIcon>
                   Redeploy
                 </MenuItem>
-                <MenuItem
-                  value="promote"
-                  class="b-item ov-menu-item"
-                  disabled={row.prod}
-                >
+                <MenuItem value="promote" class="b-item ov-menu-item" disabled={row.prod}>
                   <MenuItemIcon class="ov-menu-icon">
                     <RocketLaunchIcon size={14} weight="bold" />
                   </MenuItemIcon>
@@ -1292,12 +1190,7 @@ function Deploys() {
                       <CopyIcon size={14} weight="bold" />
                     </MenuItemIcon>
                     Copy
-                    <CaretRightIcon
-                      size={14}
-                      weight="bold"
-                      class="ov-menu-caret"
-                      aria-hidden
-                    />
+                    <CaretRightIcon size={14} weight="bold" class="ov-menu-caret" aria-hidden />
                   </MenuSubTrigger>
                   <MenuSubContent class="b-pop ov-menu" collisionPadding={12}>
                     <MenuItem value="copy-url" class="b-item ov-menu-item">
@@ -1344,14 +1237,9 @@ function FileTree() {
     }
     if (value === "duplicate") {
       const dot = file.lastIndexOf(".");
-      const copy =
-        dot > 0
-          ? `${file.slice(0, dot)}-copy${file.slice(dot)}`
-          : `${file}-copy`;
+      const copy = dot > 0 ? `${file.slice(0, dot)}-copy${file.slice(dot)}` : `${file}-copy`;
       files.update((list) =>
-        list.includes(copy)
-          ? list
-          : list.flatMap((f) => (f === file ? [f, copy] : [f]))
+        list.includes(copy) ? list : list.flatMap((f) => (f === file ? [f, copy] : [f])),
       );
       note.set(`Duplicated ${file}`);
     }
@@ -1374,11 +1262,7 @@ function FileTree() {
         <ul class="ov-tree-list">
           {files().map((file) => (
             <li key={file}>
-              <MenuContextTrigger
-                payload={file}
-                tabindex={0}
-                class="ov-tree-row"
-              >
+              <MenuContextTrigger payload={file} tabindex={0} class="ov-tree-row">
                 <FileCodeIcon size={14} weight="fill" aria-hidden />
                 {file}
               </MenuContextTrigger>
@@ -1386,11 +1270,7 @@ function FileTree() {
           ))}
           {files().length === 0 && (
             <li>
-              <button
-                type="button"
-                class="b-btn ov-tree-reset"
-                onclick={() => files.set(treeSeed)}
-              >
+              <button type="button" class="b-btn ov-tree-reset" onclick={() => files.set(treeSeed)}>
                 Restore files
               </button>
             </li>
@@ -1402,38 +1282,26 @@ function FileTree() {
             return (
               <MenuGroup>
                 <MenuGroupLabel class="ov-menu-label">{file}</MenuGroupLabel>
-                <MenuItem
-                  class="b-item ov-menu-item"
-                  onSelect={() => act("open", file)}
-                >
+                <MenuItem class="b-item ov-menu-item" onSelect={() => act("open", file)}>
                   <MenuItemIcon class="ov-menu-icon">
                     <FileIcon size={14} weight="bold" />
                   </MenuItemIcon>
                   Open
                 </MenuItem>
-                <MenuItem
-                  class="b-item ov-menu-item"
-                  onSelect={() => act("copy", file)}
-                >
+                <MenuItem class="b-item ov-menu-item" onSelect={() => act("copy", file)}>
                   <MenuItemIcon class="ov-menu-icon">
                     <CopyIcon size={14} weight="bold" />
                   </MenuItemIcon>
                   Copy path
                 </MenuItem>
-                <MenuItem
-                  class="b-item ov-menu-item"
-                  onSelect={() => act("duplicate", file)}
-                >
+                <MenuItem class="b-item ov-menu-item" onSelect={() => act("duplicate", file)}>
                   <MenuItemIcon class="ov-menu-icon">
                     <FileCodeIcon size={14} weight="bold" />
                   </MenuItemIcon>
                   Duplicate
                 </MenuItem>
                 <MenuSeparator class="ov-menu-sep" />
-                <MenuItem
-                  class="b-item ov-menu-item"
-                  onSelect={() => act("trash", file)}
-                >
+                <MenuItem class="b-item ov-menu-item" onSelect={() => act("trash", file)}>
                   <MenuItemIcon class="ov-menu-icon">
                     <TrashIcon size={14} weight="bold" />
                   </MenuItemIcon>
@@ -1569,13 +1437,7 @@ const menubarResults: Record<string, string> = {
   revert: "Reverted to 1.8.3",
 };
 
-function MenuShell({
-  label,
-  children,
-}: {
-  label: string;
-  children: JSX.Element;
-}) {
+function MenuShell({ label, children }: { label: string; children: JSX.Element }) {
   return (
     <>
       <MenuTrigger class="ov-mb-trigger">{label}</MenuTrigger>
@@ -1627,76 +1489,42 @@ function Editor() {
         <Menubar aria-label="Editor" class="ov-menubar">
           <Menu onAction={onAction}>
             <MenuShell label="File">
-              <MenuItem
-                value="new-file"
-                shortcut="mod+n"
-                class="b-item ov-menu-item"
-              >
+              <MenuItem value="new-file" shortcut="mod+n" class="b-item ov-menu-item">
                 New file
               </MenuItem>
               <MenuSub>
                 <MenuSubTrigger class="b-item ov-menu-item">
                   Open recent
-                  <CaretRightIcon
-                    size={14}
-                    weight="bold"
-                    class="ov-menu-caret"
-                    aria-hidden
-                  />
+                  <CaretRightIcon size={14} weight="bold" class="ov-menu-caret" aria-hidden />
                 </MenuSubTrigger>
                 <MenuSubContent class="b-pop ov-menu" collisionPadding={12}>
-                  <MenuItem
-                    value="recent-routes"
-                    class="b-item ov-menu-item ov-mono-item"
-                  >
+                  <MenuItem value="recent-routes" class="b-item ov-menu-item ov-mono-item">
                     api/projects.ts
                   </MenuItem>
-                  <MenuItem
-                    value="recent-app"
-                    class="b-item ov-menu-item ov-mono-item"
-                  >
+                  <MenuItem value="recent-app" class="b-item ov-menu-item ov-mono-item">
                     web/layout.tsx
                   </MenuItem>
-                  <MenuItem
-                    value="recent-tf"
-                    class="b-item ov-menu-item ov-mono-item"
-                  >
+                  <MenuItem value="recent-tf" class="b-item ov-menu-item ov-mono-item">
                     infra/main.tf
                   </MenuItem>
                 </MenuSubContent>
               </MenuSub>
               <MenuSeparator class="ov-menu-sep" />
-              <MenuItem
-                value="save"
-                shortcut="mod+s"
-                class="b-item ov-menu-item"
-              >
+              <MenuItem value="save" shortcut="mod+s" class="b-item ov-menu-item">
                 Save
               </MenuItem>
             </MenuShell>
           </Menu>
           <Menu onAction={onAction}>
             <MenuShell label="Edit">
-              <MenuItem
-                value="undo"
-                shortcut="mod+z"
-                class="b-item ov-menu-item"
-              >
+              <MenuItem value="undo" shortcut="mod+z" class="b-item ov-menu-item">
                 Undo
               </MenuItem>
-              <MenuItem
-                value="redo"
-                shortcut="mod+shift+z"
-                class="b-item ov-menu-item"
-              >
+              <MenuItem value="redo" shortcut="mod+shift+z" class="b-item ov-menu-item">
                 Redo
               </MenuItem>
               <MenuSeparator class="ov-menu-sep" />
-              <MenuItem
-                value="find"
-                shortcut="mod+shift+f"
-                class="b-item ov-menu-item"
-              >
+              <MenuItem value="find" shortcut="mod+shift+f" class="b-item ov-menu-item">
                 Find in project
               </MenuItem>
             </MenuShell>
@@ -1710,11 +1538,7 @@ function Editor() {
               >
                 Minimap
               </CheckItem>
-              <CheckItem
-                value="wrap"
-                checked={wrap()}
-                onChange={(checked) => wrap.set(checked)}
-              >
+              <CheckItem value="wrap" checked={wrap()} onChange={(checked) => wrap.set(checked)}>
                 Word wrap
               </CheckItem>
               <CheckItem
@@ -1725,10 +1549,7 @@ function Editor() {
                 Line numbers
               </CheckItem>
               <MenuSeparator class="ov-menu-sep" />
-              <MenuRadioGroup
-                value={density()}
-                onValueChange={(value) => density.set(value)}
-              >
+              <MenuRadioGroup value={density()} onValueChange={(value) => density.set(value)}>
                 <MenuGroupLabel class="ov-menu-label">Density</MenuGroupLabel>
                 {["Compact", "Comfortable"].map((option) => (
                   <MenuRadioItem
@@ -1762,11 +1583,7 @@ function Editor() {
         </Menubar>
         <output class="ov-ide-status">{last()}</output>
       </div>
-      <div
-        class="ov-code"
-        data-density={density()}
-        data-wrap={wrap() || undefined}
-      >
+      <div class="ov-code" data-density={density()} data-wrap={wrap() || undefined}>
         <ol class="ov-code-lines" data-numbers={numbers() || undefined}>
           {codeLines.map((line, index) => (
             <li key={index}>
@@ -1856,7 +1673,7 @@ function Sidebar() {
     value: string,
     label: string,
     SectionIcon: IconComponent,
-    items: SideEntry[]
+    items: SideEntry[],
   ) => (
     <NavigationMenuItem value={value}>
       <NavigationMenuTrigger
@@ -1867,23 +1684,14 @@ function Sidebar() {
           <SectionIcon size={16} weight="bold" aria-hidden />
         </span>
         {label}
-        <CaretRightIcon
-          size={16}
-          weight="bold"
-          class="ov-side-caret"
-          aria-hidden
-        />
+        <CaretRightIcon size={16} weight="bold" class="ov-side-caret" aria-hidden />
       </NavigationMenuTrigger>
       <NavigationMenuContent class="ov-side-panel">
         <p class="ov-side-panel-title">{label}</p>
         <ul>
           {items.map((item) => (
             <li key={item.name}>
-              <SideLink
-                id={item.name}
-                active={active()}
-                onGo={(id) => active.set(id)}
-              >
+              <SideLink id={item.name} active={active()} onGo={(id) => active.set(id)}>
                 <span class="ov-side-panel-name">{item.name}</span>
                 <span class="ov-side-panel-detail">{item.detail}</span>
               </SideLink>
@@ -1902,12 +1710,7 @@ function Sidebar() {
           <span class="ov-side-ws-plan">Pro workspace</span>
         </span>
       </div>
-      <NavigationMenu
-        aria-label="Workspace"
-        orientation="vertical"
-        class="ov-side-nav"
-        delay={120}
-      >
+      <NavigationMenu aria-label="Workspace" orientation="vertical" class="ov-side-nav" delay={120}>
         <NavigationMenuList class="ov-side-list">
           {link(top[0])}
           {section("projects", "Projects", FolderIcon, sideProjects)}
@@ -1961,9 +1764,7 @@ function Inbox() {
 
   function restore(id: string) {
     items.update((list) =>
-      inboxSeed.filter(
-        (item) => item.id === id || list.some((i) => i.id === item.id)
-      )
+      inboxSeed.filter((item) => item.id === id || list.some((i) => i.id === item.id)),
     );
   }
 
@@ -1991,12 +1792,7 @@ function Inbox() {
         <ul class="ov-inbox-list">
           {items().map((item) => (
             <li key={item.id} class="ov-inbox-row">
-              <item.icon
-                size={14}
-                weight="fill"
-                class="ov-inbox-icon"
-                aria-hidden
-              />
+              <item.icon size={14} weight="fill" class="ov-inbox-icon" aria-hidden />
               <span class="ov-inbox-title">{item.title}</span>
               <button
                 type="button"
@@ -2013,11 +1809,7 @@ function Inbox() {
         <div class="ov-inbox-zero">
           <p>All caught up</p>
           <p class="ov-inbox-zero-note">Zero inbox, zero config ▲</p>
-          <button
-            type="button"
-            class="b-btn"
-            onclick={() => items.set(inboxSeed)}
-          >
+          <button type="button" class="b-btn" onclick={() => items.set(inboxSeed)}>
             Bring them back
           </button>
         </div>
@@ -2090,21 +1882,12 @@ function Presence() {
       </div>
       <StatusPopup.Root>
         <StatusPopup.Trigger class="b-btn ov-trigger ov-presence-trigger">
-          <span
-            class="ov-presence-dot ov-presence-dot-inline"
-            data-status={status()}
-            aria-hidden
-          />
+          <span class="ov-presence-dot ov-presence-dot-inline" data-status={status()} aria-hidden />
           {current.label}
-          {current.until && (
-            <span class="ov-presence-until">{current.until}</span>
-          )}
+          {current.until && <span class="ov-presence-until">{current.until}</span>}
           <CaretDownIcon size={14} weight="bold" aria-hidden />
         </StatusPopup.Trigger>
-        <StatusPopup.Content
-          class="b-pop ov-presence-pop"
-          aria-label="Set status"
-        >
+        <StatusPopup.Content class="b-pop ov-presence-pop" aria-label="Set status">
           {presence.map((p) => (
             <StatusPopup.Close
               key={p.id}
@@ -2112,11 +1895,7 @@ function Presence() {
               aria-pressed={p.id === status()}
               onclick={() => status.set(p.id)}
             >
-              <span
-                class="ov-presence-dot ov-presence-dot-inline"
-                data-status={p.id}
-                aria-hidden
-              />
+              <span class="ov-presence-dot ov-presence-dot-inline" data-status={p.id} aria-hidden />
               <span class="ov-presence-label">{p.label}</span>
               {p.until && <span class="ov-presence-until">{p.until}</span>}
             </StatusPopup.Close>
@@ -2218,9 +1997,7 @@ function LineComments() {
             >
               <span class="ov-line-n">{line.n}</span>
               <code class="ov-line-code">{line.code}</code>
-              {notes()[line.n] && (
-                <ChatCircleIcon size={14} weight="fill" class="ov-line-note" />
-              )}
+              {notes()[line.n] && <ChatCircleIcon size={14} weight="fill" class="ov-line-note" />}
             </button>
           </li>
         ))}
@@ -2256,12 +2033,7 @@ function LineComments() {
             >
               Discard
             </button>
-            <button
-              type="button"
-              class="b-btn"
-              data-variant="primary"
-              onclick={post}
-            >
+            <button type="button" class="b-btn" data-variant="primary" onclick={post}>
               Comment
             </button>
           </div>
@@ -2293,10 +2065,7 @@ function Assignee() {
       </p>
       <p class="ov-issue-title">Webhook retries drop payloads</p>
       <Popover open={open()} onOpenChange={(value) => open.set(value)}>
-        <PopoverTrigger
-          class="ov-assignee"
-          aria-label={`Assignee: ${person?.name ?? "nobody"}`}
-        >
+        <PopoverTrigger class="ov-assignee" aria-label={`Assignee: ${person?.name ?? "nobody"}`}>
           {person ? (
             <Avatar initials={person.initials} size="sm" />
           ) : (
@@ -2321,34 +2090,15 @@ function Assignee() {
               open.set(false);
             }}
           >
-            <CommandInput
-              aria-label="Assign to"
-              placeholder="Assign to…"
-              class="ov-assign-input"
-            />
-            <CommandEmpty class="ov-cmd-empty">
-              No teammate by that name
-            </CommandEmpty>
+            <CommandInput aria-label="Assign to" placeholder="Assign to…" class="ov-assign-input" />
+            <CommandEmpty class="ov-cmd-empty">No teammate by that name</CommandEmpty>
             <CommandList class="ov-assign-list">
-              <CommandItem
-                value="none"
-                label="No assignee"
-                class="b-item ov-assign-item"
-              >
-                <span
-                  class="ov-avatar ov-avatar-empty"
-                  data-size="sm"
-                  aria-hidden
-                />
+              <CommandItem value="none" label="No assignee" class="b-item ov-assign-item">
+                <span class="ov-avatar ov-avatar-empty" data-size="sm" aria-hidden />
                 No assignee
               </CommandItem>
               {assignees.map((a) => (
-                <CommandItem
-                  key={a.id}
-                  value={a.id}
-                  label={a.name}
-                  class="b-item ov-assign-item"
-                >
+                <CommandItem key={a.id} value={a.id} label={a.name} class="b-item ov-assign-item">
                   <Avatar initials={a.initials} size="sm" />
                   {a.name}
                   {a.id === who() && (

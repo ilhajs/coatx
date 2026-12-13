@@ -16,12 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ilha/ui-sdk/select";
-import {
-  selectContent,
-  selectItem,
-  selectTrigger,
-  selectValue,
-} from "coatx/select";
+import { selectContent, selectItem, selectTrigger, selectValue } from "coatx/select";
 
 export const ThemeSelect = () => (
   <Select defaultValue="vega">
@@ -32,10 +27,7 @@ export const ThemeSelect = () => (
       <SelectList>
         <SelectItem
           value="vega"
-          class={(s) =>
-            selectItem({ highlighted: s.highlighted, selected: s.selected })
-              .class
-          }
+          class={(s) => selectItem({ highlighted: s.highlighted, selected: s.selected }).class}
         >
           Neutral / Vega
         </SelectItem>

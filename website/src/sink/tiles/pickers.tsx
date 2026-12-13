@@ -38,14 +38,7 @@ import {
 import { atom, watch } from "ilha";
 
 // Ported from vercel-labs/ui apps/docs/app/sink/tiles/pickers.tsx (Apache-2.0). React -> Ilha; behavior and styling unchanged.
-import {
-  ArrowClockwiseIcon,
-  CheckIcon,
-  MagicWandIcon,
-  StarIcon,
-  VanIcon,
-  XIcon,
-} from "../icons";
+import { ArrowClockwiseIcon, CheckIcon, MagicWandIcon, StarIcon, VanIcon, XIcon } from "../icons";
 import type { Tile } from "../types";
 
 let nextId = 0;
@@ -96,11 +89,7 @@ function BrandColor() {
         </div>
         <ColorPickerSwatches class="pk-presets" aria-label="Presets">
           {brandPresets.map((preset) => (
-            <ColorPickerSwatchItem
-              key={preset}
-              value={preset}
-              class="pk-preset"
-            />
+            <ColorPickerSwatchItem key={preset} value={preset} class="pk-preset" />
           ))}
         </ColorPickerSwatches>
       </ColorPicker>
@@ -140,8 +129,7 @@ const levels = [
 
 function liftContrast(text: Color, ground: Color, target: number) {
   const toward = readableInk(ground);
-  const hexAt = (amount: number) =>
-    formatColor(toGamut(mixColor(text, toward, amount)), "hex");
+  const hexAt = (amount: number) => formatColor(toGamut(mixColor(text, toward, amount)), "hex");
   let low = 0;
   let high = 1;
   for (let step = 0; step < 16; step++) {
@@ -169,10 +157,7 @@ function ColorField({
     <Field class="pk-color-field" invalid={!color}>
       <FieldLabel class="b-label">{label}</FieldLabel>
       <div class="b-input pk-color-input">
-        <span
-          class="pk-dot"
-          style={{ background: color ? formatColor(color) : "transparent" }}
-        />
+        <span class="pk-dot" style={{ background: color ? formatColor(color) : "transparent" }} />
         <Input
           class="pk-bare"
           value={value}
@@ -215,9 +200,7 @@ function ContrastCheck() {
         }}
       >
         <p class="pk-sample-head">Your order is on its way.</p>
-        <p class="pk-sample-body">
-          Track it any time from Orders. We’ll text you when it’s close.
-        </p>
+        <p class="pk-sample-body">Track it any time from Orders. We’ll text you when it’s close.</p>
       </div>
 
       <div class="pk-score">
@@ -229,11 +212,7 @@ function ContrastCheck() {
           {levels.map((level) => {
             const passes = ratio >= level.min;
             return (
-              <li
-                key={level.name}
-                class="pk-level"
-                data-pass={passes ? "" : undefined}
-              >
+              <li key={level.name} class="pk-level" data-pass={passes ? "" : undefined}>
                 {passes ? (
                   <CheckIcon size={12} weight="bold" aria-label="Passes" />
                 ) : (
@@ -247,16 +226,8 @@ function ContrastCheck() {
       </div>
 
       <div class="pk-color-fields">
-        <ColorField
-          label="Text"
-          value={fore.text()}
-          onValueChange={fore.update}
-        />
-        <ColorField
-          label="Background"
-          value={back.text()}
-          onValueChange={back.update}
-        />
+        <ColorField label="Text" value={fore.text()} onValueChange={fore.update} />
+        <ColorField label="Background" value={back.text()} onValueChange={back.update} />
       </div>
 
       <div class="pk-contrast-foot">
@@ -271,9 +242,7 @@ function ContrastCheck() {
           class="b-btn"
           data-variant="primary"
           disabled={passesAA}
-          onclick={() =>
-            fore.update(liftContrast(fore.color(), back.color(), 4.5))
-          }
+          onclick={() => fore.update(liftContrast(fore.color(), back.color(), 4.5))}
         >
           <MagicWandIcon size={14} weight="bold" aria-hidden />
           Fix text
@@ -286,7 +255,7 @@ function ContrastCheck() {
 /* 3. Avatar crop */
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset=".6" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a20"/><stop offset="1" stop-color="#1c130e"/></linearGradient></defs><rect width="720" height="480" fill="url(#s)"/><circle cx="560" cy="120" r="48" fill="#fff4e6" opacity=".85"/><path d="M0 360 140 280l120 70 140-110 160 120 160-80v220H0z" fill="#9a3412" opacity=".55"/><path d="M250 480c10-90 60-140 110-150h0c50 10 100 60 110 150z" fill="#1e3a8a"/><rect x="335" y="270" width="50" height="70" rx="20" fill="#e8a27c"/><ellipse cx="360" cy="220" rx="62" ry="74" fill="#f2b591"/><path d="M296 214c-4-60 30-98 68-98 44 0 72 34 66 96-10-30-28-46-50-52-30 16-60 24-84 54z" fill="url(#h)"/><circle cx="338" cy="226" r="5" fill="#2a1a12"/><circle cx="384" cy="226" r="5" fill="#2a1a12"/><path d="M344 258q16 12 32 0" stroke="#9a4a2e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset=".6" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a20"/><stop offset="1" stop-color="#1c130e"/></linearGradient></defs><rect width="720" height="480" fill="url(#s)"/><circle cx="560" cy="120" r="48" fill="#fff4e6" opacity=".85"/><path d="M0 360 140 280l120 70 140-110 160 120 160-80v220H0z" fill="#9a3412" opacity=".55"/><path d="M250 480c10-90 60-140 110-150h0c50 10 100 60 110 150z" fill="#1e3a8a"/><rect x="335" y="270" width="50" height="70" rx="20" fill="#e8a27c"/><ellipse cx="360" cy="220" rx="62" ry="74" fill="#f2b591"/><path d="M296 214c-4-60 30-98 68-98 44 0 72 34 66 96-10-30-28-46-50-52-30 16-60 24-84 54z" fill="url(#h)"/><circle cx="338" cy="226" r="5" fill="#2a1a12"/><circle cx="384" cy="226" r="5" fill="#2a1a12"/><path d="M344 258q16 12 32 0" stroke="#9a4a2e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
 )}`;
 
 function AvatarCrop() {
@@ -349,9 +318,7 @@ function AvatarCrop() {
           )}
           <div class="pk-profile-text">
             <p class="pk-profile-name">Maya Okafor</p>
-            <p class="pk-profile-meta">
-              {photo ? "Photo updated" : "No photo yet"}
-            </p>
+            <p class="pk-profile-meta">{photo ? "Photo updated" : "No photo yet"}</p>
           </div>
         </div>
         <label class="pk-zoom">

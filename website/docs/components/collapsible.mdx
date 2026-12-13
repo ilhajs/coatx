@@ -8,25 +8,15 @@ description: Disclosure trigger, panel, and chevron recipes for @ilha/ui-sdk/col
 ## Usage
 
 ```tsx
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from "@ilha/ui-sdk/collapsible";
-import {
-  collapsible,
-  collapsibleContent,
-  collapsibleTrigger,
-} from "coatx/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ilha/ui-sdk/collapsible";
+import { collapsible, collapsibleContent, collapsibleTrigger } from "coatx/collapsible";
 
 export const Details = () => (
   <Collapsible defaultOpen={false} class={collapsible()}>
     <CollapsibleTrigger class={(s) => collapsibleTrigger({ open: s.open })}>
       Toggle details
     </CollapsibleTrigger>
-    <CollapsiblePanel class={collapsibleContent()}>
-      Expanded panel content
-    </CollapsiblePanel>
+    <CollapsiblePanel class={collapsibleContent()}>Expanded panel content</CollapsiblePanel>
   </Collapsible>
 );
 ```
@@ -64,8 +54,8 @@ export const Faq = () => (
       </span>
     </summary>
     <div class={collapsibleContent()}>
-      The marker on the root scopes the closed rule to this disclosure, so no
-      page-level CSS is needed.
+      The marker on the root scopes the closed rule to this disclosure, so no page-level CSS is
+      needed.
     </div>
   </details>
 );
@@ -73,10 +63,10 @@ export const Faq = () => (
 
 ## Exports (`coatx/collapsible`)
 
-| Export | Description |
-| --- | --- |
-| `collapsible(options?)` | Root vertical stack container |
+| Export                         | Description                                    |
+| ------------------------------ | ---------------------------------------------- |
+| `collapsible(options?)`        | Root vertical stack container                  |
 | `collapsibleTrigger(options?)` | Disclosure trigger button (`open`, `disabled`) |
-| `collapsibleContent(options?)` | Expandable content container (`open`) |
-| `collapsibleStyles` | Compiled StyleX style map |
-| `collapsibleChevron(options?)` | Chevron icon slot inside the trigger (`open`) |
+| `collapsibleContent(options?)` | Expandable content container (`open`)          |
+| `collapsibleStyles`            | Compiled StyleX style map                      |
+| `collapsibleChevron(options?)` | Chevron icon slot inside the trigger (`open`)  |

@@ -48,11 +48,7 @@ export function SinkPage() {
     }
 
     const search = next.toString();
-    history.replaceState(
-      history.state,
-      "",
-      search ? `?${search}` : location.pathname
-    );
+    history.replaceState(history.state, "", search ? `?${search}` : location.pathname);
   };
 
   watch(selected, () => {
@@ -75,9 +71,7 @@ export function SinkPage() {
 
   const pool = onlyNames.length
     ? tiles.filter(
-        (tile) =>
-          onlyNames.includes(tile.id) ||
-          onlyNames.includes(groupOf.get(tile.id) ?? "")
+        (tile) => onlyNames.includes(tile.id) || onlyNames.includes(groupOf.get(tile.id) ?? ""),
       )
     : tiles;
 
@@ -96,9 +90,7 @@ export function SinkPage() {
 
   const toggle = (name: string, pressed: boolean) =>
     selected.update((prev) =>
-      pressed
-        ? [...new Set([...prev, name])]
-        : prev.filter((other) => other !== name)
+      pressed ? [...new Set([...prev, name])] : prev.filter((other) => other !== name),
     );
 
   return (
@@ -114,9 +106,7 @@ export function SinkPage() {
             onToggle={toggle}
           />
         ))}
-        {!shown.length && (
-          <p class="bento-empty">No tile uses all of those together.</p>
-        )}
+        {!shown.length && <p class="bento-empty">No tile uses all of those together.</p>}
       </main>
       <Filter
         selected={current}

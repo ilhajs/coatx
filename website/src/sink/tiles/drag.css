@@ -105,11 +105,7 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(
-    160deg,
-    oklch(0.64 0.11 205),
-    oklch(0.5 0.11 225)
-  );
+  background: linear-gradient(160deg, oklch(0.64 0.11 205), oklch(0.5 0.11 225));
   box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.25);
   color: white;
 }
@@ -698,8 +694,7 @@
   padding: 3px;
   border-radius: 12px;
   background: var(--tile-surface-2);
-  box-shadow: inset 0 0 0 1px
-    color-mix(in oklab, var(--tile-ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tile-ink) 6%, transparent);
   vertical-align: top;
   user-select: none;
   -webkit-user-select: none;
@@ -1186,11 +1181,7 @@
 
 .dg-band-art[data-art="a"] {
   background:
-    radial-gradient(
-      circle at 78% 38%,
-      oklch(0.95 0.08 90) 0 9px,
-      transparent 10px
-    ),
+    radial-gradient(circle at 78% 38%, oklch(0.95 0.08 90) 0 9px, transparent 10px),
     linear-gradient(150deg, oklch(0.82 0.13 70), oklch(0.66 0.18 32));
 }
 
@@ -1207,17 +1198,8 @@
 
 .dg-band-art[data-art="c"] {
   background:
-    radial-gradient(
-      circle at 26% 70%,
-      oklch(0.88 0.14 75) 0 7px,
-      transparent 8px
-    ),
-    linear-gradient(
-      180deg,
-      oklch(0.42 0.09 15),
-      oklch(0.66 0.16 42) 75%,
-      oklch(0.75 0.14 60)
-    );
+    radial-gradient(circle at 26% 70%, oklch(0.88 0.14 75) 0 7px, transparent 8px),
+    linear-gradient(180deg, oklch(0.42 0.09 15), oklch(0.66 0.16 42) 75%, oklch(0.75 0.14 60));
 }
 
 .dg-band-day {
@@ -1280,11 +1262,7 @@
   height: 156px;
   border-radius: 10px;
   background:
-    repeating-linear-gradient(
-      90deg,
-      oklch(1 0 0 / 0.018) 0 1px,
-      transparent 1px 3px
-    ),
+    repeating-linear-gradient(90deg, oklch(1 0 0 / 0.018) 0 1px, transparent 1px 3px),
     linear-gradient(180deg, oklch(0.31 0.008 260), oklch(0.235 0.008 260));
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.14),
@@ -1313,11 +1291,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    oklch(0.84 0.005 260),
-    oklch(0.46 0.005 260)
-  );
+  background: radial-gradient(circle at 35% 30%, oklch(0.84 0.005 260), oklch(0.46 0.005 260));
   box-shadow: 0 1px 1px oklch(0 0 0 / 0.55);
 }
 
@@ -1439,12 +1413,7 @@
   margin: -10px 0 0 -10px;
   border-radius: 50%;
   background:
-    radial-gradient(
-      circle,
-      oklch(0.07 0 0) 0 4px,
-      oklch(0.24 0 0) 4.5px 5.5px,
-      transparent 6px
-    ),
+    radial-gradient(circle, oklch(0.07 0 0) 0 4px, oklch(0.24 0 0) 4.5px 5.5px, transparent 6px),
     radial-gradient(
       circle at 35% 30%,
       oklch(0.9 0.005 260),
@@ -1600,49 +1569,26 @@ path.dg-cable-draft {
 
 .dg-photo[data-photo="dunes"] {
   background:
-    radial-gradient(
-      circle at 74% 30%,
-      oklch(0.97 0.06 95) 0 7px,
-      transparent 8px
-    ),
+    radial-gradient(circle at 74% 30%, oklch(0.97 0.06 95) 0 7px, transparent 8px),
     linear-gradient(180deg, transparent 0 55%, oklch(0.74 0.12 58) 55%),
     linear-gradient(170deg, oklch(0.9 0.07 80), oklch(0.82 0.1 66));
 }
 
 .dg-photo[data-photo="fjord"] {
   background:
-    linear-gradient(
-      200deg,
-      transparent 0 48%,
-      oklch(0.35 0.06 220) 48% 66%,
-      transparent 66%
-    ),
-    linear-gradient(
-      180deg,
-      oklch(0.78 0.06 230),
-      oklch(0.5 0.08 235) 70%,
-      oklch(0.36 0.06 205)
-    );
+    linear-gradient(200deg, transparent 0 48%, oklch(0.35 0.06 220) 48% 66%, transparent 66%),
+    linear-gradient(180deg, oklch(0.78 0.06 230), oklch(0.5 0.08 235) 70%, oklch(0.36 0.06 205));
 }
 
 .dg-photo[data-photo="lagoon"] {
   background:
-    radial-gradient(
-      120% 70% at 50% 110%,
-      oklch(0.68 0.12 195) 0 50%,
-      transparent 51%
-    ),
+    radial-gradient(120% 70% at 50% 110%, oklch(0.68 0.12 195) 0 50%, transparent 51%),
     linear-gradient(170deg, oklch(0.92 0.06 180), oklch(0.78 0.1 190));
 }
 
 .dg-photo[data-photo="glacier"] {
   background:
-    linear-gradient(
-      160deg,
-      transparent 0 52%,
-      oklch(0.86 0.05 225) 52% 70%,
-      transparent 70%
-    ),
+    linear-gradient(160deg, transparent 0 52%, oklch(0.86 0.05 225) 52% 70%, transparent 70%),
     linear-gradient(180deg, oklch(0.98 0.012 220), oklch(0.82 0.05 228));
 }
 
@@ -1657,17 +1603,8 @@ path.dg-cable-draft {
 
 .dg-photo[data-photo="aurora"] {
   background:
-    radial-gradient(
-      90% 50% at 30% 40%,
-      oklch(0.7 0.15 158 / 0.85),
-      transparent 70%
-    ),
-    linear-gradient(
-      180deg,
-      oklch(0.27 0.05 250),
-      oklch(0.34 0.06 220) 70%,
-      oklch(0.22 0.03 250)
-    );
+    radial-gradient(90% 50% at 30% 40%, oklch(0.7 0.15 158 / 0.85), transparent 70%),
+    linear-gradient(180deg, oklch(0.27 0.05 250), oklch(0.34 0.06 220) 70%, oklch(0.22 0.03 250));
 }
 
 .dg-photo-name {
@@ -1756,11 +1693,7 @@ path.dg-cable-draft {
   overflow: hidden;
   border-radius: 14px;
   background:
-    radial-gradient(
-      120% 90% at 15% 0%,
-      oklch(0.8 0.08 150 / 0.9),
-      transparent 60%
-    ),
+    radial-gradient(120% 90% at 15% 0%, oklch(0.8 0.08 150 / 0.9), transparent 60%),
     linear-gradient(160deg, oklch(0.62 0.08 168), oklch(0.42 0.07 200));
   box-shadow:
     0 0 0 1px oklch(0.2 0.04 160 / 0.12),

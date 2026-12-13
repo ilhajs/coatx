@@ -8,12 +8,7 @@ description: Searchable command palette and combobox surface with groups, items,
 ## Usage
 
 ```tsx
-import {
-  Command,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@ilha/ui-sdk/command";
+import { Command, CommandInput, CommandItem, CommandList } from "@ilha/ui-sdk/command";
 import {
   command,
   commandInput,
@@ -25,17 +20,10 @@ import {
 export const Palette = () => (
   <Command class={command()}>
     <div class={commandInputWrapper()}>
-      <CommandInput
-        aria-label="Search"
-        placeholder="Run a command..."
-        class={commandInput()}
-      />
+      <CommandInput aria-label="Search" placeholder="Run a command..." class={commandInput()} />
     </div>
     <CommandList class={commandList()}>
-      <CommandItem
-        value="theme"
-        class={(s) => commandItem({ highlighted: s.highlighted })}
-      >
+      <CommandItem value="theme" class={(s) => commandItem({ highlighted: s.highlighted })}>
         Toggle theme
       </CommandItem>
     </CommandList>

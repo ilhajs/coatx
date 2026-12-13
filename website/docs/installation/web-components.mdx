@@ -61,8 +61,7 @@ The trigger wraps a native button — put the button recipe on that inner button
   document.querySelector("ui-dialog-backdrop").className = dialogBackdrop();
   document.querySelector("ui-dialog-content").className = dialogContent();
   document.querySelector("ui-dialog-title").className = dialogTitle();
-  document.querySelector("ui-dialog-description").className =
-    dialogDescription();
+  document.querySelector("ui-dialog-description").className = dialogDescription();
   document.querySelector("ui-dialog-close > button").className = dialogClose();
 </script>
 
@@ -71,9 +70,7 @@ The trigger wraps a native button — put the button recipe on that inner button
   <ui-dialog-backdrop hidden></ui-dialog-backdrop>
   <ui-dialog-content hidden>
     <ui-dialog-title>Share link</ui-dialog-title>
-    <ui-dialog-description>
-      Anyone with this link can view.
-    </ui-dialog-description>
+    <ui-dialog-description> Anyone with this link can view. </ui-dialog-description>
     <ui-dialog-close><button>Done</button></ui-dialog-close>
   </ui-dialog-content>
 </ui-dialog>
@@ -86,10 +83,7 @@ Open/closed visuals follow `data-open` / `data-closed` automatically — no extr
 A plain HTML page can load both libraries from a CDN with no install. `web@0.js` defines each component the first time its tags appear; the import map lets the recipe modules resolve `coatx/*` and `@stylexjs/stylex` from jsDelivr (open the page through a server — browsers only run module scripts that way):
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.3/dist/styles.css"
-/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/coatx@0.1.0-beta.3/dist/styles.css" />
 <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 <script type="importmap">
   {

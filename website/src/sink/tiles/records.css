@@ -1,13 +1,6 @@
 /* Records: timelines, waterfalls, pages and history. Every selector starts with .rc- and reads the tile's tone. */
 
-:is(
-  .rc-releases,
-  .rc-network,
-  .rc-invoices,
-  .rc-board,
-  .rc-term,
-  .rc-activity
-) {
+:is(.rc-releases, .rc-network, .rc-invoices, .rc-board, .rc-term, .rc-activity) {
   min-width: 0;
   width: 100%;
 }
@@ -257,11 +250,7 @@
 }
 
 .rc-tl-item[data-current] .rc-tl-connector {
-  background: repeating-linear-gradient(
-    to right,
-    var(--tile-ink-3) 0 4px,
-    transparent 4px 8px
-  );
+  background: repeating-linear-gradient(to right, var(--tile-ink-3) 0 4px, transparent 4px 8px);
 }
 
 .rc-tl-item:last-child .rc-tl-connector {
@@ -1195,8 +1184,7 @@
 
 @keyframes rc-flash {
   from {
-    box-shadow: 0 0 0 4px
-      color-mix(in oklab, var(--tile-accent) 45%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--tile-accent) 45%, transparent);
   }
 }
 
@@ -1335,13 +1323,6 @@
 }
 
 /* Sizes, times and shortcuts read left to right inside a right-to-left tile. */
-:is(
-  .rc-wf-size,
-  .rc-wf-detail span,
-  .rc-wf-summary span,
-  .rc-kbd,
-  .rc-feed-values,
-  .rc-inv-count
-) {
+:is(.rc-wf-size, .rc-wf-detail span, .rc-wf-summary span, .rc-kbd, .rc-feed-values, .rc-inv-count) {
   unicode-bidi: plaintext;
 }

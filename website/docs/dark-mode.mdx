@@ -32,8 +32,7 @@ export function applyMode(mode: ThemeMode) {
 Persist the choice to `localStorage` and restore it on load:
 
 ```ts
-let mode: ThemeMode =
-  localStorage.getItem("coatx-mode") === "dark" ? "dark" : "light";
+let mode: ThemeMode = localStorage.getItem("coatx-mode") === "dark" ? "dark" : "light";
 
 applyMode(mode);
 

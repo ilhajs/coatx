@@ -15,14 +15,10 @@ export const TermsCheckbox = () => (
   <Checkbox
     aria-label="Accept terms"
     class={(state) =>
-      checkbox({ checked: state.checked, indeterminate: state.indeterminate })
-        .class
+      checkbox({ checked: state.checked, indeterminate: state.indeterminate }).class
     }
   >
-    <CheckboxIndicator
-      keepMounted
-      class={(state) => checkboxIndicator({ checked: state.checked })}
-    >
+    <CheckboxIndicator keepMounted class={(state) => checkboxIndicator({ checked: state.checked })}>
       ✓
     </CheckboxIndicator>
   </Checkbox>

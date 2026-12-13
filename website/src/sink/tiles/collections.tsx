@@ -28,11 +28,7 @@ import {
   CarouselPrevious,
   CarouselViewport,
 } from "@ilha/ui-sdk/carousel";
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from "@ilha/ui-sdk/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ilha/ui-sdk/collapsible";
 import {
   Combobox,
   ComboboxChip,
@@ -47,11 +43,7 @@ import {
   ComboboxList,
   ComboboxValue,
 } from "@ilha/ui-sdk/combobox";
-import {
-  Listbox,
-  ListboxItem,
-  ListboxItemIndicator,
-} from "@ilha/ui-sdk/listbox";
+import { Listbox, ListboxItem, ListboxItemIndicator } from "@ilha/ui-sdk/listbox";
 import { Meter, MeterValue } from "@ilha/ui-sdk/meter";
 import {
   Pagination,
@@ -62,11 +54,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@ilha/ui-sdk/pagination";
-import {
-  Progress,
-  ProgressIndicator,
-  ProgressTrack,
-} from "@ilha/ui-sdk/progress";
+import { Progress, ProgressIndicator, ProgressTrack } from "@ilha/ui-sdk/progress";
 import {
   ScrollArea,
   ScrollAreaContent,
@@ -75,13 +63,7 @@ import {
   ScrollAreaViewport,
 } from "@ilha/ui-sdk/scroll-area";
 import { Separator } from "@ilha/ui-sdk/separator";
-import {
-  Tabs,
-  TabsIndicator,
-  TabsList,
-  TabsPanel,
-  TabsTab,
-} from "@ilha/ui-sdk/tabs";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ilha/ui-sdk/tabs";
 import {
   createTokenInputController,
   TokenInput,
@@ -166,9 +148,7 @@ function useInView<T extends Element>() {
     if (!node) {
       return undefined;
     }
-    const observer = new IntersectionObserver(([entry]) =>
-      inView.set(entry.isIntersecting)
-    );
+    const observer = new IntersectionObserver(([entry]) => inView.set(entry.isIntersecting));
     observer.observe(node);
     return () => observer.disconnect();
   });
@@ -176,8 +156,7 @@ function useInView<T extends Element>() {
 }
 
 const prefersReducedMotion = () =>
-  typeof matchMedia !== "undefined" &&
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -357,18 +336,11 @@ function TrackList({
             aria-label={label}
             activation="manual"
             value={current}
-            onValueChange={(value) =>
-              typeof value === "string" && onPick(value)
-            }
+            onValueChange={(value) => typeof value === "string" && onPick(value)}
             class="cl-tracks"
           >
             {tracks.map((track, index) => (
-              <ListboxItem
-                key={track.id}
-                value={track.id}
-                label={track.title}
-                class="cl-track"
-              >
+              <ListboxItem key={track.id} value={track.id} label={track.title} class="cl-track">
                 <span class="cl-track-lead">
                   {track.id === current && playing ? (
                     <SpeakerHighIcon weight="fill" size={16} aria-hidden />
@@ -400,8 +372,7 @@ function NowPlaying() {
   const current = atom("sh-3");
   const elapsed = atom(71);
   const playing = atom(false);
-  const track = () =>
-    everyTrack.find((item) => item.id === current()) ?? albumTracks[0];
+  const track = () => everyTrack.find((item) => item.id === current()) ?? albumTracks[0];
   const done = () => elapsed() >= track().secs;
   const running = atom(false, { snapshot: false });
   const syncRunning = () => {
@@ -449,12 +420,7 @@ function NowPlaying() {
   return (
     <div ref={ref} class="cl-player">
       <header class="cl-player-head">
-        <Cover
-          hue={210}
-          size={92}
-          title="Saltwater Hymns"
-          class="cl-player-art"
-        />
+        <Cover hue={210} size={92} title="Saltwater Hymns" class="cl-player-art" />
         <div class="cl-stack">
           <span class="cl-kicker">Album</span>
           <span class="cl-player-title">Saltwater Hymns</span>
@@ -475,22 +441,13 @@ function NowPlaying() {
           <TabsIndicator class="cl-tab-indicator" />
         </TabsList>
         <TabsPanel value="album" class="cl-tab-panel">
-          <TrackList
-            label="Album tracks"
-            tracks={albumTracks}
-            numbered
-            {...listProps}
-          />
+          <TrackList label="Album tracks" tracks={albumTracks} numbered {...listProps} />
         </TabsPanel>
         <TabsPanel value="next" class="cl-tab-panel">
           <TrackList label="Up next" tracks={queueTracks} {...listProps} />
         </TabsPanel>
         <TabsPanel value="played" class="cl-tab-panel">
-          <TrackList
-            label="Recently played"
-            tracks={playedTracks}
-            {...listProps}
-          />
+          <TrackList label="Recently played" tracks={playedTracks} {...listProps} />
         </TabsPanel>
       </Tabs>
       <div class="cl-now">
@@ -515,9 +472,7 @@ function NowPlaying() {
             value={Math.min(elapsed(), track().secs)}
             max={track().secs}
             aria-label="Playback position"
-            getValueLabel={(value) =>
-              `${clock(value ?? 0)} of ${clock(track().secs)}`
-            }
+            getValueLabel={(value) => `${clock(value ?? 0)} of ${clock(track().secs)}`}
             class="cl-now-progress"
           >
             <ProgressTrack class="cl-now-track">
@@ -620,8 +575,7 @@ const libLast = [
 function libraryTrack(index: number) {
   const a = libWordsA[(index * 7) % libWordsA.length];
   const b = libWordsB[(index * 13 + Math.floor(index / 23)) % libWordsB.length];
-  const first =
-    libFirst[(index * 5 + Math.floor(index / 16)) % libFirst.length];
+  const first = libFirst[(index * 5 + Math.floor(index / 16)) % libFirst.length];
   const last = libLast[(index * 3 + Math.floor(index / 13)) % libLast.length];
   return {
     title: `${a} ${b}`,
@@ -640,7 +594,7 @@ function TenThousand() {
         estimate: () => 52,
         overscan: 6,
       }),
-    { snapshot: false }
+    { snapshot: false },
   )();
   const rows = atom(virtual.items(), { snapshot: false });
   const jumped = atom<number | null>(null);
@@ -759,64 +713,63 @@ const filePaths = [
 
 const fileItems = treeFromPaths(filePaths);
 
-const fileMeta: Record<string, { kind: string; size: string; extra: string }> =
-  {
-    "Music/Albums/Marsh Radio/01 Reedbed.flac": {
-      kind: "FLAC audio",
-      size: "38.4 MB",
-      extra: "4:12 · 24-bit / 96 kHz",
-    },
-    "Music/Albums/Marsh Radio/02 Heron Call.flac": {
-      kind: "FLAC audio",
-      size: "41.9 MB",
-      extra: "4:37 · 24-bit / 96 kHz",
-    },
-    "Music/Albums/Marsh Radio/03 Peat Fire.flac": {
-      kind: "FLAC audio",
-      size: "29.2 MB",
-      extra: "3:15 · 24-bit / 96 kHz",
-    },
-    "Music/Albums/Marsh Radio/cover.jpg": {
-      kind: "JPEG image",
-      size: "1.2 MB",
-      extra: "1400 × 1400",
-    },
-    "Music/Albums/Quiet Hours/01 Vespers.flac": {
-      kind: "FLAC audio",
-      size: "33.0 MB",
-      extra: "3:48 · 16-bit / 44.1 kHz",
-    },
-    "Music/Albums/Quiet Hours/02 Night Porter.flac": {
-      kind: "FLAC audio",
-      size: "45.7 MB",
-      extra: "5:02 · 16-bit / 44.1 kHz",
-    },
-    "Music/Playlists/Gym rotation.m3u": {
-      kind: "Playlist",
-      size: "2 KB",
-      extra: "42 tracks",
-    },
-    "Audiobooks/The Iron Atlas/Part 1.m4b": {
-      kind: "Audiobook",
-      size: "212 MB",
-      extra: "6 h 41 min",
-    },
-    "Audiobooks/The Iron Atlas/Part 2.m4b": {
-      kind: "Audiobook",
-      size: "188 MB",
-      extra: "5 h 57 min",
-    },
-    "Books/Winter Botany.epub": {
-      kind: "EPUB book",
-      size: "3.8 MB",
-      extra: "312 pages",
-    },
-    "Books/Field Guide to Moss.pdf": {
-      kind: "PDF document",
-      size: "18.1 MB",
-      extra: "96 pages",
-    },
-  };
+const fileMeta: Record<string, { kind: string; size: string; extra: string }> = {
+  "Music/Albums/Marsh Radio/01 Reedbed.flac": {
+    kind: "FLAC audio",
+    size: "38.4 MB",
+    extra: "4:12 · 24-bit / 96 kHz",
+  },
+  "Music/Albums/Marsh Radio/02 Heron Call.flac": {
+    kind: "FLAC audio",
+    size: "41.9 MB",
+    extra: "4:37 · 24-bit / 96 kHz",
+  },
+  "Music/Albums/Marsh Radio/03 Peat Fire.flac": {
+    kind: "FLAC audio",
+    size: "29.2 MB",
+    extra: "3:15 · 24-bit / 96 kHz",
+  },
+  "Music/Albums/Marsh Radio/cover.jpg": {
+    kind: "JPEG image",
+    size: "1.2 MB",
+    extra: "1400 × 1400",
+  },
+  "Music/Albums/Quiet Hours/01 Vespers.flac": {
+    kind: "FLAC audio",
+    size: "33.0 MB",
+    extra: "3:48 · 16-bit / 44.1 kHz",
+  },
+  "Music/Albums/Quiet Hours/02 Night Porter.flac": {
+    kind: "FLAC audio",
+    size: "45.7 MB",
+    extra: "5:02 · 16-bit / 44.1 kHz",
+  },
+  "Music/Playlists/Gym rotation.m3u": {
+    kind: "Playlist",
+    size: "2 KB",
+    extra: "42 tracks",
+  },
+  "Audiobooks/The Iron Atlas/Part 1.m4b": {
+    kind: "Audiobook",
+    size: "212 MB",
+    extra: "6 h 41 min",
+  },
+  "Audiobooks/The Iron Atlas/Part 2.m4b": {
+    kind: "Audiobook",
+    size: "188 MB",
+    extra: "5 h 57 min",
+  },
+  "Books/Winter Botany.epub": {
+    kind: "EPUB book",
+    size: "3.8 MB",
+    extra: "312 pages",
+  },
+  "Books/Field Guide to Moss.pdf": {
+    kind: "PDF document",
+    size: "18.1 MB",
+    extra: "96 pages",
+  },
+};
 
 function fileIcon(path: string) {
   if (/\.(flac|m4b|mp3)$/.test(path)) {
@@ -834,10 +787,7 @@ function fileIcon(path: string) {
   return FileTextIcon;
 }
 
-function findItem(
-  items: TreeItemData[],
-  value: string
-): TreeItemData | undefined {
+function findItem(items: TreeItemData[], value: string): TreeItemData | undefined {
   for (const item of items) {
     if (item.value === value) {
       return item;
@@ -865,19 +815,9 @@ function FileRows({ items }: { items: TreeItemData[] }) {
                 <span class="cl-ftree-caret" />
               )}
               {item.children && state.expanded ? (
-                <FolderOpenIcon
-                  weight="fill"
-                  size={14}
-                  aria-hidden
-                  class="cl-ftree-icon"
-                />
+                <FolderOpenIcon weight="fill" size={14} aria-hidden class="cl-ftree-icon" />
               ) : (
-                <Icon
-                  weight="fill"
-                  size={14}
-                  aria-hidden
-                  class="cl-ftree-icon"
-                />
+                <Icon weight="fill" size={14} aria-hidden class="cl-ftree-icon" />
               )}
               <span class="cl-ellipsis">{item.label}</span>
             </>
@@ -894,9 +834,7 @@ function FileRows({ items }: { items: TreeItemData[] }) {
 }
 
 function MusicFolder() {
-  const selected = atom<string | null>(
-    "Music/Albums/Marsh Radio/02 Heron Call.flac"
-  );
+  const selected = atom<string | null>("Music/Albums/Marsh Radio/02 Heron Call.flac");
   const item = selected() ? findItem(fileItems, selected()!) : undefined;
   const meta = selected() ? fileMeta[selected()!] : undefined;
   const Icon = item?.children ? FolderIcon : fileIcon(selected() ?? "");
@@ -926,9 +864,7 @@ function MusicFolder() {
               <dt>Kind</dt>
               <dd>{meta?.kind ?? "Folder"}</dd>
               <dt>Size</dt>
-              <dd class="cl-mono">
-                {meta?.size ?? `${item.children?.length ?? 0} items`}
-              </dd>
+              <dd class="cl-mono">{meta?.size ?? `${item.children?.length ?? 0} items`}</dd>
               {meta ? (
                 <>
                   <dt>Details</dt>
@@ -967,11 +903,11 @@ function OfflineSync() {
   const visible = syncTree.visible(expanded());
   const total = syncNodes.reduce(
     (sum, node) => sum + (node.mb && state(node.key) === true ? node.mb : 0),
-    0
+    0,
   );
   const toggleOpen = (key: string) =>
     expanded.update((list) =>
-      list.includes(key) ? list.filter((item) => item !== key) : [...list, key]
+      list.includes(key) ? list.filter((item) => item !== key) : [...list, key],
     );
 
   return (
@@ -987,11 +923,7 @@ function OfflineSync() {
           const open = expanded().includes(key);
           const value = state(key);
           return (
-            <li
-              key={key}
-              class="cl-sync-row"
-              style={{ "--level": syncTree.level(key) }}
-            >
+            <li key={key} class="cl-sync-row" style={{ "--level": syncTree.level(key) }}>
               {branch ? (
                 <button
                   type="button"
@@ -1010,17 +942,11 @@ function OfflineSync() {
                 role="checkbox"
                 aria-checked={value === "indeterminate" ? "mixed" : value}
                 class="cl-sync-check"
-                onclick={() =>
-                  checked.update((list) =>
-                    toggleTreeChecked(syncTree, list, key)
-                  )
-                }
+                onclick={() => checked.update((list) => toggleTreeChecked(syncTree, list, key))}
               >
                 <span
                   class="cl-checkbox"
-                  data-state={
-                    value === "indeterminate" ? "mixed" : value ? "on" : "off"
-                  }
+                  data-state={value === "indeterminate" ? "mixed" : value ? "on" : "off"}
                 >
                   {value === "indeterminate" ? (
                     <MinusIcon weight="bold" size={14} aria-hidden />
@@ -1028,16 +954,12 @@ function OfflineSync() {
                     <CheckIcon weight="bold" size={14} aria-hidden />
                   ) : null}
                 </span>
-                <span
-                  class={branch ? "cl-sync-name" : "cl-sync-name cl-sync-leaf"}
-                >
+                <span class={branch ? "cl-sync-name" : "cl-sync-name cl-sync-leaf"}>
                   {node.label}
                 </span>
               </button>
               <span class="cl-mono cl-faint">
-                {branch
-                  ? `${syncTree.children(key).length} songs`
-                  : `${node.mb?.toFixed(1)} MB`}
+                {branch ? `${syncTree.children(key).length} songs` : `${node.mb?.toFixed(1)} MB`}
               </span>
             </li>
           );
@@ -1130,8 +1052,7 @@ function BookContents() {
               <span class="cl-ellipsis">
                 {item.children ? (
                   <>
-                    <span class="cl-toc-part">{partNames[item.value]}</span>{" "}
-                    {item.label}
+                    <span class="cl-toc-part">{partNames[item.value]}</span> {item.label}
                   </>
                 ) : (
                   item.label
@@ -1184,21 +1105,12 @@ function Seasons() {
       <span class="cl-label">Low Tide Radio</span>
       <Accordion defaultValue={["s3"]} class="cl-acc">
         {seasons.map((season) => (
-          <AccordionItem
-            key={season.value}
-            value={season.value}
-            class="cl-acc-item"
-          >
+          <AccordionItem key={season.value} value={season.value} class="cl-acc-item">
             <AccordionHeader class="cl-acc-header">
               <AccordionTrigger class="cl-acc-trigger">
                 <span class="cl-acc-name">{season.label}</span>
                 <span class="cl-sub">{season.meta}</span>
-                <CaretDownIcon
-                  weight="bold"
-                  size={14}
-                  aria-hidden
-                  class="cl-acc-caret"
-                />
+                <CaretDownIcon weight="bold" size={14} aria-hidden class="cl-acc-caret" />
               </AccordionTrigger>
             </AccordionHeader>
             <AccordionPanel class="cl-acc-panel">
@@ -1222,7 +1134,7 @@ function Seasons() {
 
 const portrait = (a: string, b: string) =>
   `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="26" r="11" fill="#fff" fill-opacity=".55"/><rect x="14" y="42" width="36" height="22" rx="11" fill="#fff" fill-opacity=".55"/></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="26" r="11" fill="#fff" fill-opacity=".55"/><rect x="14" y="42" width="36" height="22" rx="11" fill="#fff" fill-opacity=".55"/></svg>`,
   )}`;
 
 const credits = [
@@ -1260,11 +1172,7 @@ function Credits() {
             <li key={person.name}>
               <Avatar class="cl-avatar">
                 {person.image ? (
-                  <AvatarImage
-                    src={person.image}
-                    alt={person.name}
-                    class="cl-avatar-img"
-                  />
+                  <AvatarImage src={person.image} alt={person.name} class="cl-avatar-img" />
                 ) : null}
                 <AvatarFallback class="cl-avatar-fallback">
                   {initialsOf(person.name)}
@@ -1319,10 +1227,7 @@ const EPISODES_PER_PAGE = 3;
 function Backlog() {
   const page = atom(1);
   const picked = atom(["ep-24", "ep-22", "ep-17"]);
-  const onPage = episodes.slice(
-    (page() - 1) * EPISODES_PER_PAGE,
-    page() * EPISODES_PER_PAGE
-  );
+  const onPage = episodes.slice((page() - 1) * EPISODES_PER_PAGE, page() * EPISODES_PER_PAGE);
   const pageIds = onPage.map((episode) => episode.id);
   return (
     <div class="cl-backlog">
@@ -1337,20 +1242,12 @@ function Backlog() {
         aria-label="Episodes to download"
         value={picked().filter((id) => pageIds.includes(id))}
         onValueChange={(value) =>
-          picked.update((list) => [
-            ...list.filter((id) => !pageIds.includes(id)),
-            ...value,
-          ])
+          picked.update((list) => [...list.filter((id) => !pageIds.includes(id)), ...value])
         }
         class="cl-eps"
       >
         {onPage.map((episode) => (
-          <ListboxItem
-            key={episode.id}
-            value={episode.id}
-            label={episode.title}
-            class="cl-ep"
-          >
+          <ListboxItem key={episode.id} value={episode.id} label={episode.title} class="cl-ep">
             <span class="cl-mono cl-faint">{episode.number}</span>
             <span class="cl-ellipsis">{episode.title}</span>
             <span class="cl-mono cl-faint">{episode.length}m</span>
@@ -1436,8 +1333,7 @@ function Lyrics() {
       <div class="cl-lyrics-head">
         <MusicNoteIcon weight="fill" size={16} aria-hidden />
         <span class="cl-ellipsis">
-          Four in the Morning, Northbound{" "}
-          <span class="cl-dim">· Wren &amp; the Tidelines</span>
+          Four in the Morning, Northbound <span class="cl-dim">· Wren &amp; the Tidelines</span>
         </span>
       </div>
       <ScrollArea class="cl-lyrics-area">
@@ -1478,11 +1374,7 @@ const releases = [
 
 function NewReleases() {
   return (
-    <Carousel
-      aria-label="New releases"
-      slidesPerPage="auto"
-      class="cl-carousel"
-    >
+    <Carousel aria-label="New releases" slidesPerPage="auto" class="cl-carousel">
       <div class="cl-carousel-head">
         <span class="cl-stack">
           <span class="cl-track-title">New this Friday</span>
@@ -1571,19 +1463,10 @@ function FolderImport() {
         <span class="cl-stack">
           <span class="cl-track-title">Field Recordings 2025</span>
           <span class="cl-sub">
-            {complete
-              ? "Imported to Library"
-              : running()
-                ? "Importing…"
-                : "Paused"}
+            {complete ? "Imported to Library" : running() ? "Importing…" : "Paused"}
           </span>
         </span>
-        <button
-          type="button"
-          class="b-btn"
-          data-variant="primary"
-          onclick={press}
-        >
+        <button type="button" class="b-btn" data-variant="primary" onclick={press}>
           {complete ? "Again" : running() ? "Pause" : "Resume"}
         </button>
       </div>
@@ -1592,19 +1475,11 @@ function FolderImport() {
           const value = complete ? 100 : values()[file.id];
           return (
             <li key={file.id}>
-              <Progress
-                value={value}
-                aria-label={file.name}
-                class="cl-import-progress"
-              >
+              <Progress value={value} aria-label={file.name} class="cl-import-progress">
                 <span class="cl-import-line">
                   <span class="cl-ellipsis">{file.name}</span>
                   <span class="cl-mono cl-dim">
-                    {value === null
-                      ? "Counting files"
-                      : value === 100
-                        ? "Done"
-                        : `${value}%`}
+                    {value === null ? "Counting files" : value === 100 ? "Done" : `${value}%`}
                   </span>
                 </span>
                 <ProgressTrack class="cl-import-track">
@@ -1642,13 +1517,9 @@ function ReadingGoal() {
       </Meter>
       <div class="cl-goal-side">
         <span class="cl-label">2026 reading goal</span>
-        <span class="cl-goal-left">
-          {read() >= GOAL ? "Goal met" : `${GOAL - read()} to go`}
-        </span>
+        <span class="cl-goal-left">{read() >= GOAL ? "Goal met" : `${GOAL - read()} to go`}</span>
         <span class="cl-sub">
-          {read() >= GOAL
-            ? "Every book now is a bonus."
-            : "Ahead of pace for December."}
+          {read() >= GOAL ? "Every book now is a bonus." : "Ahead of pace for December."}
         </span>
         <div class="cl-goal-actions">
           <button
@@ -1711,9 +1582,7 @@ function ClubNote() {
         />
         <TriggerMenuStatus class="cl-sr" />
         <TriggerMenuContent class="b-pop cl-menu">
-          <TriggerMenuEmpty class="cl-menu-empty">
-            No reader by that name.
-          </TriggerMenuEmpty>
+          <TriggerMenuEmpty class="cl-menu-empty">No reader by that name.</TriggerMenuEmpty>
           <TriggerMenuList>
             {(state) =>
               (state.items as TriggerMenuDataItem[]).map((item) => (
@@ -1773,9 +1642,7 @@ function ChapterPrompt() {
     if (!prompt.getLabel().trim()) {
       return;
     }
-    asked.set(
-      count === 1 ? "Asked about 1 chapter." : `Asked about ${count} chapters.`
-    );
+    asked.set(count === 1 ? "Asked about 1 chapter." : `Asked about ${count} chapters.`);
     prompt.clear();
   };
   return (
@@ -1816,13 +1683,9 @@ function ChapterPrompt() {
             </button>
           </div>
         </div>
-        <TriggerMenu
-          triggers={[{ char: "@", type: "chapter", items: chapters }]}
-        >
+        <TriggerMenu triggers={[{ char: "@", type: "chapter", items: chapters }]}>
           <TriggerMenuContent class="b-pop cl-menu">
-            <TriggerMenuEmpty class="cl-menu-empty">
-              No chapter matches.
-            </TriggerMenuEmpty>
+            <TriggerMenuEmpty class="cl-menu-empty">No chapter matches.</TriggerMenuEmpty>
             <TriggerMenuList>
               {(state) =>
                 (state.items as TriggerMenuDataItem[]).map((item) => (
@@ -1887,11 +1750,9 @@ function searchCatalog(query: string, { signal }: { signal: AbortSignal }) {
       resolve(
         catalog
           .filter(
-            (book) =>
-              !needle ||
-              `${book.label} ${book.author}`.toLowerCase().includes(needle)
+            (book) => !needle || `${book.label} ${book.author}`.toLowerCase().includes(needle),
           )
-          .slice(0, 6)
+          .slice(0, 6),
       );
     }, 450);
     signal.addEventListener("abort", () => {
@@ -1923,16 +1784,8 @@ function BookSearch() {
       >
         <AutocompleteLabel class="cl-label">Find a book</AutocompleteLabel>
         <div class="cl-search-field">
-          <MagnifyingGlassIcon
-            weight="bold"
-            size={14}
-            aria-hidden
-            class="cl-search-icon"
-          />
-          <AutocompleteInput
-            placeholder="Title or author"
-            class="b-input cl-search-input"
-          />
+          <MagnifyingGlassIcon weight="bold" size={14} aria-hidden class="cl-search-icon" />
+          <AutocompleteInput placeholder="Title or author" class="b-input cl-search-input" />
         </div>
         <AutocompleteContent sideOffset={6} class="b-pop cl-search-pop">
           <AutocompleteStatus class="cl-menu-status">
@@ -1946,9 +1799,7 @@ function BookSearch() {
           </AutocompleteStatus>
           <AutocompleteEmpty class="cl-menu-empty">
             {(state: AutocompleteEmptyState) =>
-              state.empty && !state.loading
-                ? `No books match “${state.query}”.`
-                : null
+              state.empty && !state.loading ? `No books match “${state.query}”.` : null
             }
           </AutocompleteEmpty>
           <AutocompleteList class="cl-search-list">
@@ -1997,8 +1848,7 @@ const genres = [
   { value: "synthwave", label: "Synthwave" },
   { value: "folk", label: "Folk" },
 ];
-const genreLabel = (value: string) =>
-  genres.find((genre) => genre.value === value)?.label ?? value;
+const genreLabel = (value: string) => genres.find((genre) => genre.value === value)?.label ?? value;
 
 function PlaylistGenres() {
   const picked = atom(["dream-pop", "post-rock"]);
@@ -2044,9 +1894,7 @@ function PlaylistGenres() {
           />
         </ComboboxChips>
         <ComboboxContent sideOffset={6} class="b-pop cl-genre-pop">
-          <ComboboxEmpty class="cl-menu-empty">
-            No genre by that name.
-          </ComboboxEmpty>
+          <ComboboxEmpty class="cl-menu-empty">No genre by that name.</ComboboxEmpty>
           <ComboboxList>
             {genres.map((genre) => (
               <ComboboxItem
@@ -2085,11 +1933,7 @@ const logFiles = [
 function logLine(index: number) {
   const [name, size] = logFiles[index % logFiles.length];
   const seconds = 14 * 3600 + 2 * 60 + index * 3;
-  const time = [
-    Math.floor(seconds / 3600),
-    Math.floor(seconds / 60) % 60,
-    seconds % 60,
-  ]
+  const time = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
     .map((part) => String(part).padStart(2, "0"))
     .join(":");
   const skipped = index % 7 === 5;
@@ -2103,7 +1947,7 @@ function SyncLog() {
   const status = atom(stick.get(), { snapshot: false });
   const count = atom(9);
   const lines = Array.from({ length: Math.min(count(), 120) }, (_, index) =>
-    logLine(count() - Math.min(count(), 120) + index)
+    logLine(count() - Math.min(count(), 120) + index),
   );
 
   watch.once(() => {
@@ -2150,11 +1994,7 @@ function SyncLog() {
           aria-label="Copy log"
         >
           {lines.map((line) => (
-            <div
-              key={line.id}
-              class="cl-log-line"
-              data-skipped={line.skipped || undefined}
-            >
+            <div key={line.id} class="cl-log-line" data-skipped={line.skipped || undefined}>
               <span>{line.time}</span>
               <span class="cl-ellipsis">{line.name}</span>
               <span>{line.size}</span>
@@ -2226,7 +2066,7 @@ function RenamePlaylists() {
           kitchen: "Kitchen dancing",
         },
       }),
-    { snapshot: false }
+    { snapshot: false },
   )();
   const edit = atom.lazy(
     // createInlineEdit only calls store.get and store.set, so a small store stands in for a primitive's.
@@ -2243,13 +2083,13 @@ function RenamePlaylists() {
           return true;
         },
       }),
-    { snapshot: false }
+    { snapshot: false },
   )();
   const state = atom(backing.get(), { snapshot: false });
   watch.once(() =>
     backing.subscribe(() => {
       state.set(backing.get());
-    })
+    }),
   );
   const bindInput = (el: HTMLInputElement | null) => {
     if (el) {
@@ -2273,9 +2113,7 @@ function RenamePlaylists() {
     lastEdited = null;
     const active = document.activeElement;
     if (id && (!active || active === document.body)) {
-      list()
-        ?.querySelector<HTMLButtonElement>(`[data-row="${id}"] .cl-rename-name`)
-        ?.focus();
+      list()?.querySelector<HTMLButtonElement>(`[data-row="${id}"] .cl-rename-name`)?.focus();
     }
     return undefined;
   });
@@ -2348,8 +2186,7 @@ function HiddenPassage() {
   const passage = atom<HTMLDivElement | null>(null);
   const shown = atom(false);
   const found = atom(false);
-  const supported =
-    typeof document === "undefined" ? true : supportsHiddenUntilFound();
+  const supported = typeof document === "undefined" ? true : supportsHiddenUntilFound();
 
   watch.once(() => {
     const node = passage();
@@ -2385,8 +2222,8 @@ function HiddenPassage() {
         data-found={found() || undefined}
       >
         <p class="cl-passage-text">
-          Under the logbook she found a brass key, cold as river stone, and a
-          second ledger in her mother’s hand.
+          Under the logbook she found a brass key, cold as river stone, and a second ledger in her
+          mother’s hand.
         </p>
       </div>
       <div class="cl-passage-foot">

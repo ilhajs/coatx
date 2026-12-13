@@ -29,9 +29,7 @@ import {
 
 export const SideSheet = () => (
   <Drawer side="right">
-    <DrawerTrigger class={button({ variant: "outline" })}>
-      Open sheet
-    </DrawerTrigger>
+    <DrawerTrigger class={button({ variant: "outline" })}>Open sheet</DrawerTrigger>
     <DrawerBackdrop class={sheetBackdrop()} />
     <DrawerContent class={sheetContent({ side: "right" })}>
       <div class={sheetHeader()}>

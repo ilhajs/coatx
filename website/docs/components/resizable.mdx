@@ -8,11 +8,7 @@ description: Horizontal and vertical split-panel recipes with draggable handles 
 ## Usage
 
 ```tsx
-import {
-  Resizable,
-  ResizableHandle,
-  ResizablePanel,
-} from "@ilha/ui-sdk/resizable";
+import { Resizable, ResizableHandle, ResizablePanel } from "@ilha/ui-sdk/resizable";
 import {
   resizableHandle,
   resizableHandleGrip,
@@ -40,10 +36,10 @@ export const SplitWorkspace = () => (
 
 ## Exports (`coatx/resizable`)
 
-| Export | Description |
-| --- | --- |
+| Export                          | Description                                                  |
+| ------------------------------- | ------------------------------------------------------------ |
 | `resizablePanelGroup(options?)` | Flex panel group (`direction`: `"horizontal"`, `"vertical"`) |
-| `resizablePanel(options?)` | Flexible split pane |
-| `resizableHandle(options?)` | Draggable separator (`direction`, `dragging`) |
-| `resizableHandleGrip(options?)` | Centered grip pill (`direction`) |
-| `resizableStyles` | Compiled StyleX style map |
+| `resizablePanel(options?)`      | Flexible split pane                                          |
+| `resizableHandle(options?)`     | Draggable separator (`direction`, `dragging`)                |
+| `resizableHandleGrip(options?)` | Centered grip pill (`direction`)                             |
+| `resizableStyles`               | Compiled StyleX style map                                    |

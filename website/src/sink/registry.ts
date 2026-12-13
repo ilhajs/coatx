@@ -19,11 +19,7 @@ import { uses } from "./uses.generated";
 
 /** "Slider" is a component, "createTypeahead" a core helper, "useShortcuts" a hook. */
 export const kindOf = (name: string) =>
-  /^use[A-Z]/.test(name)
-    ? "hook"
-    : /^[A-Z]/.test(name)
-      ? "component"
-      : "helper";
+  /^use[A-Z]/.test(name) ? "hook" : /^[A-Z]/.test(name) ? "component" : "helper";
 
 export const groups: Record<string, Tile[]> = {
   coatx,
@@ -68,7 +64,7 @@ const ordered = (names: string[]) =>
     (a, b) =>
       kindOrder[kindOf(a)] - kindOrder[kindOf(b)] ||
       (tileCount.get(a) ?? 0) - (tileCount.get(b) ?? 0) ||
-      a.localeCompare(b)
+      a.localeCompare(b),
   );
 
 // The most striking tiles open the page, above the fold, in this order.
@@ -99,7 +95,5 @@ export const tiles: TaggedTile[] = interleave(Object.values(groups))
   }));
 
 export const groupOf = new Map(
-  Object.entries(groups).flatMap(([name, list]) =>
-    list.map((tile) => [tile.id, name])
-  )
+  Object.entries(groups).flatMap(([name, list]) => list.map((tile) => [tile.id, name])),
 );

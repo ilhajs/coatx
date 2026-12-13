@@ -737,8 +737,7 @@
 .lc-agent-field[data-target],
 .lc-agent-submit[data-target] {
   background: color-mix(in oklab, var(--tile-accent) 8%, transparent);
-  box-shadow: inset 0 0 0 1.5px
-    color-mix(in oklab, var(--tile-accent) 55%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tile-accent) 55%, transparent);
 }
 
 .lc-agent-trigger {

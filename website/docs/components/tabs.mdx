@@ -14,10 +14,7 @@ import { tabs, tabsList, tabsPanel, tabsTab } from "coatx/tabs";
 export const SettingsTabs = () => (
   <Tabs defaultValue="general" class={tabs()}>
     <TabsList class={tabsList({ variant: "line" })}>
-      <TabsTab
-        value="general"
-        class={(s) => tabsTab({ selected: s.selected, variant: "line" })}
-      >
+      <TabsTab value="general" class={(s) => tabsTab({ selected: s.selected, variant: "line" })}>
         General
       </TabsTab>
     </TabsList>

@@ -145,8 +145,7 @@
 
 .st-notes-trail i[data-at="ahead"] {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px
-    color-mix(in oklab, var(--tile-ink) 35%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tile-ink) 35%, transparent);
 }
 
 /* 2. Confirm button */
@@ -364,11 +363,7 @@
 .st-timer-face {
   padding: 12px 14px 14px;
   border-radius: 16px;
-  background: linear-gradient(
-    to bottom,
-    oklch(0.165 0.01 60),
-    oklch(0.135 0.01 60)
-  );
+  background: linear-gradient(to bottom, oklch(0.165 0.01 60), oklch(0.135 0.01 60));
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.07),
     inset 0 0 0 1px oklch(1 0 0 / 0.05),
@@ -631,8 +626,7 @@
   height: 100%;
   border-radius: 16px;
   background: oklch(0.955 0.014 92);
-  box-shadow: inset 0 0 0 1px
-    color-mix(in oklab, var(--tile-ink) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tile-ink) 8%, transparent);
   cursor: grab;
   outline: none;
 }
@@ -795,9 +789,7 @@
   padding: 0 8px;
 }
 
-.st-map-frame[data-far]
-  .st-pin:not([aria-pressed="true"], :focus-visible)
-  .st-pin-name {
+.st-map-frame[data-far] .st-pin:not([aria-pressed="true"], :focus-visible) .st-pin-name {
   display: none;
 }
 

@@ -9,11 +9,7 @@ description: Segmented horizontal or vertical button groups with dividers and te
 
 ```tsx
 import { button } from "coatx/button";
-import {
-  buttonGroup,
-  buttonGroupSeparator,
-  buttonGroupText,
-} from "coatx/button-group";
+import { buttonGroup, buttonGroupSeparator, buttonGroupText } from "coatx/button-group";
 
 export const ToolbarGroup = () => (
   <div class={buttonGroup()}>
@@ -31,9 +27,9 @@ export const ToolbarGroup = () => (
 
 ## Exports (`coatx/button-group`)
 
-| Export | Description |
-| --- | --- |
-| `buttonGroup(options?)` | Group container (`orientation`: `"horizontal"`, `"vertical"`) |
+| Export                           | Description                                                    |
+| -------------------------------- | -------------------------------------------------------------- |
+| `buttonGroup(options?)`          | Group container (`orientation`: `"horizontal"`, `"vertical"`)  |
 | `buttonGroupSeparator(options?)` | Hairline divider (`orientation`: `"vertical"`, `"horizontal"`) |
-| `buttonGroupText(options?)` | Muted inline text addon matching button height |
-| `buttonGroupStyles` | Compiled StyleX style map |
+| `buttonGroupText(options?)`      | Muted inline text addon matching button height                 |
+| `buttonGroupStyles`              | Compiled StyleX style map                                      |

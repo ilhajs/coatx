@@ -8,13 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ilha/ui-sdk/dialog";
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuSeparator,
-  MenuTrigger,
-} from "@ilha/ui-sdk/menu";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@ilha/ui-sdk/menu";
 import { createOverlays, OverlayHost } from "@ilha/ui-sdk/overlays";
 import {
   Popover,
@@ -199,11 +193,7 @@ function Theme() {
             </span>
             <span class="ly-app-chart">
               {revenueBars.map((height, index) => (
-                <span
-                  key={index}
-                  class="ly-app-bar"
-                  style={{ height: `${height}%` }}
-                />
+                <span key={index} class="ly-app-bar" style={{ height: `${height}%` }} />
               ))}
             </span>
             <span class="ly-app-rows">
@@ -235,9 +225,10 @@ const splitDefault = [38, 62];
 
 const readSavedWidth = () => {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(resizableStorageKey(splitId)) ?? "{}"
-    ) as Record<string, number[]>;
+    const saved = JSON.parse(localStorage.getItem(resizableStorageKey(splitId)) ?? "{}") as Record<
+      string,
+      number[]
+    >;
     return Object.values(saved)[0]?.[0];
   } catch {
     return undefined;
@@ -282,11 +273,7 @@ function Split() {
           class="ly-split-pane ly-split-folders"
         >
           {folders.map(({ label, icon: Icon, count }, index) => (
-            <span
-              key={label}
-              class="ly-folder"
-              data-current={index === 0 || undefined}
-            >
+            <span key={label} class="ly-folder" data-current={index === 0 || undefined}>
               <Icon size={14} weight="bold" aria-hidden />
               <span class="ly-folder-label">{label}</span>
               {count > 0 && <span class="ly-folder-count">{count}</span>}
@@ -351,7 +338,7 @@ function Player() {
     }
     const timer = setInterval(
       () => elapsed.update((seconds) => Math.min(seconds + 1, episodeLength)),
-      1000
+      1000,
     );
     return () => clearInterval(timer);
   });
@@ -364,15 +351,11 @@ function Player() {
   });
 
   const skip = (seconds: number) =>
-    elapsed.update((current) =>
-      Math.min(Math.max(current + seconds, 0), episodeLength)
-    );
+    elapsed.update((current) => Math.min(Math.max(current + seconds, 0), episodeLength));
 
   const liftStyle = () => {
     const rect = lifted();
-    return rect
-      ? { top: rect.top, left: rect.left, width: rect.width }
-      : undefined;
+    return rect ? { top: rect.top, left: rect.left, width: rect.width } : undefined;
   };
 
   return (
@@ -544,10 +527,7 @@ function Note() {
           }
           if (isDismissal(details.reason) && draft() !== note()) {
             details.cancel();
-            if (
-              details.reason === "escape-key" ||
-              details.reason === "outside-press"
-            ) {
+            if (details.reason === "escape-key" || details.reason === "outside-press") {
               asking.set(true);
             }
           }
@@ -557,11 +537,7 @@ function Note() {
           <PencilSimpleIcon size={13} weight="bold" aria-hidden />
           <span class="ly-note-text">{note() || "Add a note"}</span>
         </NotePopup.Trigger>
-        <NotePopup.Content
-          class="b-pop ly-note-pop"
-          sideOffset={10}
-          collisionPadding={12}
-        >
+        <NotePopup.Content class="b-pop ly-note-pop" sideOffset={10} collisionPadding={12}>
           <NotePopup.Arrow class="ly-arrow" />
           <NotePopup.Title class="ly-note-title">Edit note</NotePopup.Title>
           <NotePopup.Description class="ly-note-desc">
@@ -594,9 +570,7 @@ function Note() {
                 >
                   Keep editing
                 </button>
-                <NotePopup.Close class="b-btn ly-destroy">
-                  Discard
-                </NotePopup.Close>
+                <NotePopup.Close class="b-btn ly-destroy">Discard</NotePopup.Close>
               </span>
             </div>
           ) : (
@@ -716,10 +690,7 @@ function Receipts() {
     <div class="ly-orders">
       <p class="ly-orders-head">Orders</p>
       {orders.map((order, index) => {
-        const subtotal = order.lines.reduce(
-          (sum, line) => sum + line.qty * line.price,
-          0
-        );
+        const subtotal = order.lines.reduce((sum, line) => sum + line.qty * line.price, 0);
         const tax = subtotal * 0.08;
         return (
           <Receipt.Root key={order.id} defaultOpen={index === 0}>
@@ -729,18 +700,11 @@ function Receipts() {
                   <span class="ly-order-id">Order #{order.id}</span>
                   <span class="ly-order-meta">
                     {order.date} ·{" "}
-                    <span data-status={order.status.toLowerCase()}>
-                      {order.status}
-                    </span>
+                    <span data-status={order.status.toLowerCase()}>{order.status}</span>
                   </span>
                 </span>
                 <span class="ly-order-total">{money(subtotal + tax)}</span>
-                <CaretDownIcon
-                  size={14}
-                  weight="bold"
-                  class="ly-order-caret"
-                  aria-hidden
-                />
+                <CaretDownIcon size={14} weight="bold" class="ly-order-caret" aria-hidden />
               </Receipt.Trigger>
               <Receipt.Panel class="ly-receipt">
                 <dl class="ly-receipt-lines">
@@ -748,9 +712,7 @@ function Receipts() {
                     <div key={line.item} class="ly-receipt-line">
                       <dt>
                         {line.item}
-                        {line.qty > 1 && (
-                          <span class="ly-receipt-qty"> × {line.qty}</span>
-                        )}
+                        {line.qty > 1 && <span class="ly-receipt-qty"> × {line.qty}</span>}
                       </dt>
                       <dd>{money(line.qty * line.price)}</dd>
                     </div>
@@ -806,9 +768,7 @@ function Stack() {
       return;
     }
     const row = content?.querySelector(`[data-person="${CSS.escape(name)}"]`);
-    const next = (
-      row?.nextElementSibling ?? row?.previousElementSibling
-    )?.querySelector("button");
+    const next = (row?.nextElementSibling ?? row?.previousElementSibling)?.querySelector("button");
     (next ?? content)?.focus();
     people.update((list) => list.filter((person) => person.name !== name));
   }
@@ -817,14 +777,13 @@ function Stack() {
     registerShortcut(
       "mod+backspace",
       () => {
-        const row =
-          document.activeElement?.closest<HTMLElement>("[data-person]");
+        const row = document.activeElement?.closest<HTMLElement>("[data-person]");
         if (row?.dataset.person) {
           remove(row.dataset.person);
         }
       },
-      { layer: () => content, description: "Remove person" }
-    )
+      { layer: () => content, description: "Remove person" },
+    ),
   );
 
   const openLayers = () => {
@@ -846,8 +805,7 @@ function Stack() {
         <span class="ly-file-text">
           <span class="ly-file-name">Q3 report.pdf</span>
           <span class="ly-file-meta">
-            Shared with {people().length}{" "}
-            {people().length === 1 ? "person" : "people"}
+            Shared with {people().length} {people().length === 1 ? "person" : "people"}
           </span>
         </span>
         <Popover
@@ -877,19 +835,13 @@ function Stack() {
             {people().length ? (
               <ul class="ly-people">
                 {people().map((person) => (
-                  <li
-                    key={person.name}
-                    class="ly-person"
-                    data-person={person.name}
-                  >
+                  <li key={person.name} class="ly-person" data-person={person.name}>
                     <span class="ly-avatar" aria-hidden>
                       {person.initials}
                     </span>
                     <span class="ly-person-name">{person.name}</span>
                     <Menu
-                      onOpenChange={(open) =>
-                        menuFor.set(open ? person.name : null)
-                      }
+                      onOpenChange={(open) => menuFor.set(open ? person.name : null)}
                       onAction={(value) => {
                         if (value === "remove") {
                           remove(person.name);
@@ -897,8 +849,8 @@ function Stack() {
                         }
                         people.update((list) =>
                           list.map((other) =>
-                            other === person ? { ...other, role: value } : other
-                          )
+                            other === person ? { ...other, role: value } : other,
+                          ),
                         );
                       }}
                     >
@@ -958,9 +910,7 @@ function Stack() {
                 data-top={index === openLayers().length - 1 || undefined}
               >
                 {layer}
-                {index === openLayers().length - 1 && (
-                  <kbd class="ly-esc">Esc</kbd>
-                )}
+                {index === openLayers().length - 1 && <kbd class="ly-esc">Esc</kbd>}
               </li>
             ))
           ) : (

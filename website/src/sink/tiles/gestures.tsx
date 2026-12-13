@@ -37,8 +37,7 @@ let nextId = 0;
 const uid = (p: string) => p + "-" + ++nextId;
 
 const reduced = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* 1. Hold to delete: bindHold */
 
@@ -47,10 +46,7 @@ const HOLD_DELAY = 1200;
 function HoldToDelete() {
   let buttonEl: HTMLButtonElement | null = null;
   let undoEl: HTMLButtonElement | null = null;
-  const stopHold = atom(
-    { fn: undefined as (() => void) | undefined },
-    { snapshot: false }
-  );
+  const stopHold = atom({ fn: undefined as (() => void) | undefined }, { snapshot: false });
   const refocus = atom(false, { snapshot: false });
   const hint = uid("hold");
   const deleted = atom(false);
@@ -129,14 +125,8 @@ function HoldToDelete() {
             <span class="gs-hold-fill" aria-hidden />
             <span class="gs-hold-label">Delete project</span>
           </button>
-          <span
-            id={hint}
-            class="gs-hold-hint"
-            data-early={early() || undefined}
-          >
-            {early()
-              ? "Keep holding to delete."
-              : "Press and hold. Esc cancels."}
+          <span id={hint} class="gs-hold-hint" data-early={early() || undefined}>
+            {early() ? "Keep holding to delete." : "Press and hold. Esc cancels."}
           </span>
         </>
       )}
@@ -170,10 +160,7 @@ function StepButton({
     bound.set(atBound);
   }
   const buttonAt = atom<HTMLButtonElement | null>(null, { snapshot: false });
-  const stopRepeat = atom(
-    { fn: undefined as (() => void) | undefined },
-    { snapshot: false }
-  );
+  const stopRepeat = atom({ fn: undefined as (() => void) | undefined }, { snapshot: false });
 
   watch.once(() => () => {
     untrack(() => stopRepeat().fn)?.();
@@ -223,11 +210,7 @@ function GuestStepper() {
         <span class="gs-guests-when">Fri · 7 PM</span>
       </div>
       <div class="gs-guests-row">
-        <StepButton
-          label="Remove guest"
-          atBound={guests() === 0}
-          onStep={() => add(-1)}
-        >
+        <StepButton label="Remove guest" atBound={guests() === 0} onStep={() => add(-1)}>
           <MinusIcon size={18} weight="bold" aria-hidden />
         </StepButton>
         <output class="gs-guests-count" aria-live="polite">
@@ -237,11 +220,7 @@ function GuestStepper() {
             guests
           </span>
         </output>
-        <StepButton
-          label="Add guest"
-          atBound={guests() === CAPACITY}
-          onStep={() => add(1)}
-        >
+        <StepButton label="Add guest" atBound={guests() === CAPACITY} onStep={() => add(1)}>
           <PlusIcon size={18} weight="bold" aria-hidden />
         </StepButton>
       </div>
@@ -249,9 +228,7 @@ function GuestStepper() {
         <span class="gs-guests-bar" style={{ "--fill": guests() / CAPACITY }} />
       </div>
       <span class="gs-guests-left">
-        {guests() === CAPACITY
-          ? "Venue full"
-          : `${CAPACITY - guests()} spots left`}
+        {guests() === CAPACITY ? "Venue full" : `${CAPACITY - guests()} spots left`}
       </span>
     </div>
   );
@@ -260,9 +237,7 @@ function GuestStepper() {
 /* 3. Alarm wheels: bindScrollPicker */
 
 const HOURS = Array.from({ length: 12 }, (_, index) => String(index + 1));
-const MINUTES = Array.from({ length: 12 }, (_, index) =>
-  String(index * 5).padStart(2, "0")
-);
+const MINUTES = Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, "0"));
 const PERIODS = ["AM", "PM"];
 
 function Wheel({
@@ -277,10 +252,7 @@ function Wheel({
   onValueChange: (value: string) => void;
 }) {
   const listAt = atom<HTMLDivElement | null>(null, { snapshot: false });
-  const stopPicker = atom(
-    { fn: undefined as (() => void) | undefined },
-    { snapshot: false }
-  );
+  const stopPicker = atom({ fn: undefined as (() => void) | undefined }, { snapshot: false });
   const select = (index: number) => onValueChange(options[index]);
 
   watch.once(() => () => {
@@ -391,10 +363,7 @@ function releaseStop(stops: number[], shown: number, velocity: number) {
   if (Math.abs(velocity) < physics.minFlingVelocity) {
     return nearestStop(stops, shown);
   }
-  const landing = nearestStop(
-    stops,
-    shown + projectDistance(velocity, physics.projectionRate)
-  );
+  const landing = nearestStop(stops, shown + projectDistance(velocity, physics.projectionRate));
   const ahead =
     velocity > 0
       ? stops.findIndex((stop) => stop > shown + 1)
@@ -418,7 +387,7 @@ function MapSheet() {
       observedEl: null as HTMLDivElement | null,
       disconnectObserver: undefined as (() => void) | undefined,
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   const heightId = uid("sheet");
   const snap = atom(0);
@@ -441,7 +410,7 @@ function MapSheet() {
     el.style.translate = `0 ${high - height}px`;
     r.frameEl?.style.setProperty(
       "--sheet-progress",
-      String(clamp((height - low) / (high - low), 0, 1))
+      String(clamp((height - low) / (high - low), 0, 1)),
     );
   };
 
@@ -459,20 +428,12 @@ function MapSheet() {
       Math.abs(velocity) >= physics.minFlingVelocity
         ? physics.momentumDampingRatio
         : physics.dampingRatio;
-    const spring = solveSpring(
-      physics.response,
-      damping,
-      r.shown - to,
-      velocity
-    );
+    const spring = solveSpring(physics.response, damping, r.shown - to, velocity);
     const start = performance.now();
     let frameId = 0;
     const tick = (now: number) => {
       const offset = spring.position(now - start);
-      if (
-        Math.abs(offset) < 0.5 &&
-        Math.abs(spring.velocity(now - start)) < 0.01
-      ) {
+      if (Math.abs(offset) < 0.5 && Math.abs(spring.velocity(now - start)) < 0.01) {
         paint(to);
         return;
       }
@@ -504,8 +465,7 @@ function MapSheet() {
           : raw;
     r.stop?.();
     r.stop = bindDrag(el, event, {
-      threshold:
-        event.pointerType === "mouse" ? physics.mouseSlop : physics.touchSlop,
+      threshold: event.pointerType === "mouse" ? physics.mouseSlop : physics.touchSlop,
       cancelOnEscape: true,
       onStart: () => el.setAttribute("data-dragging", ""),
       onMove: ({ y, event: move }) => {
@@ -700,9 +660,7 @@ function MentionPreviews() {
       }
       const target = event.currentTarget as HTMLElement;
       clearTimeout(timer());
-      timer.set(
-        window.setTimeout(() => show(target, id, "mouse"), open() ? 0 : 320)
-      );
+      timer.set(window.setTimeout(() => show(target, id, "mouse"), open() ? 0 : 320));
     },
     onpointerleave: () => closeSoon(),
     onfocus: (event: FocusEvent) => {
@@ -741,15 +699,11 @@ function MentionPreviews() {
         threadEl = el;
       }}
       class="gs-thread"
-      onkeydown={(event: KeyboardEvent) =>
-        event.key === "Escape" && open() && close()
-      }
+      onkeydown={(event: KeyboardEvent) => event.key === "Escape" && open() && close()}
     >
       <p class="gs-thread-hint">
         <span>{hint}</span>
-        {shownSource && (
-          <span class="gs-thread-source">{SOURCES[shownSource]}</span>
-        )}
+        {shownSource && <span class="gs-thread-source">{SOURCES[shownSource]}</span>}
       </p>
       <div class="gs-message">
         <span class="gs-message-avatar" aria-hidden>
@@ -760,10 +714,9 @@ function MentionPreviews() {
             <strong>Alex Lindqvist</strong> 10:24
           </span>
           <p class="gs-message-text">
-            <button {...mention("maya")}>@Maya</button> can you check the new
-            onboarding with <button {...mention("jonas")}>@Jonas</button> before
-            Friday? <button {...mention("priya")}>@Priya</button> has the launch
-            checklist.
+            <button {...mention("maya")}>@Maya</button> can you check the new onboarding with{" "}
+            <button {...mention("jonas")}>@Jonas</button> before Friday?{" "}
+            <button {...mention("priya")}>@Priya</button> has the launch checklist.
           </p>
         </div>
       </div>

@@ -1,16 +1,10 @@
 // Interactive sink island mounted on Blume's /sink page via @ilha/astro.
 import { OverlayHost } from "@ilha/ui-sdk/overlays";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@ilha/ui-sdk/segmented-control";
+import { SegmentedControl, SegmentedControlItem } from "@ilha/ui-sdk/segmented-control";
 import * as stylex from "@stylexjs/stylex";
 import { badge } from "coatx/badge";
 import { button } from "coatx/button";
-import {
-  segmentedControl,
-  segmentedControlItem,
-} from "coatx/segmented-control";
+import { segmentedControl, segmentedControlItem } from "coatx/segmented-control";
 import { theme, themeStyle } from "coatx/themes.stylex";
 import type { ColorTokenOverrides, ThemeMode } from "coatx/themes.stylex";
 import { colors as coatxColors, radii } from "coatx/tokens.stylex";
@@ -222,17 +216,13 @@ const styles = stylex.create({
   },
 });
 
-const joinClass = (...parts: (string | undefined)[]): string =>
-  parts.filter(Boolean).join(" ");
+const joinClass = (...parts: (string | undefined)[]): string => parts.filter(Boolean).join(" ");
 
 const resolveShellTheme = (mode: ThemeMode, accentId: string) => {
-  const activeAccent =
-    ACCENTS.find((preset) => preset.id === accentId) ?? ACCENTS[0];
+  const activeAccent = ACCENTS.find((preset) => preset.id === accentId) ?? ACCENTS[0];
   const overrides = mode === "dark" ? activeAccent.dark : activeAccent.light;
   const rootTheme = theme(mode);
-  const rootThemeStyle = overrides
-    ? themeStyle({ colors: overrides })
-    : undefined;
+  const rootThemeStyle = overrides ? themeStyle({ colors: overrides }) : undefined;
   const shellAttrs = stylex.attrs(styles.shell);
   const accentCssVar =
     activeAccent.id === "neutral"
@@ -282,11 +272,7 @@ function ThemeControls() {
 
   return (
     <div {...stylex.attrs(styles.actions)}>
-      <div
-        {...stylex.attrs(styles.swatches)}
-        role="group"
-        aria-label="Accent color"
-      >
+      <div {...stylex.attrs(styles.swatches)} role="group" aria-label="Accent color">
         {ACCENTS.map((preset) => {
           const active = preset.id === activeId;
 
@@ -316,17 +302,13 @@ function ThemeControls() {
       >
         <SegmentedControlItem
           value="light"
-          class={(state) =>
-            segmentedControlItem({ checked: state.checked, size: "sm" })
-          }
+          class={(state) => segmentedControlItem({ checked: state.checked, size: "sm" })}
         >
           Light
         </SegmentedControlItem>
         <SegmentedControlItem
           value="dark"
-          class={(state) =>
-            segmentedControlItem({ checked: state.checked, size: "sm" })
-          }
+          class={(state) => segmentedControlItem({ checked: state.checked, size: "sm" })}
         >
           Dark
         </SegmentedControlItem>
@@ -357,10 +339,7 @@ export function SinkApp() {
             <a href="./" class={button({ size: "xs", variant: "outline" })}>
               All tiles
             </a>
-            <a
-              href="?only=coatx"
-              class={button({ size: "xs", variant: "ghost" })}
-            >
+            <a href="?only=coatx" class={button({ size: "xs", variant: "ghost" })}>
               CoatX only
             </a>
           </div>

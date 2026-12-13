@@ -21,11 +21,7 @@ import {
   CarouselPrevious,
   CarouselViewport,
 } from "@ilha/ui-sdk/carousel";
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from "@ilha/ui-sdk/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ilha/ui-sdk/collapsible";
 import {
   Combobox,
   ComboboxChip,
@@ -67,29 +63,12 @@ import {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "@ilha/ui-sdk/navigation-menu";
-import {
-  OTPInput,
-  OTPInputGroup,
-  OTPInputSeparator,
-  OTPInputSlot,
-} from "@ilha/ui-sdk/otp-input";
-import {
-  Resizable,
-  ResizableHandle,
-  ResizablePanel,
-} from "@ilha/ui-sdk/resizable";
-import {
-  aspectRatio,
-  aspectRatioContent,
-  type AspectRatioPreset,
-} from "coatx/aspect-ratio";
+import { OTPInput, OTPInputGroup, OTPInputSeparator, OTPInputSlot } from "@ilha/ui-sdk/otp-input";
+import { Resizable, ResizableHandle, ResizablePanel } from "@ilha/ui-sdk/resizable";
+import { aspectRatio, aspectRatioContent, type AspectRatioPreset } from "coatx/aspect-ratio";
 import { badge } from "coatx/badge";
 import { button } from "coatx/button";
-import {
-  buttonGroup,
-  buttonGroupSeparator,
-  buttonGroupText,
-} from "coatx/button-group";
+import { buttonGroup, buttonGroupSeparator, buttonGroupText } from "coatx/button-group";
 import {
   calendar,
   calendarDay,
@@ -157,12 +136,7 @@ import {
   emptyTitle,
 } from "coatx/empty";
 import { input } from "coatx/input";
-import {
-  inputOtp,
-  inputOtpGroup,
-  inputOtpSeparator,
-  inputOtpSlot,
-} from "coatx/input-otp";
+import { inputOtp, inputOtpGroup, inputOtpSeparator, inputOtpSlot } from "coatx/input-otp";
 import {
   item,
   itemActions,
@@ -173,11 +147,7 @@ import {
   itemSeparator,
   itemTitle,
 } from "coatx/item";
-import {
-  nativeSelect,
-  nativeSelectIcon,
-  nativeSelectWrapper,
-} from "coatx/native-select";
+import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "coatx/native-select";
 import {
   navigationMenu,
   navigationMenuItem,
@@ -211,17 +181,7 @@ import {
 } from "coatx/sidebar";
 import { spinner } from "coatx/spinner";
 import { colors } from "coatx/tokens.stylex";
-import {
-  blockquote,
-  h2,
-  h3,
-  inlineCode,
-  lead,
-  list,
-  muted,
-  p,
-  small,
-} from "coatx/typography";
+import { blockquote, h2, h3, inlineCode, lead, list, muted, p, small } from "coatx/typography";
 import { atom } from "ilha";
 
 const COMBOBOX_OPTIONS = [
@@ -307,17 +267,11 @@ export function ButtonGroupDemo() {
         ))}
       </div>
       <div class={buttonGroup()}>
-        <Button class={button({ size: "sm", variant: "outline" })}>
-          Archive
-        </Button>
+        <Button class={button({ size: "sm", variant: "outline" })}>Archive</Button>
         <div class={buttonGroupSeparator()} />
-        <Button class={button({ size: "sm", variant: "outline" })}>
-          Report
-        </Button>
+        <Button class={button({ size: "sm", variant: "outline" })}>Report</Button>
         <div class={buttonGroupSeparator()} />
-        <Button class={button({ size: "sm", variant: "outline" })}>
-          Snooze
-        </Button>
+        <Button class={button({ size: "sm", variant: "outline" })}>Snooze</Button>
       </div>
     </div>
   );
@@ -333,16 +287,11 @@ export function CalendarDemo() {
         defaultMonth="2026-12"
         today="2026-12-05"
         value={selected()}
-        onValueChange={(next) =>
-          selected.set(typeof next === "string" ? next : null)
-        }
+        onValueChange={(next) => selected.set(typeof next === "string" ? next : null)}
         class={calendar()}
       >
         <div class={calendarHeader()}>
-          <CalendarPrevious
-            aria-label="Previous month"
-            class={calendarNavButton()}
-          >
+          <CalendarPrevious aria-label="Previous month" class={calendarNavButton()}>
             ‹
           </CalendarPrevious>
           <CalendarHeading class={calendarHeading()} />
@@ -352,9 +301,7 @@ export function CalendarDemo() {
         </div>
         <CalendarGrid class={calendarGrid()}>
           <CalendarWeekdays>
-            {(index: number) => (
-              <CalendarWeekday index={index} class={calendarWeekday()} />
-            )}
+            {(index: number) => <CalendarWeekday index={index} class={calendarWeekday()} />}
           </CalendarWeekdays>
           <CalendarWeeks>
             {(cell: CalendarGridCell) => (
@@ -377,8 +324,7 @@ export function CalendarDemo() {
         </CalendarGrid>
       </Calendar>
       <span style="font-size:0.75rem;opacity:0.7">
-        Selected: {selected() ?? "None"} (use arrow keys or ‹ › to change
-        months)
+        Selected: {selected() ?? "None"} (use arrow keys or ‹ › to change months)
       </span>
     </div>
   );
@@ -404,9 +350,7 @@ export function CarouselDemo() {
                 <div style="font-size:0.75rem;opacity:0.65;margin-bottom:4px">
                   Slide {idx + 1} / {CAROUSEL_SLIDES.length}
                 </div>
-                <div style="font-weight:600;margin-bottom:4px">
-                  {slide.title}
-                </div>
+                <div style="font-weight:600;margin-bottom:4px">{slide.title}</div>
                 <div style="font-size:0.8125rem;opacity:0.75">{slide.desc}</div>
               </div>
             </CarouselItem>
@@ -482,18 +426,14 @@ export function ChartDemo() {
         <div class={chartTooltipLabel()}>{point?.label} 2026</div>
         <div class={chartTooltipItem()}>
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <span
-              class={chartTooltipIndicator({ indicator: "dot", series: 1 })}
-            />
+            <span class={chartTooltipIndicator({ indicator: "dot", series: 1 })} />
             Desktop
           </span>
           <strong>{point?.desktop}k</strong>
         </div>
         <div class={chartTooltipItem()}>
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <span
-              class={chartTooltipIndicator({ indicator: "line", series: 2 })}
-            />
+            <span class={chartTooltipIndicator({ indicator: "line", series: 2 })} />
             Mobile
           </span>
           <strong>{point?.mobile}k</strong>
@@ -555,8 +495,7 @@ export function CollapsibleDemo() {
 export function ComboboxDemo() {
   const picked = atom<string[]>(["ts", "stylex"]);
 
-  const labelFor = (val: string) =>
-    COMBOBOX_OPTIONS.find((o) => o.value === val)?.label ?? val;
+  const labelFor = (val: string) => COMBOBOX_OPTIONS.find((o) => o.value === val)?.label ?? val;
 
   return (
     <div class={combobox()} style="max-width:340px">
@@ -589,14 +528,10 @@ export function ComboboxDemo() {
           />
         </ComboboxChips>
         <ComboboxContent sideOffset={6} class={comboboxContent()}>
-          <ComboboxEmpty class={comboboxEmpty()}>
-            No matching frameworks.
-          </ComboboxEmpty>
+          <ComboboxEmpty class={comboboxEmpty()}>No matching frameworks.</ComboboxEmpty>
           <ComboboxList class={comboboxList()}>
             <ComboboxGroup class={comboboxGroup()}>
-              <ComboboxGroupLabel class={comboboxLabel()}>
-                Frameworks & tools
-              </ComboboxGroupLabel>
+              <ComboboxGroupLabel class={comboboxLabel()}>Frameworks & tools</ComboboxGroupLabel>
               {COMBOBOX_OPTIONS.map((opt) => (
                 <ComboboxItem
                   key={opt.value}
@@ -611,9 +546,7 @@ export function ComboboxDemo() {
                   }
                 >
                   <span>{opt.label}</span>
-                  <ComboboxItemIndicator style="margin-left:auto">
-                    ✓
-                  </ComboboxItemIndicator>
+                  <ComboboxItemIndicator style="margin-left:auto">✓</ComboboxItemIndicator>
                 </ComboboxItem>
               ))}
             </ComboboxGroup>
@@ -632,10 +565,7 @@ export function DatePickerDemo() {
       style="display:flex;flex-direction:column;gap:6px;width:100%;max-width:260px"
     >
       <div style="display:flex;gap:6px;align-items:center">
-        <DatePickerInput
-          aria-label="Event date"
-          class={input({ size: "sm" })}
-        />
+        <DatePickerInput aria-label="Event date" class={input({ size: "sm" })} />
         <DatePickerTrigger
           aria-label="Open calendar"
           class={button({ size: "iconSm", variant: "outline" })}
@@ -646,16 +576,9 @@ export function DatePickerDemo() {
       <DatePickerHint style="font-size:0.75rem;opacity:0.7">
         {(state) => `Type a date like ${state.example} or open the calendar`}
       </DatePickerHint>
-      <DatePickerContent
-        sideOffset={6}
-        class={popoverContent()}
-        style="padding:10px;width:auto"
-      >
+      <DatePickerContent sideOffset={6} class={popoverContent()} style="padding:10px;width:auto">
         <div class={calendarHeader()}>
-          <CalendarPrevious
-            aria-label="Previous month"
-            class={calendarNavButton()}
-          >
+          <CalendarPrevious aria-label="Previous month" class={calendarNavButton()}>
             ‹
           </CalendarPrevious>
           <CalendarHeading class={calendarHeading()} />
@@ -665,9 +588,7 @@ export function DatePickerDemo() {
         </div>
         <CalendarGrid class={calendarGrid()}>
           <CalendarWeekdays>
-            {(index: number) => (
-              <CalendarWeekday index={index} class={calendarWeekday()} />
-            )}
+            {(index: number) => <CalendarWeekday index={index} class={calendarWeekday()} />}
           </CalendarWeekdays>
           <CalendarWeeks>
             {(cell: CalendarGridCell) => (
@@ -713,15 +634,13 @@ export function DrawerDemo() {
             <div class={drawerHeader()}>
               <DrawerTitle class={drawerTitle()}>Move goal ({dir})</DrawerTitle>
               <DrawerDescription class={drawerDescription()}>
-                Real swipe/drag drawer via @ilha/ui-sdk/drawer with snap points,
-                Escape dismiss, and focus trap.
+                Real swipe/drag drawer via @ilha/ui-sdk/drawer with snap points, Escape dismiss, and
+                focus trap.
               </DrawerDescription>
             </div>
             <div class={drawerFooter()}>
               <DrawerClose class={button()}>Save goal</DrawerClose>
-              <DrawerClose class={button({ variant: "outline" })}>
-                Cancel
-              </DrawerClose>
+              <DrawerClose class={button({ variant: "outline" })}>Cancel</DrawerClose>
             </div>
           </DrawerContent>
         </Drawer>
@@ -758,33 +677,15 @@ export function InputOtpDemo() {
       class={inputOtp()}
     >
       <OTPInputGroup class={inputOtpGroup()}>
-        <OTPInputSlot
-          index={0}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
-        <OTPInputSlot
-          index={1}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
-        <OTPInputSlot
-          index={2}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
+        <OTPInputSlot index={0} class={(s) => inputOtpSlot({ active: s.active })} />
+        <OTPInputSlot index={1} class={(s) => inputOtpSlot({ active: s.active })} />
+        <OTPInputSlot index={2} class={(s) => inputOtpSlot({ active: s.active })} />
       </OTPInputGroup>
       <OTPInputSeparator class={inputOtpSeparator()}>-</OTPInputSeparator>
       <OTPInputGroup class={inputOtpGroup()}>
-        <OTPInputSlot
-          index={3}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
-        <OTPInputSlot
-          index={4}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
-        <OTPInputSlot
-          index={5}
-          class={(s) => inputOtpSlot({ active: s.active })}
-        />
+        <OTPInputSlot index={3} class={(s) => inputOtpSlot({ active: s.active })} />
+        <OTPInputSlot index={4} class={(s) => inputOtpSlot({ active: s.active })} />
+        <OTPInputSlot index={5} class={(s) => inputOtpSlot({ active: s.active })} />
       </OTPInputGroup>
     </OTPInput>
   );
@@ -808,9 +709,7 @@ export function ItemDemo() {
         </div>
         <div class={itemContent()}>
           <div class={itemTitle()}>Design tokens</div>
-          <p class={itemDescription()}>
-            Semantic oklch colors, radii, shadows, and motion curves.
-          </p>
+          <p class={itemDescription()}>Semantic oklch colors, radii, shadows, and motion curves.</p>
         </div>
         <div class={itemActions()}>
           <span class={badge({ variant: "secondary" })}>v0.1</span>
@@ -830,14 +729,10 @@ export function ItemDemo() {
         </div>
         <div class={itemContent()}>
           <div class={itemTitle()}>Plain class strings</div>
-          <p class={itemDescription()}>
-            No adapters — pass the recipe result straight to class.
-          </p>
+          <p class={itemDescription()}>No adapters — pass the recipe result straight to class.</p>
         </div>
         <div class={itemActions()}>
-          <Button class={button({ size: "xs", variant: "outline" })}>
-            Edit
-          </Button>
+          <Button class={button({ size: "xs", variant: "outline" })}>Edit</Button>
         </div>
       </div>
     </div>
@@ -863,10 +758,7 @@ export function NativeSelectDemo() {
         <span class={nativeSelectIcon()}>▾</span>
       </div>
       <div class={nativeSelectWrapper()}>
-        <select
-          aria-label="Compact select"
-          class={nativeSelect({ size: "sm" })}
-        >
+        <select aria-label="Compact select" class={nativeSelect({ size: "sm" })}>
           <option value="sm">Small size (sm)</option>
           <option value="default">Default size</option>
         </select>
@@ -883,13 +775,8 @@ export function NavigationMenuDemo() {
     <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-height:170px">
       <NavigationMenu aria-label="Main" delay={120} class={navigationMenu()}>
         <NavigationMenuList class={navigationMenuList()}>
-          <NavigationMenuItem
-            value="getting-started"
-            class={navigationMenuItem()}
-          >
-            <NavigationMenuTrigger
-              class={(s) => navigationMenuTrigger({ open: s.open })}
-            >
+          <NavigationMenuItem value="getting-started" class={navigationMenuItem()}>
+            <NavigationMenuTrigger class={(s) => navigationMenuTrigger({ open: s.open })}>
               Getting Started ▾
             </NavigationMenuTrigger>
             <NavigationMenuContent style="width:260px;padding:8px">
@@ -903,9 +790,7 @@ export function NavigationMenuDemo() {
                 }}
               >
                 <strong>Installation</strong>
-                <span style="font-size:0.75rem;opacity:0.7">
-                  Zero-compiler or StyleX mode
-                </span>
+                <span style="font-size:0.75rem;opacity:0.7">Zero-compiler or StyleX mode</span>
               </NavigationMenuLink>
               <NavigationMenuLink
                 href="#theming"
@@ -924,9 +809,7 @@ export function NavigationMenuDemo() {
           </NavigationMenuItem>
 
           <NavigationMenuItem value="components" class={navigationMenuItem()}>
-            <NavigationMenuTrigger
-              class={(s) => navigationMenuTrigger({ open: s.open })}
-            >
+            <NavigationMenuTrigger class={(s) => navigationMenuTrigger({ open: s.open })}>
               Components ▾
             </NavigationMenuTrigger>
             <NavigationMenuContent style="width:240px;padding:8px">
@@ -939,9 +822,7 @@ export function NavigationMenuDemo() {
                 }}
               >
                 <strong>Resizable</strong>
-                <span style="font-size:0.75rem;opacity:0.7">
-                  Draggable split panels
-                </span>
+                <span style="font-size:0.75rem;opacity:0.7">Draggable split panels</span>
               </NavigationMenuLink>
               <NavigationMenuLink
                 href="#toast"
@@ -952,17 +833,12 @@ export function NavigationMenuDemo() {
                 }}
               >
                 <strong>Toast</strong>
-                <span style="font-size:0.75rem;opacity:0.7">
-                  Stacked notifications & promises
-                </span>
+                <span style="font-size:0.75rem;opacity:0.7">Stacked notifications & promises</span>
               </NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>
-        <NavigationMenuViewport
-          sideOffset={8}
-          class={navigationMenuViewport()}
-        />
+        <NavigationMenuViewport sideOffset={8} class={navigationMenuViewport()} />
       </NavigationMenu>
       <span style="font-size:0.75rem;opacity:0.7">{picked()}</span>
     </div>
@@ -1006,9 +882,7 @@ export function SidebarDemo() {
       <aside class={sidebar({ collapsed: collapsed() })}>
         <div class={sidebarHeader()}>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-            {!collapsed() && (
-              <span style="font-weight:600;font-size:0.875rem">coatx</span>
-            )}
+            {!collapsed() && <span style="font-weight:600;font-size:0.875rem">coatx</span>}
             <button
               type="button"
               aria-label="Toggle sidebar"
@@ -1048,9 +922,7 @@ export function SidebarDemo() {
         </div>
         <hr class={sidebarSeparator()} />
         <div class={sidebarFooter()}>
-          <span style="font-size:0.75rem;opacity:0.7">
-            {collapsed() ? "v0" : "v0.1.0 · MIT"}
-          </span>
+          <span style="font-size:0.75rem;opacity:0.7">{collapsed() ? "v0" : "v0.1.0 · MIT"}</span>
         </div>
       </aside>
       <div class={sidebarInset()} style="padding:16px">
@@ -1066,17 +938,9 @@ export function SidebarDemo() {
 export function SpinnerDemo() {
   return (
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-      <span
-        role="status"
-        aria-label="Small loading"
-        class={spinner({ size: "sm" })}
-      />
+      <span role="status" aria-label="Small loading" class={spinner({ size: "sm" })} />
       <span role="status" aria-label="Loading" class={spinner()} />
-      <span
-        role="status"
-        aria-label="Large loading"
-        class={spinner({ size: "lg" })}
-      />
+      <span role="status" aria-label="Large loading" class={spinner({ size: "lg" })} />
       <Button class={button({ disabled: true, size: "sm" })} disabled>
         <span class={spinner({ size: "sm" })} /> Deploying...
       </Button>
@@ -1088,12 +952,10 @@ export function TypographyDemo() {
   return (
     <div style="display:flex;flex-direction:column;gap:10px;max-width:460px;text-align:left">
       <h2 class={h2()}>Typography scale</h2>
-      <p class={lead()}>
-        Zero-reset semantic typography recipes from coatx/typography.
-      </p>
+      <p class={lead()}>Zero-reset semantic typography recipes from coatx/typography.</p>
       <p class={p()}>
-        Use <code class={inlineCode()}>coatx/typography</code> for headings,
-        paragraphs, and prose blocks without clobbering surrounding page styles.
+        Use <code class={inlineCode()}>coatx/typography</code> for headings, paragraphs, and prose
+        blocks without clobbering surrounding page styles.
       </p>
       <h3 class={h3()}>Highlights</h3>
       <ul class={list()}>

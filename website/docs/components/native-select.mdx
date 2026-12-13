@@ -8,11 +8,7 @@ description: Styled native HTML select element with coarse-pointer sizing and cu
 ## Usage
 
 ```tsx
-import {
-  nativeSelect,
-  nativeSelectIcon,
-  nativeSelectWrapper,
-} from "coatx/native-select";
+import { nativeSelect, nativeSelectIcon, nativeSelectWrapper } from "coatx/native-select";
 
 export const RuntimeSelect = () => (
   <div class={nativeSelectWrapper()}>
@@ -28,9 +24,9 @@ export const RuntimeSelect = () => (
 
 ## Exports (`coatx/native-select`)
 
-| Export | Description |
-| --- | --- |
-| `nativeSelectWrapper(options?)` | Relative wrapper positioning the trailing chevron icon |
-| `nativeSelect(options?)` | Styled `<select>` (`size`: `"default"`, `"sm"`; `invalid`, `disabled`) |
-| `nativeSelectIcon(options?)` | Non-interactive trailing chevron indicator |
-| `nativeSelectStyles` | Compiled StyleX style map |
+| Export                          | Description                                                            |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| `nativeSelectWrapper(options?)` | Relative wrapper positioning the trailing chevron icon                 |
+| `nativeSelect(options?)`        | Styled `<select>` (`size`: `"default"`, `"sm"`; `invalid`, `disabled`) |
+| `nativeSelectIcon(options?)`    | Non-interactive trailing chevron indicator                             |
+| `nativeSelectStyles`            | Compiled StyleX style map                                              |

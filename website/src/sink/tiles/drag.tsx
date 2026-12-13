@@ -1,8 +1,4 @@
-import {
-  createParts,
-  providePrimitive,
-  usePrimitive,
-} from "@ilha/ui-sdk/primitive";
+import { createParts, providePrimitive, usePrimitive } from "@ilha/ui-sdk/primitive";
 import {
   Slider,
   SliderControl,
@@ -27,18 +23,8 @@ import {
   type ResizeDraft,
   type ResizeHandle,
 } from "@ui-sdk/core";
-import {
-  createVelocityTracker,
-  rubberBand,
-  solveSpring,
-} from "@ui-sdk/core/gesture";
-import {
-  clamp,
-  scrubTo,
-  stepBy,
-  stepFromKey,
-  type NumberRange,
-} from "@ui-sdk/core/number";
+import { createVelocityTracker, rubberBand, solveSpring } from "@ui-sdk/core/gesture";
+import { clamp, scrubTo, stepBy, stepFromKey, type NumberRange } from "@ui-sdk/core/number";
 import { atom, untrack, watch } from "ilha";
 import type { JSX } from "ilha/jsx-runtime";
 
@@ -84,8 +70,7 @@ type DivKey = Omit<KeyboardEvent, "currentTarget"> & {
 };
 
 const reduced = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Runs a 1D spring from `from` to `to`, painting each frame. Jumps to the end with reduced motion. */
 function spring(
@@ -93,7 +78,7 @@ function spring(
   to: number,
   velocity: number,
   paint: (value: number) => void,
-  { response = 0.42, damping = 0.82 } = {}
+  { response = 0.42, damping = 0.82 } = {},
 ) {
   if (reduced() || Math.abs(from - to) < 0.5) {
     paint(to);
@@ -105,10 +90,7 @@ function spring(
   const tick = (now: number) => {
     const t = now - start;
     const offset = solver.position(t);
-    if (
-      (Math.abs(offset) < 0.3 && Math.abs(solver.velocity(t)) < 0.01) ||
-      t > 1500
-    ) {
+    if ((Math.abs(offset) < 0.3 && Math.abs(solver.velocity(t)) < 0.01) || t > 1500) {
       return paint(to);
     }
     paint(to + offset);
@@ -125,7 +107,7 @@ function useWidth<T extends HTMLElement>() {
       el: null as T | null,
       disconnect: undefined as (() => void) | undefined,
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   watch.once(() => () => {
     state().disconnect?.();
@@ -184,7 +166,7 @@ const widthAt = (pointer: number, { min, max }: { min: number; max: number }) =>
           step: 1,
           snap: { points: [0, min], threshold: min / 2 },
         },
-        { ease: true }
+        { ease: true },
       );
 
 const sidebar = definePrimitive({
@@ -199,8 +181,7 @@ const sidebar = definePrimitive({
   api: (context) => {
     const { store } = context;
     const limits = () => sidebarLimits(store.get().room);
-    const resize = (width: number) =>
-      store.set(width ? { width, opened: width } : { width: 0 });
+    const resize = (width: number) => store.set(width ? { width, opened: width } : { width: 0 });
     let stop: (() => void) | undefined;
     context.onDestroy(() => stop?.());
     return {
@@ -279,12 +260,7 @@ const sidebar = definePrimitive({
           style: `--dg-side:${shown}px;--dg-side-min:${sidebarLimits(state.room).min}px`,
           "data-collapsed": shown === 0 ? "" : undefined,
           "data-dragging": state.draft !== null ? "" : undefined,
-          "data-landing":
-            state.landing === null
-              ? undefined
-              : state.landing
-                ? "open"
-                : "collapsed",
+          "data-landing": state.landing === null ? undefined : state.landing ? "open" : "collapsed",
         };
       },
       bind: (el, part) => {
@@ -327,13 +303,7 @@ const sidebar = definePrimitive({
           "aria-valuetext": width ? `${width} pixels` : "Collapsed",
           "aria-keyshortcuts": "Enter ArrowLeft ArrowRight",
           "data-edge":
-            width === 0
-              ? "closed"
-              : width >= max
-                ? "max"
-                : width <= min
-                  ? "min"
-                  : undefined,
+            width === 0 ? "closed" : width >= max ? "max" : width <= min ? "min" : undefined,
           style: "touch-action:none",
         };
       },
@@ -378,16 +348,14 @@ function sidebarHint(
   committed: number,
   landing: number | null,
   dragging: boolean,
-  min: number
+  min: number,
 ) {
   if (landing === 0) {
     return { text: "Release to collapse", tone: "fold" };
   }
   if (landing) {
     return {
-      text: committed
-        ? `Release to rest at ${min} px`
-        : `Release to open at ${min} px`,
+      text: committed ? `Release to rest at ${min} px` : `Release to open at ${min} px`,
       tone: "open",
     };
   }
@@ -408,11 +376,7 @@ function SidebarDemo() {
           const hint = sidebarHint(shown, committed, landing, dragging, min);
           return (
             <>
-              <nav
-                class="dg-side-nav"
-                aria-label="Notebook"
-                inert={committed === 0 && !dragging}
-              >
+              <nav class="dg-side-nav" aria-label="Notebook" inert={committed === 0 && !dragging}>
                 <div class="dg-side-inner">
                   <p class="dg-side-space">
                     <span class="dg-side-mark" aria-hidden>
@@ -422,11 +386,7 @@ function SidebarDemo() {
                   </p>
                   <ul class="dg-side-list">
                     {NAV.map(({ label, icon: NavIcon, count, active }) => (
-                      <li
-                        key={label}
-                        class="dg-side-item"
-                        data-active={active ? "" : undefined}
-                      >
+                      <li key={label} class="dg-side-item" data-active={active ? "" : undefined}>
                         <NavIcon size={16} weight="fill" aria-hidden />
                         <span class="dg-side-label">{label}</span>
                         <span class="dg-side-count">{count}</span>
@@ -444,10 +404,7 @@ function SidebarDemo() {
                     <SidebarSimpleIcon size={16} weight="fill" />
                   </SidebarParts.Toggle>
                   <span class="dg-side-crumb">Field logs</span>
-                  <span
-                    class="dg-side-width"
-                    data-hidden={shown === 0 ? "" : undefined}
-                  >
+                  <span class="dg-side-width" data-hidden={shown === 0 ? "" : undefined}>
                     {shown ? `${shown} px` : "Hidden"}
                   </span>
                 </header>
@@ -455,27 +412,19 @@ function SidebarDemo() {
                   <p class="dg-side-meta">Nov 3 · Low tide 06:42</p>
                   <h3 class="dg-side-title">Ochre sea stars return</h3>
                   <p class="dg-side-text">
-                    Fourteen adults on the north ledge of transect B, up from
-                    three in March. Most sit just under the kelp line, out of
-                    the afternoon sun.
+                    Fourteen adults on the north ledge of transect B, up from three in March. Most
+                    sit just under the kelp line, out of the afternoon sun.
                   </p>
                   <figure class="dg-side-chart">
                     <span class="dg-side-bars" aria-hidden>
                       {COUNTS.map((count, index) => (
-                        <span
-                          key={index}
-                          style={{ height: `${(count / 14) * 100}%` }}
-                        />
+                        <span key={index} style={{ height: `${(count / 14) * 100}%` }} />
                       ))}
                     </span>
                     <figcaption>Adults counted, March to November</figcaption>
                   </figure>
                 </article>
-                <p
-                  class="dg-side-hint"
-                  data-tone={hint.tone}
-                  aria-live="polite"
-                >
+                <p class="dg-side-hint" data-tone={hint.tone} aria-live="polite">
                   {hint.text}
                 </p>
               </section>
@@ -539,12 +488,9 @@ function SwipeToast({
   const dismissing = atom(false);
   const leaving = atom(false);
   let card: HTMLDivElement | null = null;
-  const stop = atom.lazy(
-    () => ({ fn: undefined as (() => void) | undefined }),
-    {
-      snapshot: false,
-    }
-  );
+  const stop = atom.lazy(() => ({ fn: undefined as (() => void) | undefined }), {
+    snapshot: false,
+  });
   const timer = atom(0, { snapshot: false });
   watch.once(() => () => {
     stop().fn?.();
@@ -555,17 +501,11 @@ function SwipeToast({
     const width = card?.offsetWidth ?? 260;
     offset.set((side || 1) * (width + 16));
     leaving.set(true);
-    timer.set(
-      window.setTimeout(() => onDismiss(byButton), reduced() ? 0 : 440)
-    );
+    timer.set(window.setTimeout(() => onDismiss(byButton), reduced() ? 0 : 440));
   };
 
   const pointerdown = (event: DivPointer) => {
-    if (
-      event.button !== 0 ||
-      leaving() ||
-      (event.target as Element).closest("button")
-    ) {
+    if (event.button !== 0 || leaving() || (event.target as Element).closest("button")) {
       return;
     }
     const width = event.currentTarget.offsetWidth;
@@ -618,9 +558,7 @@ function SwipeToast({
             visibility: offset() === 0 && !dragging() ? "hidden" : undefined,
           }}
         >
-          <span>
-            {dismissing() || leaving() ? "Release to dismiss" : "Dismiss"}
-          </span>
+          <span>{dismissing() || leaving() ? "Release to dismiss" : "Dismiss"}</span>
         </div>
         <div
           ref={(el) => {
@@ -632,11 +570,7 @@ function SwipeToast({
           onpointerdown={pointerdown}
           style={{ translate: `${offset()}px 0` }}
         >
-          <span
-            class="dg-toast-icon"
-            style={{ "--dg-hue": toast.hue }}
-            aria-hidden
-          >
+          <span class="dg-toast-icon" style={{ "--dg-hue": toast.hue }} aria-hidden>
             <ToastIcon size={16} weight="fill" />
           </span>
           <span class="dg-toast-text">
@@ -675,8 +609,7 @@ function ToastsDemo() {
       return;
     }
     refocus.set(null);
-    const buttons =
-      list?.querySelectorAll<HTMLButtonElement>(".dg-toast-close");
+    const buttons = list?.querySelectorAll<HTMLButtonElement>(".dg-toast-close");
     const next = buttons?.[Math.min(at, buttons.length - 1)];
     (next ?? again)?.focus();
   };
@@ -706,15 +639,11 @@ function ToastsDemo() {
               if (byButton) {
                 refocus.set(index);
               }
-              toasts.update((current) =>
-                current.filter((candidate) => candidate.id !== toast.id)
-              );
+              toasts.update((current) => current.filter((candidate) => candidate.id !== toast.id));
             }}
           />
         ))}
-        {toasts().length === 0 ? (
-          <li class="dg-toasts-empty">Nothing new since 8:00</li>
-        ) : null}
+        {toasts().length === 0 ? <li class="dg-toasts-empty">Nothing new since 8:00</li> : null}
       </ul>
       <button
         ref={(el) => {
@@ -794,16 +723,13 @@ const nearestIndex = (points: number[], value: number) =>
   points.reduce(
     (best, point, index) =>
       Math.abs(point - value) < Math.abs(points[best] - value) ? index : best,
-    0
+    0,
   );
 
 const lefts = (order: FileKey[], widths: Record<string, number>) =>
   order.reduce<number[]>(
-    (all, _key, index) => [
-      ...all,
-      index ? all[index - 1] + widths[order[index - 1]] + TAB_GAP : 0,
-    ],
-    []
+    (all, _key, index) => [...all, index ? all[index - 1] + widths[order[index - 1]] + TAB_GAP : 0],
+    [],
   );
 
 /** A line of code, with strings and a few keywords tinted. */
@@ -823,9 +749,9 @@ function Code({ text }: { text: string }) {
               </span>
             ) : (
               word
-            )
+            ),
           )
-        )
+        ),
       )}
     </code>
   );
@@ -840,12 +766,9 @@ function TabsDemo() {
   });
   const last = atom(new Map<FileKey, number>(), { snapshot: false });
   const refocus = atom<FileKey | null>(null, { snapshot: false });
-  const stop = atom.lazy(
-    () => ({ fn: undefined as (() => void) | undefined }),
-    {
-      snapshot: false,
-    }
-  );
+  const stop = atom.lazy(() => ({ fn: undefined as (() => void) | undefined }), {
+    snapshot: false,
+  });
   watch.once(() => () => {
     stop().fn?.();
   });
@@ -890,7 +813,7 @@ function TabsDemo() {
       current.map((candidate) => [
         candidate,
         elements().get(candidate)!.getBoundingClientRect().width,
-      ])
+      ]),
     );
     const others = current.filter((candidate) => candidate !== key);
     const slots = lefts([...others, key], widths);
@@ -910,7 +833,7 @@ function TabsDemo() {
               step: 1,
               snap: { points: slots, threshold: 12 },
             },
-            { snap: !(move.metaKey || move.ctrlKey) }
+            { snap: !(move.metaKey || move.ctrlKey) },
           );
           latest = {
             key,
@@ -933,8 +856,7 @@ function TabsDemo() {
   };
 
   const keydown = (event: ButtonKey, key: FileKey) => {
-    const dir =
-      getComputedStyle(event.currentTarget).direction === "rtl" ? "rtl" : "ltr";
+    const dir = getComputedStyle(event.currentTarget).direction === "rtl" ? "rtl" : "ltr";
     const move = stepFromKey(event, { arrows: "horizontal", dir });
     if (!move) {
       return;
@@ -951,8 +873,8 @@ function TabsDemo() {
         insert(
           current.filter((candidate) => candidate !== key),
           key,
-          index
-        )
+          index,
+        ),
       );
       refocus.set(key);
       return;
@@ -1079,10 +1001,7 @@ const songRange: NumberRange = {
 const clock = (time: number) =>
   `${Math.floor(time / 60)}:${(time % 60).toFixed(1).padStart(4, "0")}`;
 const sectionAt = (time: number) =>
-  SECTIONS.reduce(
-    (found, section) => (section.at <= time ? section : found),
-    SECTIONS[0]
-  );
+  SECTIONS.reduce((found, section) => (section.at <= time ? section : found), SECTIONS[0]);
 const percent = (time: number) => `${(time / SONG) * 100}%`;
 
 // A waveform that reads like the arrangement: quiet intro, a loud chorus, a fading outro.
@@ -1106,12 +1025,7 @@ const BARS = Array.from({ length: 120 }, (_, index) => {
 
 function Waveform() {
   return (
-    <svg
-      class="dg-wave"
-      viewBox="0 0 120 40"
-      {...{ preserveAspectRatio: "none" }}
-      aria-hidden
-    >
+    <svg class="dg-wave" viewBox="0 0 120 40" {...{ preserveAspectRatio: "none" }} aria-hidden>
       {BARS.map((bar, index) => (
         <rect
           key={index}
@@ -1144,12 +1058,9 @@ function TimelineDemo() {
       }}
       onValueChange={(next, details) => {
         const value = next as number;
-        const event = details.event as
-          | (KeyboardEvent & PointerEvent)
-          | undefined;
+        const event = details.event as (KeyboardEvent & PointerEvent) | undefined;
         const free = !!(event?.metaKey || event?.ctrlKey);
-        const move =
-          details.reason === "step-key" && event ? stepFromKey(event) : null;
+        const move = details.reason === "step-key" && event ? stepFromKey(event) : null;
         if (move) {
           time.set(stepBy(time(), move, songRange, { snap: !free }));
         } else {
@@ -1164,11 +1075,7 @@ function TimelineDemo() {
           <span class="dg-tl-total">/ 1:00.0</span>
         </p>
         <p class="dg-tl-section" data-on={section ? "" : undefined}>
-          <span
-            class="dg-tl-dot"
-            style={{ "--dg-hue": current.hue }}
-            aria-hidden
-          />
+          <span class="dg-tl-dot" style={{ "--dg-hue": current.hue }} aria-hidden />
           {section ? section.label : `In ${current.label}`}
         </p>
         <p class="dg-tl-meta">
@@ -1188,9 +1095,7 @@ function TimelineDemo() {
                 data-active={candidate === section ? "" : undefined}
                 style={{
                   left: percent(candidate.at),
-                  width: percent(
-                    (SECTIONS[index + 1]?.at ?? SONG) - candidate.at
-                  ),
+                  width: percent((SECTIONS[index + 1]?.at ?? SONG) - candidate.at),
                   "--dg-hue": candidate.hue,
                 }}
               >
@@ -1259,7 +1164,7 @@ function BandDemo() {
       stop: undefined as (() => void) | undefined,
       tracker: createVelocityTracker({ maxSpeed: 4 }),
     }),
-    { snapshot: false }
+    { snapshot: false },
   );
   watch.once(() => () => {
     refs().cancel();
@@ -1339,17 +1244,14 @@ function BandDemo() {
         const moved = r.position - restAt(startPage, w);
         const flick = Math.abs(velocity) > 0.35 ? -Math.sign(velocity) : 0;
         const far = Math.abs(moved) > p / 2 ? -Math.sign(moved) : 0;
-        const next = canceled
-          ? startPage
-          : clamp(startPage + (flick || far), 0, DAYS.length - 1);
+        const next = canceled ? startPage : clamp(startPage + (flick || far), 0, DAYS.length - 1);
         go(next, velocity);
       },
     });
   };
 
   const keydown = (event: DivKey) => {
-    const step =
-      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!step) {
       return;
     }
@@ -1444,10 +1346,7 @@ function jackAt(port: string) {
 }
 
 /** A cable hangs: both handles sit below the lower end, deeper the farther it reaches. */
-function cablePath(
-  from: { x: number; y: number },
-  to: { x: number; y: number }
-) {
+function cablePath(from: { x: number; y: number }, to: { x: number; y: number }) {
   const dx = to.x - from.x;
   const sag = 12 + Math.abs(dx) * 0.12 + Math.abs(to.y - from.y) * 0.2;
   const low = Math.max(from.y, to.y) + sag;
@@ -1480,9 +1379,7 @@ const bay = definePrimitive({
           : connectMessage(message, label),
       connect: (from, to, details) => {
         const { cables } = store.get();
-        const patched = cables.some(
-          (cable) => cable.from === from && cable.to === to
-        );
+        const patched = cables.some((cable) => cable.from === from && cable.to === to);
         // Patching a pair again unplugs it; a channel takes one cable.
         const next = patched
           ? cables.filter((cable) => cable.from !== from || cable.to !== to)
@@ -1537,8 +1434,7 @@ const bay = definePrimitive({
         "data-connect": api.connect.role(state, key),
       })),
       on: {
-        pointerdown: (event, { el, api, key }) =>
-          api.connect.pointerdown(event, key, el!),
+        pointerdown: (event, { el, api, key }) => api.connect.pointerdown(event, key, el!),
       },
     }),
     draft: slot({
@@ -1579,11 +1475,7 @@ const BayParts = createParts(bay, {
 
 function plug(at: { x: number; y: number }, source: string) {
   return (
-    <g
-      class="dg-plug"
-      data-source={source}
-      transform={`translate(${at.x} ${at.y})`}
-    >
+    <g class="dg-plug" data-source={source} transform={`translate(${at.x} ${at.y})`}>
       <circle r={7} />
       <circle r={3.2} class="dg-plug-core" />
     </g>
@@ -1640,16 +1532,9 @@ function PatchDemo() {
       ))}
       <svg class="dg-bay-cables" aria-hidden>
         {cables.map((cable) => (
-          <g
-            key={`${cable.from}-${cable.to}`}
-            class="dg-cable"
-            data-source={cable.from}
-          >
+          <g key={`${cable.from}-${cable.to}`} class="dg-cable" data-source={cable.from}>
             <path d={cablePath(jackAt(cable.from), jackAt(cable.to))} />
-            <path
-              class="dg-cable-shine"
-              d={cablePath(jackAt(cable.from), jackAt(cable.to))}
-            />
+            <path class="dg-cable-shine" d={cablePath(jackAt(cable.from), jackAt(cable.to))} />
           </g>
         ))}
         {cables.map((cable) => (
@@ -1688,8 +1573,7 @@ const photos = definePrimitive({
         selected: () => context.store.get().selected,
         set: (keys, details) => change("selected", keys, details),
         selectable: (key) => !LOCKED.includes(key),
-        message: (count) =>
-          `${count} ${count === 1 ? "photo" : "photos"} selected`,
+        message: (count) => `${count} ${count === 1 ? "photo" : "photos"} selected`,
       }),
       clear: () => context.store.set({ selected: [] }),
     };
@@ -1792,15 +1676,7 @@ const WINDOWS: Record<string, { title: string; locked?: boolean }> = {
   timer: { title: "Timer", locked: true },
 };
 
-const EDGES: Exclude<ResizeHandle, "move" | "se">[] = [
-  "n",
-  "e",
-  "s",
-  "w",
-  "ne",
-  "nw",
-  "sw",
-];
+const EDGES: Exclude<ResizeHandle, "move" | "se">[] = ["n", "e", "s", "w", "ne", "nw", "sw"];
 
 const desktop = definePrimitive({
   name: "dg-desktop",
@@ -1841,10 +1717,7 @@ const desktop = definePrimitive({
         const { stack } = store.get();
         store.set({
           active: key,
-          stack:
-            stack[stack.length - 1] === key
-              ? stack
-              : [...stack.filter((k) => k !== key), key],
+          stack: stack[stack.length - 1] === key ? stack : [...stack.filter((k) => k !== key), key],
         });
       },
     };
@@ -1864,8 +1737,7 @@ const desktop = definePrimitive({
     area: slot({
       bind: (el, part) => {
         const write = () =>
-          el.clientWidth &&
-          part.store.set({ area: { w: el.clientWidth, h: el.clientHeight } });
+          el.clientWidth && part.store.set({ area: { w: el.clientWidth, h: el.clientHeight } });
         const observer = new ResizeObserver(write);
         observer.observe(el);
         write();
@@ -1879,8 +1751,7 @@ const desktop = definePrimitive({
         "aria-label": WINDOWS[key].title,
         "aria-disabled": WINDOWS[key].locked ? "true" : undefined,
         "data-resizing": api.resize.dragging(state, key),
-        "data-front":
-          state.stack[state.stack.length - 1] === key ? "" : undefined,
+        "data-front": state.stack[state.stack.length - 1] === key ? "" : undefined,
         style: [
           api.resize.boxStyle(state, key),
           api.resize.style(state, key),
@@ -1904,10 +1775,8 @@ const desktop = definePrimitive({
               style: "touch-action:none",
             },
       on: {
-        pointerdown: (event, { el, api, key }) =>
-          api.resize.pointerdown(event, key, "move", el!),
-        keydown: (event, { api, key }) =>
-          void api.resize.keydown(event, key, "move"),
+        pointerdown: (event, { el, api, key }) => api.resize.pointerdown(event, key, "move", el!),
+        keydown: (event, { api, key }) => void api.resize.keydown(event, key, "move"),
         focus: (_event, { api, key }) => api.raise(key),
       },
     }),
@@ -1919,12 +1788,7 @@ const desktop = definePrimitive({
       }),
       on: {
         pointerdown: (event, { el, api, props }) =>
-          api.resize.pointerdown(
-            event,
-            props.box,
-            props.handle as ResizeHandle,
-            el!
-          ),
+          api.resize.pointerdown(event, props.box, props.handle as ResizeHandle, el!),
       },
     }),
     grip: slot<{ value: string }>({
@@ -1935,10 +1799,8 @@ const desktop = definePrimitive({
         "aria-label": `Resize ${WINDOWS[key].title}`,
       }),
       on: {
-        pointerdown: (event, { el, api, key }) =>
-          api.resize.pointerdown(event, key, "se", el!),
-        keydown: (event, { api, key }) =>
-          void api.resize.keydown(event, key, "se"),
+        pointerdown: (event, { el, api, key }) => api.resize.pointerdown(event, key, "se", el!),
+        keydown: (event, { api, key }) => void api.resize.keydown(event, key, "se"),
         focus: (_event, { api, key }) => api.raise(key),
       },
     }),
@@ -1996,11 +1858,7 @@ function WindowsDemo() {
                   </span>
                   <span class="dg-win-name">{win.title}</span>
                   {win.locked ? (
-                    <LockSimpleIcon
-                      size={14}
-                      weight="fill"
-                      aria-label="Locked"
-                    />
+                    <LockSimpleIcon size={14} weight="fill" aria-label="Locked" />
                   ) : null}
                 </DesktopParts.Titlebar>
                 <WindowBody id={id} />

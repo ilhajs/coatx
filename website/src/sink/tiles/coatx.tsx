@@ -48,11 +48,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@ilha/ui-sdk/popover";
-import {
-  Progress,
-  ProgressIndicator,
-  ProgressTrack,
-} from "@ilha/ui-sdk/progress";
+import { Progress, ProgressIndicator, ProgressTrack } from "@ilha/ui-sdk/progress";
 import { Radio, RadioGroup, RadioIndicator } from "@ilha/ui-sdk/radio";
 import {
   Select,
@@ -109,25 +105,11 @@ import { field, fieldLabel } from "coatx/field";
 import { input } from "coatx/input";
 import { kbd, kbdGroup } from "coatx/kbd";
 import { menuContent, menuItem, menuSeparator, menuShortcut } from "coatx/menu";
-import {
-  pagination,
-  paginationContent,
-  paginationItem,
-  paginationLink,
-} from "coatx/pagination";
-import {
-  popoverContent,
-  popoverDescription,
-  popoverTitle,
-} from "coatx/popover";
+import { pagination, paginationContent, paginationItem, paginationLink } from "coatx/pagination";
+import { popoverContent, popoverDescription, popoverTitle } from "coatx/popover";
 import { progress, progressIndicator, progressTrack } from "coatx/progress";
 import { radio, radioGroup, radioIndicator } from "coatx/radio";
-import {
-  selectContent,
-  selectItem,
-  selectTrigger,
-  selectValue,
-} from "coatx/select";
+import { selectContent, selectItem, selectTrigger, selectValue } from "coatx/select";
 import { separator } from "coatx/separator";
 import { skeleton } from "coatx/skeleton";
 import { switchRoot, switchThumb } from "coatx/switch";
@@ -212,16 +194,10 @@ function ButtonsAndBadges() {
         >
           Primary {clicks() > 0 ? `(${clicks()})` : ""}
         </Button>
-        <Button class={button({ size: "sm", variant: "secondary" })}>
-          Secondary
-        </Button>
-        <Button class={button({ size: "sm", variant: "outline" })}>
-          Outline
-        </Button>
+        <Button class={button({ size: "sm", variant: "secondary" })}>Secondary</Button>
+        <Button class={button({ size: "sm", variant: "outline" })}>Outline</Button>
         <Button class={button({ size: "sm", variant: "ghost" })}>Ghost</Button>
-        <Button class={button({ size: "sm", variant: "destructive" })}>
-          Delete
-        </Button>
+        <Button class={button({ size: "sm", variant: "destructive" })}>Delete</Button>
       </div>
       <div class={separator()} />
       <div {...stylex.attrs(layout.row)}>
@@ -262,10 +238,7 @@ function FormsAndFields() {
         </div>
         <div {...stylex.attrs(layout.row)}>
           <Select defaultValue="stylex">
-            <SelectTrigger
-              aria-label="Engine"
-              class={selectTrigger({ size: "sm" })}
-            >
+            <SelectTrigger aria-label="Engine" class={selectTrigger({ size: "sm" })}>
               <SelectValue class={selectValue()} />
             </SelectTrigger>
             <SelectContent class={selectContent()}>
@@ -299,15 +272,9 @@ function FormsAndFields() {
             <Switch
               checked={notify()}
               onCheckedChange={(next) => notify.set(next)}
-              class={(state) =>
-                switchRoot({ checked: state.checked, size: "sm" })
-              }
+              class={(state) => switchRoot({ checked: state.checked, size: "sm" })}
             >
-              <SwitchThumb
-                class={(state) =>
-                  switchThumb({ checked: state.checked, size: "sm" })
-                }
-              />
+              <SwitchThumb class={(state) => switchThumb({ checked: state.checked, size: "sm" })} />
             </Switch>
             Alerts
           </label>
@@ -342,10 +309,7 @@ function FormsAndFields() {
         >
           {(["free", "pro"] as const).map((tier) => (
             <label key={tier} {...stylex.attrs(layout.inlineLabel)}>
-              <Radio
-                value={tier}
-                class={(state) => radio({ checked: state.checked })}
-              >
+              <Radio value={tier} class={(state) => radio({ checked: state.checked })}>
                 <RadioIndicator
                   keepMounted
                   class={(state) => radioIndicator({ checked: state.checked })}
@@ -365,16 +329,10 @@ function TabsShowcase() {
     <div {...stylex.attrs(layout.stack)}>
       <Tabs defaultValue="zero" class={tabs()}>
         <TabsList class={tabsList()}>
-          <TabsTab
-            value="zero"
-            class={(state) => tabsTab({ selected: state.selected })}
-          >
+          <TabsTab value="zero" class={(state) => tabsTab({ selected: state.selected })}>
             Zero-compiler
           </TabsTab>
-          <TabsTab
-            value="stylex"
-            class={(state) => tabsTab({ selected: state.selected })}
-          >
+          <TabsTab value="stylex" class={(state) => tabsTab({ selected: state.selected })}>
             StyleX
           </TabsTab>
         </TabsList>
@@ -394,17 +352,13 @@ function TabsShowcase() {
         <TabsList class={tabsList({ variant: "line" })}>
           <TabsTab
             value="tokens"
-            class={(state) =>
-              tabsTab({ selected: state.selected, variant: "line" })
-            }
+            class={(state) => tabsTab({ selected: state.selected, variant: "line" })}
           >
             Tokens
           </TabsTab>
           <TabsTab
             value="themes"
-            class={(state) =>
-              tabsTab({ selected: state.selected, variant: "line" })
-            }
+            class={(state) => tabsTab({ selected: state.selected, variant: "line" })}
           >
             Themes
           </TabsTab>
@@ -437,9 +391,7 @@ function DisplayAndTable() {
       <div {...stylex.attrs(layout.stack)}>
         <div class={alert()}>
           <p class={alertTitle()}>Dual-mode build</p>
-          <p class={alertDescription()}>
-            Same atomic classes with or without a StyleX plugin.
-          </p>
+          <p class={alertDescription()}>Same atomic classes with or without a StyleX plugin.</p>
         </div>
         <div {...stylex.attrs(layout.row)}>
           <span class={avatar({ size: "sm" })}>
@@ -449,20 +401,11 @@ function DisplayAndTable() {
             <AvatarFallback class={avatarFallback()}>SX</AvatarFallback>
           </Avatar>
           <div {...stylex.attrs(layout.stack)} style="flex:1;gap:5px">
-            <div
-              class={skeleton({ class: stylex.attrs(layout.skelLine).class })}
-            />
-            <div
-              class={skeleton({ class: stylex.attrs(layout.skelShort).class })}
-            />
+            <div class={skeleton({ class: stylex.attrs(layout.skelLine).class })} />
+            <div class={skeleton({ class: stylex.attrs(layout.skelShort).class })} />
           </div>
         </div>
-        <Progress
-          aria-label="Build progress"
-          value={76}
-          max={100}
-          class={progress()}
-        >
+        <Progress aria-label="Build progress" value={76} max={100} class={progress()}>
           <ProgressTrack class={progressTrack()}>
             <ProgressIndicator class={progressIndicator()} />
           </ProgressTrack>
@@ -502,9 +445,7 @@ function OverlaysAndToasts() {
     <div {...stylex.attrs(layout.stack)}>
       <div {...stylex.attrs(layout.row)}>
         <Dialog>
-          <DialogTrigger class={button({ size: "sm", variant: "outline" })}>
-            Dialog
-          </DialogTrigger>
+          <DialogTrigger class={button({ size: "sm", variant: "outline" })}>Dialog</DialogTrigger>
           <DialogBackdrop class={dialogBackdrop()} />
           <DialogContent class={dialogContent({ size: "sm" })}>
             <div class={dialogHeader()}>
@@ -514,9 +455,7 @@ function OverlaysAndToasts() {
               </DialogDescription>
             </div>
             <div class={dialogFooter()}>
-              <DialogClose class={button({ size: "sm", variant: "default" })}>
-                Done
-              </DialogClose>
+              <DialogClose class={button({ size: "sm", variant: "default" })}>Done</DialogClose>
             </div>
             <DialogClose aria-label="Close" class={dialogClose()}>
               ×
@@ -540,9 +479,7 @@ function OverlaysAndToasts() {
           <TooltipTrigger class={button({ size: "sm", variant: "ghost" })}>
             Hover tip
           </TooltipTrigger>
-          <TooltipContent class={tooltipContent()}>
-            Zero global CSS reset
-          </TooltipContent>
+          <TooltipContent class={tooltipContent()}>Zero global CSS reset</TooltipContent>
         </Tooltip>
       </div>
       <div
@@ -554,7 +491,7 @@ function OverlaysAndToasts() {
               ? "destructive"
               : notice() === "destructive"
                 ? "default"
-                : "success"
+                : "success",
           )
         }
       >
@@ -667,22 +604,16 @@ function NavigationAndMenus() {
             })}
           >
             <CommandGroup class={commandGroup()}>
-              <CommandGroupLabel class={commandGroupHeading()}>
-                Recipes
-              </CommandGroupLabel>
+              <CommandGroupLabel class={commandGroupHeading()}>Recipes</CommandGroupLabel>
               <CommandItem
                 value="button"
-                class={(state) =>
-                  commandItem({ highlighted: state.highlighted })
-                }
+                class={(state) => commandItem({ highlighted: state.highlighted })}
               >
                 coatx/button
               </CommandItem>
               <CommandItem
                 value="dialog"
-                class={(state) =>
-                  commandItem({ highlighted: state.highlighted })
-                }
+                class={(state) => commandItem({ highlighted: state.highlighted })}
               >
                 coatx/dialog
               </CommandItem>
@@ -691,12 +622,7 @@ function NavigationAndMenus() {
           <CommandEmpty class={commandEmpty()}>No recipe found.</CommandEmpty>
         </Command>
 
-        <Pagination
-          aria-label="CoatX pages"
-          pageCount={3}
-          defaultPage={1}
-          class={pagination()}
-        >
+        <Pagination aria-label="CoatX pages" pageCount={3} defaultPage={1} class={pagination()}>
           <PaginationList class={paginationContent()}>
             {[1, 2, 3].map((p) => (
               <PaginationItem key={p} class={paginationItem()}>

@@ -1,14 +1,8 @@
 // Ported from vercel-labs/ui apps/docs/app/sink/tiles/bento/filter.tsx (Apache-2.0). React -> Ilha; styled with coatx + StyleX.
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@ilha/ui-sdk/segmented-control";
+import { SegmentedControl, SegmentedControlItem } from "@ilha/ui-sdk/segmented-control";
 import * as stylex from "@stylexjs/stylex";
 import { button } from "coatx/button";
-import {
-  segmentedControl,
-  segmentedControlItem,
-} from "coatx/segmented-control";
+import { segmentedControl, segmentedControlItem } from "coatx/segmented-control";
 import { theme } from "coatx/themes.stylex";
 import { colors as coatxColors, radii, shadows } from "coatx/tokens.stylex";
 import { atom } from "ilha";
@@ -141,9 +135,7 @@ export function Filter(props: Props) {
               type="button"
               {...stylex.attrs(styles.name)}
               aria-label={`Remove ${name}`}
-              onclick={() =>
-                onSelectedChange(selected.filter((other) => other !== name))
-              }
+              onclick={() => onSelectedChange(selected.filter((other) => other !== name))}
             >
               {name}
               <XIcon size={11} weight="bold" aria-hidden />
@@ -160,17 +152,13 @@ export function Filter(props: Props) {
         >
           <SegmentedControlItem
             value="any"
-            class={(state) =>
-              segmentedControlItem({ checked: state.checked, size: "sm" })
-            }
+            class={(state) => segmentedControlItem({ checked: state.checked, size: "sm" })}
           >
             Any
           </SegmentedControlItem>
           <SegmentedControlItem
             value="all"
-            class={(state) =>
-              segmentedControlItem({ checked: state.checked, size: "sm" })
-            }
+            class={(state) => segmentedControlItem({ checked: state.checked, size: "sm" })}
           >
             All
           </SegmentedControlItem>
