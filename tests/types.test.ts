@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vite-plus/test";
 
 import { alert } from "../dist/alert.js";
 import { aspectRatio } from "../dist/aspect-ratio.js";

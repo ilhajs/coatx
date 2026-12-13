@@ -1,6 +1,7 @@
-import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+
+import { describe, expect, test } from "vite-plus/test";
 
 const CSS_PATH = path.join(import.meta.dirname, "..", "dist", "styles.css");
 

@@ -1,8 +1,8 @@
-import { describe, expect, test } from "bun:test";
 import path from "node:path";
 
 import { transformAsync } from "@babel/core";
 import stylexBabelPlugin from "@stylexjs/babel-plugin";
+import { describe, expect, test } from "vite-plus/test";
 
 import { colors } from "../dist/tokens.stylex.js";
 

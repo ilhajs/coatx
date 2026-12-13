@@ -1,8 +1,8 @@
-import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import * as stylex from "@stylexjs/stylex";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   accordion,

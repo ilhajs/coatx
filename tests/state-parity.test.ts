@@ -1,6 +1,7 @@
-import { describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+
+import { describe, expect, test } from "vite-plus/test";
 
 import * as coatxIndex from "../dist/index.js";
 

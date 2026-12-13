@@ -1,6 +1,5 @@
-import { describe, expect, test } from "bun:test";
+// @vitest-environment happy-dom
 
-import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import {
   Accordion,
   AccordionHeader,
@@ -126,6 +125,7 @@ import { Toggle } from "@ilha/ui-sdk/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ilha/ui-sdk/tooltip";
 import { renderToString } from "ilha";
 import { render } from "ilha/test";
+import { describe, expect, test } from "vite-plus/test";
 
 import {
   accordion,
@@ -238,10 +238,6 @@ import {
 } from "../dist/toast.js";
 import { toggle } from "../dist/toggle.js";
 import { tooltipContent } from "../dist/tooltip.js";
-
-if (typeof document === "undefined") {
-  GlobalRegistrator.register();
-}
 
 const StyledAppearance = () => (
   <section

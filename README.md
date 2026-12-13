@@ -270,7 +270,7 @@ See [StyleX compiler mode](https://coatx.ilha.build/stylex).
 ## Development
 
 - `bun run build` — compile StyleX recipes, `dist/styles.css`, and `.d.ts`
-- `bun run test` — build + unit, dual-mode StyleX, type-anchor, and `@ilha/ui-sdk` tests
+- `bun run test` — build + unit, dual-mode StyleX, type-anchor, and `@ilha/ui-sdk` tests (Vite+ `vp test`)
 - `bun run typecheck` — `tsc --noEmit`
 - `bun run check` / `bun run fix` — Ultracite (`oxlint` + `oxfmt`)
 
