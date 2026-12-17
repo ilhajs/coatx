@@ -39,7 +39,7 @@ export const radioStyles = stylex.create({
       [CHECKED]: colors.primary,
       [INVALID]: {
         default: colors.destructive,
-        ":focus-visible": INVALID_RING,
+        ":focus-visible": colors.destructive,
       },
     },
     borderRadius: radii.full,

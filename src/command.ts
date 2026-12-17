@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 
 import { cx } from "./attrs.js";
 import type { CoatxExtraOptions } from "./attrs.js";
-import { colors, fonts, radii } from "./tokens.stylex.js";
+import { colors, fonts, motion, radii, shadows } from "./tokens.stylex.js";
 
 export type CommandPartOptions = CoatxExtraOptions;
 
@@ -14,13 +14,27 @@ export interface CommandItemOptions extends CoatxExtraOptions {
 
 const FINE_HOVER = "@media (hover: hover) and (pointer: fine)";
 const COARSE_POINTER = "@media (pointer: coarse)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 const HIGHLIGHTED = ":is([data-highlighted], [data-focus], [data-focused])";
 
-const SELECTED =
-  ":is([aria-selected=true], [data-selected], [data-state=active])";
-
 const DISABLED = ":is(:disabled, [aria-disabled=true], [data-disabled])";
+
+const fadeIn = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+});
+
+const commandPopIn = stylex.keyframes({
+  from: {
+    opacity: 0,
+    transform: "translateX(-50%) translateY(-0.5rem) scale(0.98)",
+  },
+  to: {
+    opacity: 1,
+    transform: "translateX(-50%) translateY(0) scale(1)",
+  },
+});
 
 export const commandStyles = stylex.create({
   disabled: {
@@ -28,8 +42,50 @@ export const commandStyles = stylex.create({
     opacity: 0.5,
     pointerEvents: "none",
   },
+  dialogContent: {
+    animationDuration: {
+      default: "200ms",
+      [REDUCED_MOTION]: "150ms",
+    },
+    animationName: {
+      default: commandPopIn,
+      [REDUCED_MOTION]: fadeIn,
+    },
+    animationTimingFunction: motion.easeOut,
+    backgroundColor: colors.popover,
+    borderColor: colors.border,
+    borderRadius: radii.xl,
+    borderStyle: "solid",
+    borderWidth: 1,
+    boxShadow: shadows.lg,
+    boxSizing: "border-box",
+    color: colors.popoverForeground,
+    left: "50%",
+    maxWidth: "calc(100vw - 2rem)",
+    outlineStyle: "none",
+    overflow: "hidden",
+    paddingBlock: 0,
+    paddingInline: 0,
+    position: "fixed",
+    top: "14vh",
+    transform: "translateX(-50%)",
+    transformOrigin: "top center",
+    width: "min(40rem, calc(100vw - 2rem))",
+    zIndex: 51,
+  },
+  dialogRoot: {
+    backgroundColor: "transparent",
+    borderRadius: 0,
+    borderWidth: 0,
+    boxShadow: "none",
+  },
   empty: {
     color: colors.mutedForeground,
+    display: {
+      default: "block",
+      ":empty": "none",
+      ":not([data-empty])": "none",
+    },
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
     paddingBlock: "1.5rem",
@@ -54,6 +110,7 @@ export const commandStyles = stylex.create({
     backgroundColor: "transparent",
     borderStyle: "none",
     borderWidth: 0,
+    boxSizing: "border-box",
     color: colors.foreground,
     display: "flex",
     flexGrow: 1,
@@ -63,6 +120,7 @@ export const commandStyles = stylex.create({
       [COARSE_POINTER]: "1rem",
     },
     height: "2.5rem",
+    minWidth: 0,
     outlineStyle: "none",
     paddingBlock: "0.625rem",
     paddingInline: 0,
@@ -79,6 +137,7 @@ export const commandStyles = stylex.create({
     borderBottomWidth: 1,
     boxSizing: "border-box",
     display: "flex",
+    flexShrink: 0,
     gap: "0.5rem",
     height: "2.5rem",
     paddingInline: "0.75rem",
@@ -87,12 +146,7 @@ export const commandStyles = stylex.create({
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
-      ":hover": {
-        default: null,
-        [FINE_HOVER]: colors.accent,
-      },
       [HIGHLIGHTED]: colors.accent,
-      [SELECTED]: colors.accent,
     },
     borderRadius: radii.sm,
     boxSizing: "border-box",
@@ -103,7 +157,6 @@ export const commandStyles = stylex.create({
         [FINE_HOVER]: colors.accentForeground,
       },
       [HIGHLIGHTED]: colors.accentForeground,
-      [SELECTED]: colors.accentForeground,
     },
     cursor: {
       default: "default",
@@ -112,10 +165,7 @@ export const commandStyles = stylex.create({
     display: "flex",
     fontFamily: fonts.sans,
     fontSize: "0.875rem",
-    fontWeight: {
-      default: 400,
-      [SELECTED]: 500,
-    },
+    fontWeight: 400,
     gap: "0.5rem",
     lineHeight: 1.4,
     opacity: {
@@ -138,14 +188,14 @@ export const commandStyles = stylex.create({
     backgroundColor: colors.accent,
     color: colors.accentForeground,
   },
-  itemSelected: {
-    fontWeight: 500,
-  },
   list: {
     maxHeight: "18.75rem",
     overflowX: "hidden",
     overflowY: "auto",
     overscrollBehavior: "contain",
+    paddingBlock: "0.25rem",
+    paddingInline: "0.25rem",
+    scrollPaddingBlock: "0.5rem",
   },
   root: {
     backgroundColor: colors.popover,
@@ -158,7 +208,7 @@ export const commandStyles = stylex.create({
     display: "flex",
     flexDirection: "column",
     fontFamily: fonts.sans,
-    height: "100%",
+    height: "auto",
     overflow: "hidden",
     width: "100%",
   },
@@ -179,6 +229,15 @@ export const commandStyles = stylex.create({
 /** Root command palette / combobox panel. */
 export const command = (options: CommandPartOptions = {}): string =>
   cx([commandStyles.root], options);
+
+/** Top-anchored command palette dialog panel for nesting `commandDialogRoot()`. */
+export const commandDialogContent = (
+  options: CommandPartOptions = {}
+): string => cx([commandStyles.dialogContent], options);
+
+/** Borderless, radiusless command root for nesting inside `commandDialogContent()`. */
+export const commandDialogRoot = (options: CommandPartOptions = {}): string =>
+  cx([commandStyles.root, commandStyles.dialogRoot], options);
 
 /** Search input bar wrapper with bottom divider. */
 export const commandInputWrapper = (options: CommandPartOptions = {}): string =>
@@ -206,13 +265,12 @@ export const commandGroupHeading = (options: CommandPartOptions = {}): string =>
 
 /** Individual command / combobox option row. */
 export const commandItem = (options: CommandItemOptions = {}): string => {
-  const { disabled = false, highlighted = false, selected = false } = options;
+  const { disabled = false, highlighted = false } = options;
 
   return cx(
     [
       commandStyles.item,
       highlighted && commandStyles.itemHighlighted,
-      selected && commandStyles.itemSelected,
       disabled && commandStyles.disabled,
     ],
     options

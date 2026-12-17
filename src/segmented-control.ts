@@ -78,6 +78,9 @@ export const segmentedControlStyles = stylex.create({
       [SELECTED]: colors.border,
       [CHECKED]: colors.border,
     },
+    borderRadius: radii.sm,
+    borderStyle: "solid",
+    borderWidth: 1,
     boxShadow: {
       default: "none",
       ":focus-visible": FOCUS_RING,

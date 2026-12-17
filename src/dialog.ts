@@ -36,8 +36,14 @@ const OPEN = ":is([open], [data-state=open], [data-open])";
 
 export const dialogStyles = stylex.create({
   backdrop: {
-    animationDuration: "180ms",
-    animationName: fadeIn,
+    animationDuration: {
+      default: "180ms",
+      [REDUCED_MOTION]: "0ms",
+    },
+    animationName: {
+      default: fadeIn,
+      [REDUCED_MOTION]: "none",
+    },
     animationTimingFunction: motion.easeOut,
     backgroundColor: "oklch(0 0 0 / 0.5)",
     inset: 0,
@@ -141,7 +147,7 @@ export const dialogStyles = stylex.create({
     transform: "translate(-50%, -50%)",
     transformOrigin: "center",
     width: "100%",
-    zIndex: 50,
+    zIndex: 51,
   },
   description: {
     color: colors.mutedForeground,
@@ -163,16 +169,16 @@ export const dialogStyles = stylex.create({
     textAlign: "start",
   },
   sizeDefault: {
-    maxWidth: "32rem",
+    maxWidth: "min(32rem, calc(100vw - 2rem))",
   },
   sizeLg: {
-    maxWidth: "40rem",
+    maxWidth: "min(40rem, calc(100vw - 2rem))",
   },
   sizeSm: {
-    maxWidth: "24rem",
+    maxWidth: "min(24rem, calc(100vw - 2rem))",
   },
   sizeXl: {
-    maxWidth: "48rem",
+    maxWidth: "min(48rem, calc(100vw - 2rem))",
   },
   title: {
     color: colors.foreground,

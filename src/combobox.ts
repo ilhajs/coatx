@@ -73,7 +73,7 @@ export const comboboxStyles = stylex.create({
       ":focus-within": colors.ring,
       [INVALID]: {
         default: colors.destructive,
-        ":focus-within": INVALID_RING,
+        ":focus-within": colors.destructive,
       },
     },
     borderRadius: radii.md,

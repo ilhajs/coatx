@@ -164,7 +164,11 @@ export const tabsStyles = stylex.create({
     borderTopWidth: 0,
     boxShadow: {
       default: "none",
-      [SELECTED]: "none",
+      ":focus-visible": FOCUS_RING,
+      [SELECTED]: {
+        default: "none",
+        ":focus-visible": FOCUS_RING,
+      },
     },
     height: "2.25rem",
     marginBottom: -1,

@@ -48,7 +48,7 @@ export const checkboxStyles = stylex.create({
       [INDETERMINATE]: colors.primary,
       [INVALID]: {
         default: colors.destructive,
-        ":focus-visible": INVALID_RING,
+        ":focus-visible": colors.destructive,
       },
     },
     borderRadius: radii.xs,

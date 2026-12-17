@@ -38,7 +38,7 @@ export const inputStyles = stylex.create({
       ":focus-visible": colors.ring,
       [INVALID]: {
         default: colors.destructive,
-        ":focus-visible": INVALID_RING,
+        ":focus-visible": colors.destructive,
       },
     },
     borderRadius: radii.md,
