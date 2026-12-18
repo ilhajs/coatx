@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.1.0-beta.4 (2026-12-18)
+
+- New `commandDialogContent()` and `commandDialogRoot()` recipes in `coatx/command` for top-anchored, borderless Cmd-K palettes without vertical jump or double borders.
+- Fixed `commandEmpty()` blank padding void when results exist, `commandInput()` `box-sizing: border-box` overflow, `commandItem()` dual hover/keyboard highlight & weight jitter, and `commandList()` scroll padding.
+- Fixed `dialogContent()` mobile `max-width` clamping (`min(Nrem, calc(100vw - 2rem))`), separated backdrop/content z-index (`50`/`51`), and added `prefers-reduced-motion` guard on backdrop animation.
+- Restored `:focus-visible` ring on `tabsTab({ variant: "line" })`, added explicit border/radius on `segmentedControlItem()`, and fixed invalid `border-color` declarations on 7 form controls (`input`, `native-select`, `textarea`, `select`, `combobox`, `checkbox`, `radio`).
+
 ## 0.1.0-beta.3 (2026-12-07)
 
 - `collapsible()` now works on a native `<details>` element with no state wiring: the root carries a file-scoped marker so the panel hides while the details stay closed and shows on `[open]`, and a new `collapsibleChevron()` slot rotates 180° with the ancestor state. Panels also hide behind `data-closed` / `data-state=closed` (ui-sdk `keepMounted`), and the trigger suppresses the native summary marker.
